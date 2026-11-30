@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Chapitre 3 — Dérivées et limites – Exponentielles et logarithmes</title>
+<title>Dériver l’exponentielle – Exponentielles et logarithmes</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -35,8 +35,8 @@ ul.task-list li input[type="checkbox"] {
 <script src="../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../">
-<link href="../ch3-derivees-et-limites/1-deriver-lexponentielle.html" rel="next">
-<link href="../ch2-fonctions-logarithmi/8-modeliser-avec-les-logarithmes.html" rel="prev">
+<link href="../ch3-derivees/3-deriver-le-logarithme.html" rel="next">
+<link href="../ch3-derivees/1-rappel-les-formules-de-derivation.html" rel="prev">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="../site_libs/quarto-html/popper.min.js"></script>
@@ -129,7 +129,7 @@ window.Quarto = {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Basculer la barre latérale" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../ch3-derivees-et-limites/index.html">Chapitre 3 — Dérivées et limites</a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../ch3-derivees/index.html">Chapitre 3 — Dérivées</a></li><li class="breadcrumb-item"><a href="../ch3-derivees/2-deriver-lexponentielle.html"><span class="chapter-title">Dériver l’exponentielle</span></a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Basculer la barre latérale" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Recherche" onclick="window.quartoOpenSearch();">
@@ -273,8 +273,8 @@ window.Quarto = {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a href="../ch3-derivees-et-limites/index.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text">Chapitre 3 — Dérivées et limites</span></a>
+            <a href="../ch3-derivees/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapitre 3 — Dérivées</span></a>
           <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Basculer la section">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
@@ -282,22 +282,27 @@ window.Quarto = {
       <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../ch3-derivees-et-limites/1-deriver-lexponentielle.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Dériver l’exponentielle</span></a>
+  <a href="../ch3-derivees/1-rappel-les-formules-de-derivation.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Rappel : les formules de dérivation</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../ch3-derivees-et-limites/2-deriver-le-logarithme.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Dériver le logarithme</span></a>
+  <a href="../ch3-derivees/2-deriver-lexponentielle.html" class="sidebar-item-text sidebar-link active"><span class="chapter-title">Dériver l’exponentielle</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../ch3-derivees-et-limites/3-limites-de-base.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Limites de base</span></a>
+  <a href="../ch3-derivees/3-deriver-le-logarithme.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Dériver le logarithme</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../ch3-derivees-et-limites/4-croissance-comparee-et-theoreme-de.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Croissance comparée et théorème de l’Hospital</span></a>
+  <a href="../ch3-derivees/4-les-autres-bases.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Les autres bases</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../ch3-derivees/5-exercices.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Exercices</span></a>
   </div>
 </li>
       </ul>
@@ -363,21 +368,15 @@ window.Quarto = {
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
-    <h2 id="toc-title">Sur cette page</h2>
-   
-  <ul>
-  <li><a href="#sections" id="toc-sections" class="nav-link active" data-scroll-target="#sections">Sections</a></li>
-  </ul>
-</nav>
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
+        
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
 
-<header id="title-block-header" class="quarto-title-block default">
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../ch3-derivees/index.html">Chapitre 3 — Dérivées</a></li><li class="breadcrumb-item"><a href="../ch3-derivees/2-deriver-lexponentielle.html"><span class="chapter-title">Dériver l’exponentielle</span></a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title">Chapitre 3 — Dérivées et limites</h1>
+<h1 class="title"><span class="chapter-title">Dériver l’exponentielle</span></h1>
 </div>
 
 
@@ -395,19 +394,48 @@ window.Quarto = {
 
 
 <!-- GÉNÉRÉ par typweb à partir des notes Typst : NE PAS ÉDITER (les modifications seraient écrasées). -->
-<p>Les deux premiers chapitres ont installé les fonctions exponentielles et logarithmes, leurs graphiques et leur algèbre. Il reste à les traiter comme n’importe quelle fonction étudiée en analyse : mesurer leur <strong>vitesse de variation</strong> (la dérivée) et décrire leur <strong>comportement aux bornes</strong> (les limites). Une question restée ouverte au chapitre 1 va d’ailleurs trouver sa réponse : on y avait admis que l’exponentielle est dérivable, sans savoir calculer la pente <span class="math inline">\(f'(0)\)</span>. Ce chapitre la calcule enfin.</p>
-<p>Les règles générales de dérivation — somme, produit, quotient, composée — sont supposées connues des années précédentes. On ne construit ici que les <strong>briques nouvelles</strong> propres à <span class="math inline">\(e^{x}\)</span>, <span class="math inline">\(a^{x}\)</span>, <span class="math inline">\(\ln\)</span> et <span class="math inline">\(\log_{a}\)</span>, puis on les combine.</p>
-<section id="sections" class="level2">
-<h2 class="anchored" data-anchor-id="sections">Sections</h2>
-<ol type="1">
-<li><a href="../ch3-derivees-et-limites/1-deriver-lexponentielle.html">Dériver l’exponentielle</a> <span class="suivi-sec" data-exos="3.1"></span></li>
-<li><a href="../ch3-derivees-et-limites/2-deriver-le-logarithme.html">Dériver le logarithme</a> <span class="suivi-sec" data-exos="3.2 3.3 3.4"></span></li>
-<li><a href="../ch3-derivees-et-limites/3-limites-de-base.html">Limites de base</a> <span class="suivi-sec" data-exos="3.5 3.6 3.7"></span></li>
-<li><a href="../ch3-derivees-et-limites/4-croissance-comparee-et-theoreme-de.html">Croissance comparée et théorème de l’Hospital</a> <span class="suivi-sec" data-exos="3.8 3.9 3.10"></span></li>
-</ol>
+<p>Tu sais depuis le chapitre 1 que <span class="math inline">\(e^{x}\)</span> est égale à sa propre dérivée. Avec la règle de la composée, on dérive aussi <span class="math inline">\(e^{u(x)}\)</span>.</p>
+<div id="propriete-3-1" class="theo theo-propriete" data-sorte="propriete" data-num="3.1" data-page="49" data-phys="51" data-id="6UAA4.derivee-exponentielle-neperienne" data-type="propriete" data-tags="">
+<div class="theo-head">
+<p><strong>Propriété 3.1</strong> — dérivée de l’exponentielle népérienne</p>
+</div>
+<div class="theo-body">
+<p><span class="math display">\[
+(e^{x})' = e^{x} \quad \text{et, si} u \text{est dérivable,} \quad (e^{u(x)})' = u'(x) \cdot e^{u(x)}.
+\]</span></p>
+</div>
+</div>
+<div id="exemple-3-1" class="theo theo-exemple" data-sorte="exemple" data-num="3.1" data-page="50" data-phys="52" data-id="6UAA4.trois-derivees-composees" data-type="exemple" data-tags="">
+<div class="theo-head">
+<p><strong>Exemple 3.1</strong> — dériver avec <span class="math inline">\(e^{x}\)</span></p>
+</div>
+<div class="theo-body">
+<div class="grille" style="--n:3">
+<div class="cellule">
+<p><span class="math inline">\((e^{3 x})' = 3 e^{3 x}\)</span></p>
+</div>
+<div class="cellule">
+<p><span class="math inline">\((e^{x^{2}})' = 2 x \cdot e^{x^{2}}\)</span></p>
+</div>
+<div class="cellule">
+<p><span class="math inline">\((e^{-x})' = - e^{-x}\)</span></p>
+</div>
+</div>
+<div class="grille" style="--n:2">
+<div class="cellule">
+<p><span class="math inline">\((x e^{x})' = e^{x} + x e^{x} = (1 + x) e^{x}\)</span></p>
+</div>
+<div class="cellule">
+<p><span class="math inline">\({\displaystyle (\frac{e^{x}}{x})' = \frac{e^{x} \cdot x - e^{x} \cdot 1}{x^{2}} = \frac{e^{x} (x - 1)}{x^{2}}}\)</span></p>
+</div>
+</div>
+</div>
+</div>
+<div class="ae-lien">
+<p><a href="../autoeval.html#sections=sec-der-exp">✔ S’autoévaluer sur cette section : test de 3 questions →</a></p>
+</div>
 
 
-</section>
 
 </main> <!-- /main -->
 <script>
@@ -1161,13 +1189,13 @@ window.TYPWEB = {"cle": "exp-log", "uaa": "6UAA4", "pdf": "exp-log.pdf", "pdfs":
   </script>
 <nav class="page-navigation">
   <div class="nav-page nav-page-previous">
-      <a href="../ch2-fonctions-logarithmi/8-modeliser-avec-les-logarithmes.html" class="pagination-link" aria-label="Modéliser avec les logarithmes">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-title">Modéliser avec les logarithmes</span></span>
+      <a href="../ch3-derivees/1-rappel-les-formules-de-derivation.html" class="pagination-link" aria-label="Rappel : les formules de dérivation">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-title">Rappel : les formules de dérivation</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="../ch3-derivees-et-limites/1-deriver-lexponentielle.html" class="pagination-link" aria-label="Dériver l’exponentielle">
-        <span class="nav-page-text"><span class="chapter-title">Dériver l’exponentielle</span></span> <i class="bi bi-arrow-right-short"></i>
+      <a href="../ch3-derivees/3-deriver-le-logarithme.html" class="pagination-link" aria-label="Dériver le logarithme">
+        <span class="nav-page-text"><span class="chapter-title">Dériver le logarithme</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>

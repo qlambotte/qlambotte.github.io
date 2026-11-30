@@ -4,8 +4,8 @@
  "uaa": "6UAA4",
  "annee": "6e",
  "cle": "exp-log",
- "empreinte": "aa10b016a7e6",
- "genere": "2026-11-15",
+ "empreinte": "27ee7e134bdc",
+ "genere": "2026-11-30",
  "elements": [
   {
    "id": "6UAA4.fonctions-exponentielles",
@@ -1390,11 +1390,21 @@
   {
    "id": "6UAA4.derivees-limites",
    "type": "chapitre",
-   "titre": "Chapitre 3 — Dérivées et limites",
+   "titre": "Chapitre 3 — Dérivées",
    "parent": null,
    "etiquettes": [],
-   "ancre": "ch3-derivees-et-limites/index.html",
+   "ancre": "ch3-derivees/index.html",
    "num": "3",
+   "page": null
+  },
+  {
+   "id": "6UAA4.rappel-derivees",
+   "type": "section",
+   "titre": "Rappel : les formules de dérivation",
+   "parent": "6UAA4.derivees-limites",
+   "etiquettes": [],
+   "ancre": "ch3-derivees/1-rappel-les-formules-de-derivation.html",
+   "num": "3.1",
    "page": null
   },
   {
@@ -1403,19 +1413,9 @@
    "titre": "Dériver l’exponentielle",
    "parent": "6UAA4.derivees-limites",
    "etiquettes": [],
-   "ancre": "ch3-derivees-et-limites/1-deriver-lexponentielle.html",
-   "num": "3.1",
+   "ancre": "ch3-derivees/2-deriver-lexponentielle.html",
+   "num": "3.2",
    "page": null
-  },
-  {
-   "id": "6UAA4.lire-pente",
-   "type": "activite",
-   "titre": "Activité 3.1 — lire la pente en (0,1)",
-   "parent": "6UAA4.deriver-exponentielle",
-   "etiquettes": [],
-   "ancre": "ch3-derivees-et-limites/1-deriver-lexponentielle.html#6UAA4.lire-pente",
-   "num": "3.1",
-   "page": 50
   },
   {
    "id": "6UAA4.derivee-exponentielle-neperienne",
@@ -1423,69 +1423,19 @@
    "titre": "Propriété 3.1 — dérivée de l’exponentielle népérienne",
    "parent": "6UAA4.deriver-exponentielle",
    "etiquettes": [],
-   "ancre": "ch3-derivees-et-limites/1-deriver-lexponentielle.html#6UAA4.derivee-exponentielle-neperienne",
+   "ancre": "ch3-derivees/2-deriver-lexponentielle.html#6UAA4.derivee-exponentielle-neperienne",
    "num": "3.1",
-   "page": 50
-  },
-  {
-   "id": "6UAA4.derivee-exponentielle-composee",
-   "type": "propriete",
-   "titre": "Propriété 3.2 — dérivée d’une exponentielle composée",
-   "parent": "6UAA4.deriver-exponentielle",
-   "etiquettes": [],
-   "ancre": "ch3-derivees-et-limites/1-deriver-lexponentielle.html#6UAA4.derivee-exponentielle-composee",
-   "num": "3.2",
-   "page": 50
+   "page": 49
   },
   {
    "id": "6UAA4.trois-derivees-composees",
    "type": "exemple",
-   "titre": "Exemple 3.1 — trois dérivées composées",
+   "titre": "Exemple 3.1 — dériver avec eˣ",
    "parent": "6UAA4.deriver-exponentielle",
    "etiquettes": [],
-   "ancre": "ch3-derivees-et-limites/1-deriver-lexponentielle.html#6UAA4.trois-derivees-composees",
+   "ancre": "ch3-derivees/2-deriver-lexponentielle.html#6UAA4.trois-derivees-composees",
    "num": "3.1",
    "page": 50
-  },
-  {
-   "id": "6UAA4.ramener-base",
-   "type": "activite",
-   "titre": "Activité 3.2 — ramener aˣ à la base e",
-   "parent": "6UAA4.deriver-exponentielle",
-   "etiquettes": [],
-   "ancre": "ch3-derivees-et-limites/1-deriver-lexponentielle.html#6UAA4.ramener-base",
-   "num": "3.2",
-   "page": 51
-  },
-  {
-   "id": "6UAA4.derivee-exponentielle-base",
-   "type": "propriete",
-   "titre": "Propriété 3.3 — dérivée d’une exponentielle de base a",
-   "parent": "6UAA4.deriver-exponentielle",
-   "etiquettes": [],
-   "ancre": "ch3-derivees-et-limites/1-deriver-lexponentielle.html#6UAA4.derivee-exponentielle-base",
-   "num": "3.3",
-   "page": 51
-  },
-  {
-   "id": "6UAA4.combiner-regles",
-   "type": "exemple",
-   "titre": "Exemple 3.2 — combiner les règles",
-   "parent": "6UAA4.deriver-exponentielle",
-   "etiquettes": [],
-   "ancre": "ch3-derivees-et-limites/1-deriver-lexponentielle.html#6UAA4.combiner-regles",
-   "num": "3.2",
-   "page": 51
-  },
-  {
-   "id": "6UAA4.ex.044",
-   "type": "exercice",
-   "titre": "Exercice 3.1",
-   "parent": "6UAA4.deriver-exponentielle",
-   "etiquettes": [],
-   "ancre": "ch3-derivees-et-limites/1-deriver-lexponentielle.html#6UAA4.ex.044",
-   "num": "3.1",
-   "page": 51
   },
   {
    "id": "6UAA4.deriver-logarithme",
@@ -1493,249 +1443,109 @@
    "titre": "Dériver le logarithme",
    "parent": "6UAA4.derivees-limites",
    "etiquettes": [],
-   "ancre": "ch3-derivees-et-limites/2-deriver-le-logarithme.html",
-   "num": "3.2",
-   "page": null
-  },
-  {
-   "id": "6UAA4.deriver-derivant",
-   "type": "activite",
-   "titre": "Activité 3.3 — dériver ln en dérivant e^(ln x) = x",
-   "parent": "6UAA4.deriver-logarithme",
-   "etiquettes": [],
-   "ancre": "ch3-derivees-et-limites/2-deriver-le-logarithme.html#6UAA4.deriver-derivant",
+   "ancre": "ch3-derivees/3-deriver-le-logarithme.html",
    "num": "3.3",
-   "page": 52
+   "page": null
   },
   {
    "id": "6UAA4.derivee-logarithme-neperien",
    "type": "propriete",
-   "titre": "Propriété 3.4 — dérivée du logarithme népérien",
+   "titre": "Propriété 3.2 — dérivée du logarithme népérien",
    "parent": "6UAA4.deriver-logarithme",
    "etiquettes": [],
-   "ancre": "ch3-derivees-et-limites/2-deriver-le-logarithme.html#6UAA4.derivee-logarithme-neperien",
-   "num": "3.4",
-   "page": 52
-  },
-  {
-   "id": "6UAA4.logarithme-compose-base-quelconque",
-   "type": "propriete",
-   "titre": "Propriété 3.5 — logarithme composé, et base quelconque",
-   "parent": "6UAA4.deriver-logarithme",
-   "etiquettes": [],
-   "ancre": "ch3-derivees-et-limites/2-deriver-le-logarithme.html#6UAA4.logarithme-compose-base-quelconque",
-   "num": "3.5",
-   "page": 52
+   "ancre": "ch3-derivees/3-deriver-le-logarithme.html#6UAA4.derivee-logarithme-neperien",
+   "num": "3.2",
+   "page": 50
   },
   {
    "id": "6UAA4.deriver-logarithme-compose",
    "type": "exemple",
-   "titre": "Exemple 3.3 — dériver un logarithme composé",
+   "titre": "Exemple 3.2 — dériver avec ln",
    "parent": "6UAA4.deriver-logarithme",
    "etiquettes": [],
-   "ancre": "ch3-derivees-et-limites/2-deriver-le-logarithme.html#6UAA4.deriver-logarithme-compose",
-   "num": "3.3",
-   "page": 53
+   "ancre": "ch3-derivees/3-deriver-le-logarithme.html#6UAA4.deriver-logarithme-compose",
+   "num": "3.2",
+   "page": 50
   },
   {
    "id": "6UAA4.domaine-puis-derivee",
    "type": "exemple",
-   "titre": "Exemple 3.4 — domaine puis dérivée",
+   "titre": "Exemple 3.3 — domaine puis dérivée",
    "parent": "6UAA4.deriver-logarithme",
    "etiquettes": [],
-   "ancre": "ch3-derivees-et-limites/2-deriver-le-logarithme.html#6UAA4.domaine-puis-derivee",
+   "ancre": "ch3-derivees/3-deriver-le-logarithme.html#6UAA4.domaine-puis-derivee",
+   "num": "3.3",
+   "page": 50
+  },
+  {
+   "id": "6UAA4.deriver-autres-bases",
+   "type": "section",
+   "titre": "Les autres bases",
+   "parent": "6UAA4.derivees-limites",
+   "etiquettes": [],
+   "ancre": "ch3-derivees/4-les-autres-bases.html",
    "num": "3.4",
-   "page": 53
+   "page": null
+  },
+  {
+   "id": "6UAA4.derivee-exponentielle-base",
+   "type": "propriete",
+   "titre": "Propriété 3.3 — dérivées en base a",
+   "parent": "6UAA4.deriver-autres-bases",
+   "etiquettes": [],
+   "ancre": "ch3-derivees/4-les-autres-bases.html#6UAA4.derivee-exponentielle-base",
+   "num": "3.3",
+   "page": 51
+  },
+  {
+   "id": "6UAA4.combiner-regles",
+   "type": "exemple",
+   "titre": "Exemple 3.4 — en base a",
+   "parent": "6UAA4.deriver-autres-bases",
+   "etiquettes": [],
+   "ancre": "ch3-derivees/4-les-autres-bases.html#6UAA4.combiner-regles",
+   "num": "3.4",
+   "page": 51
+  },
+  {
+   "id": "6UAA4.exercices-derivees",
+   "type": "section",
+   "titre": "Exercices",
+   "parent": "6UAA4.derivees-limites",
+   "etiquettes": [],
+   "ancre": "ch3-derivees/5-exercices.html",
+   "num": "3.5",
+   "page": null
+  },
+  {
+   "id": "6UAA4.ex.044",
+   "type": "exercice",
+   "titre": "Exercice 3.1",
+   "parent": "6UAA4.exercices-derivees",
+   "etiquettes": [],
+   "ancre": "ch3-derivees/5-exercices.html#6UAA4.ex.044",
+   "num": "3.1",
+   "page": 51
   },
   {
    "id": "6UAA4.ex.045",
    "type": "exercice",
    "titre": "Exercice 3.2",
-   "parent": "6UAA4.deriver-logarithme",
+   "parent": "6UAA4.exercices-derivees",
    "etiquettes": [],
-   "ancre": "ch3-derivees-et-limites/2-deriver-le-logarithme.html#6UAA4.ex.045",
+   "ancre": "ch3-derivees/5-exercices.html#6UAA4.ex.045",
    "num": "3.2",
-   "page": 53
+   "page": 51
   },
   {
    "id": "6UAA4.ex.046",
    "type": "exercice",
    "titre": "Exercice 3.3",
-   "parent": "6UAA4.deriver-logarithme",
+   "parent": "6UAA4.exercices-derivees",
    "etiquettes": [],
-   "ancre": "ch3-derivees-et-limites/2-deriver-le-logarithme.html#6UAA4.ex.046",
+   "ancre": "ch3-derivees/5-exercices.html#6UAA4.ex.046",
    "num": "3.3",
-   "page": 53
-  },
-  {
-   "id": "6UAA4.ex.047",
-   "type": "exercice",
-   "titre": "Exercice 3.4",
-   "parent": "6UAA4.deriver-logarithme",
-   "etiquettes": [],
-   "ancre": "ch3-derivees-et-limites/2-deriver-le-logarithme.html#6UAA4.ex.047",
-   "num": "3.4",
-   "page": 54
-  },
-  {
-   "id": "6UAA4.limites-base",
-   "type": "section",
-   "titre": "Limites de base",
-   "parent": "6UAA4.derivees-limites",
-   "etiquettes": [],
-   "ancre": "ch3-derivees-et-limites/3-limites-de-base.html",
-   "num": "3.3",
-   "page": null
-  },
-  {
-   "id": "6UAA4.lire-limites-esquisse",
-   "type": "activite",
-   "titre": "Activité 3.4 — lire les limites sur une esquisse",
-   "parent": "6UAA4.limites-base",
-   "etiquettes": [],
-   "ancre": "ch3-derivees-et-limites/3-limites-de-base.html#6UAA4.lire-limites-esquisse",
-   "num": "3.4",
-   "page": 54
-  },
-  {
-   "id": "6UAA4.limites-reference",
-   "type": "propriete",
-   "titre": "Propriété 3.6 — limites de référence",
-   "parent": "6UAA4.limites-base",
-   "etiquettes": [],
-   "ancre": "ch3-derivees-et-limites/3-limites-de-base.html#6UAA4.limites-reference",
-   "num": "3.6",
-   "page": 55
-  },
-  {
-   "id": "6UAA4.ex.048",
-   "type": "exercice",
-   "titre": "Exercice 3.5",
-   "parent": "6UAA4.limites-base",
-   "etiquettes": [],
-   "ancre": "ch3-derivees-et-limites/3-limites-de-base.html#6UAA4.ex.048",
-   "num": "3.5",
-   "page": 55
-  },
-  {
-   "id": "6UAA4.regles-calcul-2",
-   "type": "exemple",
-   "titre": "Exemple 3.5 — par les règles de calcul",
-   "parent": "6UAA4.limites-base",
-   "etiquettes": [],
-   "ancre": "ch3-derivees-et-limites/3-limites-de-base.html#6UAA4.regles-calcul-2",
-   "num": "3.5",
-   "page": 55
-  },
-  {
-   "id": "6UAA4.ex.049",
-   "type": "exercice",
-   "titre": "Exercice 3.6",
-   "parent": "6UAA4.limites-base",
-   "etiquettes": [],
-   "ancre": "ch3-derivees-et-limites/3-limites-de-base.html#6UAA4.ex.049",
-   "num": "3.6",
-   "page": 55
-  },
-  {
-   "id": "6UAA4.ex.050",
-   "type": "exercice",
-   "titre": "Exercice 3.7",
-   "parent": "6UAA4.limites-base",
-   "etiquettes": [],
-   "ancre": "ch3-derivees-et-limites/3-limites-de-base.html#6UAA4.ex.050",
-   "num": "3.7",
-   "page": 55
-  },
-  {
-   "id": "6UAA4.croissance-comparee-theoreme-hospital",
-   "type": "section",
-   "titre": "Croissance comparée et théorème de l’Hospital",
-   "parent": "6UAA4.derivees-limites",
-   "etiquettes": [],
-   "ancre": "ch3-derivees-et-limites/4-croissance-comparee-et-theoreme-de.html",
-   "num": "3.4",
-   "page": null
-  },
-  {
-   "id": "6UAA4.croit-plus-vite",
-   "type": "activite",
-   "titre": "Activité 3.5 — qui croît le plus vite : eˣ ou x ?",
-   "parent": "6UAA4.croissance-comparee-theoreme-hospital",
-   "etiquettes": [],
-   "ancre": "ch3-derivees-et-limites/4-croissance-comparee-et-theoreme-de.html#6UAA4.croit-plus-vite",
-   "num": "3.5",
-   "page": 56
-  },
-  {
-   "id": "6UAA4.theoreme-hospital",
-   "type": "propriete",
-   "titre": "Propriété 3.7 — théorème de l’Hospital",
-   "parent": "6UAA4.croissance-comparee-theoreme-hospital",
-   "etiquettes": [],
-   "ancre": "ch3-derivees-et-limites/4-croissance-comparee-et-theoreme-de.html#6UAA4.theoreme-hospital",
-   "num": "3.7",
-   "page": 56
-  },
-  {
-   "id": "6UAA4.rem.006",
-   "type": "remarque",
-   "titre": "Remarque 3.1",
-   "parent": "6UAA4.croissance-comparee-theoreme-hospital",
-   "etiquettes": [],
-   "ancre": "ch3-derivees-et-limites/4-croissance-comparee-et-theoreme-de.html#6UAA4.rem.006",
-   "num": "3.1",
-   "page": 57
-  },
-  {
-   "id": "6UAA4.deux-limites-debut",
-   "type": "exemple",
-   "titre": "Exemple 3.6 — les deux limites du début",
-   "parent": "6UAA4.croissance-comparee-theoreme-hospital",
-   "etiquettes": [],
-   "ancre": "ch3-derivees-et-limites/4-croissance-comparee-et-theoreme-de.html#6UAA4.deux-limites-debut",
-   "num": "3.6",
-   "page": 57
-  },
-  {
-   "id": "6UAA4.confirmer-croissance-comparee",
-   "type": "exemple",
-   "titre": "Exemple 3.7 — confirmer la croissance comparée",
-   "parent": "6UAA4.croissance-comparee-theoreme-hospital",
-   "etiquettes": [],
-   "ancre": "ch3-derivees-et-limites/4-croissance-comparee-et-theoreme-de.html#6UAA4.confirmer-croissance-comparee",
-   "num": "3.7",
-   "page": 57
-  },
-  {
-   "id": "6UAA4.ex.051",
-   "type": "exercice",
-   "titre": "Exercice 3.8",
-   "parent": "6UAA4.croissance-comparee-theoreme-hospital",
-   "etiquettes": [],
-   "ancre": "ch3-derivees-et-limites/4-croissance-comparee-et-theoreme-de.html#6UAA4.ex.051",
-   "num": "3.8",
-   "page": 57
-  },
-  {
-   "id": "6UAA4.ex.052",
-   "type": "exercice",
-   "titre": "Exercice 3.9",
-   "parent": "6UAA4.croissance-comparee-theoreme-hospital",
-   "etiquettes": [],
-   "ancre": "ch3-derivees-et-limites/4-croissance-comparee-et-theoreme-de.html#6UAA4.ex.052",
-   "num": "3.9",
-   "page": 58
-  },
-  {
-   "id": "6UAA4.ex.053",
-   "type": "exercice",
-   "titre": "Exercice 3.10",
-   "parent": "6UAA4.croissance-comparee-theoreme-hospital",
-   "etiquettes": [],
-   "ancre": "ch3-derivees-et-limites/4-croissance-comparee-et-theoreme-de.html#6UAA4.ex.053",
-   "num": "3.10",
-   "page": 58
+   "page": 51
   },
   {
    "id": "6UAA4.echelles-logarithmiques",
@@ -1765,7 +1575,7 @@
    "etiquettes": [],
    "ancre": "ch4-echelles-logarithmiq/1-construire-une-echelle-logarithmique.html#6UAA4.placer-valeurs-axe-logarithmique",
    "num": "4.1",
-   "page": 60
+   "page": 53
   },
   {
    "id": "6UAA4.rem.007",
@@ -1775,7 +1585,7 @@
    "etiquettes": [],
    "ancre": "ch4-echelles-logarithmiq/1-construire-une-echelle-logarithmique.html#6UAA4.rem.007",
    "num": "4.1",
-   "page": 60
+   "page": 53
   },
   {
    "id": "6UAA4.repere-semi-logarithmique-signature-exponentielle",
@@ -1795,7 +1605,7 @@
    "etiquettes": [],
    "ancre": "ch4-echelles-logarithmiq/2-repere-semi-logarithmique-la-signature.html#6UAA4.exponentielle-papier-semi-log",
    "num": "4.2",
-   "page": 61
+   "page": 54
   },
   {
    "id": "6UAA4.semi-log-droite-exponentielle",
@@ -1805,7 +1615,7 @@
    "etiquettes": [],
    "ancre": "ch4-echelles-logarithmiq/2-repere-semi-logarithmique-la-signature.html#6UAA4.semi-log-droite-exponentielle",
    "num": "4.1",
-   "page": 61
+   "page": 54
   },
   {
    "id": "6UAA4.retrouver-modele-partir-droite",
@@ -1815,7 +1625,7 @@
    "etiquettes": [],
    "ancre": "ch4-echelles-logarithmiq/2-repere-semi-logarithmique-la-signature.html#6UAA4.retrouver-modele-partir-droite",
    "num": "4.1",
-   "page": 62
+   "page": 55
   },
   {
    "id": "6UAA4.ex.054",
@@ -1825,7 +1635,7 @@
    "etiquettes": [],
    "ancre": "ch4-echelles-logarithmiq/2-repere-semi-logarithmique-la-signature.html#6UAA4.ex.054",
    "num": "4.1",
-   "page": 62
+   "page": 55
   },
   {
    "id": "6UAA4.repere-log-log-signature-puissance",
@@ -1845,7 +1655,7 @@
    "etiquettes": [],
    "ancre": "ch4-echelles-logarithmiq/3-repere-log-log-la-signature.html#6UAA4.puissance-papier-log-log",
    "num": "4.3",
-   "page": 63
+   "page": 56
   },
   {
    "id": "6UAA4.log-log-droite-puissance",
@@ -1855,7 +1665,7 @@
    "etiquettes": [],
    "ancre": "ch4-echelles-logarithmiq/3-repere-log-log-la-signature.html#6UAA4.log-log-droite-puissance",
    "num": "4.2",
-   "page": 63
+   "page": 56
   },
   {
    "id": "6UAA4.lire-exposant-droite-log-log",
@@ -1865,7 +1675,7 @@
    "etiquettes": [],
    "ancre": "ch4-echelles-logarithmiq/3-repere-log-log-la-signature.html#6UAA4.lire-exposant-droite-log-log",
    "num": "4.2",
-   "page": 64
+   "page": 57
   },
   {
    "id": "6UAA4.ex.055",
@@ -1875,7 +1685,7 @@
    "etiquettes": [],
    "ancre": "ch4-echelles-logarithmiq/3-repere-log-log-la-signature.html#6UAA4.ex.055",
    "num": "4.2",
-   "page": 64
+   "page": 57
   },
   {
    "id": "6UAA4.choisir-bon-repere-extraire-information",
@@ -1895,7 +1705,7 @@
    "etiquettes": [],
    "ancre": "ch4-echelles-logarithmiq/4-choisir-le-bon-repere-et.html#6UAA4.ex.056",
    "num": "4.3",
-   "page": 65
+   "page": 58
   },
   {
    "id": "6UAA4.ex.057",
@@ -1905,7 +1715,7 @@
    "etiquettes": [],
    "ancre": "ch4-echelles-logarithmiq/4-choisir-le-bon-repere-et.html#6UAA4.ex.057",
    "num": "4.4",
-   "page": 65
+   "page": 58
   },
   {
    "id": "6UAA4.ex.058",
@@ -1915,7 +1725,7 @@
    "etiquettes": [],
    "ancre": "ch4-echelles-logarithmiq/4-choisir-le-bon-repere-et.html#6UAA4.ex.058",
    "num": "4.5",
-   "page": 65
+   "page": 58
   },
   {
    "id": "6UAA4.aller-plus-loin-echelles-logarithmiques",
@@ -1935,7 +1745,7 @@
    "etiquettes": [],
    "ancre": "ch4-echelles-logarithmiq/5-pour-aller-plus-loin-les.html#6UAA4.ex.059",
    "num": "4.6",
-   "page": 66
+   "page": 59
   },
   {
    "id": "6UAA4.q.exp-critere-tableau",
@@ -2461,7 +2271,7 @@
    "id": "6UAA4.q.der-exp-base-a",
    "type": "qcm",
    "titre": "La dérivée de f(x) = 2ˣ est :",
-   "parent": "6UAA4.deriver-exponentielle",
+   "parent": "6UAA4.deriver-autres-bases",
    "etiquettes": [],
    "ancre": "autoeval.html",
    "num": null,
@@ -2471,7 +2281,7 @@
    "id": "6UAA4.q.der-exp-pente-origine",
    "type": "qcm",
    "titre": "Quelle est la pente de la tangente à la courbe de f(x) = 3ˣ au point (0, 1) ?",
-   "parent": "6UAA4.deriver-exponentielle",
+   "parent": "6UAA4.deriver-autres-bases",
    "etiquettes": [],
    "ancre": "autoeval.html",
    "num": null,
@@ -2521,7 +2331,7 @@
    "id": "6UAA4.q.der-log-base-a",
    "type": "qcm",
    "titre": "La dérivée de f(x) = log₂ (x) est :",
-   "parent": "6UAA4.deriver-logarithme",
+   "parent": "6UAA4.deriver-autres-bases",
    "etiquettes": [],
    "ancre": "autoeval.html",
    "num": null,
@@ -2542,76 +2352,6 @@
    "type": "ouverte",
    "titre": "Soit g(x) = ln(4 - x²). Détermine le domaine de g, puis sa dérivée.",
    "parent": "6UAA4.deriver-logarithme",
-   "etiquettes": [],
-   "ancre": "autoeval.html",
-   "num": null,
-   "page": null
-  },
-  {
-   "id": "6UAA4.q.lim-exp-base-petite",
-   "type": "qcm",
-   "titre": "Que vaut limlimits_(x → -∞) 0,5ˣ ?",
-   "parent": "6UAA4.limites-base",
-   "etiquettes": [],
-   "ancre": "autoeval.html",
-   "num": null,
-   "page": null
-  },
-  {
-   "id": "6UAA4.q.lim-ln-zero",
-   "type": "qcm",
-   "titre": "Que vaut limlimits_x overset>→ 0 ln x ?",
-   "parent": "6UAA4.limites-base",
-   "etiquettes": [],
-   "ancre": "autoeval.html",
-   "num": null,
-   "page": null
-  },
-  {
-   "id": "6UAA4.q.lim-regles-somme",
-   "type": "qcm",
-   "titre": "Que vaut limlimits_(x → +∞) (5 - 2 e⁻ˣ) ?",
-   "parent": "6UAA4.limites-base",
-   "etiquettes": [],
-   "ancre": "autoeval.html",
-   "num": null,
-   "page": null
-  },
-  {
-   "id": "6UAA4.q.hospital-quand",
-   "type": "qcm",
-   "titre": "Pour laquelle de ces limites le théorème de l’Hospital est-il utile ?",
-   "parent": "6UAA4.croissance-comparee-theoreme-hospital",
-   "etiquettes": [],
-   "ancre": "autoeval.html",
-   "num": null,
-   "page": null
-  },
-  {
-   "id": "6UAA4.q.hospital-a-tort",
-   "type": "qcm",
-   "titre": "Que vaut limlimits_(x → 0) fraceˣ + 1x + 1 ?",
-   "parent": "6UAA4.croissance-comparee-theoreme-hospital",
-   "etiquettes": [],
-   "ancre": "autoeval.html",
-   "num": null,
-   "page": null
-  },
-  {
-   "id": "6UAA4.q.hospital-ln-sur-x",
-   "type": "ouverte",
-   "titre": "Calcule limlimits_(x → +∞) ln x/x.",
-   "parent": "6UAA4.croissance-comparee-theoreme-hospital",
-   "etiquettes": [],
-   "ancre": "autoeval.html",
-   "num": null,
-   "page": null
-  },
-  {
-   "id": "6UAA4.q.hospital-deux-fois",
-   "type": "qcm",
-   "titre": "Que vaut limlimits_(x → +∞) fracx²eˣ ?",
-   "parent": "6UAA4.croissance-comparee-theoreme-hospital",
    "etiquettes": [],
    "ancre": "autoeval.html",
    "num": null,
@@ -2738,5 +2478,180 @@
    "page": null
   }
  ],
- "retires": []
+ "retires": [
+  {
+   "id": "6UAA4.lire-pente",
+   "type": "activite",
+   "texte": "lire la pente en",
+   "le": "2026-11-27"
+  },
+  {
+   "id": "6UAA4.derivee-exponentielle-composee",
+   "type": "propriete",
+   "texte": "dérivée d'une exponentielle composée",
+   "le": "2026-11-27"
+  },
+  {
+   "id": "6UAA4.ramener-base",
+   "type": "activite",
+   "texte": "ramener à la base",
+   "le": "2026-11-27"
+  },
+  {
+   "id": "6UAA4.deriver-derivant",
+   "type": "activite",
+   "texte": "dériver en dérivant",
+   "le": "2026-11-27"
+  },
+  {
+   "id": "6UAA4.logarithme-compose-base-quelconque",
+   "type": "propriete",
+   "texte": "logarithme composé, et base quelconque",
+   "le": "2026-11-27"
+  },
+  {
+   "id": "6UAA4.limites-base",
+   "type": "section",
+   "texte": "Limites de base",
+   "le": "2026-11-27"
+  },
+  {
+   "id": "6UAA4.lire-limites-esquisse",
+   "type": "activite",
+   "texte": "lire les limites sur une esquisse",
+   "le": "2026-11-27"
+  },
+  {
+   "id": "6UAA4.limites-reference",
+   "type": "propriete",
+   "texte": "limites de référence",
+   "le": "2026-11-27"
+  },
+  {
+   "id": "6UAA4.ex.048",
+   "type": "exercice",
+   "texte": "Calcule les limites suivantes après avoir esquissé rapidemen",
+   "le": "2026-11-27"
+  },
+  {
+   "id": "6UAA4.regles-calcul-2",
+   "type": "exemple",
+   "texte": "par les règles de calcul",
+   "le": "2026-11-27"
+  },
+  {
+   "id": "6UAA4.ex.049",
+   "type": "exercice",
+   "texte": "En utilisant les règles de calcul, détermine les limites. co",
+   "le": "2026-11-27"
+  },
+  {
+   "id": "6UAA4.ex.050",
+   "type": "exercice",
+   "texte": "Même consigne attention au signe de la limite de l'exponenti",
+   "le": "2026-11-27"
+  },
+  {
+   "id": "6UAA4.croissance-comparee-theoreme-hospital",
+   "type": "section",
+   "texte": "Croissance comparée et théorème de l'Hospital",
+   "le": "2026-11-27"
+  },
+  {
+   "id": "6UAA4.croit-plus-vite",
+   "type": "activite",
+   "texte": "qui croît le plus vite : ou ?",
+   "le": "2026-11-27"
+  },
+  {
+   "id": "6UAA4.theoreme-hospital",
+   "type": "propriete",
+   "texte": "théorème de l'Hospital",
+   "le": "2026-11-27"
+  },
+  {
+   "id": "6UAA4.rem.006",
+   "type": "remarque",
+   "texte": "On admet les hypothèses techniques du théorème pour tous les",
+   "le": "2026-11-27"
+  },
+  {
+   "id": "6UAA4.deux-limites-debut",
+   "type": "exemple",
+   "texte": "les deux limites du début",
+   "le": "2026-11-27"
+  },
+  {
+   "id": "6UAA4.confirmer-croissance-comparee",
+   "type": "exemple",
+   "texte": "confirmer la croissance comparée",
+   "le": "2026-11-27"
+  },
+  {
+   "id": "6UAA4.ex.051",
+   "type": "exercice",
+   "texte": "Calcule les limites suivantes à l'aide du théorème de l'Hosp",
+   "le": "2026-11-27"
+  },
+  {
+   "id": "6UAA4.ex.052",
+   "type": "exercice",
+   "texte": "Ces limites demandent d' appliquer deux fois le théorème, ou",
+   "le": "2026-11-27"
+  },
+  {
+   "id": "6UAA4.q.lim-exp-base-petite",
+   "type": "qcm",
+   "texte": "Que vaut … ?",
+   "le": "2026-11-27"
+  },
+  {
+   "id": "6UAA4.q.lim-ln-zero",
+   "type": "qcm",
+   "texte": "Que vaut … ?",
+   "le": "2026-11-27"
+  },
+  {
+   "id": "6UAA4.q.lim-regles-somme",
+   "type": "qcm",
+   "texte": "Que vaut … ?",
+   "le": "2026-11-27"
+  },
+  {
+   "id": "6UAA4.q.hospital-quand",
+   "type": "qcm",
+   "texte": "Pour laquelle de ces limites le théorème de l'Hospital est-i",
+   "le": "2026-11-27"
+  },
+  {
+   "id": "6UAA4.q.hospital-a-tort",
+   "type": "qcm",
+   "texte": "Que vaut … ?",
+   "le": "2026-11-27"
+  },
+  {
+   "id": "6UAA4.q.hospital-ln-sur-x",
+   "type": "ouverte",
+   "texte": "Calcule ….",
+   "le": "2026-11-27"
+  },
+  {
+   "id": "6UAA4.q.hospital-deux-fois",
+   "type": "qcm",
+   "texte": "Que vaut … ?",
+   "le": "2026-11-27"
+  },
+  {
+   "id": "6UAA4.ex.047",
+   "type": "exercice",
+   "texte": "La courbe de … est tracée ci-dessous. La tangente au point …",
+   "le": "2026-11-27"
+  },
+  {
+   "id": "6UAA4.ex.053",
+   "type": "exercice",
+   "texte": "Une culture de bactéries compte … individus … en heures . a ",
+   "le": "2026-11-27"
+  }
+ ]
 }

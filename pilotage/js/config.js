@@ -93,6 +93,20 @@
       if (typeof it.type !== "string" || !it.type.trim()) err.push(p + ".type : texte non vide attendu (formatif, certificatif, bilan…).");
     });
 
+    // Rappels datés pour le prof (ex. « à la rentrée, appliquer les modifications notées l'an passé ») :
+    // { du, au, texte, classe? } ; affichés dans les avis les jours du..au, pour toutes les classes ou une seule.
+    var rappels = cfg.rappels === undefined ? [] : liste(cfg.rappels);
+    if (!rappels) err.push("rappels : liste attendue.");
+    else rappels.forEach(function (r, i) {
+      var p = "rappels[" + i + "]";
+      if (!estObjet(r)) { err.push(p + " : un objet { du, au, texte, classe? } est attendu."); return; }
+      if (!O.dateValide(r.du)) err.push(p + ".du : date AAAA-MM-JJ valide attendue (reçu : " + JSON.stringify(r.du) + ").");
+      if (!O.dateValide(r.au)) err.push(p + ".au : date AAAA-MM-JJ valide attendue (reçu : " + JSON.stringify(r.au) + ").");
+      if (O.dateValide(r.du) && O.dateValide(r.au) && r.du > r.au) err.push(p + " : « du » (" + r.du + ") est après « au » (" + r.au + ").");
+      if (typeof r.texte !== "string" || !r.texte.trim()) err.push(p + ".texte : texte non vide attendu.");
+      if (r.classe !== undefined && codes.indexOf(r.classe) < 0) err.push(p + ".classe : « " + r.classe + " » n'existe pas dans classes (" + codes.join(", ") + ").");
+    });
+
     var format = cfg.format === undefined ? {} : cfg.format;
     if (!estObjet(format)) { err.push("format : un objet est attendu."); format = {}; }
     else if (format.devoirs !== undefined && typeof format.devoirs !== "string") err.push("format.devoirs : texte attendu (exemple : « Exercice {num}[ : {titre}] »).");
@@ -100,8 +114,15 @@
     if (err.length) return { ok: false, erreurs: err, config: null };
     return { ok: true, erreurs: [], config: {
       fuseau: fuseau, classes: classes, creneaux: creneaux, conges: conges.map(function (c) { return typeof c === "string" ? { du: c, au: c } : c; }),
-      interros: interros, format: { devoirs: format.devoirs || "Exercice {num}[ : {titre}]" }
+      interros: interros, rappels: rappels, format: { devoirs: format.devoirs || "Exercice {num}[ : {titre}]" }
     } };
+  }
+
+  // Rappels à afficher le jour `jour` (AAAA-MM-JJ) pour la classe `code` : textes, dans l'ordre de la configuration.
+  function rappelsDuJour(config, jour, code) {
+    return (config.rappels || []).filter(function (r) {
+      return r.du <= jour && jour <= r.au && (r.classe === undefined || r.classe === code);
+    }).map(function (r) { return r.texte; });
   }
 
   function classe(config, code) {
@@ -194,6 +215,6 @@
       });
     })();
   }
-  return { NIVEAUX: NIVEAUX, PERIODES: PERIODES, valider: valider, classe: classe, coursEnCours: coursEnCours, adresse: adresse, sourceFichier: sourceFichier,
+  return { NIVEAUX: NIVEAUX, PERIODES: PERIODES, valider: valider, rappelsDuJour: rappelsDuJour, classe: classe, coursEnCours: coursEnCours, adresse: adresse, sourceFichier: sourceFichier,
            appliquerCarte: appliquerCarte, chargerCarte: chargerCarte };
 });

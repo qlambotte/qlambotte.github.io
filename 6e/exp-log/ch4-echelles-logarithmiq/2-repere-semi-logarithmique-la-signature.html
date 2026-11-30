@@ -273,8 +273,8 @@ window.Quarto = {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a href="../ch3-derivees-et-limites/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Chapitre 3 — Dérivées et limites</span></a>
+            <a href="../ch3-derivees/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapitre 3 — Dérivées</span></a>
           <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false" aria-label="Basculer la section">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
@@ -282,22 +282,27 @@ window.Quarto = {
       <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../ch3-derivees-et-limites/1-deriver-lexponentielle.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Dériver l’exponentielle</span></a>
+  <a href="../ch3-derivees/1-rappel-les-formules-de-derivation.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Rappel : les formules de dérivation</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../ch3-derivees-et-limites/2-deriver-le-logarithme.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Dériver le logarithme</span></a>
+  <a href="../ch3-derivees/2-deriver-lexponentielle.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Dériver l’exponentielle</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../ch3-derivees-et-limites/3-limites-de-base.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Limites de base</span></a>
+  <a href="../ch3-derivees/3-deriver-le-logarithme.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Dériver le logarithme</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../ch3-derivees-et-limites/4-croissance-comparee-et-theoreme-de.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Croissance comparée et théorème de l’Hospital</span></a>
+  <a href="../ch3-derivees/4-les-autres-bases.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Les autres bases</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../ch3-derivees/5-exercices.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Exercices</span></a>
   </div>
 </li>
       </ul>
@@ -390,7 +395,7 @@ window.Quarto = {
 
 <!-- GÉNÉRÉ par typweb à partir des notes Typst : NE PAS ÉDITER (les modifications seraient écrasées). -->
 <p>Un repère <strong>semi-logarithmique</strong> combine un axe horizontal <strong>linéaire</strong> (souvent le temps) et un axe vertical <strong>logarithmique</strong>. Voyons ce qu’y devient une croissance exponentielle.</p>
-<div id="activite-4-2" class="theo theo-activite" data-sorte="activite" data-num="4.2" data-page="61" data-phys="63" data-id="6UAA4.exponentielle-papier-semi-log" data-type="activite" data-tags="">
+<div id="activite-4-2" class="theo theo-activite" data-sorte="activite" data-num="4.2" data-page="54" data-phys="56" data-id="6UAA4.exponentielle-papier-semi-log" data-type="activite" data-tags="">
 <div class="theo-head">
 <p><strong>Activité 4.2</strong> — une exponentielle sur papier semi-log</p>
 </div>
@@ -453,7 +458,7 @@ window.Quarto = {
 </div>
 </div>
 <p>Pourquoi une droite ? Il suffit d’écrire la position verticale, qui est <span class="math inline">\(\log P\)</span> et non <span class="math inline">\(P\)</span>.</p>
-<div id="propriete-4-1" class="theo theo-propriete" data-sorte="propriete" data-num="4.1" data-page="61" data-phys="63" data-id="6UAA4.semi-log-droite-exponentielle" data-type="propriete" data-tags="">
+<div id="propriete-4-1" class="theo theo-propriete" data-sorte="propriete" data-num="4.1" data-page="54" data-phys="56" data-id="6UAA4.semi-log-droite-exponentielle" data-type="propriete" data-tags="">
 <div class="theo-head">
 <p><strong>Propriété 4.1</strong> — semi-log : droite <span class="math inline">\(\Longleftrightarrow\)</span> exponentielle</p>
 </div>
@@ -470,7 +475,7 @@ window.Quarto = {
 <p>Réciproquement, si des données s’alignent sur un repère semi-log, elles suivent un modèle exponentiel.</p>
 </div>
 </div>
-<div id="exemple-4-1" class="theo theo-exemple" data-sorte="exemple" data-num="4.1" data-page="62" data-phys="64" data-id="6UAA4.retrouver-modele-partir-droite" data-type="exemple" data-tags="">
+<div id="exemple-4-1" class="theo theo-exemple" data-sorte="exemple" data-num="4.1" data-page="55" data-phys="57" data-id="6UAA4.retrouver-modele-partir-droite" data-type="exemple" data-tags="">
 <div class="theo-head">
 <p><strong>Exemple 4.1</strong> — retrouver le modèle à partir de la droite</p>
 </div>
@@ -478,7 +483,7 @@ window.Quarto = {
 <p>Sur la droite de l’activité, la valeur en <span class="math inline">\(t = 0\)</span> vaut <span class="math inline">\(3\)</span>, donc <span class="math inline">\(\log C = \log 3\)</span> et <span class="math inline">\(C = 3\)</span>. Chaque année, <span class="math inline">\(P\)</span> est multipliée par <span class="math inline">\(2\)</span> (de <span class="math inline">\(3\)</span> à <span class="math inline">\(6\)</span>, de <span class="math inline">\(6\)</span> à <span class="math inline">\(12\)</span>…), donc <span class="math inline">\(a = 2\)</span>. On retrouve bien <span class="math inline">\(P(t) = 3 \cdot 2^{t}\)</span>.</p>
 </div>
 </div>
-<div id="exercice-4-1" class="exo" data-sorte="exercice" data-num="4.1" data-page="62" data-phys="64" data-id="6UAA4.ex.054" data-type="exercice" data-tags="">
+<div id="exercice-4-1" class="exo" data-sorte="exercice" data-num="4.1" data-page="55" data-phys="57" data-id="6UAA4.ex.054" data-type="exercice" data-tags="">
 <div class="exo-tete">
 <p><span class="exo-titre">✎ Exercice 4.1</span> <span class="exo-meta"><span class="exo-comp" data-tip="A8 : Extraire des informations d’un graphique en coordonnées logarithmique ou semi-logarithmique." tabindex="0">A8</span> ★★☆</span></p>
 </div>

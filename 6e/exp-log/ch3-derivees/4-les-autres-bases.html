@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Croissance comparée et théorème de l’Hospital – Exponentielles et logarithmes</title>
+<title>Les autres bases – Exponentielles et logarithmes</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -35,8 +35,8 @@ ul.task-list li input[type="checkbox"] {
 <script src="../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../">
-<link href="../ch4-echelles-logarithmiq/index.html" rel="next">
-<link href="../ch3-derivees-et-limites/3-limites-de-base.html" rel="prev">
+<link href="../ch3-derivees/5-exercices.html" rel="next">
+<link href="../ch3-derivees/3-deriver-le-logarithme.html" rel="prev">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="../site_libs/quarto-html/popper.min.js"></script>
@@ -129,7 +129,7 @@ window.Quarto = {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Basculer la barre latérale" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../ch3-derivees-et-limites/index.html">Chapitre 3 — Dérivées et limites</a></li><li class="breadcrumb-item"><a href="../ch3-derivees-et-limites/4-croissance-comparee-et-theoreme-de.html"><span class="chapter-title">Croissance comparée et théorème de l’Hospital</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../ch3-derivees/index.html">Chapitre 3 — Dérivées</a></li><li class="breadcrumb-item"><a href="../ch3-derivees/4-les-autres-bases.html"><span class="chapter-title">Les autres bases</span></a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Basculer la barre latérale" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Recherche" onclick="window.quartoOpenSearch();">
@@ -273,8 +273,8 @@ window.Quarto = {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a href="../ch3-derivees-et-limites/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Chapitre 3 — Dérivées et limites</span></a>
+            <a href="../ch3-derivees/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapitre 3 — Dérivées</span></a>
           <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Basculer la section">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
@@ -282,22 +282,27 @@ window.Quarto = {
       <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../ch3-derivees-et-limites/1-deriver-lexponentielle.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Dériver l’exponentielle</span></a>
+  <a href="../ch3-derivees/1-rappel-les-formules-de-derivation.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Rappel : les formules de dérivation</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../ch3-derivees-et-limites/2-deriver-le-logarithme.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Dériver le logarithme</span></a>
+  <a href="../ch3-derivees/2-deriver-lexponentielle.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Dériver l’exponentielle</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../ch3-derivees-et-limites/3-limites-de-base.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Limites de base</span></a>
+  <a href="../ch3-derivees/3-deriver-le-logarithme.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Dériver le logarithme</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../ch3-derivees-et-limites/4-croissance-comparee-et-theoreme-de.html" class="sidebar-item-text sidebar-link active"><span class="chapter-title">Croissance comparée et théorème de l’Hospital</span></a>
+  <a href="../ch3-derivees/4-les-autres-bases.html" class="sidebar-item-text sidebar-link active"><span class="chapter-title">Les autres bases</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../ch3-derivees/5-exercices.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Exercices</span></a>
   </div>
 </li>
       </ul>
@@ -369,9 +374,9 @@ window.Quarto = {
 <!-- main -->
 <main class="content" id="quarto-document-content">
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../ch3-derivees-et-limites/index.html">Chapitre 3 — Dérivées et limites</a></li><li class="breadcrumb-item"><a href="../ch3-derivees-et-limites/4-croissance-comparee-et-theoreme-de.html"><span class="chapter-title">Croissance comparée et théorème de l’Hospital</span></a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../ch3-derivees/index.html">Chapitre 3 — Dérivées</a></li><li class="breadcrumb-item"><a href="../ch3-derivees/4-les-autres-bases.html"><span class="chapter-title">Les autres bases</span></a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title"><span class="chapter-title">Croissance comparée et théorème de l’Hospital</span></h1>
+<h1 class="title"><span class="chapter-title">Les autres bases</span></h1>
 </div>
 
 
@@ -389,288 +394,42 @@ window.Quarto = {
 
 
 <!-- GÉNÉRÉ par typweb à partir des notes Typst : NE PAS ÉDITER (les modifications seraient écrasées). -->
-<p>Certaines limites résistent aux règles de calcul : elles conduisent à une <strong>forme indéterminée</strong>, une écriture comme <span class="math inline">\(\frac{+\infty}{+\infty}\)</span> ou <span class="math inline">\(\frac{0}{0}\)</span> où l’on ne peut pas conclure directement. Deux exemples, qu’aucun outil actuel ne permet de trancher :</p>
+<p>On ramène tout à la base <span class="math inline">\(e\)</span> : <span class="math inline">\(a^{x} = e^{x \ln a}\)</span> (car <span class="math inline">\(a = e^{\ln a}\)</span>) et <span class="math inline">\(\log_{a} (x) = \frac{\ln x}{\ln a}\)</span> (changement de base). Comme <span class="math inline">\(\ln a\)</span> est une constante :</p>
 <p><span class="math display">\[
-\lim\limits_{x \to +\infty} \frac{e^{x}}{2 x} \quad \text{(forme } \frac{\infty}{\infty} \text{)} \quad \text{et} \quad \lim\limits_{x \to 1} \frac{\ln x}{x - 1} \quad \text{(forme } \frac{0}{0} \text{). }
+(a^{x})' = (e^{x \ln a})' = \ln a \cdot e^{x \ln a} = a^{x} \ln a \quad \text{et} \quad (\log_{a} (x))' = \frac{1}{\ln a} \cdot \frac{1}{x}.
 \]</span></p>
-<p>Une première intuition vient de la comparaison des <strong>vitesses de croissance</strong>.</p>
-<div id="activite-3-5" class="theo theo-activite" data-sorte="activite" data-num="3.5" data-page="56" data-phys="58" data-id="6UAA4.croit-plus-vite" data-type="activite" data-tags="">
+<div id="propriete-3-3" class="theo theo-propriete" data-sorte="propriete" data-num="3.3" data-page="51" data-phys="53" data-id="6UAA4.derivee-exponentielle-base" data-type="propriete" data-tags="">
 <div class="theo-head">
-<p><strong>Activité 3.5</strong> — qui croît le plus vite : <span class="math inline">\(e^{x}\)</span> ou <span class="math inline">\(x\)</span> ?</p>
+<p><strong>Propriété 3.3</strong> — dérivées en base <span class="math inline">\(a\)</span></p>
 </div>
 <div class="theo-body">
-<p>Complète le tableau (valeurs arrondies), puis observe le quotient.</p>
-<div class="tableau">
-<table class="caption-top table">
-<colgroup>
-<col style="width: 16%">
-<col style="width: 16%">
-<col style="width: 16%">
-<col style="width: 16%">
-<col style="width: 16%">
-<col style="width: 16%">
-</colgroup>
-<thead>
-<tr class="header">
-<th style="text-align: center;"><span class="math inline">\(x\)</span></th>
-<th style="text-align: center;"><span class="math inline">\(1\)</span></th>
-<th style="text-align: center;"><span class="math inline">\(5\)</span></th>
-<th style="text-align: center;"><span class="math inline">\(10\)</span></th>
-<th style="text-align: center;"><span class="math inline">\(20\)</span></th>
-<th style="text-align: center;"><span class="math inline">\(30\)</span></th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: center;"><span class="math inline">\(e^{x}\)</span></td>
-<td style="text-align: center;"><span class="rep"><span class="math inline">\(2{,}7\)</span></span></td>
-<td style="text-align: center;"><span class="rep"><span class="math inline">\(148\)</span></span></td>
-<td style="text-align: center;"><span class="rep"><span class="math inline">\(\approx 2 \cdot 10^{4}\)</span></span></td>
-<td style="text-align: center;"><span class="rep"><span class="math inline">\(\approx 5 \cdot 10^{8}\)</span></span></td>
-<td style="text-align: center;"><span class="rep"><span class="math inline">\(\approx 10^{13}\)</span></span></td>
-</tr>
-<tr class="even">
-<td style="text-align: center;"><span class="math inline">\(x\)</span></td>
-<td style="text-align: center;"><span class="math inline">\(1\)</span></td>
-<td style="text-align: center;"><span class="math inline">\(5\)</span></td>
-<td style="text-align: center;"><span class="math inline">\(10\)</span></td>
-<td style="text-align: center;"><span class="math inline">\(20\)</span></td>
-<td style="text-align: center;"><span class="math inline">\(30\)</span></td>
-</tr>
-<tr class="odd">
-<td style="text-align: center;"><span class="math inline">\(e^{x} / x\)</span></td>
-<td style="text-align: center;"><span class="rep"><span class="math inline">\(2{,}7\)</span></span></td>
-<td style="text-align: center;"><span class="rep"><span class="math inline">\(\approx 30\)</span></span></td>
-<td style="text-align: center;"><span class="rep"><span class="math inline">\(\approx 2200\)</span></span></td>
-<td style="text-align: center;"><span class="rep"><span class="math inline">\(\approx 2 \cdot 10^{7}\)</span></span></td>
-<td style="text-align: center;"><span class="rep"><span class="math inline">\(\approx 4 \cdot 10^{11}\)</span></span></td>
-</tr>
-</tbody>
-</table>
-</div>
-<p>Le quotient <span class="math inline">\(e^{x} / x\)</span> <span class="rep">grandit sans limite</span> : bien que <span class="math inline">\(x\)</span> augmente, <span class="math inline">\(e^{x}\)</span> le dépasse de plus en plus. On dit que l’exponentielle <strong>l’emporte</strong> sur toute puissance de <span class="math inline">\(x\)</span>. La figure ci-dessous le montre : au-delà d’un certain point, <span class="math inline">\(e^{x}\)</span> écrase <span class="math inline">\(x\)</span> et même <span class="math inline">\(x^{2}\)</span>.</p>
-<div class="ia" data-ia="graphe" data-cfg="{&quot;xmin&quot;: 0.0, &quot;xmax&quot;: 4.0, &quot;ymin&quot;: 0.0, &quot;ymax&quot;: 20.0, &quot;w&quot;: 558, &quot;h&quot;: 315, &quot;xpas&quot;: 1.0, &quot;ypas&quot;: 4.0, &quot;xlabel&quot;: &quot;x&quot;, &quot;ylabel&quot;: &quot;y&quot;, &quot;courbes&quot;: [{&quot;couleur&quot;: &quot;#c1002a&quot;, &quot;pointille&quot;: false, &quot;ep&quot;: 1.3, &quot;f&quot;: {&quot;js&quot;: &quot;Math.exp(x)&quot;}}, {&quot;couleur&quot;: &quot;#1d6fb8&quot;, &quot;pointille&quot;: true, &quot;ep&quot;: 1.3, &quot;f&quot;: {&quot;js&quot;: &quot;x&quot;}}, {&quot;couleur&quot;: &quot;#0a7d4d&quot;, &quot;pointille&quot;: true, &quot;ep&quot;: 1.3, &quot;f&quot;: {&quot;js&quot;: &quot;(x * x)&quot;}}], &quot;points&quot;: []}"></div>
-<p><span style="color:#6a737d"><span class="math inline">\(e^{x}\)</span> (rouge), <span class="math inline">\(x\)</span> (bleu pointillé), <span class="math inline">\(x^{2}\)</span> (vert).</span></p>
+<p>Soit <span class="math inline">\(a \in \mathbb{R}^{&gt; 0} \setminus \{1\}\)</span> et <span class="math inline">\(u\)</span> une fonction dérivable. Alors</p>
+<p><span class="math display">\[
+(a^{x})' = a^{x} \cdot \ln a, \quad (a^{u(x)})' = u'(x) \cdot a^{u(x)} \cdot \ln a, \quad (\log_{a} (x))' = \frac{1}{x \ln a}.
+\]</span></p>
+<p>En particulier, la pente en <span class="math inline">\(0\)</span> de <span class="math inline">\(a^{x}\)</span>, laissée en suspens au chapitre 1, vaut <span class="math inline">\(\ln a\)</span>.</p>
 </div>
 </div>
-<p>Cette intuition se transforme en outil de calcul grâce au théorème suivant, qui remplace une forme indéterminée <span class="math inline">\(f / g\)</span> par le quotient des <strong>dérivées</strong>.</p>
-<div id="propriete-3-7" class="theo theo-propriete" data-sorte="propriete" data-num="3.7" data-page="56" data-phys="58" data-id="6UAA4.theoreme-hospital" data-type="propriete" data-tags="">
+<div id="exemple-3-4" class="theo theo-exemple" data-sorte="exemple" data-num="3.4" data-page="51" data-phys="53" data-id="6UAA4.combiner-regles" data-type="exemple" data-tags="">
 <div class="theo-head">
-<p><strong>Propriété 3.7</strong> — théorème de l’Hospital</p>
+<p><strong>Exemple 3.4</strong> — en base <span class="math inline">\(a\)</span></p>
 </div>
 <div class="theo-body">
-<p>Soit <span class="math inline">\(f\)</span> et <span class="math inline">\(g\)</span> deux fonctions dérivables et <span class="math inline">\(a \in \mathbb{R} \cup \{+\infty, -\infty\}\)</span>. On suppose que <span class="math inline">\(f / g\)</span> présente en <span class="math inline">\(a\)</span> une forme indéterminée, c’est-à-dire :</p>
-<ul>
-<li>soit <span class="math inline">\(\lim\limits_{x \to a} f(x) = 0\)</span> <strong>et</strong> <span class="math inline">\(\lim\limits_{x \to a} g(x) = 0\)</span> (forme <span class="math inline">\(\frac{0}{0}\)</span>) ;</li>
-<li>soit <span class="math inline">\(\lim\limits_{x \to a} g(x) = \pm \infty\)</span> (forme <span class="math inline">\(\frac{\infty}{\infty}\)</span>).</li>
-</ul>
-<p>On suppose de plus que <span class="math inline">\(g'\)</span> ne s’annule qu’en un nombre <strong>fini</strong> de points au voisinage de <span class="math inline">\(a\)</span> — de sorte que le quotient <span class="math inline">\(f' / g'\)</span> ait bien un sens près de <span class="math inline">\(a\)</span>. Alors, à condition que la limite de droite existe,</p>
-<p><span class="math display">\[
-\lim\limits_{x \to a} \frac{f(x)}{g(x)} = \lim\limits_{x \to a} \frac{f'(x)}{g'(x)}.
-\]</span></p>
-</div>
-</div>
-<div id="remarque-3-1" class="theo theo-remarque" data-sorte="remarque" data-num="3.1" data-page="57" data-phys="59" data-id="6UAA4.rem.006" data-type="remarque" data-tags="">
-<div class="theo-head">
-<p><strong>Remarque 3.1</strong></p>
-</div>
-<div class="theo-body">
-<p>On admet les hypothèses techniques du théorème pour tous les exercices du cours. Deux points de vigilance : l’Hospital ne s’applique <strong>qu’à une forme indéterminée</strong> (jamais à un quotient qui se calcule directement), et il faut parfois <strong>l’appliquer plusieurs fois</strong> de suite avant de lever l’indétermination.</p>
-</div>
-</div>
-<div id="exemple-3-6" class="theo theo-exemple" data-sorte="exemple" data-num="3.6" data-page="57" data-phys="59" data-id="6UAA4.deux-limites-debut" data-type="exemple" data-tags="">
-<div class="theo-head">
-<p><strong>Exemple 3.6</strong> — les deux limites du début</p>
-</div>
-<div class="theo-body">
-<div class="grille" style="--n:2">
-<div class="cellule">
-<p><strong>a)</strong></p>
-<p><span class="math display">\[
-\lim\limits_{x \to +\infty} \frac{e^{x}}{2 x}
-\]</span></p>
-<p>est de la forme <span class="math inline">\(\frac{\infty}{\infty}\)</span>. Par l’Hospital :</p>
-<p><span class="math display">\[
-\lim\limits_{x \to +\infty} \frac{e^{x}}{2 x} = \lim\limits_{x \to +\infty} \frac{(e^{x})'}{(2 x)'} = \lim\limits_{x \to +\infty} \frac{e^{x}}{2} = +\infty.
-\]</span></p>
-</div>
-<div class="cellule">
-<p><strong>b)</strong></p>
-<p><span class="math display">\[
-\lim\limits_{x \to 1} \frac{\ln x}{x - 1}
-\]</span></p>
-<p>est de la forme <span class="math inline">\(\frac{0}{0}\)</span>. Par l’Hospital :</p>
-<p><span class="math display">\[
-\lim\limits_{x \to 1} \frac{\ln x}{x - 1} = \lim\limits_{x \to 1} \frac{1 / x}{1} = \lim\limits_{x \to 1} \frac{1}{x} = 1.
-\]</span></p>
-</div>
-</div>
-</div>
-</div>
-<div id="exemple-3-7" class="theo theo-exemple" data-sorte="exemple" data-num="3.7" data-page="57" data-phys="59" data-id="6UAA4.confirmer-croissance-comparee" data-type="exemple" data-tags="">
-<div class="theo-head">
-<p><strong>Exemple 3.7</strong> — confirmer la croissance comparée</p>
-</div>
-<div class="theo-body">
-<p><span class="math display">\[
-\lim\limits_{x \to +\infty} \frac{3 x}{e^{x}} \quad \text{(forme } \frac{\infty}{\infty} \text{) } = \lim\limits_{x \to +\infty} \frac{3}{e^{x}} = 0.
-\]</span></p>
-<p>L’exponentielle au dénominateur l’emporte : le quotient tend vers <span class="math inline">\(0\)</span>, ce qui confirme l’activité ci-dessus.</p>
-</div>
-</div>
-<div id="exercice-3-8" class="exo" data-sorte="exercice" data-num="3.8" data-page="57" data-phys="59" data-id="6UAA4.ex.051" data-type="exercice" data-tags="">
-<div class="exo-tete">
-<p><span class="exo-titre">✎ Exercice 3.8</span> <span class="exo-meta"><span class="exo-comp" data-tip="A7 : Calculer des limites, des dérivées et des primitives de fonctions exponentielles et logarithmes." tabindex="0">A7</span> ★★☆</span></p>
-</div>
-<div class="exo-corps">
-<p>Calcule les limites suivantes à l’aide du théorème de l’Hospital. Précise à chaque fois pourquoi on ne peut pas conclure directement : le numérateur et le dénominateur tendent-ils tous deux vers <span class="math inline">\(0\)</span>, ou tous deux vers l’infini ?</p>
 <div class="grille" style="--n:3">
 <div class="cellule">
-<ol type="1">
-<li><span class="math inline">\(\lim\limits_{x \to +\infty} \frac{3 x}{e^{x}}\)</span></li>
-<li><span class="math inline">\(\lim\limits_{x \to +\infty} \frac{x}{e^{x}}\)</span></li>
-</ol>
+<p><span class="math inline">\((2^{x})' = 2^{x} \ln 2\)</span></p>
 </div>
 <div class="cellule">
-<ol start="3" type="1">
-<li><span class="math inline">\(\lim\limits_{x \to +\infty} \frac{\ln x}{x}\)</span></li>
-<li><span class="math inline">\(\lim\limits_{x \to -\infty} \frac{e^{-3 x}}{x}\)</span></li>
-</ol>
+<p><span class="math inline">\((10^{3 x})' = 3 \cdot 10^{3 x} \ln 10\)</span></p>
 </div>
 <div class="cellule">
-<ol start="5" type="1">
-<li><span class="math inline">\(\lim\limits_{x \to 1} \frac{\ln x}{x - 1}\)</span></li>
-<li><span class="math inline">\(\lim\limits_{x \to +\infty} \frac{\ln x}{\sqrt{x}}\)</span></li>
-</ol>
-</div>
-</div>
-</div>
-</div>
-<div class="aides">
-<div class="tabset-margin-container"></div><div class="panel-tabset">
-<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">Indice 1</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">Indice 2</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-3" role="tab" aria-controls="tabset-1-3" aria-selected="false" href="">Indice 3</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-4-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-4" role="tab" aria-controls="tabset-1-4" aria-selected="false" href="">Solution</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-5-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-5" role="tab" aria-controls="tabset-1-5" aria-selected="false" href="">Pièges</a></li></ul>
-<div class="tab-content">
-<div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
-<p>Relis la <a href="#propriete-3-7">propriété 3.7 (théorème de l’Hospital)</a> et les exemples <a href="#exemple-3-6">3.6</a> et <a href="#exemple-3-7">3.7</a>.</p>
-</div>
-<div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
-<p>Vers quoi tendent le numérateur et le dénominateur ? Deviennent-ils tous deux aussi grands qu’on veut, ou tendent-ils tous deux vers <span class="math inline">\(0\)</span> ?</p>
-</div>
-<div id="tabset-1-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-3-tab">
-<p>Si c’est le cas, remplace le quotient par le quotient des dérivées et cherche sa limite.</p>
-</div>
-<div id="tabset-1-4" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-4-tab">
-<p>Dans chaque cas, numérateur et dénominateur tendent tous deux vers <span class="math inline">\(0\)</span>, ou deviennent tous deux aussi grands qu’on veut (en valeur absolue) : regarder chaque morceau séparément ne suffit pas, on applique le théorème de l’Hospital.</p>
-<ol type="1">
-<li><span class="math inline">\(3 x \to +\infty\)</span> et <span class="math inline">\(e^{x} \to +\infty\)</span>. <span class="math inline">\(\lim\limits_{x \to +\infty} \frac{3 x}{e^{x}} = \lim\limits_{x \to +\infty} \frac{3}{e^{x}} = 0\)</span>.</li>
-<li><span class="math inline">\(x \to +\infty\)</span> et <span class="math inline">\(e^{x} \to +\infty\)</span>. <span class="math inline">\(\lim\limits_{x \to +\infty} \frac{x}{e^{x}} = \lim\limits_{x \to +\infty} \frac{1}{e^{x}} = 0\)</span>.</li>
-<li><span class="math inline">\(\ln x \to +\infty\)</span> et <span class="math inline">\(x \to +\infty\)</span>. <span class="math inline">\(\lim\limits_{x \to +\infty} \frac{\ln x}{x} = \lim\limits_{x \to +\infty} \frac{1/x}{1} = 0\)</span>.</li>
-<li><span class="math inline">\(e^{-3 x} \to +\infty\)</span> et <span class="math inline">\(x \to -\infty\)</span>. <span class="math inline">\(\lim\limits_{x \to -\infty} \frac{e^{-3 x}}{x} = \lim\limits_{x \to -\infty} \frac{-3 e^{-3 x}}{1} = -\infty\)</span>.</li>
-<li><span class="math inline">\(\ln x \to 0\)</span> et <span class="math inline">\(x - 1 \to 0\)</span>. <span class="math inline">\(\lim\limits_{x \to 1} \frac{\ln x}{x - 1} = \lim\limits_{x \to 1} \frac{1/x}{1} = 1\)</span>.</li>
-<li><span class="math inline">\(\ln x \to +\infty\)</span> et <span class="math inline">\(\sqrt{x} \to +\infty\)</span>. <span class="math inline">\(\lim\limits_{x \to +\infty} \frac{\ln x}{\sqrt{x}} = \lim\limits_{x \to +\infty} \frac{1/x}{1 / (2 \sqrt{x})} = \lim\limits_{x \to +\infty} \frac{2}{\sqrt{x}} = 0\)</span>.</li>
-</ol>
-</div>
-<div id="tabset-1-5" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-5-tab">
-<ul>
-<li>Dériver le quotient avec la règle du quotient : le théorème porte sur le quotient des dérivées <span class="math inline">\(f' / g'\)</span>, pas sur <span class="math inline">\((f / g)'\)</span>.</li>
-<li>Appliquer le théorème sans vérifier que numérateur et dénominateur tendent tous deux vers <span class="math inline">\(0\)</span> ou vers l’infini.</li>
-</ul>
-</div>
-</div>
-</div>
-</div>
-<div id="exercice-3-9" class="exo" data-sorte="exercice" data-num="3.9" data-page="58" data-phys="60" data-id="6UAA4.ex.052" data-type="exercice" data-tags="">
-<div class="exo-tete">
-<p><span class="exo-titre">✎ Exercice 3.9</span> <span class="exo-meta"><span class="exo-comp" data-tip="A7 : Calculer des limites, des dérivées et des primitives de fonctions exponentielles et logarithmes." tabindex="0">A7</span> ★★★</span></p>
-</div>
-<div class="exo-corps">
-<p>Ces limites demandent d’<strong>appliquer deux fois</strong> le théorème, ou de réécrire d’abord le produit sous forme de quotient.</p>
-<div class="grille" style="--n:2">
-<div class="cellule">
-<ol type="1">
-<li><span class="math inline">\(\lim\limits_{x \to +\infty} \frac{x^{2}}{e^{x}}\)</span></li>
-<li><span class="math inline">\(\lim\limits_{x \overset{&gt;}{\to} 0} x \ln x\)</span></li>
-</ol>
-</div>
-</div>
-<div class="rep-bloc">
-<p><strong>(1)</strong> <span class="math inline">\(x^{2}\)</span> et <span class="math inline">\(e^{x}\)</span> tendent vers <span class="math inline">\(+\infty\)</span> : par l’Hospital, <span class="math inline">\(\lim\limits x^{2} / e^{x} = \lim\limits (2 x) / e^{x}\)</span> ; <span class="math inline">\(2 x\)</span> et <span class="math inline">\(e^{x}\)</span> tendent encore vers <span class="math inline">\(+\infty\)</span>, on l’applique une seconde fois : <span class="math inline">\(\lim\limits (2 x) / e^{x} = \lim\limits 2 / e^{x} = 0\)</span>. <strong>(2)</strong> <span class="math inline">\(x \to 0\)</span> et <span class="math inline">\(\ln x \to -\infty\)</span> : on réécrit le produit en quotient, <span class="math inline">\(x \ln x = \frac{\ln x}{1 / x}\)</span>, où <span class="math inline">\(\ln x \to -\infty\)</span> et <span class="math inline">\(1 / x \to +\infty\)</span> ; par l’Hospital, <span class="math inline">\(\lim\limits \frac{1 / x}{-1 / x^{2}} = \lim\limits (- x) = 0\)</span>. Donc <span class="math inline">\(\lim\limits_{x \overset{&gt;}{\to} 0} x \ln x = 0\)</span>.</p>
-</div>
-</div>
-</div>
-<div class="aides">
-<div class="tabset-margin-container"></div><div class="panel-tabset">
-<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-2-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-1" role="tab" aria-controls="tabset-2-1" aria-selected="true" href="">Indice 1</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-2-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-2" role="tab" aria-controls="tabset-2-2" aria-selected="false" href="">Indice 2</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-2-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-3" role="tab" aria-controls="tabset-2-3" aria-selected="false" href="">Indice 3</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-2-4-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-4" role="tab" aria-controls="tabset-2-4" aria-selected="false" href="">Solution</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-2-5-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-5" role="tab" aria-controls="tabset-2-5" aria-selected="false" href="">Pièges</a></li></ul>
-<div class="tab-content">
-<div id="tabset-2-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-2-1-tab">
-<p>Relis la <a href="#propriete-3-7">propriété 3.7 (théorème de l’Hospital)</a>.</p>
-</div>
-<div id="tabset-2-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-2-2-tab">
-<ol type="1">
-<li>Après une application, le nouveau quotient pose-t-il encore problème ? 2) Comment écrire le produit <span class="math inline">\(x \ln x\)</span> comme un quotient ?</li>
-</ol>
-</div>
-<div id="tabset-2-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-2-3-tab">
-<p><span class="math inline">\(x \ln x = \frac{\ln x}{1 / x}\)</span>.</p>
-</div>
-<div id="tabset-2-4" class="tab-pane" role="tabpanel" aria-labelledby="tabset-2-4-tab">
-<ol type="1">
-<li><span class="math inline">\(x^{2} \to +\infty\)</span> et <span class="math inline">\(e^{x} \to +\infty\)</span> : par le théorème, <span class="math inline">\(\lim\limits_{x \to +\infty} \frac{x^{2}}{e^{x}} = \lim\limits_{x \to +\infty} \frac{2 x}{e^{x}}\)</span>. Numérateur et dénominateur deviennent encore aussi grands qu’on veut : on l’applique une seconde fois, <span class="math inline">\(\lim\limits_{x \to +\infty} \frac{2 x}{e^{x}} = \lim\limits_{x \to +\infty} \frac{2}{e^{x}} = 0\)</span>.</li>
-<li>Quand <span class="math inline">\(x\)</span> tend vers <span class="math inline">\(0\)</span> par la droite : <span class="math inline">\(x \to 0\)</span> et <span class="math inline">\(\ln x \to -\infty\)</span>. On écrit <span class="math inline">\(x \ln x = \frac{\ln x}{1/x}\)</span> ; alors <span class="math inline">\(\ln x \to -\infty\)</span> et <span class="math inline">\(1 / x \to +\infty\)</span>. Par le théorème, <span class="math inline">\(\lim\limits \frac{\ln x}{1/x} = \lim\limits \frac{1/x}{-1/x^{2}} = \lim\limits (-x) = 0\)</span>. Donc <span class="math inline">\(\lim\limits_{x \overset{&gt;}{\to} 0} x \ln x = 0\)</span>.</li>
-</ol>
-</div>
-<div id="tabset-2-5" class="tab-pane" role="tabpanel" aria-labelledby="tabset-2-5-tab">
-<ul>
-<li>En 2), appliquer le théorème directement au produit : il ne s’applique qu’à un quotient.</li>
-</ul>
-</div>
-</div>
-</div>
-</div>
-<p>Enfin, un exercice de <strong>transfert</strong> : les dérivées et limites servent à décrire un phénomène réel.</p>
-<div id="exercice-3-10" class="exo" data-sorte="exercice" data-num="3.10" data-page="58" data-phys="60" data-id="6UAA4.ex.053" data-type="exercice" data-tags="">
-<div class="exo-tete">
-<p><span class="exo-titre">✎ Exercice 3.10</span> <span class="exo-meta"><span class="exo-comp" data-tip="T3 : Résoudre un problème à l’aide d’une fonction exponentielle dont l’expression analytique est donnée ou non. — A7 : Calculer des limites, des dérivées et des primitives de fonctions exponentielles et logarithmes." tabindex="0">T3 · A7</span> ★★★</span></p>
-</div>
-<div class="exo-corps">
-<p>Une culture de bactéries compte <span class="math inline">\(N(t) = 500 e^{0{,}2 t}\)</span> individus (<span class="math inline">\(t\)</span> en heures). a) Calcule <span class="math inline">\(N'(t)\)</span> et interprète : que représente cette dérivée ? b) À quelle <strong>vitesse</strong> la population croît-elle à <span class="math inline">\(t = 10\)</span> h ? c) Que vaut <span class="math inline">\(\lim\limits_{t \to +\infty} N(t)\)</span>, et pourquoi ce modèle n’est-il pas réaliste à très long terme ?</p>
-<div class="rep-bloc">
-<ol type="a">
-<li><span class="math inline">\(N'(t) = 500 \cdot 0{,}2 \cdot e^{0{,}2 t} = 100 e^{0{,}2 t}\)</span> : c’est la <strong>vitesse de croissance</strong> (bactéries par heure). b) <span class="math inline">\(N'(10) = 100 e^{2} \approx 739\)</span> bactéries/h. c) <span class="math inline">\(\lim\limits_{t \to +\infty} N(t) = +\infty\)</span> : le modèle prévoit une population infinie, ce qui est impossible (ressources limitées) — la croissance exponentielle ne vaut qu’un temps.</li>
-</ol>
-</div>
-</div>
-</div>
-<div class="aides">
-<div class="tabset-margin-container"></div><div class="panel-tabset">
-<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-3-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-3-1" role="tab" aria-controls="tabset-3-1" aria-selected="true" href="">Indice 1</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-3-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-3-2" role="tab" aria-controls="tabset-3-2" aria-selected="false" href="">Indice 2</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-3-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-3-3" role="tab" aria-controls="tabset-3-3" aria-selected="false" href="">Indice 3</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-3-4-tab" data-bs-toggle="tab" data-bs-target="#tabset-3-4" role="tab" aria-controls="tabset-3-4" aria-selected="false" href="">Solution</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-3-5-tab" data-bs-toggle="tab" data-bs-target="#tabset-3-5" role="tab" aria-controls="tabset-3-5" aria-selected="false" href="">Pièges</a></li></ul>
-<div class="tab-content">
-<div id="tabset-3-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-3-1-tab">
-<p>Relis la <a href="../ch3-derivees-et-limites/1-deriver-lexponentielle.html#propriete-3-2">propriété 3.2</a> (exponentielle composée) et la <a href="../ch3-derivees-et-limites/3-limites-de-base.html#propriete-3-6">propriété des limites de référence</a>.</p>
-</div>
-<div id="tabset-3-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-3-2-tab">
-<p>Que mesure la dérivée d’une fonction qui donne un nombre de bactéries en fonction du temps ?</p>
-</div>
-<div id="tabset-3-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-3-3-tab">
-<p><span class="math inline">\((e^{0{,}2 t})' = 0{,}2 e^{0{,}2 t}\)</span>.</p>
-</div>
-<div id="tabset-3-4" class="tab-pane" role="tabpanel" aria-labelledby="tabset-3-4-tab">
-<ol type="a">
-<li><p><span class="math inline">\(N'(t) = 500 \cdot 0{,}2 \cdot e^{0{,}2 t} = 100 e^{0{,}2 t}\)</span>. <span class="math inline">\(N'(t)\)</span> est la vitesse de croissance de la population à l’instant <span class="math inline">\(t\)</span>, en bactéries par heure.</p></li>
-<li><p><span class="math inline">\(N'(10) = 100 e^{2} \approx 739\)</span> : à <span class="math inline">\(t = 10\)</span> h, la population croît d’environ <span class="math inline">\(739\)</span> bactéries par heure.</p></li>
-<li><p>Quand <span class="math inline">\(t \to +\infty\)</span>, <span class="math inline">\(0{,}2 t \to +\infty\)</span> et <span class="math inline">\(e^{0{,}2 t} \to +\infty\)</span>, donc <span class="math inline">\(\lim\limits_{t \to +\infty} N(t) = +\infty\)</span>. Le modèle prévoit une population qui dépasse toute valeur, ce qui est impossible (espace et nourriture limités) : il ne vaut que sur une durée limitée.</p></li>
-</ol>
-</div>
-<div id="tabset-3-5" class="tab-pane" role="tabpanel" aria-labelledby="tabset-3-5-tab">
-<ul>
-<li>Répondre en b) par <span class="math inline">\(N(10)\)</span> : on demande une vitesse, donc <span class="math inline">\(N'(10)\)</span>.</li>
-</ul>
+<p><span class="math inline">\({\displaystyle (\log_{2} (x))' = \frac{1}{x \ln 2}}\)</span></p>
 </div>
 </div>
 </div>
 </div>
 <div class="ae-lien">
-<p><a href="../autoeval.html#sections=sec-hospital">✔ S’autoévaluer sur cette section : test de 4 questions →</a></p>
+<p><a href="../autoeval.html#sections=sec-der-bases">✔ S’autoévaluer sur cette section : test de 3 questions →</a></p>
 </div>
 
 
@@ -1427,13 +1186,13 @@ window.TYPWEB = {"cle": "exp-log", "uaa": "6UAA4", "pdf": "exp-log.pdf", "pdfs":
   </script>
 <nav class="page-navigation">
   <div class="nav-page nav-page-previous">
-      <a href="../ch3-derivees-et-limites/3-limites-de-base.html" class="pagination-link" aria-label="Limites de base">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-title">Limites de base</span></span>
+      <a href="../ch3-derivees/3-deriver-le-logarithme.html" class="pagination-link" aria-label="Dériver le logarithme">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-title">Dériver le logarithme</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="../ch4-echelles-logarithmiq/index.html" class="pagination-link" aria-label="Chapitre 4 — Échelles logarithmiques">
-        <span class="nav-page-text">Chapitre 4 — Échelles logarithmiques</span> <i class="bi bi-arrow-right-short"></i>
+      <a href="../ch3-derivees/5-exercices.html" class="pagination-link" aria-label="Exercices">
+        <span class="nav-page-text"><span class="chapter-title">Exercices</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>

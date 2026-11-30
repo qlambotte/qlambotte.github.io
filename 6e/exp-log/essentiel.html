@@ -273,8 +273,8 @@ window.Quarto = {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a href="./ch3-derivees-et-limites/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Chapitre 3 — Dérivées et limites</span></a>
+            <a href="./ch3-derivees/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapitre 3 — Dérivées</span></a>
           <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false" aria-label="Basculer la section">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
@@ -282,22 +282,27 @@ window.Quarto = {
       <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./ch3-derivees-et-limites/1-deriver-lexponentielle.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Dériver l’exponentielle</span></a>
+  <a href="./ch3-derivees/1-rappel-les-formules-de-derivation.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Rappel : les formules de dérivation</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./ch3-derivees-et-limites/2-deriver-le-logarithme.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Dériver le logarithme</span></a>
+  <a href="./ch3-derivees/2-deriver-lexponentielle.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Dériver l’exponentielle</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./ch3-derivees-et-limites/3-limites-de-base.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Limites de base</span></a>
+  <a href="./ch3-derivees/3-deriver-le-logarithme.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Dériver le logarithme</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./ch3-derivees-et-limites/4-croissance-comparee-et-theoreme-de.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Croissance comparée et théorème de l’Hospital</span></a>
+  <a href="./ch3-derivees/4-les-autres-bases.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Les autres bases</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch3-derivees/5-exercices.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Exercices</span></a>
   </div>
 </li>
       </ul>
@@ -386,12 +391,11 @@ window.Quarto = {
   <li><a href="#propriétés-graphiques-par-déduction" id="toc-propriétés-graphiques-par-déduction" class="nav-link" data-scroll-target="#propriétés-graphiques-par-déduction">Propriétés graphiques, par déduction</a></li>
   <li><a href="#propriétés-algébriques-à-découvrir" id="toc-propriétés-algébriques-à-découvrir" class="nav-link" data-scroll-target="#propriétés-algébriques-à-découvrir">Propriétés algébriques, à découvrir</a></li>
   </ul></li>
-  <li><a href="#chapitre-3-dérivées-et-limites" id="toc-chapitre-3-dérivées-et-limites" class="nav-link" data-scroll-target="#chapitre-3-dérivées-et-limites">Chapitre 3 — Dérivées et limites</a>
+  <li><a href="#chapitre-3-dérivées" id="toc-chapitre-3-dérivées" class="nav-link" data-scroll-target="#chapitre-3-dérivées">Chapitre 3 — Dérivées</a>
   <ul class="collapse">
   <li><a href="#dériver-lexponentielle" id="toc-dériver-lexponentielle" class="nav-link" data-scroll-target="#dériver-lexponentielle">Dériver l’exponentielle</a></li>
   <li><a href="#dériver-le-logarithme" id="toc-dériver-le-logarithme" class="nav-link" data-scroll-target="#dériver-le-logarithme">Dériver le logarithme</a></li>
-  <li><a href="#limites-de-base" id="toc-limites-de-base" class="nav-link" data-scroll-target="#limites-de-base">Limites de base</a></li>
-  <li><a href="#croissance-comparée-et-théorème-de-lhospital" id="toc-croissance-comparée-et-théorème-de-lhospital" class="nav-link" data-scroll-target="#croissance-comparée-et-théorème-de-lhospital">Croissance comparée et théorème de l’Hospital</a></li>
+  <li><a href="#les-autres-bases" id="toc-les-autres-bases" class="nav-link" data-scroll-target="#les-autres-bases">Les autres bases</a></li>
   </ul></li>
   <li><a href="#chapitre-4-échelles-logarithmiques" id="toc-chapitre-4-échelles-logarithmiques" class="nav-link" data-scroll-target="#chapitre-4-échelles-logarithmiques">Chapitre 4 — Échelles logarithmiques</a>
   <ul class="collapse">
@@ -854,129 +858,57 @@ a^{u} = a^{v} \quad \Longleftrightarrow \quad u = v.
 </div>
 </section>
 </section>
-<section id="chapitre-3-dérivées-et-limites" class="level2">
-<h2 class="anchored" data-anchor-id="chapitre-3-dérivées-et-limites">Chapitre 3 — Dérivées et limites</h2>
+<section id="chapitre-3-dérivées" class="level2">
+<h2 class="anchored" data-anchor-id="chapitre-3-dérivées">Chapitre 3 — Dérivées</h2>
 <section id="dériver-lexponentielle" class="level3">
 <h3 class="anchored" data-anchor-id="dériver-lexponentielle">Dériver l’exponentielle</h3>
-<div id="ess-propriete-3-1" class="theo theo-propriete" data-sorte="propriete" data-num="3.1" data-page="50" data-phys="52" data-id="6UAA4.derivee-exponentielle-neperienne" data-type="propriete" data-tags="">
+<div id="ess-propriete-3-1" class="theo theo-propriete" data-sorte="propriete" data-num="3.1" data-page="49" data-phys="51" data-id="6UAA4.derivee-exponentielle-neperienne" data-type="propriete" data-tags="">
 <div class="theo-head">
 <p><strong>Propriété 3.1</strong> — dérivée de l’exponentielle népérienne</p>
 </div>
 <div class="theo-body">
-<p>La fonction <span class="math inline">\(e^{x}\)</span> est dérivable sur <span class="math inline">\(\mathbb{R}\)</span> et <strong>égale à sa propre dérivée</strong> : <span class="math inline">\((e^{x})' = e^{x}.\)</span></p>
-<p>C’est la seule fonction exponentielle qui possède cette propriété.</p>
-</div>
-</div>
-<div class="ess-lien">
-<p><a href="./ch3-derivees-et-limites/1-deriver-lexponentielle.html#propriete-3-1">↗ dans le cours</a></p>
-</div>
-<div id="ess-propriete-3-2" class="theo theo-propriete" data-sorte="propriete" data-num="3.2" data-page="50" data-phys="52" data-id="6UAA4.derivee-exponentielle-composee" data-type="propriete" data-tags="">
-<div class="theo-head">
-<p><strong>Propriété 3.2</strong> — dérivée d’une exponentielle composée</p>
-</div>
-<div class="theo-body">
-<p>Si <span class="math inline">\(u\)</span> est dérivable, alors <span class="math inline">\((e^{u(x)})' = u'(x) \cdot e^{u(x)}.\)</span></p>
-</div>
-</div>
-<div class="ess-lien">
-<p><a href="./ch3-derivees-et-limites/1-deriver-lexponentielle.html#propriete-3-2">↗ dans le cours</a></p>
-</div>
-<div id="ess-propriete-3-3" class="theo theo-propriete" data-sorte="propriete" data-num="3.3" data-page="51" data-phys="53" data-id="6UAA4.derivee-exponentielle-base" data-type="propriete" data-tags="">
-<div class="theo-head">
-<p><strong>Propriété 3.3</strong> — dérivée d’une exponentielle de base <span class="math inline">\(a\)</span></p>
-</div>
-<div class="theo-body">
-<p>Soit <span class="math inline">\(a \in \mathbb{R}^{&gt; 0} \setminus \{1\}\)</span> et <span class="math inline">\(u\)</span> une fonction dérivable. Alors <span class="math inline">\(a^{x}\)</span> est dérivable sur <span class="math inline">\(\mathbb{R}\)</span> et</p>
 <p><span class="math display">\[
-(a^{x})' = a^{x} \cdot \ln a, \quad \text{et plus généralement} \quad (a^{u(x)})' = u'(x) \cdot a^{u(x)} \cdot \ln a.
+(e^{x})' = e^{x} \quad \text{et, si} u \text{est dérivable,} \quad (e^{u(x)})' = u'(x) \cdot e^{u(x)}.
 \]</span></p>
-<p>La constante <span class="math inline">\(\ln a\)</span> mesure exactement la pente <span class="math inline">\(f'(0)\)</span> laissée en suspens au chapitre 1.</p>
 </div>
 </div>
 <div class="ess-lien">
-<p><a href="./ch3-derivees-et-limites/1-deriver-lexponentielle.html#propriete-3-3">↗ dans le cours</a></p>
+<p><a href="./ch3-derivees/2-deriver-lexponentielle.html#propriete-3-1">↗ dans le cours</a></p>
 </div>
 </section>
 <section id="dériver-le-logarithme" class="level3">
 <h3 class="anchored" data-anchor-id="dériver-le-logarithme">Dériver le logarithme</h3>
-<div id="ess-propriete-3-4" class="theo theo-propriete" data-sorte="propriete" data-num="3.4" data-page="52" data-phys="54" data-id="6UAA4.derivee-logarithme-neperien" data-type="propriete" data-tags="">
+<div id="ess-propriete-3-2" class="theo theo-propriete" data-sorte="propriete" data-num="3.2" data-page="50" data-phys="52" data-id="6UAA4.derivee-logarithme-neperien" data-type="propriete" data-tags="">
 <div class="theo-head">
-<p><strong>Propriété 3.4</strong> — dérivée du logarithme népérien</p>
+<p><strong>Propriété 3.2</strong> — dérivée du logarithme népérien</p>
 </div>
 <div class="theo-body">
 <p>La fonction <span class="math inline">\(\ln\)</span> est dérivable sur <span class="math inline">\(\mathbb{R}^{&gt; 0}\)</span> et</p>
 <p><span class="math display">\[
-(\ln x)' = \frac{1}{x}.
+(\ln x)' = \frac{1}{x} \quad \text{et, si} u \text{est dérivable et} u &gt; 0, \quad (\ln(u(x)))' = \frac{u'(x)}{u(x)}.
 \]</span></p>
 </div>
 </div>
 <div class="ess-lien">
-<p><a href="./ch3-derivees-et-limites/2-deriver-le-logarithme.html#propriete-3-4">↗ dans le cours</a></p>
-</div>
-<div id="ess-propriete-3-5" class="theo theo-propriete" data-sorte="propriete" data-num="3.5" data-page="52" data-phys="54" data-id="6UAA4.logarithme-compose-base-quelconque" data-type="propriete" data-tags="">
-<div class="theo-head">
-<p><strong>Propriété 3.5</strong> — logarithme composé, et base quelconque</p>
-</div>
-<div class="theo-body">
-<p>Si <span class="math inline">\(u\)</span> est dérivable et strictement positive,</p>
-<p><span class="math display">\[
-(\ln(u(x)))' = \frac{u'(x)}{u(x)}.
-\]</span></p>
-<p>Pour une base <span class="math inline">\(a \in \mathbb{R}^{&gt; 0} \setminus \{1\}\)</span>, le changement de base <span class="math inline">\(\log_{a} (x) = \frac{\ln x}{\ln a}\)</span> donne aussitôt</p>
-<p><span class="math display">\[
-(\log_{a} (x))' = \frac{1}{x \ln a}.
-\]</span></p>
-</div>
-</div>
-<div class="ess-lien">
-<p><a href="./ch3-derivees-et-limites/2-deriver-le-logarithme.html#propriete-3-5">↗ dans le cours</a></p>
+<p><a href="./ch3-derivees/3-deriver-le-logarithme.html#propriete-3-2">↗ dans le cours</a></p>
 </div>
 </section>
-<section id="limites-de-base" class="level3">
-<h3 class="anchored" data-anchor-id="limites-de-base">Limites de base</h3>
-<div id="ess-propriete-3-6" class="theo theo-propriete" data-sorte="propriete" data-num="3.6" data-page="55" data-phys="57" data-id="6UAA4.limites-reference" data-type="propriete" data-tags="">
+<section id="les-autres-bases" class="level3">
+<h3 class="anchored" data-anchor-id="les-autres-bases">Les autres bases</h3>
+<div id="ess-propriete-3-3" class="theo theo-propriete" data-sorte="propriete" data-num="3.3" data-page="51" data-phys="53" data-id="6UAA4.derivee-exponentielle-base" data-type="propriete" data-tags="">
 <div class="theo-head">
-<p><strong>Propriété 3.6</strong> — limites de référence</p>
+<p><strong>Propriété 3.3</strong> — dérivées en base <span class="math inline">\(a\)</span></p>
 </div>
 <div class="theo-body">
-<div class="grille" style="--n:2">
-<div class="cellule">
-<div id="cadre-exponentielle-a-1" class="cadre-info">
-<p><strong>Exponentielle, <span class="math inline">\(a &gt; 1\)</span></strong> : <span class="math inline">\(\lim\limits_{x \to +\infty} a^{x} = +\infty\)</span>, <span class="math inline">\(\lim\limits_{x \to -\infty} a^{x} = 0\)</span>. <strong>Logarithme, <span class="math inline">\(a &gt; 1\)</span></strong> : <span class="math inline">\(\lim\limits_{x \overset{&gt;}{\to} 0} \log_{a} x = -\infty\)</span>, <span class="math inline">\(\lim\limits_{x \to +\infty} \log_{a} x = +\infty\)</span>.</p>
-</div>
-</div>
-<div class="cellule">
-<div id="cadre-exponentielle-0-a-1" class="cadre-info">
-<p><strong>Exponentielle, <span class="math inline">\(0 &lt; a &lt; 1\)</span></strong> : <span class="math inline">\(\lim\limits_{x \to +\infty} a^{x} = 0\)</span>, <span class="math inline">\(\lim\limits_{x \to -\infty} a^{x} = +\infty\)</span>. <strong>Logarithme, <span class="math inline">\(0 &lt; a &lt; 1\)</span></strong> : <span class="math inline">\(\lim\limits_{x \overset{&gt;}{\to} 0} \log_{a} x = +\infty\)</span>, <span class="math inline">\(\lim\limits_{x \to +\infty} \log_{a} x = -\infty\)</span>.</p>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div class="ess-lien">
-<p><a href="./ch3-derivees-et-limites/3-limites-de-base.html#propriete-3-6">↗ dans le cours</a></p>
-</div>
-</section>
-<section id="croissance-comparée-et-théorème-de-lhospital" class="level3">
-<h3 class="anchored" data-anchor-id="croissance-comparée-et-théorème-de-lhospital">Croissance comparée et théorème de l’Hospital</h3>
-<div id="ess-propriete-3-7" class="theo theo-propriete" data-sorte="propriete" data-num="3.7" data-page="56" data-phys="58" data-id="6UAA4.theoreme-hospital" data-type="propriete" data-tags="">
-<div class="theo-head">
-<p><strong>Propriété 3.7</strong> — théorème de l’Hospital</p>
-</div>
-<div class="theo-body">
-<p>Soit <span class="math inline">\(f\)</span> et <span class="math inline">\(g\)</span> deux fonctions dérivables et <span class="math inline">\(a \in \mathbb{R} \cup \{+\infty, -\infty\}\)</span>. On suppose que <span class="math inline">\(f / g\)</span> présente en <span class="math inline">\(a\)</span> une forme indéterminée, c’est-à-dire :</p>
-<ul>
-<li>soit <span class="math inline">\(\lim\limits_{x \to a} f(x) = 0\)</span> <strong>et</strong> <span class="math inline">\(\lim\limits_{x \to a} g(x) = 0\)</span> (forme <span class="math inline">\(\frac{0}{0}\)</span>) ;</li>
-<li>soit <span class="math inline">\(\lim\limits_{x \to a} g(x) = \pm \infty\)</span> (forme <span class="math inline">\(\frac{\infty}{\infty}\)</span>).</li>
-</ul>
-<p>On suppose de plus que <span class="math inline">\(g'\)</span> ne s’annule qu’en un nombre <strong>fini</strong> de points au voisinage de <span class="math inline">\(a\)</span> — de sorte que le quotient <span class="math inline">\(f' / g'\)</span> ait bien un sens près de <span class="math inline">\(a\)</span>. Alors, à condition que la limite de droite existe,</p>
+<p>Soit <span class="math inline">\(a \in \mathbb{R}^{&gt; 0} \setminus \{1\}\)</span> et <span class="math inline">\(u\)</span> une fonction dérivable. Alors</p>
 <p><span class="math display">\[
-\lim\limits_{x \to a} \frac{f(x)}{g(x)} = \lim\limits_{x \to a} \frac{f'(x)}{g'(x)}.
+(a^{x})' = a^{x} \cdot \ln a, \quad (a^{u(x)})' = u'(x) \cdot a^{u(x)} \cdot \ln a, \quad (\log_{a} (x))' = \frac{1}{x \ln a}.
 \]</span></p>
+<p>En particulier, la pente en <span class="math inline">\(0\)</span> de <span class="math inline">\(a^{x}\)</span>, laissée en suspens au chapitre 1, vaut <span class="math inline">\(\ln a\)</span>.</p>
 </div>
 </div>
 <div class="ess-lien">
-<p><a href="./ch3-derivees-et-limites/4-croissance-comparee-et-theoreme-de.html#propriete-3-7">↗ dans le cours</a></p>
+<p><a href="./ch3-derivees/4-les-autres-bases.html#propriete-3-3">↗ dans le cours</a></p>
 </div>
 </section>
 </section>
@@ -984,7 +916,7 @@ a^{u} = a^{v} \quad \Longleftrightarrow \quad u = v.
 <h2 class="anchored" data-anchor-id="chapitre-4-échelles-logarithmiques">Chapitre 4 — Échelles logarithmiques</h2>
 <section id="repère-semi-logarithmique-la-signature-de-lexponentielle" class="level3">
 <h3 class="anchored" data-anchor-id="repère-semi-logarithmique-la-signature-de-lexponentielle">Repère semi-logarithmique : la signature de l’exponentielle</h3>
-<div id="ess-propriete-4-1" class="theo theo-propriete" data-sorte="propriete" data-num="4.1" data-page="61" data-phys="63" data-id="6UAA4.semi-log-droite-exponentielle" data-type="propriete" data-tags="">
+<div id="ess-propriete-4-1" class="theo theo-propriete" data-sorte="propriete" data-num="4.1" data-page="54" data-phys="56" data-id="6UAA4.semi-log-droite-exponentielle" data-type="propriete" data-tags="">
 <div class="theo-head">
 <p><strong>Propriété 4.1</strong> — semi-log : droite <span class="math inline">\(\Longleftrightarrow\)</span> exponentielle</p>
 </div>
@@ -1007,7 +939,7 @@ a^{u} = a^{v} \quad \Longleftrightarrow \quad u = v.
 </section>
 <section id="repère-log-log-la-signature-dune-puissance" class="level3">
 <h3 class="anchored" data-anchor-id="repère-log-log-la-signature-dune-puissance">Repère log-log : la signature d’une puissance</h3>
-<div id="ess-propriete-4-2" class="theo theo-propriete" data-sorte="propriete" data-num="4.2" data-page="63" data-phys="65" data-id="6UAA4.log-log-droite-puissance" data-type="propriete" data-tags="">
+<div id="ess-propriete-4-2" class="theo theo-propriete" data-sorte="propriete" data-num="4.2" data-page="56" data-phys="58" data-id="6UAA4.log-log-droite-puissance" data-type="propriete" data-tags="">
 <div class="theo-head">
 <p><strong>Propriété 4.2</strong> — log-log : droite <span class="math inline">\(\Longleftrightarrow\)</span> puissance</p>
 </div>

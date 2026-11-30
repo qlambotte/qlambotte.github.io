@@ -195,6 +195,7 @@
   }
   function rendreAvis() {
     var z = $("#avis"), l = A.notes.slice();
+    C.rappelsDuJour(A.config, jourCourant(), A.code).forEach(function (t) { l.push("Rappel : " + t); });
     if (A.etat && !A.etat.coucheAJour()) l.unshift("Le cours " + (A.coursSource ? A.coursSource.titre : "") + " publie une couche prof trop ancienne " +
       "(sans synchronisation ni banque privée) : reconstruis ce cours (typweb construire) et publie-le.");
     if (A.etat && !A.etat.couche) l.unshift("Couche prof du cours non chargée (hors ligne à la première visite ?) : lecture seule.");

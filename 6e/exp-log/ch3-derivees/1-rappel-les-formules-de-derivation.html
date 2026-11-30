@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Limites de base – Exponentielles et logarithmes</title>
+<title>Rappel : les formules de dérivation – Exponentielles et logarithmes</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -35,8 +35,8 @@ ul.task-list li input[type="checkbox"] {
 <script src="../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../">
-<link href="../ch3-derivees-et-limites/4-croissance-comparee-et-theoreme-de.html" rel="next">
-<link href="../ch3-derivees-et-limites/2-deriver-le-logarithme.html" rel="prev">
+<link href="../ch3-derivees/2-deriver-lexponentielle.html" rel="next">
+<link href="../ch3-derivees/index.html" rel="prev">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="../site_libs/quarto-html/popper.min.js"></script>
@@ -129,7 +129,7 @@ window.Quarto = {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Basculer la barre latérale" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../ch3-derivees-et-limites/index.html">Chapitre 3 — Dérivées et limites</a></li><li class="breadcrumb-item"><a href="../ch3-derivees-et-limites/3-limites-de-base.html"><span class="chapter-title">Limites de base</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../ch3-derivees/index.html">Chapitre 3 — Dérivées</a></li><li class="breadcrumb-item"><a href="../ch3-derivees/1-rappel-les-formules-de-derivation.html"><span class="chapter-title">Rappel : les formules de dérivation</span></a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Basculer la barre latérale" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Recherche" onclick="window.quartoOpenSearch();">
@@ -273,8 +273,8 @@ window.Quarto = {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a href="../ch3-derivees-et-limites/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Chapitre 3 — Dérivées et limites</span></a>
+            <a href="../ch3-derivees/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapitre 3 — Dérivées</span></a>
           <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Basculer la section">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
@@ -282,22 +282,27 @@ window.Quarto = {
       <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../ch3-derivees-et-limites/1-deriver-lexponentielle.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Dériver l’exponentielle</span></a>
+  <a href="../ch3-derivees/1-rappel-les-formules-de-derivation.html" class="sidebar-item-text sidebar-link active"><span class="chapter-title">Rappel : les formules de dérivation</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../ch3-derivees-et-limites/2-deriver-le-logarithme.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Dériver le logarithme</span></a>
+  <a href="../ch3-derivees/2-deriver-lexponentielle.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Dériver l’exponentielle</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../ch3-derivees-et-limites/3-limites-de-base.html" class="sidebar-item-text sidebar-link active"><span class="chapter-title">Limites de base</span></a>
+  <a href="../ch3-derivees/3-deriver-le-logarithme.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Dériver le logarithme</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../ch3-derivees-et-limites/4-croissance-comparee-et-theoreme-de.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Croissance comparée et théorème de l’Hospital</span></a>
+  <a href="../ch3-derivees/4-les-autres-bases.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Les autres bases</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../ch3-derivees/5-exercices.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Exercices</span></a>
   </div>
 </li>
       </ul>
@@ -369,9 +374,9 @@ window.Quarto = {
 <!-- main -->
 <main class="content" id="quarto-document-content">
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../ch3-derivees-et-limites/index.html">Chapitre 3 — Dérivées et limites</a></li><li class="breadcrumb-item"><a href="../ch3-derivees-et-limites/3-limites-de-base.html"><span class="chapter-title">Limites de base</span></a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../ch3-derivees/index.html">Chapitre 3 — Dérivées</a></li><li class="breadcrumb-item"><a href="../ch3-derivees/1-rappel-les-formules-de-derivation.html"><span class="chapter-title">Rappel : les formules de dérivation</span></a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title"><span class="chapter-title">Limites de base</span></h1>
+<h1 class="title"><span class="chapter-title">Rappel : les formules de dérivation</span></h1>
 </div>
 
 
@@ -389,232 +394,30 @@ window.Quarto = {
 
 
 <!-- GÉNÉRÉ par typweb à partir des notes Typst : NE PAS ÉDITER (les modifications seraient écrasées). -->
-<p>Le <strong>comportement aux bornes</strong> d’une exponentielle ou d’un logarithme se lit directement sur son graphique, connu depuis les chapitres 1 et 2. Aucune technique nouvelle : on <strong>esquisse</strong>, puis on lit.</p>
-<div id="activite-3-4" class="theo theo-activite" data-sorte="activite" data-num="3.4" data-page="54" data-phys="56" data-id="6UAA4.lire-limites-esquisse" data-type="activite" data-tags="">
-<div class="theo-head">
-<p><strong>Activité 3.4</strong> — lire les limites sur une esquisse</p>
-</div>
-<div class="theo-body">
-<p>Deux exponentielles et leur comportement aux bornes. À partir des courbes ci-dessous, complète les limites.</p>
-<div class="ia" data-ia="graphe" data-cfg="{&quot;xmin&quot;: -3.0, &quot;xmax&quot;: 3.0, &quot;ymin&quot;: -1.0, &quot;ymax&quot;: 8.0, &quot;w&quot;: 620, &quot;h&quot;: 340, &quot;xpas&quot;: 1.0, &quot;ypas&quot;: 1.0, &quot;xlabel&quot;: &quot;x&quot;, &quot;ylabel&quot;: &quot;y&quot;, &quot;courbes&quot;: [{&quot;couleur&quot;: &quot;#c1002a&quot;, &quot;pointille&quot;: false, &quot;ep&quot;: 1.3, &quot;f&quot;: {&quot;js&quot;: &quot;Math.pow(2.0, x)&quot;}}, {&quot;couleur&quot;: &quot;#1d6fb8&quot;, &quot;pointille&quot;: false, &quot;ep&quot;: 1.3, &quot;f&quot;: {&quot;js&quot;: &quot;Math.pow(0.4, x)&quot;}}], &quot;points&quot;: []}"></div>
 <div class="grille" style="--n:2">
 <div class="cellule">
-<p>Base <span class="math inline">\(a = 2 &gt; 1\)</span> (rouge) :</p>
+<div id="cadre-fonctions-usuelles" class="cadre-info">
+<p><strong>Fonctions usuelles</strong> (<span class="math inline">\(k, n \in \mathbb{R}\)</span>)</p>
 <ul>
-<li><span class="math inline">\(\lim\limits_{x \to +\infty} 2^{x} = \class{rep}{+\infty}\)</span></li>
-<li><span class="math inline">\(\lim\limits_{x \to -\infty} 2^{x} = \class{rep}{0}\)</span></li>
-</ul>
-</div>
-<div class="cellule">
-<p>Base <span class="math inline">\(a = 0{,}4 &lt; 1\)</span> (bleu) :</p>
-<ul>
-<li><span class="math inline">\(\lim\limits_{x \to +\infty} 0{,}4^{x} = \class{rep}{0}\)</span></li>
-<li><span class="math inline">\(\lim\limits_{x \to -\infty} 0{,}4^{x} = \class{rep}{+\infty}\)</span></li>
+<li><span class="math inline">\((k)' = 0\)</span></li>
+<li><span class="math inline">\((x^{n})' = n x^{n - 1}\)</span></li>
+<li><span class="math inline">\({\displaystyle (\frac{1}{x})' = - \frac{1}{x^{2}}}\)</span></li>
+<li><span class="math inline">\({\displaystyle (\sqrt{x})' = \frac{1}{2 \sqrt{x}}}\)</span></li>
+<li><span class="math inline">\((\sin x)' = \cos x\)</span>, <span class="math inline">\((\cos x)' = - \sin x\)</span></li>
 </ul>
 </div>
 </div>
-</div>
-</div>
-<div id="propriete-3-6" class="theo theo-propriete" data-sorte="propriete" data-num="3.6" data-page="55" data-phys="57" data-id="6UAA4.limites-reference" data-type="propriete" data-tags="">
-<div class="theo-head">
-<p><strong>Propriété 3.6</strong> — limites de référence</p>
-</div>
-<div class="theo-body">
-<div class="grille" style="--n:2">
 <div class="cellule">
-<div id="cadre-exponentielle-a-1" class="cadre-info">
-<p><strong>Exponentielle, <span class="math inline">\(a &gt; 1\)</span></strong> : <span class="math inline">\(\lim\limits_{x \to +\infty} a^{x} = +\infty\)</span>, <span class="math inline">\(\lim\limits_{x \to -\infty} a^{x} = 0\)</span>. <strong>Logarithme, <span class="math inline">\(a &gt; 1\)</span></strong> : <span class="math inline">\(\lim\limits_{x \overset{&gt;}{\to} 0} \log_{a} x = -\infty\)</span>, <span class="math inline">\(\lim\limits_{x \to +\infty} \log_{a} x = +\infty\)</span>.</p>
-</div>
-</div>
-<div class="cellule">
-<div id="cadre-exponentielle-0-a-1" class="cadre-info">
-<p><strong>Exponentielle, <span class="math inline">\(0 &lt; a &lt; 1\)</span></strong> : <span class="math inline">\(\lim\limits_{x \to +\infty} a^{x} = 0\)</span>, <span class="math inline">\(\lim\limits_{x \to -\infty} a^{x} = +\infty\)</span>. <strong>Logarithme, <span class="math inline">\(0 &lt; a &lt; 1\)</span></strong> : <span class="math inline">\(\lim\limits_{x \overset{&gt;}{\to} 0} \log_{a} x = +\infty\)</span>, <span class="math inline">\(\lim\limits_{x \to +\infty} \log_{a} x = -\infty\)</span>.</p>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div id="exercice-3-5" class="exo" data-sorte="exercice" data-num="3.5" data-page="55" data-phys="57" data-id="6UAA4.ex.048" data-type="exercice" data-tags="">
-<div class="exo-tete">
-<p><span class="exo-titre">✎ Exercice 3.5</span> <span class="exo-meta"><span class="exo-comp" data-tip="A7 : Calculer des limites, des dérivées et des primitives de fonctions exponentielles et logarithmes." tabindex="0">A7</span> ★☆☆</span></p>
-</div>
-<div class="exo-corps">
-<p>Calcule les limites suivantes <strong>après avoir esquissé rapidement</strong> le graphique de la fonction.</p>
-<div class="grille" style="--n:3">
-<div class="cellule">
-<ol type="1">
-<li><span class="math inline">\(\lim\limits_{x \to +\infty} 4^{x}\)</span></li>
-<li><span class="math inline">\(\lim\limits_{x \to -\infty} (\frac{1}{3})^{2 x}\)</span></li>
-</ol>
-</div>
-<div class="cellule">
-<ol start="3" type="1">
-<li><span class="math inline">\(\lim\limits_{x \to +\infty} 2^{-x}\)</span></li>
-<li><span class="math inline">\(\lim\limits_{x \to -\infty} 0{,}3^{x}\)</span></li>
-</ol>
-</div>
-<div class="cellule">
-<ol start="5" type="1">
-<li><span class="math inline">\(\lim\limits_{x \to -\infty} 0{,}3^{x - 1}\)</span></li>
-<li><span class="math inline">\(\lim\limits_{x \to +\infty} \ln(x + 1)\)</span></li>
-</ol>
-</div>
-</div>
-</div>
-</div>
-<div class="aides">
-<div class="tabset-margin-container"></div><div class="panel-tabset">
-<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">Indice 1</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">Indice 2</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-3" role="tab" aria-controls="tabset-1-3" aria-selected="false" href="">Indice 3</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-4-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-4" role="tab" aria-controls="tabset-1-4" aria-selected="false" href="">Solution</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-5-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-5" role="tab" aria-controls="tabset-1-5" aria-selected="false" href="">Pièges</a></li></ul>
-<div class="tab-content">
-<div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
-<p>Relis la <a href="#propriete-3-6">propriété des limites de référence</a> et l’<a href="../ch3-derivees-et-limites/1-deriver-lexponentielle.html#activite-3-2">activité « lire les limites sur une esquisse »</a>.</p>
-</div>
-<div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
-<p>La base est-elle supérieure ou inférieure à <span class="math inline">\(1\)</span> ? Vers quoi tend l’exposant ?</p>
-</div>
-<div id="tabset-1-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-3-tab">
-<p><span class="math inline">\(2^{-x} = (\frac{1}{2})^{x}\)</span> ; <span class="math inline">\((\frac{1}{3})^{2 x} = (\frac{1}{9})^{x}\)</span>.</p>
-</div>
-<div id="tabset-1-4" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-4-tab">
-<ol type="1">
-<li>Base <span class="math inline">\(4 &gt; 1\)</span>, fonction croissante qui monte sans limite : <span class="math inline">\(\lim\limits_{x \to +\infty} 4^{x} = +\infty\)</span>.</li>
-<li><span class="math inline">\((\frac{1}{3})^{2 x} = (\frac{1}{9})^{x}\)</span>, base <span class="math inline">\(&lt; 1\)</span>, décroissante ; vers la gauche elle monte sans limite : <span class="math inline">\(\lim\limits_{x \to -\infty} (\frac{1}{9})^{x} = +\infty\)</span>.</li>
-<li><span class="math inline">\(2^{-x} = (\frac{1}{2})^{x}\)</span>, base <span class="math inline">\(&lt; 1\)</span> ; vers la droite elle se rapproche de l’axe <span class="math inline">\(x\)</span> : <span class="math inline">\(\lim\limits_{x \to +\infty} (\frac{1}{2})^{x} = 0\)</span>.</li>
-<li>Base <span class="math inline">\(0{,}3 &lt; 1\)</span> ; vers la gauche : <span class="math inline">\(\lim\limits_{x \to -\infty} 0{,}3^{x} = +\infty\)</span>.</li>
-<li>Quand <span class="math inline">\(x \to -\infty\)</span>, <span class="math inline">\(x - 1 \to -\infty\)</span>, donc <span class="math inline">\(\lim\limits_{x \to -\infty} 0{,}3^{x - 1} = +\infty\)</span>.</li>
-<li>Quand <span class="math inline">\(x \to +\infty\)</span>, <span class="math inline">\(x + 1 \to +\infty\)</span> et <span class="math inline">\(\ln\)</span> croît sans limite : <span class="math inline">\(\lim\limits_{x \to +\infty} \ln(x + 1) = +\infty\)</span>.</li>
-</ol>
-</div>
-<div id="tabset-1-5" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-5-tab">
+<div id="cadre-regles-de-calcul" class="cadre-info">
+<p><strong>Règles de calcul</strong> (<span class="math inline">\(f\)</span>, <span class="math inline">\(g\)</span> dérivables)</p>
 <ul>
-<li>Pour une base inférieure à <span class="math inline">\(1\)</span>, inverser les deux côtés : <span class="math inline">\(0{,}3^{x}\)</span> tend vers <span class="math inline">\(0\)</span> en <span class="math inline">\(+\infty\)</span> et vers <span class="math inline">\(+\infty\)</span> en <span class="math inline">\(-\infty\)</span>.</li>
+<li><span class="math inline">\((f + g)' = f' + g'\)</span> et <span class="math inline">\((k f)' = k f'\)</span></li>
+<li><span class="math inline">\((f g)' = f' g + f g'\)</span></li>
+<li><span class="math inline">\({\displaystyle (\frac{f}{g})' = \frac{f' g - f g'}{g^{2}}}\)</span></li>
+<li>composée : <span class="math inline">\((f(g(x)))' = g'(x) \cdot f'(g(x))\)</span></li>
 </ul>
 </div>
 </div>
-</div>
-</div>
-<p>Quand la fonction est une <strong>combinaison</strong> (somme, produit, quotient), on applique les règles de calcul des limites vues en 5<sup>e</sup>, en s’appuyant sur les limites de référence ci-dessus.</p>
-<div id="exemple-3-5" class="theo theo-exemple" data-sorte="exemple" data-num="3.5" data-page="55" data-phys="57" data-id="6UAA4.regles-calcul-2" data-type="exemple" data-tags="">
-<div class="theo-head">
-<p><strong>Exemple 3.5</strong> — par les règles de calcul</p>
-</div>
-<div class="theo-body">
-<div class="grille" style="--n:2">
-<div class="cellule">
-<p><span class="math inline">\(\lim\limits_{x \to +\infty} x \cdot 4^{x}\)</span> : produit de deux facteurs qui tendent vers <span class="math inline">\(+\infty\)</span>, donc la limite vaut <span class="math inline">\(+\infty\)</span>.</p>
-</div>
-<div class="cellule">
-<p><span class="math inline">\(\lim\limits_{x \to -\infty} \frac{2^{x} - 1}{2^{x} + 1}\)</span> : comme <span class="math inline">\(2^{x} \to 0\)</span>, le quotient tend vers <span class="math inline">\(\frac{0 - 1}{0 + 1} = -1\)</span>.</p>
-</div>
-</div>
-</div>
-</div>
-<div id="exercice-3-6" class="exo" data-sorte="exercice" data-num="3.6" data-page="55" data-phys="57" data-id="6UAA4.ex.049" data-type="exercice" data-tags="">
-<div class="exo-tete">
-<p><span class="exo-titre">✎ Exercice 3.6</span> <span class="exo-meta"><span class="exo-comp" data-tip="A7 : Calculer des limites, des dérivées et des primitives de fonctions exponentielles et logarithmes." tabindex="0">A7</span> ★★☆</span></p>
-</div>
-<div class="exo-corps">
-<p>En utilisant les règles de calcul, détermine les limites.</p>
-<div class="grille" style="--n:2">
-<div class="cellule">
-<ol type="1">
-<li><span class="math inline">\(\lim\limits_{x \to +\infty} x \cdot 4^{x}\)</span></li>
-<li><span class="math inline">\(\lim\limits_{x \to 2} x \cdot 3^{x}\)</span></li>
-</ol>
-</div>
-<div class="cellule">
-<ol start="3" type="1">
-<li><span class="math inline">\(\lim\limits_{x \to 0} \frac{0{,}5^{x} - 1}{0{,}5^{x} + 1}\)</span></li>
-<li><span class="math inline">\(\lim\limits_{x \to 2} \frac{x}{3^{x}}\)</span></li>
-</ol>
-</div>
-</div>
-</div>
-</div>
-<div class="aides">
-<div class="tabset-margin-container"></div><div class="panel-tabset">
-<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-2-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-1" role="tab" aria-controls="tabset-2-1" aria-selected="true" href="">Indice 1</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-2-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-2" role="tab" aria-controls="tabset-2-2" aria-selected="false" href="">Indice 2</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-2-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-3" role="tab" aria-controls="tabset-2-3" aria-selected="false" href="">Indice 3</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-2-4-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-4" role="tab" aria-controls="tabset-2-4" aria-selected="false" href="">Solution</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-2-5-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-5" role="tab" aria-controls="tabset-2-5" aria-selected="false" href="">Pièges</a></li></ul>
-<div class="tab-content">
-<div id="tabset-2-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-2-1-tab">
-<p>Relis l’<a href="#exemple-3-5">exemple « par les règles de calcul »</a>.</p>
-</div>
-<div id="tabset-2-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-2-2-tab">
-<p>Vers quoi tend chaque facteur (numérateur, dénominateur) ? Y a-t-il un problème, ou peut-on conclure directement ?</p>
-</div>
-<div id="tabset-2-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-2-3-tab">
-<p>En 2) et 4), la fonction est définie en <span class="math inline">\(2\)</span> : il suffit de remplacer <span class="math inline">\(x\)</span> par <span class="math inline">\(2\)</span>.</p>
-</div>
-<div id="tabset-2-4" class="tab-pane" role="tabpanel" aria-labelledby="tabset-2-4-tab">
-<ol type="1">
-<li><span class="math inline">\(x \to +\infty\)</span> et <span class="math inline">\(4^{x} \to +\infty\)</span> : le produit de deux facteurs qui deviennent aussi grands qu’on veut devient aussi grand qu’on veut. <span class="math inline">\(\lim\limits_{x \to +\infty} x \cdot 4^{x} = +\infty\)</span>.</li>
-<li>La fonction est définie en <span class="math inline">\(2\)</span> : <span class="math inline">\(\lim\limits_{x \to 2} x \cdot 3^{x} = 2 \cdot 3^{2} = 18\)</span>.</li>
-<li><span class="math inline">\(0{,}5^{x} \to 0{,}5^{0} = 1\)</span> : <span class="math inline">\(\lim\limits_{x \to 0} \frac{0{,}5^{x} - 1}{0{,}5^{x} + 1} = \frac{1 - 1}{1 + 1} = 0\)</span>.</li>
-<li><span class="math inline">\(\lim\limits_{x \to 2} \frac{x}{3^{x}} = \frac{2}{3^{2}} = \frac{2}{9}\)</span>.</li>
-</ol>
-</div>
-<div id="tabset-2-5" class="tab-pane" role="tabpanel" aria-labelledby="tabset-2-5-tab">
-<ul>
-<li>Chercher une difficulté là où il n’y en a pas : si la fonction est définie en <span class="math inline">\(a\)</span>, on remplace.</li>
-</ul>
-</div>
-</div>
-</div>
-</div>
-<div id="exercice-3-7" class="exo" data-sorte="exercice" data-num="3.7" data-page="55" data-phys="57" data-id="6UAA4.ex.050" data-type="exercice" data-tags="">
-<div class="exo-tete">
-<p><span class="exo-titre">✎ Exercice 3.7</span> <span class="exo-meta"><span class="exo-comp" data-tip="A7 : Calculer des limites, des dérivées et des primitives de fonctions exponentielles et logarithmes." tabindex="0">A7</span> ★★☆</span></p>
-</div>
-<div class="exo-corps">
-<p>Même consigne (attention au signe de la limite de l’exponentielle).</p>
-<div class="grille" style="--n:3">
-<div class="cellule">
-<ol type="1">
-<li><span class="math inline">\(\lim\limits_{x \to +\infty} \frac{0{,}5^{x} - 1}{0{,}5^{x} + 1}\)</span></li>
-</ol>
-</div>
-<div class="cellule">
-<ol start="2" type="1">
-<li><span class="math inline">\(\lim\limits_{x \to -\infty} \frac{2^{x} - 1}{2^{x} + 1}\)</span></li>
-</ol>
-</div>
-<div class="cellule">
-<ol start="3" type="1">
-<li><span class="math inline">\(\lim\limits_{x \to -\infty} \frac{e^{x} - 1}{e^{x} + 1}\)</span></li>
-</ol>
-</div>
-</div>
-</div>
-</div>
-<div class="aides">
-<div class="tabset-margin-container"></div><div class="panel-tabset">
-<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-3-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-3-1" role="tab" aria-controls="tabset-3-1" aria-selected="true" href="">Indice 1</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-3-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-3-2" role="tab" aria-controls="tabset-3-2" aria-selected="false" href="">Indice 2</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-3-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-3-3" role="tab" aria-controls="tabset-3-3" aria-selected="false" href="">Indice 3</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-3-4-tab" data-bs-toggle="tab" data-bs-target="#tabset-3-4" role="tab" aria-controls="tabset-3-4" aria-selected="false" href="">Solution</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-3-5-tab" data-bs-toggle="tab" data-bs-target="#tabset-3-5" role="tab" aria-controls="tabset-3-5" aria-selected="false" href="">Pièges</a></li></ul>
-<div class="tab-content">
-<div id="tabset-3-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-3-1-tab">
-<p>Relis la <a href="#propriete-3-6">propriété des limites de référence</a>.</p>
-</div>
-<div id="tabset-3-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-3-2-tab">
-<p>Vers quoi tend la puissance (<span class="math inline">\(0{,}5^{x}\)</span>, <span class="math inline">\(2^{x}\)</span>, <span class="math inline">\(e^{x}\)</span>) dans chaque cas ?</p>
-</div>
-<div id="tabset-3-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-3-3-tab">
-<p>En 1), <span class="math inline">\(0{,}5^{x} \to 0\)</span> quand <span class="math inline">\(x \to +\infty\)</span> ; le quotient tend vers <span class="math inline">\(\frac{0 - 1}{0 + 1}\)</span>.</p>
-</div>
-<div id="tabset-3-4" class="tab-pane" role="tabpanel" aria-labelledby="tabset-3-4-tab">
-<ol type="1">
-<li>Base <span class="math inline">\(0{,}5 &lt; 1\)</span> : <span class="math inline">\(0{,}5^{x} \to 0\)</span> quand <span class="math inline">\(x \to +\infty\)</span>. Donc la limite vaut <span class="math inline">\(\frac{0 - 1}{0 + 1} = -1\)</span>.</li>
-<li>Base <span class="math inline">\(2 &gt; 1\)</span> : <span class="math inline">\(2^{x} \to 0\)</span> quand <span class="math inline">\(x \to -\infty\)</span>. Donc la limite vaut <span class="math inline">\(\frac{0 - 1}{0 + 1} = -1\)</span>.</li>
-<li><span class="math inline">\(e^{x} \to 0\)</span> quand <span class="math inline">\(x \to -\infty\)</span>. Donc la limite vaut <span class="math inline">\(\frac{0 - 1}{0 + 1} = -1\)</span>.</li>
-</ol>
-</div>
-<div id="tabset-3-5" class="tab-pane" role="tabpanel" aria-labelledby="tabset-3-5-tab">
-<ul>
-<li>Croire que <span class="math inline">\(0{,}5^{x}\)</span> grandit quand <span class="math inline">\(x \to +\infty\)</span> : une base inférieure à <span class="math inline">\(1\)</span> donne une fonction décroissante.</li>
-</ul>
-</div>
-</div>
-</div>
-</div>
-<div class="ae-lien">
-<p><a href="../autoeval.html#sections=sec-limites">✔ S’autoévaluer sur cette section : test de 3 questions →</a></p>
 </div>
 
 
@@ -1371,13 +1174,13 @@ window.TYPWEB = {"cle": "exp-log", "uaa": "6UAA4", "pdf": "exp-log.pdf", "pdfs":
   </script>
 <nav class="page-navigation">
   <div class="nav-page nav-page-previous">
-      <a href="../ch3-derivees-et-limites/2-deriver-le-logarithme.html" class="pagination-link" aria-label="Dériver le logarithme">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-title">Dériver le logarithme</span></span>
+      <a href="../ch3-derivees/index.html" class="pagination-link" aria-label="Chapitre 3 — Dérivées">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Chapitre 3 — Dérivées</span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="../ch3-derivees-et-limites/4-croissance-comparee-et-theoreme-de.html" class="pagination-link" aria-label="Croissance comparée et théorème de l’Hospital">
-        <span class="nav-page-text"><span class="chapter-title">Croissance comparée et théorème de l’Hospital</span></span> <i class="bi bi-arrow-right-short"></i>
+      <a href="../ch3-derivees/2-deriver-lexponentielle.html" class="pagination-link" aria-label="Dériver l’exponentielle">
+        <span class="nav-page-text"><span class="chapter-title">Dériver l’exponentielle</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>
