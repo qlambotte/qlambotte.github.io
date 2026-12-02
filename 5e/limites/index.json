@@ -4,8 +4,8 @@
  "uaa": "5UAA3",
  "annee": "5e",
  "cle": "limites",
- "empreinte": "eb11c8c4236d",
- "genere": "2026-11-18",
+ "empreinte": "9aa864f43dcc",
+ "genere": "2026-12-02",
  "elements": [
   {
    "id": "5UAA3.fonctions",
@@ -794,34 +794,54 @@
    "page": 37
   },
   {
-   "id": "5UAA3.point-domaine-rien-chercher",
-   "type": "section",
-   "titre": "En un point du domaine : rien à chercher",
-   "parent": "5UAA3.chercher-points-creux-asymptotes-verticales",
+   "id": "5UAA3.rem.015",
+   "type": "remarque",
+   "titre": "Remarque 3.1",
+   "parent": "5UAA3.fonctions-rationnelles",
    "etiquettes": [],
-   "ancre": "ch3-chercher-les-points/3-en-un-point-du-domaine.html",
-   "num": "3.3",
-   "page": null
-  },
-  {
-   "id": "5UAA3.limite-point-domaine",
-   "type": "propriete",
-   "titre": "Propriété 3.1 — limite en un point du domaine",
-   "parent": "5UAA3.point-domaine-rien-chercher",
-   "etiquettes": [],
-   "ancre": "ch3-chercher-les-points/3-en-un-point-du-domaine.html#5UAA3.limite-point-domaine",
+   "ancre": "ch3-chercher-les-points/2-les-fonctions-rationnelles.html#5UAA3.rem.015",
    "num": "3.1",
    "page": 37
   },
   {
-   "id": "5UAA3.rem.009",
-   "type": "remarque",
-   "titre": "Remarque 3.1",
+   "id": "5UAA3.point-domaine-rien-chercher",
+   "type": "section",
+   "titre": "Calcul de limites en un point du domaine",
+   "parent": "5UAA3.chercher-points-creux-asymptotes-verticales",
+   "etiquettes": [],
+   "ancre": "ch3-chercher-les-points/3-calcul-de-limites-en-un.html",
+   "num": "3.3",
+   "page": null
+  },
+  {
+   "id": "5UAA3.regles-calcul",
+   "type": "propriete",
+   "titre": "Propriété 3.1 — règles de calcul des limites",
    "parent": "5UAA3.point-domaine-rien-chercher",
    "etiquettes": [],
-   "ancre": "ch3-chercher-les-points/3-en-un-point-du-domaine.html#5UAA3.rem.009",
+   "ancre": "ch3-chercher-les-points/3-calcul-de-limites-en-un.html#5UAA3.regles-calcul",
    "num": "3.1",
    "page": 38
+  },
+  {
+   "id": "5UAA3.limite-point-domaine",
+   "type": "propriete",
+   "titre": "Propriété 3.2 — limite en un point du domaine",
+   "parent": "5UAA3.point-domaine-rien-chercher",
+   "etiquettes": [],
+   "ancre": "ch3-chercher-les-points/3-calcul-de-limites-en-un.html#5UAA3.limite-point-domaine",
+   "num": "3.2",
+   "page": 39
+  },
+  {
+   "id": "5UAA3.rem.009",
+   "type": "remarque",
+   "titre": "Remarque 3.2",
+   "parent": "5UAA3.point-domaine-rien-chercher",
+   "etiquettes": [],
+   "ancre": "ch3-chercher-les-points/3-calcul-de-limites-en-un.html#5UAA3.rem.009",
+   "num": "3.2",
+   "page": 39
   },
   {
    "id": "5UAA3.exm.003",
@@ -829,29 +849,29 @@
    "titre": "Exemple 3.1",
    "parent": "5UAA3.point-domaine-rien-chercher",
    "etiquettes": [],
-   "ancre": "ch3-chercher-les-points/3-en-un-point-du-domaine.html#5UAA3.exm.003",
+   "ancre": "ch3-chercher-les-points/3-calcul-de-limites-en-un.html#5UAA3.exm.003",
    "num": "3.1",
-   "page": 38
+   "page": 39
   },
   {
    "id": "5UAA3.valeur-interdite-point-creux-asymptote",
    "type": "section",
-   "titre": "En une valeur interdite : point creux ou asymptote verticale ?",
+   "titre": "Calcul de limites en une valeur interdite : point creux ou asymptote verticale ?",
    "parent": "5UAA3.chercher-points-creux-asymptotes-verticales",
    "etiquettes": [],
-   "ancre": "ch3-chercher-les-points/4-en-une-valeur-interdite-point.html",
+   "ancre": "ch3-chercher-les-points/4-calcul-de-limites-en-une.html",
    "num": "3.4",
    "page": null
   },
   {
    "id": "5UAA3.toi-inventer",
    "type": "activite",
-   "titre": "Activité 3.2 — à toi d’inventer",
+   "titre": "Activité 3.2 — point creux, asymptote ou les deux ?",
    "parent": "5UAA3.valeur-interdite-point-creux-asymptote",
    "etiquettes": [],
-   "ancre": "ch3-chercher-les-points/4-en-une-valeur-interdite-point.html#5UAA3.toi-inventer",
+   "ancre": "ch3-chercher-les-points/4-calcul-de-limites-en-une.html#5UAA3.toi-inventer",
    "num": "3.2",
-   "page": 38
+   "page": 39
   },
   {
    "id": "5UAA3.deux-valeurs-interdites-deux-graphiques",
@@ -859,9 +879,9 @@
    "titre": "Activité 3.3 — deux valeurs interdites, deux graphiques",
    "parent": "5UAA3.valeur-interdite-point-creux-asymptote",
    "etiquettes": [],
-   "ancre": "ch3-chercher-les-points/4-en-une-valeur-interdite-point.html#5UAA3.deux-valeurs-interdites-deux-graphiques",
+   "ancre": "ch3-chercher-les-points/4-calcul-de-limites-en-une.html#5UAA3.deux-valeurs-interdites-deux-graphiques",
    "num": "3.3",
-   "page": 38
+   "page": 41
   },
   {
    "id": "5UAA3.asymptote-verticale-point-creux",
@@ -869,19 +889,19 @@
    "titre": "Définition 3.2 — asymptote verticale, point creux",
    "parent": "5UAA3.valeur-interdite-point-creux-asymptote",
    "etiquettes": [],
-   "ancre": "ch3-chercher-les-points/4-en-une-valeur-interdite-point.html#5UAA3.asymptote-verticale-point-creux",
+   "ancre": "ch3-chercher-les-points/4-calcul-de-limites-en-une.html#5UAA3.asymptote-verticale-point-creux",
    "num": "3.2",
-   "page": 39
+   "page": 42
   },
   {
    "id": "5UAA3.valeur-interdite-n-annule-numerateur",
    "type": "propriete",
-   "titre": "Propriété 3.2 — valeur interdite qui n’annule pas le numérateur",
+   "titre": "Propriété 3.3 — valeur interdite qui n’annule pas le numérateur",
    "parent": "5UAA3.valeur-interdite-point-creux-asymptote",
    "etiquettes": [],
-   "ancre": "ch3-chercher-les-points/4-en-une-valeur-interdite-point.html#5UAA3.valeur-interdite-n-annule-numerateur",
-   "num": "3.2",
-   "page": 39
+   "ancre": "ch3-chercher-les-points/4-calcul-de-limites-en-une.html#5UAA3.valeur-interdite-n-annule-numerateur",
+   "num": "3.3",
+   "page": 42
   },
   {
    "id": "5UAA3.exm.004",
@@ -889,9 +909,9 @@
    "titre": "Exemple 3.2",
    "parent": "5UAA3.valeur-interdite-point-creux-asymptote",
    "etiquettes": [],
-   "ancre": "ch3-chercher-les-points/4-en-une-valeur-interdite-point.html#5UAA3.exm.004",
+   "ancre": "ch3-chercher-les-points/4-calcul-de-limites-en-une.html#5UAA3.exm.004",
    "num": "3.2",
-   "page": 40
+   "page": 42
   },
   {
    "id": "5UAA3.exm.005",
@@ -899,9 +919,9 @@
    "titre": "Exemple 3.3",
    "parent": "5UAA3.valeur-interdite-point-creux-asymptote",
    "etiquettes": [],
-   "ancre": "ch3-chercher-les-points/4-en-une-valeur-interdite-point.html#5UAA3.exm.005",
+   "ancre": "ch3-chercher-les-points/4-calcul-de-limites-en-une.html#5UAA3.exm.005",
    "num": "3.3",
-   "page": 40
+   "page": 43
   },
   {
    "id": "5UAA3.exm.006",
@@ -909,19 +929,19 @@
    "titre": "Exemple 3.4",
    "parent": "5UAA3.valeur-interdite-point-creux-asymptote",
    "etiquettes": [],
-   "ancre": "ch3-chercher-les-points/4-en-une-valeur-interdite-point.html#5UAA3.exm.006",
+   "ancre": "ch3-chercher-les-points/4-calcul-de-limites-en-une.html#5UAA3.exm.006",
    "num": "3.4",
-   "page": 41
+   "page": 43
   },
   {
    "id": "5UAA3.rem.010",
    "type": "remarque",
-   "titre": "Remarque 3.2",
+   "titre": "Remarque 3.3",
    "parent": "5UAA3.valeur-interdite-point-creux-asymptote",
    "etiquettes": [],
-   "ancre": "ch3-chercher-les-points/4-en-une-valeur-interdite-point.html#5UAA3.rem.010",
-   "num": "3.2",
-   "page": 41
+   "ancre": "ch3-chercher-les-points/4-calcul-de-limites-en-une.html#5UAA3.rem.010",
+   "num": "3.3",
+   "page": 44
   },
   {
    "id": "5UAA3.exm.007",
@@ -929,9 +949,29 @@
    "titre": "Exemple 3.5",
    "parent": "5UAA3.valeur-interdite-point-creux-asymptote",
    "etiquettes": [],
-   "ancre": "ch3-chercher-les-points/4-en-une-valeur-interdite-point.html#5UAA3.exm.007",
+   "ancre": "ch3-chercher-les-points/4-calcul-de-limites-en-une.html#5UAA3.exm.007",
    "num": "3.5",
-   "page": 41
+   "page": 44
+  },
+  {
+   "id": "5UAA3.esquisse-locale-valeur-interdite",
+   "type": "exemple",
+   "titre": "Exemple 3.6 — esquisse locale près d’une valeur interdite",
+   "parent": "5UAA3.valeur-interdite-point-creux-asymptote",
+   "etiquettes": [],
+   "ancre": "ch3-chercher-les-points/4-calcul-de-limites-en-une.html#5UAA3.esquisse-locale-valeur-interdite",
+   "num": "3.6",
+   "page": 45
+  },
+  {
+   "id": "5UAA3.graphique-toucher-asymptote-verticale",
+   "type": "remarque",
+   "titre": "Remarque 3.4 — un graphique peut-il toucher son asymptote verticale ?",
+   "parent": "5UAA3.valeur-interdite-point-creux-asymptote",
+   "etiquettes": [],
+   "ancre": "ch3-chercher-les-points/4-calcul-de-limites-en-une.html#5UAA3.graphique-toucher-asymptote-verticale",
+   "num": "3.4",
+   "page": 45
   },
   {
    "id": "5UAA3.exercices-2",
@@ -944,102 +984,142 @@
    "page": null
   },
   {
-   "id": "5UAA3.ex.022",
+   "id": "5UAA3.ex.023",
    "type": "exercice",
    "titre": "Exercice 3.1",
    "parent": "5UAA3.exercices-2",
    "etiquettes": [],
-   "ancre": "ch3-chercher-les-points/5-exercices.html#5UAA3.ex.022",
+   "ancre": "ch3-chercher-les-points/5-exercices.html#5UAA3.ex.023",
    "num": "3.1",
-   "page": 42
+   "page": 46
   },
   {
-   "id": "5UAA3.ex.023",
+   "id": "5UAA3.ex.022",
    "type": "exercice",
    "titre": "Exercice 3.2",
    "parent": "5UAA3.exercices-2",
    "etiquettes": [],
-   "ancre": "ch3-chercher-les-points/5-exercices.html#5UAA3.ex.023",
+   "ancre": "ch3-chercher-les-points/5-exercices.html#5UAA3.ex.022",
    "num": "3.2",
-   "page": 42
+   "page": 46
   },
   {
-   "id": "5UAA3.ex.024",
+   "id": "5UAA3.ex.053",
    "type": "exercice",
    "titre": "Exercice 3.3",
    "parent": "5UAA3.exercices-2",
    "etiquettes": [],
-   "ancre": "ch3-chercher-les-points/5-exercices.html#5UAA3.ex.024",
+   "ancre": "ch3-chercher-les-points/5-exercices.html#5UAA3.ex.053",
    "num": "3.3",
-   "page": 42
+   "page": 46
   },
   {
-   "id": "5UAA3.ex.025",
+   "id": "5UAA3.ex.024",
    "type": "exercice",
    "titre": "Exercice 3.4",
    "parent": "5UAA3.exercices-2",
-   "etiquettes": [
-    "maison"
-   ],
-   "ancre": "ch3-chercher-les-points/5-exercices.html#5UAA3.ex.025",
+   "etiquettes": [],
+   "ancre": "ch3-chercher-les-points/5-exercices.html#5UAA3.ex.024",
    "num": "3.4",
-   "page": 42
+   "page": 47
   },
   {
-   "id": "5UAA3.ex.026",
+   "id": "5UAA3.ex.025",
    "type": "exercice",
    "titre": "Exercice 3.5",
    "parent": "5UAA3.exercices-2",
    "etiquettes": [
     "maison"
    ],
-   "ancre": "ch3-chercher-les-points/5-exercices.html#5UAA3.ex.026",
+   "ancre": "ch3-chercher-les-points/5-exercices.html#5UAA3.ex.025",
    "num": "3.5",
-   "page": 43
+   "page": 47
+  },
+  {
+   "id": "5UAA3.ex.026",
+   "type": "exercice",
+   "titre": "Exercice 3.6",
+   "parent": "5UAA3.exercices-2",
+   "etiquettes": [],
+   "ancre": "ch3-chercher-les-points/5-exercices.html#5UAA3.ex.026",
+   "num": "3.6",
+   "page": 47
   },
   {
    "id": "5UAA3.ex.027",
    "type": "exercice",
-   "titre": "Exercice 3.6",
+   "titre": "Exercice 3.7",
    "parent": "5UAA3.exercices-2",
-   "etiquettes": [
-    "maison"
-   ],
+   "etiquettes": [],
    "ancre": "ch3-chercher-les-points/5-exercices.html#5UAA3.ex.027",
-   "num": "3.6",
-   "page": 43
+   "num": "3.7",
+   "page": 47
   },
   {
    "id": "5UAA3.ex.028",
    "type": "exercice",
-   "titre": "Exercice 3.7",
+   "titre": "Exercice 3.8",
    "parent": "5UAA3.exercices-2",
    "etiquettes": [],
    "ancre": "ch3-chercher-les-points/5-exercices.html#5UAA3.ex.028",
-   "num": "3.7",
-   "page": 43
+   "num": "3.8",
+   "page": 48
   },
   {
    "id": "5UAA3.ex.029",
    "type": "exercice",
-   "titre": "Exercice 3.8",
+   "titre": "Exercice 3.9",
    "parent": "5UAA3.exercices-2",
    "etiquettes": [
     "maison"
    ],
    "ancre": "ch3-chercher-les-points/5-exercices.html#5UAA3.ex.029",
-   "num": "3.8",
-   "page": 43
+   "num": "3.9",
+   "page": 48
   },
   {
    "id": "5UAA3.ex.030",
    "type": "exercice",
-   "titre": "Exercice 3.9",
+   "titre": "Exercice 3.10",
    "parent": "5UAA3.exercices-2",
    "etiquettes": [],
    "ancre": "ch3-chercher-les-points/5-exercices.html#5UAA3.ex.030",
-   "num": "3.9",
-   "page": 44
+   "num": "3.10",
+   "page": 48
+  },
+  {
+   "id": "5UAA3.ex.049",
+   "type": "exercice",
+   "titre": "Exercice 3.11",
+   "parent": "5UAA3.exercices-2",
+   "etiquettes": [],
+   "ancre": "ch3-chercher-les-points/5-exercices.html#5UAA3.ex.049",
+   "num": "3.11",
+   "page": 48
+  },
+  {
+   "id": "5UAA3.ex.055",
+   "type": "exercice",
+   "titre": "Exercice 3.12",
+   "parent": "5UAA3.exercices-2",
+   "etiquettes": [
+    "maison"
+   ],
+   "ancre": "ch3-chercher-les-points/5-exercices.html#5UAA3.ex.055",
+   "num": "3.12",
+   "page": 49
+  },
+  {
+   "id": "5UAA3.ex.050",
+   "type": "exercice",
+   "titre": "Exercice 3.13",
+   "parent": "5UAA3.exercices-2",
+   "etiquettes": [
+    "maison"
+   ],
+   "ancre": "ch3-chercher-les-points/5-exercices.html#5UAA3.ex.050",
+   "num": "3.13",
+   "page": 49
   },
   {
    "id": "5UAA3.chercher-asymptotes-horizontales-obliques",
@@ -1062,6 +1142,16 @@
    "page": null
   },
   {
+   "id": "5UAA3.regles-calcul-infini",
+   "type": "propriete",
+   "titre": "Propriété 4.1 — règles de calcul avec des limites infinies",
+   "parent": "5UAA3.polynomes-terme-emporte",
+   "etiquettes": [],
+   "ancre": "ch4-chercher-les-asympto/1-les-polynomes-en-pm-infty.html#5UAA3.regles-calcul-infini",
+   "num": "4.1",
+   "page": 50
+  },
+  {
    "id": "5UAA3.emporte",
    "type": "activite",
    "titre": "Activité 4.1 — qui l’emporte ?",
@@ -1069,17 +1159,17 @@
    "etiquettes": [],
    "ancre": "ch4-chercher-les-asympto/1-les-polynomes-en-pm-infty.html#5UAA3.emporte",
    "num": "4.1",
-   "page": 45
+   "page": 51
   },
   {
    "id": "5UAA3.polynome",
    "type": "propriete",
-   "titre": "Propriété 4.1 — polynôme en ±∞",
+   "titre": "Propriété 4.2 — polynôme en ±∞",
    "parent": "5UAA3.polynomes-terme-emporte",
    "etiquettes": [],
    "ancre": "ch4-chercher-les-asympto/1-les-polynomes-en-pm-infty.html#5UAA3.polynome",
-   "num": "4.1",
-   "page": 46
+   "num": "4.2",
+   "page": 52
   },
   {
    "id": "5UAA3.rem.011",
@@ -1089,7 +1179,7 @@
    "etiquettes": [],
    "ancre": "ch4-chercher-les-asympto/1-les-polynomes-en-pm-infty.html#5UAA3.rem.011",
    "num": "4.1",
-   "page": 46
+   "page": 52
   },
   {
    "id": "5UAA3.exm.008",
@@ -1099,7 +1189,7 @@
    "etiquettes": [],
    "ancre": "ch4-chercher-les-asympto/1-les-polynomes-en-pm-infty.html#5UAA3.exm.008",
    "num": "4.1",
-   "page": 46
+   "page": 52
   },
   {
    "id": "5UAA3.fonctions-rationnelles-asymptote-horizontale",
@@ -1119,7 +1209,7 @@
    "etiquettes": [],
    "ancre": "ch4-chercher-les-asympto/2-les-fonctions-rationnelles-en-pm.html#5UAA3.asymptote-horizontale-mesure",
    "num": "4.2",
-   "page": 46
+   "page": 53
   },
   {
    "id": "5UAA3.quotient-deux-termes-dominants",
@@ -1129,17 +1219,17 @@
    "etiquettes": [],
    "ancre": "ch4-chercher-les-asympto/2-les-fonctions-rationnelles-en-pm.html#5UAA3.quotient-deux-termes-dominants",
    "num": "4.3",
-   "page": 46
+   "page": 53
   },
   {
    "id": "5UAA3.fonction-rationnelle-2",
    "type": "propriete",
-   "titre": "Propriété 4.2 — fonction rationnelle en ±∞",
+   "titre": "Propriété 4.3 — fonction rationnelle en ±∞",
    "parent": "5UAA3.fonctions-rationnelles-asymptote-horizontale",
    "etiquettes": [],
    "ancre": "ch4-chercher-les-asympto/2-les-fonctions-rationnelles-en-pm.html#5UAA3.fonction-rationnelle-2",
-   "num": "4.2",
-   "page": 47
+   "num": "4.3",
+   "page": 54
   },
   {
    "id": "5UAA3.asymptote-horizontale",
@@ -1149,7 +1239,7 @@
    "etiquettes": [],
    "ancre": "ch4-chercher-les-asympto/2-les-fonctions-rationnelles-en-pm.html#5UAA3.asymptote-horizontale",
    "num": "4.1",
-   "page": 47
+   "page": 54
   },
   {
    "id": "5UAA3.exm.009",
@@ -1159,17 +1249,27 @@
    "etiquettes": [],
    "ancre": "ch4-chercher-les-asympto/2-les-fonctions-rationnelles-en-pm.html#5UAA3.exm.009",
    "num": "4.2",
-   "page": 47
+   "page": 54
   },
   {
    "id": "5UAA3.h-fonction-rationnelle",
    "type": "propriete",
-   "titre": "Propriété 4.3 — A.H. d’une fonction rationnelle",
+   "titre": "Propriété 4.4 — A.H. d’une fonction rationnelle",
    "parent": "5UAA3.fonctions-rationnelles-asymptote-horizontale",
    "etiquettes": [],
    "ancre": "ch4-chercher-les-asympto/2-les-fonctions-rationnelles-en-pm.html#5UAA3.h-fonction-rationnelle",
+   "num": "4.4",
+   "page": 55
+  },
+  {
+   "id": "5UAA3.graphique-toucher-asymptote-horizontale",
+   "type": "exemple",
+   "titre": "Exemple 4.3 — un graphique peut toucher son asymptote horizontale",
+   "parent": "5UAA3.fonctions-rationnelles-asymptote-horizontale",
+   "etiquettes": [],
+   "ancre": "ch4-chercher-les-asympto/2-les-fonctions-rationnelles-en-pm.html#5UAA3.graphique-toucher-asymptote-horizontale",
    "num": "4.3",
-   "page": 48
+   "page": 56
   },
   {
    "id": "5UAA3.asymptote-oblique",
@@ -1189,7 +1289,7 @@
    "etiquettes": [],
    "ancre": "ch4-chercher-les-asympto/3-asymptote-oblique.html#5UAA3.mesurer-ecart-entre-graphique-droite",
    "num": "4.4",
-   "page": 49
+   "page": 56
   },
   {
    "id": "5UAA3.asymptote-oblique-2",
@@ -1199,7 +1299,7 @@
    "etiquettes": [],
    "ancre": "ch4-chercher-les-asympto/3-asymptote-oblique.html#5UAA3.asymptote-oblique-2",
    "num": "4.2",
-   "page": 50
+   "page": 57
   },
   {
    "id": "5UAA3.asymptote-oblique-mesure",
@@ -1209,7 +1309,7 @@
    "etiquettes": [],
    "ancre": "ch4-chercher-les-asympto/3-asymptote-oblique.html#5UAA3.asymptote-oblique-mesure",
    "num": "4.5",
-   "page": 50
+   "page": 57
   },
   {
    "id": "5UAA3.trouver-asymptote-oblique-division",
@@ -1219,27 +1319,47 @@
    "etiquettes": [],
    "ancre": "ch4-chercher-les-asympto/3-asymptote-oblique.html#5UAA3.trouver-asymptote-oblique-division",
    "num": "4.6",
-   "page": 50
+   "page": 58
   },
   {
    "id": "5UAA3.o-fonction-rationnelle",
    "type": "propriete",
-   "titre": "Propriété 4.4 — A.O. d’une fonction rationnelle",
+   "titre": "Propriété 4.5 — A.O. d’une fonction rationnelle",
    "parent": "5UAA3.asymptote-oblique",
    "etiquettes": [],
    "ancre": "ch4-chercher-les-asympto/3-asymptote-oblique.html#5UAA3.o-fonction-rationnelle",
+   "num": "4.5",
+   "page": 58
+  },
+  {
+   "id": "5UAA3.graphique-traverser-asymptote-oblique",
+   "type": "exemple",
+   "titre": "Exemple 4.4 — un graphique peut traverser son asymptote oblique",
+   "parent": "5UAA3.asymptote-oblique",
+   "etiquettes": [],
+   "ancre": "ch4-chercher-les-asympto/3-asymptote-oblique.html#5UAA3.graphique-traverser-asymptote-oblique",
    "num": "4.4",
-   "page": 51
+   "page": 59
+  },
+  {
+   "id": "5UAA3.esquisse-locale-infini",
+   "type": "exemple",
+   "titre": "Exemple 4.5 — esquisse locale en ±∞",
+   "parent": "5UAA3.asymptote-oblique",
+   "etiquettes": [],
+   "ancre": "ch4-chercher-les-asympto/3-asymptote-oblique.html#5UAA3.esquisse-locale-infini",
+   "num": "4.5",
+   "page": 59
   },
   {
    "id": "5UAA3.estimer-valeur-grace-asymptote",
    "type": "exemple",
-   "titre": "Exemple 4.3 — estimer une valeur grâce à une asymptote",
+   "titre": "Exemple 4.6 — estimer une valeur grâce à une asymptote",
    "parent": "5UAA3.asymptote-oblique",
    "etiquettes": [],
    "ancre": "ch4-chercher-les-asympto/3-asymptote-oblique.html#5UAA3.estimer-valeur-grace-asymptote",
-   "num": "4.3",
-   "page": 51
+   "num": "4.6",
+   "page": 60
   },
   {
    "id": "5UAA3.calcule-infini",
@@ -1259,7 +1379,7 @@
    "etiquettes": [],
    "ancre": "ch4-chercher-les-asympto/4-on-ne-calcule-pas-avec.html#5UAA3.trois-soustractions-tres-grands-nombres",
    "num": "4.7",
-   "page": 51
+   "page": 61
   },
   {
    "id": "5UAA3.rem.012",
@@ -1269,7 +1389,7 @@
    "etiquettes": [],
    "ancre": "ch4-chercher-les-asympto/4-on-ne-calcule-pas-avec.html#5UAA3.rem.012",
    "num": "4.2",
-   "page": 52
+   "page": 61
   },
   {
    "id": "5UAA3.synthese",
@@ -1284,12 +1404,12 @@
   {
    "id": "5UAA3.etude-complete",
    "type": "exemple",
-   "titre": "Exemple 4.4 — une étude complète",
+   "titre": "Exemple 4.7 — une étude complète",
    "parent": "5UAA3.synthese",
    "etiquettes": [],
    "ancre": "ch4-chercher-les-asympto/5-synthese.html#5UAA3.etude-complete",
-   "num": "4.4",
-   "page": 52
+   "num": "4.7",
+   "page": 62
   },
   {
    "id": "5UAA3.exercices-3",
@@ -1306,12 +1426,10 @@
    "type": "exercice",
    "titre": "Exercice 4.1",
    "parent": "5UAA3.exercices-3",
-   "etiquettes": [
-    "maison"
-   ],
+   "etiquettes": [],
    "ancre": "ch4-chercher-les-asympto/6-exercices.html#5UAA3.ex.031",
    "num": "4.1",
-   "page": 53
+   "page": 63
   },
   {
    "id": "5UAA3.ex.032",
@@ -1323,7 +1441,7 @@
    ],
    "ancre": "ch4-chercher-les-asympto/6-exercices.html#5UAA3.ex.032",
    "num": "4.2",
-   "page": 54
+   "page": 63
   },
   {
    "id": "5UAA3.ex.033",
@@ -1333,7 +1451,7 @@
    "etiquettes": [],
    "ancre": "ch4-chercher-les-asympto/6-exercices.html#5UAA3.ex.033",
    "num": "4.3",
-   "page": 54
+   "page": 63
   },
   {
    "id": "5UAA3.ex.034",
@@ -1343,7 +1461,7 @@
    "etiquettes": [],
    "ancre": "ch4-chercher-les-asympto/6-exercices.html#5UAA3.ex.034",
    "num": "4.4",
-   "page": 54
+   "page": 64
   },
   {
    "id": "5UAA3.ex.035",
@@ -1353,7 +1471,7 @@
    "etiquettes": [],
    "ancre": "ch4-chercher-les-asympto/6-exercices.html#5UAA3.ex.035",
    "num": "4.5",
-   "page": 54
+   "page": 64
   },
   {
    "id": "5UAA3.ex.036",
@@ -1363,7 +1481,7 @@
    "etiquettes": [],
    "ancre": "ch4-chercher-les-asympto/6-exercices.html#5UAA3.ex.036",
    "num": "4.6",
-   "page": 55
+   "page": 65
   },
   {
    "id": "5UAA3.ex.037",
@@ -1373,31 +1491,27 @@
    "etiquettes": [],
    "ancre": "ch4-chercher-les-asympto/6-exercices.html#5UAA3.ex.037",
    "num": "4.7",
-   "page": 55
+   "page": 65
   },
   {
    "id": "5UAA3.ex.038",
    "type": "exercice",
    "titre": "Exercice 4.8",
    "parent": "5UAA3.exercices-3",
-   "etiquettes": [
-    "maison"
-   ],
+   "etiquettes": [],
    "ancre": "ch4-chercher-les-asympto/6-exercices.html#5UAA3.ex.038",
    "num": "4.8",
-   "page": 56
+   "page": 66
   },
   {
    "id": "5UAA3.ex.039",
    "type": "exercice",
    "titre": "Exercice 4.9",
    "parent": "5UAA3.exercices-3",
-   "etiquettes": [
-    "maison"
-   ],
+   "etiquettes": [],
    "ancre": "ch4-chercher-les-asympto/6-exercices.html#5UAA3.ex.039",
    "num": "4.9",
-   "page": 57
+   "page": 66
   },
   {
    "id": "5UAA3.ex.040",
@@ -1409,7 +1523,7 @@
    ],
    "ancre": "ch4-chercher-les-asympto/6-exercices.html#5UAA3.ex.040",
    "num": "4.10",
-   "page": 57
+   "page": 66
   },
   {
    "id": "5UAA3.ex.041",
@@ -1421,7 +1535,7 @@
    ],
    "ancre": "ch4-chercher-les-asympto/6-exercices.html#5UAA3.ex.041",
    "num": "4.11",
-   "page": 57
+   "page": 67
   },
   {
    "id": "5UAA3.ex.042",
@@ -1433,7 +1547,7 @@
    ],
    "ancre": "ch4-chercher-les-asympto/6-exercices.html#5UAA3.ex.042",
    "num": "4.12",
-   "page": 57
+   "page": 67
   },
   {
    "id": "5UAA3.ex.043",
@@ -1445,7 +1559,7 @@
    ],
    "ancre": "ch4-chercher-les-asympto/6-exercices.html#5UAA3.ex.043",
    "num": "4.13",
-   "page": 58
+   "page": 67
   },
   {
    "id": "5UAA3.ex.044",
@@ -1455,7 +1569,39 @@
    "etiquettes": [],
    "ancre": "ch4-chercher-les-asympto/6-exercices.html#5UAA3.ex.044",
    "num": "4.14",
-   "page": 58
+   "page": 67
+  },
+  {
+   "id": "5UAA3.ex.051",
+   "type": "exercice",
+   "titre": "Exercice 4.15",
+   "parent": "5UAA3.exercices-3",
+   "etiquettes": [],
+   "ancre": "ch4-chercher-les-asympto/6-exercices.html#5UAA3.ex.051",
+   "num": "4.15",
+   "page": 67
+  },
+  {
+   "id": "5UAA3.ex.052",
+   "type": "exercice",
+   "titre": "Exercice 4.16",
+   "parent": "5UAA3.exercices-3",
+   "etiquettes": [
+    "maison"
+   ],
+   "ancre": "ch4-chercher-les-asympto/6-exercices.html#5UAA3.ex.052",
+   "num": "4.16",
+   "page": 68
+  },
+  {
+   "id": "5UAA3.ex.054",
+   "type": "exercice",
+   "titre": "Exercice 4.17",
+   "parent": "5UAA3.exercices-3",
+   "etiquettes": [],
+   "ancre": "ch4-chercher-les-asympto/6-exercices.html#5UAA3.ex.054",
+   "num": "4.17",
+   "page": 69
   },
   {
    "id": "5UAA3.q.fct-racines-produit",
