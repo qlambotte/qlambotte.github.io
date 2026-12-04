@@ -4,8 +4,8 @@
  "uaa": "6UAA3",
  "annee": "6e",
  "cle": "integrales",
- "empreinte": "1e87b9ff9ea6",
- "genere": "2026-11-15",
+ "empreinte": "22877ca75a6c",
+ "genere": "2026-12-04",
  "elements": [
   {
    "id": "6UAA3.integrale-accumulation",
@@ -20,52 +20,82 @@
   {
    "id": "6UAA3.accumuler-debit",
    "type": "section",
-   "titre": "Accumuler à partir d’un débit",
+   "titre": "Accumuler à débit constant par paliers",
    "parent": "6UAA3.integrale-accumulation",
    "etiquettes": [],
-   "ancre": "ch1-lintegrale-une-accum/1-accumuler-a-partir-dun-debit.html",
+   "ancre": "ch1-lintegrale-une-accum/1-accumuler-a-debit-constant-par.html",
    "num": "1.1",
    "page": null
   },
   {
-   "id": "6UAA3.maree-ostende",
+   "id": "6UAA3.batterie-telephone",
    "type": "activite",
-   "titre": "Activité 1.1 — la marée à Ostende",
+   "titre": "Activité 1.1 — la batterie du téléphone",
    "parent": "6UAA3.accumuler-debit",
    "etiquettes": [],
-   "ancre": "ch1-lintegrale-une-accum/1-accumuler-a-partir-dun-debit.html#6UAA3.maree-ostende",
+   "ancre": "ch1-lintegrale-une-accum/1-accumuler-a-debit-constant-par.html#6UAA3.batterie-telephone",
    "num": "1.1",
-   "page": 2
+   "page": 1
+  },
+  {
+   "id": "6UAA3.debit",
+   "type": "definition",
+   "titre": "Définition 1.1 — débit",
+   "parent": "6UAA3.accumuler-debit",
+   "etiquettes": [],
+   "ancre": "ch1-lintegrale-une-accum/1-accumuler-a-debit-constant-par.html#6UAA3.debit",
+   "num": "1.1",
+   "page": 3
+  },
+  {
+   "id": "6UAA3.rem.debit",
+   "type": "remarque",
+   "titre": "Remarque 1.1 — lire un débit",
+   "parent": "6UAA3.accumuler-debit",
+   "etiquettes": [],
+   "ancre": "ch1-lintegrale-une-accum/1-accumuler-a-debit-constant-par.html#6UAA3.rem.debit",
+   "num": "1.1",
+   "page": 3
   },
   {
    "id": "6UAA3.variation-debit-constant-morceaux",
    "type": "propriete",
-   "titre": "Propriété 1.1 — variation à débit constant par morceaux",
+   "titre": "Propriété 1.1 — débit constant par paliers",
    "parent": "6UAA3.accumuler-debit",
    "etiquettes": [],
-   "ancre": "ch1-lintegrale-une-accum/1-accumuler-a-partir-dun-debit.html#6UAA3.variation-debit-constant-morceaux",
+   "ancre": "ch1-lintegrale-une-accum/1-accumuler-a-debit-constant-par.html#6UAA3.variation-debit-constant-morceaux",
    "num": "1.1",
+   "page": 4
+  },
+  {
+   "id": "6UAA3.rem.paliers",
+   "type": "remarque",
+   "titre": "Remarque 1.2 — lecture graphique",
+   "parent": "6UAA3.accumuler-debit",
+   "etiquettes": [],
+   "ancre": "ch1-lintegrale-une-accum/1-accumuler-a-debit-constant-par.html#6UAA3.rem.paliers",
+   "num": "1.2",
    "page": 4
   },
   {
    "id": "6UAA3.aire-signee",
    "type": "definition",
-   "titre": "Définition 1.1 — aire signée",
+   "titre": "Définition 1.2 — aire signée",
    "parent": "6UAA3.accumuler-debit",
    "etiquettes": [],
-   "ancre": "ch1-lintegrale-une-accum/1-accumuler-a-partir-dun-debit.html#6UAA3.aire-signee",
-   "num": "1.1",
-   "page": 4
+   "ancre": "ch1-lintegrale-une-accum/1-accumuler-a-debit-constant-par.html#6UAA3.aire-signee",
+   "num": "1.2",
+   "page": 5
   },
   {
-   "id": "6UAA3.rem.001",
+   "id": "6UAA3.rem.aire-signee",
    "type": "remarque",
-   "titre": "Remarque 1.1",
+   "titre": "Remarque 1.3 — illustration",
    "parent": "6UAA3.accumuler-debit",
    "etiquettes": [],
-   "ancre": "ch1-lintegrale-une-accum/1-accumuler-a-partir-dun-debit.html#6UAA3.rem.001",
-   "num": "1.1",
-   "page": 4
+   "ancre": "ch1-lintegrale-une-accum/1-accumuler-a-debit-constant-par.html#6UAA3.rem.aire-signee",
+   "num": "1.3",
+   "page": 5
   },
   {
    "id": "6UAA3.ex.001",
@@ -73,7 +103,7 @@
    "titre": "Exercice 1.1",
    "parent": "6UAA3.accumuler-debit",
    "etiquettes": [],
-   "ancre": "ch1-lintegrale-une-accum/1-accumuler-a-partir-dun-debit.html#6UAA3.ex.001",
+   "ancre": "ch1-lintegrale-une-accum/1-accumuler-a-debit-constant-par.html#6UAA3.ex.001",
    "num": "1.1",
    "page": 5
   },
@@ -85,29 +115,19 @@
    "etiquettes": [
     "maison"
    ],
-   "ancre": "ch1-lintegrale-une-accum/1-accumuler-a-partir-dun-debit.html#6UAA3.ex.002",
+   "ancre": "ch1-lintegrale-une-accum/1-accumuler-a-debit-constant-par.html#6UAA3.ex.002",
    "num": "1.2",
-   "page": 5
+   "page": 6
   },
   {
-   "id": "6UAA3.ex.003",
+   "id": "6UAA3.ex.054",
    "type": "exercice",
    "titre": "Exercice 1.3",
    "parent": "6UAA3.accumuler-debit",
    "etiquettes": [],
-   "ancre": "ch1-lintegrale-une-accum/1-accumuler-a-partir-dun-debit.html#6UAA3.ex.003",
+   "ancre": "ch1-lintegrale-une-accum/1-accumuler-a-debit-constant-par.html#6UAA3.ex.054",
    "num": "1.3",
-   "page": 5
-  },
-  {
-   "id": "6UAA3.ex.004",
-   "type": "exercice",
-   "titre": "Exercice 1.4",
-   "parent": "6UAA3.accumuler-debit",
-   "etiquettes": [],
-   "ancre": "ch1-lintegrale-une-accum/1-accumuler-a-partir-dun-debit.html#6UAA3.ex.004",
-   "num": "1.4",
-   "page": 6
+   "page": 7
   },
   {
    "id": "6UAA3.approximations-defaut-exces",
@@ -127,39 +147,71 @@
    "etiquettes": [],
    "ancre": "ch1-lintegrale-une-accum/2-debit-variable-approximations-par-defaut.html#6UAA3.encadrer-aire-signee",
    "num": "1.2",
-   "page": 6
+   "page": 8
+  },
+  {
+   "id": "6UAA3.encadrement",
+   "type": "propriete",
+   "titre": "Propriété 1.2 — encadrement",
+   "parent": "6UAA3.approximations-defaut-exces",
+   "etiquettes": [],
+   "ancre": "ch1-lintegrale-une-accum/2-debit-variable-approximations-par-defaut.html#6UAA3.encadrement",
+   "num": "1.2",
+   "page": 9
+  },
+  {
+   "id": "6UAA3.rem.encadrement",
+   "type": "remarque",
+   "titre": "Remarque 1.4 — illustration",
+   "parent": "6UAA3.approximations-defaut-exces",
+   "etiquettes": [],
+   "ancre": "ch1-lintegrale-une-accum/2-debit-variable-approximations-par-defaut.html#6UAA3.rem.encadrement",
+   "num": "1.4",
+   "page": 10
   },
   {
    "id": "6UAA3.ex.005",
    "type": "exercice",
-   "titre": "Exercice 1.5",
+   "titre": "Exercice 1.4",
    "parent": "6UAA3.approximations-defaut-exces",
    "etiquettes": [],
    "ancre": "ch1-lintegrale-une-accum/2-debit-variable-approximations-par-defaut.html#6UAA3.ex.005",
-   "num": "1.5",
-   "page": 8
+   "num": "1.4",
+   "page": 10
   },
   {
    "id": "6UAA3.ex.006",
    "type": "exercice",
-   "titre": "Exercice 1.6",
+   "titre": "Exercice 1.5",
    "parent": "6UAA3.approximations-defaut-exces",
    "etiquettes": [
     "maison"
    ],
    "ancre": "ch1-lintegrale-une-accum/2-debit-variable-approximations-par-defaut.html#6UAA3.ex.006",
-   "num": "1.6",
-   "page": 8
+   "num": "1.5",
+   "page": 10
   },
   {
    "id": "6UAA3.ex.007",
    "type": "exercice",
-   "titre": "Exercice 1.7",
+   "titre": "Exercice 1.6",
    "parent": "6UAA3.approximations-defaut-exces",
    "etiquettes": [],
    "ancre": "ch1-lintegrale-une-accum/2-debit-variable-approximations-par-defaut.html#6UAA3.ex.007",
+   "num": "1.6",
+   "page": 11
+  },
+  {
+   "id": "6UAA3.ex.051",
+   "type": "exercice",
+   "titre": "Exercice 1.7",
+   "parent": "6UAA3.approximations-defaut-exces",
+   "etiquettes": [
+    "maison"
+   ],
+   "ancre": "ch1-lintegrale-une-accum/2-debit-variable-approximations-par-defaut.html#6UAA3.ex.051",
    "num": "1.7",
-   "page": 8
+   "page": 11
   },
   {
    "id": "6UAA3.integrale-definie",
@@ -172,54 +224,64 @@
    "page": null
   },
   {
+   "id": "6UAA3.point-quelconque",
+   "type": "activite",
+   "titre": "Activité 1.3 — n’importe quel point",
+   "parent": "6UAA3.integrale-definie",
+   "etiquettes": [],
+   "ancre": "ch1-lintegrale-une-accum/3-lintegrale-definie.html#6UAA3.point-quelconque",
+   "num": "1.3",
+   "page": 11
+  },
+  {
    "id": "6UAA3.integrale-definie-2",
    "type": "definition",
-   "titre": "Définition 1.2 — intégrale définie",
+   "titre": "Définition 1.3 — intégrale définie",
    "parent": "6UAA3.integrale-definie",
    "etiquettes": [],
    "ancre": "ch1-lintegrale-une-accum/3-lintegrale-definie.html#6UAA3.integrale-definie-2",
-   "num": "1.2",
-   "page": 9
+   "num": "1.3",
+   "page": 12
   },
   {
-   "id": "6UAA3.encadrement",
-   "type": "propriete",
-   "titre": "Propriété 1.2 — encadrement",
+   "id": "6UAA3.rem.somme-sn",
+   "type": "remarque",
+   "titre": "Remarque 1.5 — illustration",
    "parent": "6UAA3.integrale-definie",
    "etiquettes": [],
-   "ancre": "ch1-lintegrale-une-accum/3-lintegrale-definie.html#6UAA3.encadrement",
-   "num": "1.2",
-   "page": 9
+   "ancre": "ch1-lintegrale-une-accum/3-lintegrale-definie.html#6UAA3.rem.somme-sn",
+   "num": "1.5",
+   "page": 12
   },
   {
    "id": "6UAA3.rem.002",
    "type": "remarque",
-   "titre": "Remarque 1.2",
+   "titre": "Remarque 1.6",
    "parent": "6UAA3.integrale-definie",
    "etiquettes": [],
    "ancre": "ch1-lintegrale-une-accum/3-lintegrale-definie.html#6UAA3.rem.002",
-   "num": "1.2",
-   "page": 9
+   "num": "1.6",
+   "page": 13
   },
   {
    "id": "6UAA3.integrale-aire-signee",
    "type": "propriete",
-   "titre": "Propriété 1.3 — intégrale et aire signée",
+   "titre": "Propriété 1.3 — intégrale, variation et aire signée",
    "parent": "6UAA3.integrale-definie",
    "etiquettes": [],
    "ancre": "ch1-lintegrale-une-accum/3-lintegrale-definie.html#6UAA3.integrale-aire-signee",
    "num": "1.3",
-   "page": 10
+   "page": 13
   },
   {
-   "id": "6UAA3.bornes-egales-inversees",
-   "type": "definition",
-   "titre": "Définition 1.3 — bornes égales ou inversées",
+   "id": "6UAA3.rem.integrale-aire",
+   "type": "remarque",
+   "titre": "Remarque 1.7 — illustration",
    "parent": "6UAA3.integrale-definie",
    "etiquettes": [],
-   "ancre": "ch1-lintegrale-une-accum/3-lintegrale-definie.html#6UAA3.bornes-egales-inversees",
-   "num": "1.3",
-   "page": 10
+   "ancre": "ch1-lintegrale-une-accum/3-lintegrale-definie.html#6UAA3.rem.integrale-aire",
+   "num": "1.7",
+   "page": 13
   },
   {
    "id": "6UAA3.calculer-integrale-aires",
@@ -229,7 +291,7 @@
    "etiquettes": [],
    "ancre": "ch1-lintegrale-une-accum/3-lintegrale-definie.html#6UAA3.calculer-integrale-aires",
    "num": "1.1",
-   "page": 10
+   "page": 13
   },
   {
    "id": "6UAA3.ex.008",
@@ -239,7 +301,7 @@
    "etiquettes": [],
    "ancre": "ch1-lintegrale-une-accum/3-lintegrale-definie.html#6UAA3.ex.008",
    "num": "1.8",
-   "page": 11
+   "page": 14
   },
   {
    "id": "6UAA3.ex.009",
@@ -249,7 +311,7 @@
    "etiquettes": [],
    "ancre": "ch1-lintegrale-une-accum/3-lintegrale-definie.html#6UAA3.ex.009",
    "num": "1.9",
-   "page": 11
+   "page": 14
   },
   {
    "id": "6UAA3.ex.010",
@@ -261,71 +323,169 @@
    ],
    "ancre": "ch1-lintegrale-une-accum/3-lintegrale-definie.html#6UAA3.ex.010",
    "num": "1.10",
-   "page": 12
+   "page": 15
+  },
+  {
+   "id": "6UAA3.ex.004",
+   "type": "exercice",
+   "titre": "Exercice 1.11",
+   "parent": "6UAA3.integrale-definie",
+   "etiquettes": [],
+   "ancre": "ch1-lintegrale-une-accum/3-lintegrale-definie.html#6UAA3.ex.004",
+   "num": "1.11",
+   "page": 15
   },
   {
    "id": "6UAA3.proprietes-integrale",
    "type": "section",
-   "titre": "Propriétés de l’intégrale",
+   "titre": "Enchaîner des intégrales",
    "parent": "6UAA3.integrale-accumulation",
    "etiquettes": [],
-   "ancre": "ch1-lintegrale-une-accum/4-proprietes-de-lintegrale.html",
+   "ancre": "ch1-lintegrale-une-accum/4-enchainer-des-integrales.html",
    "num": "1.4",
    "page": null
   },
   {
    "id": "6UAA3.conjecturer-proprietes",
    "type": "activite",
-   "titre": "Activité 1.3 — conjecturer des propriétés",
+   "titre": "Activité 1.4 — conjecturer des propriétés",
    "parent": "6UAA3.proprietes-integrale",
    "etiquettes": [],
-   "ancre": "ch1-lintegrale-une-accum/4-proprietes-de-lintegrale.html#6UAA3.conjecturer-proprietes",
-   "num": "1.3",
-   "page": 12
+   "ancre": "ch1-lintegrale-une-accum/4-enchainer-des-integrales.html#6UAA3.conjecturer-proprietes",
+   "num": "1.4",
+   "page": 16
+  },
+  {
+   "id": "6UAA3.bornes-egales-inversees",
+   "type": "definition",
+   "titre": "Définition 1.4 — bornes égales ou inversées",
+   "parent": "6UAA3.proprietes-integrale",
+   "etiquettes": [],
+   "ancre": "ch1-lintegrale-une-accum/4-enchainer-des-integrales.html#6UAA3.bornes-egales-inversees",
+   "num": "1.4",
+   "page": 16
+  },
+  {
+   "id": "6UAA3.rem.bornes",
+   "type": "remarque",
+   "titre": "Remarque 1.8 — interprétation",
+   "parent": "6UAA3.proprietes-integrale",
+   "etiquettes": [],
+   "ancre": "ch1-lintegrale-une-accum/4-enchainer-des-integrales.html#6UAA3.rem.bornes",
+   "num": "1.8",
+   "page": 16
   },
   {
    "id": "6UAA3.proprietes-integrale-2",
    "type": "propriete",
-   "titre": "Propriété 1.4 — propriétés de l’intégrale",
+   "titre": "Propriété 1.4 — relation de Chasles",
    "parent": "6UAA3.proprietes-integrale",
    "etiquettes": [],
-   "ancre": "ch1-lintegrale-une-accum/4-proprietes-de-lintegrale.html#6UAA3.proprietes-integrale-2",
+   "ancre": "ch1-lintegrale-une-accum/4-enchainer-des-integrales.html#6UAA3.proprietes-integrale-2",
    "num": "1.4",
-   "page": 12
+   "page": 16
+  },
+  {
+   "id": "6UAA3.rem.chasles",
+   "type": "remarque",
+   "titre": "Remarque 1.9 — interprétation",
+   "parent": "6UAA3.proprietes-integrale",
+   "etiquettes": [],
+   "ancre": "ch1-lintegrale-une-accum/4-enchainer-des-integrales.html#6UAA3.rem.chasles",
+   "num": "1.9",
+   "page": 17
+  },
+  {
+   "id": "6UAA3.propriete-constante",
+   "type": "propriete",
+   "titre": "Propriété 1.5 — multiplier par une constante",
+   "parent": "6UAA3.proprietes-integrale",
+   "etiquettes": [],
+   "ancre": "ch1-lintegrale-une-accum/4-enchainer-des-integrales.html#6UAA3.propriete-constante",
+   "num": "1.5",
+   "page": 17
+  },
+  {
+   "id": "6UAA3.rem.constante",
+   "type": "remarque",
+   "titre": "Remarque 1.10 — interprétation",
+   "parent": "6UAA3.proprietes-integrale",
+   "etiquettes": [],
+   "ancre": "ch1-lintegrale-une-accum/4-enchainer-des-integrales.html#6UAA3.rem.constante",
+   "num": "1.10",
+   "page": 17
+  },
+  {
+   "id": "6UAA3.propriete-somme",
+   "type": "propriete",
+   "titre": "Propriété 1.6 — intégrale d’une somme",
+   "parent": "6UAA3.proprietes-integrale",
+   "etiquettes": [],
+   "ancre": "ch1-lintegrale-une-accum/4-enchainer-des-integrales.html#6UAA3.propriete-somme",
+   "num": "1.6",
+   "page": 18
+  },
+  {
+   "id": "6UAA3.rem.somme",
+   "type": "remarque",
+   "titre": "Remarque 1.11 — interprétation",
+   "parent": "6UAA3.proprietes-integrale",
+   "etiquettes": [],
+   "ancre": "ch1-lintegrale-une-accum/4-enchainer-des-integrales.html#6UAA3.rem.somme",
+   "num": "1.11",
+   "page": 18
+  },
+  {
+   "id": "6UAA3.propriete-positive",
+   "type": "propriete",
+   "titre": "Propriété 1.7 — intégrale d’une fonction positive",
+   "parent": "6UAA3.proprietes-integrale",
+   "etiquettes": [],
+   "ancre": "ch1-lintegrale-une-accum/4-enchainer-des-integrales.html#6UAA3.propriete-positive",
+   "num": "1.7",
+   "page": 18
+  },
+  {
+   "id": "6UAA3.rem.positive",
+   "type": "remarque",
+   "titre": "Remarque 1.12 — interprétation",
+   "parent": "6UAA3.proprietes-integrale",
+   "etiquettes": [],
+   "ancre": "ch1-lintegrale-une-accum/4-enchainer-des-integrales.html#6UAA3.rem.positive",
+   "num": "1.12",
+   "page": 19
   },
   {
    "id": "6UAA3.ex.011",
    "type": "exercice",
-   "titre": "Exercice 1.11",
+   "titre": "Exercice 1.12",
    "parent": "6UAA3.proprietes-integrale",
    "etiquettes": [],
-   "ancre": "ch1-lintegrale-une-accum/4-proprietes-de-lintegrale.html#6UAA3.ex.011",
-   "num": "1.11",
-   "page": 13
+   "ancre": "ch1-lintegrale-une-accum/4-enchainer-des-integrales.html#6UAA3.ex.011",
+   "num": "1.12",
+   "page": 19
   },
   {
    "id": "6UAA3.ex.012",
-   "type": "exercice",
-   "titre": "Exercice 1.12",
-   "parent": "6UAA3.proprietes-integrale",
-   "etiquettes": [
-    "maison"
-   ],
-   "ancre": "ch1-lintegrale-une-accum/4-proprietes-de-lintegrale.html#6UAA3.ex.012",
-   "num": "1.12",
-   "page": 13
-  },
-  {
-   "id": "6UAA3.ex.051",
    "type": "exercice",
    "titre": "Exercice 1.13",
    "parent": "6UAA3.proprietes-integrale",
    "etiquettes": [
     "maison"
    ],
-   "ancre": "ch1-lintegrale-une-accum/4-proprietes-de-lintegrale.html#6UAA3.ex.051",
+   "ancre": "ch1-lintegrale-une-accum/4-enchainer-des-integrales.html#6UAA3.ex.012",
    "num": "1.13",
-   "page": 13
+   "page": 19
+  },
+  {
+   "id": "6UAA3.ex.003",
+   "type": "exercice",
+   "titre": "Exercice 1.14",
+   "parent": "6UAA3.proprietes-integrale",
+   "etiquettes": [],
+   "ancre": "ch1-lintegrale-une-accum/4-enchainer-des-integrales.html#6UAA3.ex.003",
+   "num": "1.14",
+   "page": 19
   },
   {
    "id": "6UAA3.references",
@@ -365,7 +525,17 @@
    "etiquettes": [],
    "ancre": "ch2-fonction-aire-et-pri/1-la-fonction-aire.html#6UAA3.fonction-aire-signee",
    "num": "2.1",
-   "page": 14
+   "page": 21
+  },
+  {
+   "id": "6UAA3.rem.fonction-aire",
+   "type": "remarque",
+   "titre": "Remarque 2.1 — lire Aₐ (x)",
+   "parent": "6UAA3.fonction-aire",
+   "etiquettes": [],
+   "ancre": "ch2-fonction-aire-et-pri/1-la-fonction-aire.html#6UAA3.rem.fonction-aire",
+   "num": "2.1",
+   "page": 21
   },
   {
    "id": "6UAA3.conjecturer-fonction-aire",
@@ -375,7 +545,7 @@
    "etiquettes": [],
    "ancre": "ch2-fonction-aire-et-pri/1-la-fonction-aire.html#6UAA3.conjecturer-fonction-aire",
    "num": "2.1",
-   "page": 14
+   "page": 22
   },
   {
    "id": "6UAA3.changer-borne",
@@ -385,7 +555,7 @@
    "etiquettes": [],
    "ancre": "ch2-fonction-aire-et-pri/1-la-fonction-aire.html#6UAA3.changer-borne",
    "num": "2.1",
-   "page": 16
+   "page": 23
   },
   {
    "id": "6UAA3.ex.013",
@@ -395,7 +565,7 @@
    "etiquettes": [],
    "ancre": "ch2-fonction-aire-et-pri/1-la-fonction-aire.html#6UAA3.ex.013",
    "num": "2.1",
-   "page": 16
+   "page": 24
   },
   {
    "id": "6UAA3.ex.014",
@@ -407,7 +577,7 @@
    ],
    "ancre": "ch2-fonction-aire-et-pri/1-la-fonction-aire.html#6UAA3.ex.014",
    "num": "2.2",
-   "page": 17
+   "page": 24
   },
   {
    "id": "6UAA3.pente-fonction-aire",
@@ -427,7 +597,7 @@
    "etiquettes": [],
    "ancre": "ch2-fonction-aire-et-pri/2-la-pente-de-la-fonction.html#6UAA3.pente-valeur",
    "num": "2.2",
-   "page": 17
+   "page": 24
   },
   {
    "id": "6UAA3.theoreme-fondamental",
@@ -437,7 +607,7 @@
    "etiquettes": [],
    "ancre": "ch2-fonction-aire-et-pri/2-la-pente-de-la-fonction.html#6UAA3.theoreme-fondamental",
    "num": "2.2",
-   "page": 18
+   "page": 26
   },
   {
    "id": "6UAA3.ex.015",
@@ -449,7 +619,7 @@
    ],
    "ancre": "ch2-fonction-aire-et-pri/2-la-pente-de-la-fonction.html#6UAA3.ex.015",
    "num": "2.3",
-   "page": 19
+   "page": 27
   },
   {
    "id": "6UAA3.ex.016",
@@ -459,7 +629,7 @@
    "etiquettes": [],
    "ancre": "ch2-fonction-aire-et-pri/2-la-pente-de-la-fonction.html#6UAA3.ex.016",
    "num": "2.4",
-   "page": 19
+   "page": 27
   },
   {
    "id": "6UAA3.ex.017",
@@ -469,7 +639,7 @@
    "etiquettes": [],
    "ancre": "ch2-fonction-aire-et-pri/2-la-pente-de-la-fonction.html#6UAA3.ex.017",
    "num": "2.5",
-   "page": 19
+   "page": 27
   },
   {
    "id": "6UAA3.primitives",
@@ -489,7 +659,7 @@
    "etiquettes": [],
    "ancre": "ch2-fonction-aire-et-pri/3-primitives.html#6UAA3.primitive",
    "num": "2.2",
-   "page": 20
+   "page": 28
   },
   {
    "id": "6UAA3.toutes-primitives",
@@ -499,17 +669,27 @@
    "etiquettes": [],
    "ancre": "ch2-fonction-aire-et-pri/3-primitives.html#6UAA3.toutes-primitives",
    "num": "2.3",
-   "page": 20
+   "page": 28
   },
   {
    "id": "6UAA3.rem.003",
    "type": "remarque",
-   "titre": "Remarque 2.1",
+   "titre": "Remarque 2.2",
    "parent": "6UAA3.primitives",
    "etiquettes": [],
    "ancre": "ch2-fonction-aire-et-pri/3-primitives.html#6UAA3.rem.003",
-   "num": "2.1",
-   "page": 20
+   "num": "2.2",
+   "page": 28
+  },
+  {
+   "id": "6UAA3.rem.primitives-graphique",
+   "type": "remarque",
+   "titre": "Remarque 2.3 — interprétation graphique",
+   "parent": "6UAA3.primitives",
+   "etiquettes": [],
+   "ancre": "ch2-fonction-aire-et-pri/3-primitives.html#6UAA3.rem.primitives-graphique",
+   "num": "2.3",
+   "page": 28
   },
   {
    "id": "6UAA3.ex.018",
@@ -519,7 +699,7 @@
    "etiquettes": [],
    "ancre": "ch2-fonction-aire-et-pri/3-primitives.html#6UAA3.ex.018",
    "num": "2.6",
-   "page": 20
+   "page": 29
   },
   {
    "id": "6UAA3.ex.019",
@@ -529,7 +709,7 @@
    "etiquettes": [],
    "ancre": "ch2-fonction-aire-et-pri/3-primitives.html#6UAA3.ex.019",
    "num": "2.7",
-   "page": 21
+   "page": 29
   },
   {
    "id": "6UAA3.calculer-integrale-primitive",
@@ -549,7 +729,7 @@
    "etiquettes": [],
    "ancre": "ch2-fonction-aire-et-pri/4-calculer-une-integrale-avec-une.html#6UAA3.calcul-integrale",
    "num": "2.4",
-   "page": 21
+   "page": 29
   },
   {
    "id": "6UAA3.retrouver-resultats",
@@ -559,7 +739,7 @@
    "etiquettes": [],
    "ancre": "ch2-fonction-aire-et-pri/4-calculer-une-integrale-avec-une.html#6UAA3.retrouver-resultats",
    "num": "2.1",
-   "page": 21
+   "page": 30
   },
   {
    "id": "6UAA3.ex.020",
@@ -569,7 +749,7 @@
    "etiquettes": [],
    "ancre": "ch2-fonction-aire-et-pri/4-calculer-une-integrale-avec-une.html#6UAA3.ex.020",
    "num": "2.8",
-   "page": 22
+   "page": 30
   },
   {
    "id": "6UAA3.ex.021",
@@ -581,7 +761,7 @@
    ],
    "ancre": "ch2-fonction-aire-et-pri/4-calculer-une-integrale-avec-une.html#6UAA3.ex.021",
    "num": "2.9",
-   "page": 22
+   "page": 30
   },
   {
    "id": "6UAA3.ex.022",
@@ -591,7 +771,7 @@
    "etiquettes": [],
    "ancre": "ch2-fonction-aire-et-pri/4-calculer-une-integrale-avec-une.html#6UAA3.ex.022",
    "num": "2.10",
-   "page": 22
+   "page": 30
   },
   {
    "id": "6UAA3.ex.023",
@@ -603,7 +783,7 @@
    ],
    "ancre": "ch2-fonction-aire-et-pri/4-calculer-une-integrale-avec-une.html#6UAA3.ex.023",
    "num": "2.11",
-   "page": 22
+   "page": 31
   },
   {
    "id": "6UAA3.calculer-primitives",
@@ -633,7 +813,7 @@
    "etiquettes": [],
    "ancre": "ch3-calculer-des-primiti/1-primitives-immediates.html#6UAA3.table-envers",
    "num": "3.1",
-   "page": 23
+   "page": 32
   },
   {
    "id": "6UAA3.primitives-immediates-2",
@@ -643,7 +823,7 @@
    "etiquettes": [],
    "ancre": "ch3-calculer-des-primiti/1-primitives-immediates.html#6UAA3.primitives-immediates-2",
    "num": "3.1",
-   "page": 24
+   "page": 33
   },
   {
    "id": "6UAA3.rem.004",
@@ -653,7 +833,7 @@
    "etiquettes": [],
    "ancre": "ch3-calculer-des-primiti/1-primitives-immediates.html#6UAA3.rem.004",
    "num": "3.1",
-   "page": 24
+   "page": 33
   },
   {
    "id": "6UAA3.primitives-inverse",
@@ -663,7 +843,7 @@
    "etiquettes": [],
    "ancre": "ch3-calculer-des-primiti/1-primitives-immediates.html#6UAA3.primitives-inverse",
    "num": "3.2",
-   "page": 24
+   "page": 33
   },
   {
    "id": "6UAA3.rem.007",
@@ -673,7 +853,7 @@
    "etiquettes": [],
    "ancre": "ch3-calculer-des-primiti/1-primitives-immediates.html#6UAA3.rem.007",
    "num": "3.2",
-   "page": 25
+   "page": 34
   },
   {
    "id": "6UAA3.ex.024",
@@ -683,7 +863,7 @@
    "etiquettes": [],
    "ancre": "ch3-calculer-des-primiti/1-primitives-immediates.html#6UAA3.ex.024",
    "num": "3.1",
-   "page": 25
+   "page": 34
   },
   {
    "id": "6UAA3.ex.025",
@@ -693,7 +873,7 @@
    "etiquettes": [],
    "ancre": "ch3-calculer-des-primiti/1-primitives-immediates.html#6UAA3.ex.025",
    "num": "3.2",
-   "page": 25
+   "page": 34
   },
   {
    "id": "6UAA3.fonctions-composees",
@@ -713,7 +893,7 @@
    "etiquettes": [],
    "ancre": "ch3-calculer-des-primiti/2-fonctions-composees.html#6UAA3.composee-envers",
    "num": "3.3",
-   "page": 25
+   "page": 34
   },
   {
    "id": "6UAA3.primitives-composees",
@@ -723,39 +903,59 @@
    "etiquettes": [],
    "ancre": "ch3-calculer-des-primiti/2-fonctions-composees.html#6UAA3.primitives-composees",
    "num": "3.2",
-   "page": 26
+   "page": 35
   },
   {
-   "id": "6UAA3.ex.026",
+   "id": "6UAA3.rem.structure-composee",
+   "type": "remarque",
+   "titre": "Remarque 3.3 — reconnaître la structure",
+   "parent": "6UAA3.fonctions-composees",
+   "etiquettes": [],
+   "ancre": "ch3-calculer-des-primiti/2-fonctions-composees.html#6UAA3.rem.structure-composee",
+   "num": "3.3",
+   "page": 35
+  },
+  {
+   "id": "6UAA3.ex.055",
    "type": "exercice",
    "titre": "Exercice 3.3",
    "parent": "6UAA3.fonctions-composees",
    "etiquettes": [],
-   "ancre": "ch3-calculer-des-primiti/2-fonctions-composees.html#6UAA3.ex.026",
+   "ancre": "ch3-calculer-des-primiti/2-fonctions-composees.html#6UAA3.ex.055",
    "num": "3.3",
-   "page": 26
+   "page": 36
   },
   {
-   "id": "6UAA3.ex.027",
+   "id": "6UAA3.ex.026",
    "type": "exercice",
    "titre": "Exercice 3.4",
    "parent": "6UAA3.fonctions-composees",
    "etiquettes": [],
-   "ancre": "ch3-calculer-des-primiti/2-fonctions-composees.html#6UAA3.ex.027",
+   "ancre": "ch3-calculer-des-primiti/2-fonctions-composees.html#6UAA3.ex.026",
    "num": "3.4",
-   "page": 26
+   "page": 36
+  },
+  {
+   "id": "6UAA3.ex.027",
+   "type": "exercice",
+   "titre": "Exercice 3.5",
+   "parent": "6UAA3.fonctions-composees",
+   "etiquettes": [],
+   "ancre": "ch3-calculer-des-primiti/2-fonctions-composees.html#6UAA3.ex.027",
+   "num": "3.5",
+   "page": 36
   },
   {
    "id": "6UAA3.ex.028",
    "type": "exercice",
-   "titre": "Exercice 3.5",
+   "titre": "Exercice 3.6",
    "parent": "6UAA3.fonctions-composees",
    "etiquettes": [
     "maison"
    ],
    "ancre": "ch3-calculer-des-primiti/2-fonctions-composees.html#6UAA3.ex.028",
-   "num": "3.5",
-   "page": 27
+   "num": "3.6",
+   "page": 37
   },
   {
    "id": "6UAA3.integration-parties",
@@ -775,7 +975,17 @@
    "etiquettes": [],
    "ancre": "ch3-calculer-des-primiti/3-integration-par-parties.html#6UAA3.integration-parties-2",
    "num": "3.3",
-   "page": 27
+   "page": 37
+  },
+  {
+   "id": "6UAA3.rem.parties",
+   "type": "remarque",
+   "titre": "Remarque 3.4 — quand l’utiliser",
+   "parent": "6UAA3.integration-parties",
+   "etiquettes": [],
+   "ancre": "ch3-calculer-des-primiti/3-integration-par-parties.html#6UAA3.rem.parties",
+   "num": "3.4",
+   "page": 37
   },
   {
    "id": "6UAA3.exemple-parties",
@@ -785,105 +995,39 @@
    "etiquettes": [],
    "ancre": "ch3-calculer-des-primiti/3-integration-par-parties.html#6UAA3.exemple-parties",
    "num": "3.1",
-   "page": 27
+   "page": 37
   },
   {
-   "id": "6UAA3.rem.005",
-   "type": "remarque",
-   "titre": "Remarque 3.3",
+   "id": "6UAA3.ex.056",
+   "type": "exercice",
+   "titre": "Exercice 3.7",
    "parent": "6UAA3.integration-parties",
    "etiquettes": [],
-   "ancre": "ch3-calculer-des-primiti/3-integration-par-parties.html#6UAA3.rem.005",
-   "num": "3.3",
-   "page": 28
+   "ancre": "ch3-calculer-des-primiti/3-integration-par-parties.html#6UAA3.ex.056",
+   "num": "3.7",
+   "page": 38
   },
   {
    "id": "6UAA3.ex.029",
    "type": "exercice",
-   "titre": "Exercice 3.6",
+   "titre": "Exercice 3.8",
    "parent": "6UAA3.integration-parties",
    "etiquettes": [],
    "ancre": "ch3-calculer-des-primiti/3-integration-par-parties.html#6UAA3.ex.029",
-   "num": "3.6",
-   "page": 28
+   "num": "3.8",
+   "page": 38
   },
   {
    "id": "6UAA3.ex.030",
    "type": "exercice",
-   "titre": "Exercice 3.7",
+   "titre": "Exercice 3.9",
    "parent": "6UAA3.integration-parties",
    "etiquettes": [
     "maison"
    ],
    "ancre": "ch3-calculer-des-primiti/3-integration-par-parties.html#6UAA3.ex.030",
-   "num": "3.7",
-   "page": 28
-  },
-  {
-   "id": "6UAA3.calculer-integrales",
-   "type": "section",
-   "titre": "Calculer des intégrales",
-   "parent": "6UAA3.calculer-primitives",
-   "etiquettes": [],
-   "ancre": "ch3-calculer-des-primiti/4-calculer-des-integrales.html",
-   "num": "3.4",
-   "page": null
-  },
-  {
-   "id": "6UAA3.ex.031",
-   "type": "exercice",
-   "titre": "Exercice 3.8",
-   "parent": "6UAA3.calculer-integrales",
-   "etiquettes": [],
-   "ancre": "ch3-calculer-des-primiti/4-calculer-des-integrales.html#6UAA3.ex.031",
-   "num": "3.8",
-   "page": 28
-  },
-  {
-   "id": "6UAA3.ex.032",
-   "type": "exercice",
-   "titre": "Exercice 3.9",
-   "parent": "6UAA3.calculer-integrales",
-   "etiquettes": [
-    "maison"
-   ],
-   "ancre": "ch3-calculer-des-primiti/4-calculer-des-integrales.html#6UAA3.ex.032",
    "num": "3.9",
-   "page": 29
-  },
-  {
-   "id": "6UAA3.ex.033",
-   "type": "exercice",
-   "titre": "Exercice 3.10",
-   "parent": "6UAA3.calculer-integrales",
-   "etiquettes": [],
-   "ancre": "ch3-calculer-des-primiti/4-calculer-des-integrales.html#6UAA3.ex.033",
-   "num": "3.10",
-   "page": 29
-  },
-  {
-   "id": "6UAA3.ex.034",
-   "type": "exercice",
-   "titre": "Exercice 3.11",
-   "parent": "6UAA3.calculer-integrales",
-   "etiquettes": [
-    "maison"
-   ],
-   "ancre": "ch3-calculer-des-primiti/4-calculer-des-integrales.html#6UAA3.ex.034",
-   "num": "3.11",
-   "page": 29
-  },
-  {
-   "id": "6UAA3.ex.046",
-   "type": "exercice",
-   "titre": "Exercice 3.12",
-   "parent": "6UAA3.calculer-integrales",
-   "etiquettes": [
-    "maison"
-   ],
-   "ancre": "ch3-calculer-des-primiti/4-calculer-des-integrales.html#6UAA3.ex.046",
-   "num": "3.12",
-   "page": 29
+   "page": 38
   },
   {
    "id": "6UAA3.choisir-methode",
@@ -891,31 +1035,117 @@
    "titre": "Choisir une méthode",
    "parent": "6UAA3.calculer-primitives",
    "etiquettes": [],
-   "ancre": "ch3-calculer-des-primiti/5-choisir-une-methode.html",
-   "num": "3.5",
+   "ancre": "ch3-calculer-des-primiti/4-choisir-une-methode.html",
+   "num": "3.4",
    "page": null
+  },
+  {
+   "id": "6UAA3.exemple-demarche",
+   "type": "exemple",
+   "titre": "Exemple 3.2 — suivre la démarche",
+   "parent": "6UAA3.choisir-methode",
+   "etiquettes": [],
+   "ancre": "ch3-calculer-des-primiti/4-choisir-une-methode.html#6UAA3.exemple-demarche",
+   "num": "3.2",
+   "page": 39
   },
   {
    "id": "6UAA3.ex.052",
    "type": "exercice",
-   "titre": "Exercice 3.13",
+   "titre": "Exercice 3.10",
    "parent": "6UAA3.choisir-methode",
    "etiquettes": [],
-   "ancre": "ch3-calculer-des-primiti/5-choisir-une-methode.html#6UAA3.ex.052",
-   "num": "3.13",
-   "page": 30
+   "ancre": "ch3-calculer-des-primiti/4-choisir-une-methode.html#6UAA3.ex.052",
+   "num": "3.10",
+   "page": 39
   },
   {
    "id": "6UAA3.ex.053",
    "type": "exercice",
-   "titre": "Exercice 3.14",
+   "titre": "Exercice 3.11",
    "parent": "6UAA3.choisir-methode",
    "etiquettes": [
     "maison"
    ],
-   "ancre": "ch3-calculer-des-primiti/5-choisir-une-methode.html#6UAA3.ex.053",
+   "ancre": "ch3-calculer-des-primiti/4-choisir-une-methode.html#6UAA3.ex.053",
+   "num": "3.11",
+   "page": 40
+  },
+  {
+   "id": "6UAA3.calculer-integrales",
+   "type": "section",
+   "titre": "Calculer des intégrales",
+   "parent": "6UAA3.calculer-primitives",
+   "etiquettes": [],
+   "ancre": "ch3-calculer-des-primiti/5-calculer-des-integrales.html",
+   "num": "3.5",
+   "page": null
+  },
+  {
+   "id": "6UAA3.exemple-calcul-integrale",
+   "type": "exemple",
+   "titre": "Exemple 3.3 — calculer une intégrale avec la démarche",
+   "parent": "6UAA3.calculer-integrales",
+   "etiquettes": [],
+   "ancre": "ch3-calculer-des-primiti/5-calculer-des-integrales.html#6UAA3.exemple-calcul-integrale",
+   "num": "3.3",
+   "page": 40
+  },
+  {
+   "id": "6UAA3.ex.031",
+   "type": "exercice",
+   "titre": "Exercice 3.12",
+   "parent": "6UAA3.calculer-integrales",
+   "etiquettes": [],
+   "ancre": "ch3-calculer-des-primiti/5-calculer-des-integrales.html#6UAA3.ex.031",
+   "num": "3.12",
+   "page": 41
+  },
+  {
+   "id": "6UAA3.ex.032",
+   "type": "exercice",
+   "titre": "Exercice 3.13",
+   "parent": "6UAA3.calculer-integrales",
+   "etiquettes": [
+    "maison"
+   ],
+   "ancre": "ch3-calculer-des-primiti/5-calculer-des-integrales.html#6UAA3.ex.032",
+   "num": "3.13",
+   "page": 41
+  },
+  {
+   "id": "6UAA3.ex.033",
+   "type": "exercice",
+   "titre": "Exercice 3.14",
+   "parent": "6UAA3.calculer-integrales",
+   "etiquettes": [],
+   "ancre": "ch3-calculer-des-primiti/5-calculer-des-integrales.html#6UAA3.ex.033",
    "num": "3.14",
-   "page": 31
+   "page": 41
+  },
+  {
+   "id": "6UAA3.ex.034",
+   "type": "exercice",
+   "titre": "Exercice 3.15",
+   "parent": "6UAA3.calculer-integrales",
+   "etiquettes": [
+    "maison"
+   ],
+   "ancre": "ch3-calculer-des-primiti/5-calculer-des-integrales.html#6UAA3.ex.034",
+   "num": "3.15",
+   "page": 42
+  },
+  {
+   "id": "6UAA3.ex.046",
+   "type": "exercice",
+   "titre": "Exercice 3.16",
+   "parent": "6UAA3.calculer-integrales",
+   "etiquettes": [
+    "maison"
+   ],
+   "ancre": "ch3-calculer-des-primiti/5-calculer-des-integrales.html#6UAA3.ex.046",
+   "num": "3.16",
+   "page": 42
   },
   {
    "id": "6UAA3.aires-volumes",
@@ -945,7 +1175,7 @@
    "etiquettes": [],
    "ancre": "ch4-aires-et-volumes/1-aire-dune-surface-plane.html#6UAA3.integrale-et-aire",
    "num": "4.1",
-   "page": 32
+   "page": 43
   },
   {
    "id": "6UAA3.aire-graphique-axe",
@@ -955,17 +1185,27 @@
    "etiquettes": [],
    "ancre": "ch4-aires-et-volumes/1-aire-dune-surface-plane.html#6UAA3.aire-graphique-axe",
    "num": "4.1",
-   "page": 33
+   "page": 44
+  },
+  {
+   "id": "6UAA3.rem.aire-axe",
+   "type": "remarque",
+   "titre": "Remarque 4.1 — illustration",
+   "parent": "6UAA3.aire-surface-plane",
+   "etiquettes": [],
+   "ancre": "ch4-aires-et-volumes/1-aire-dune-surface-plane.html#6UAA3.rem.aire-axe",
+   "num": "4.1",
+   "page": 44
   },
   {
    "id": "6UAA3.rem.006",
    "type": "remarque",
-   "titre": "Remarque 4.1",
+   "titre": "Remarque 4.2",
    "parent": "6UAA3.aire-surface-plane",
    "etiquettes": [],
    "ancre": "ch4-aires-et-volumes/1-aire-dune-surface-plane.html#6UAA3.rem.006",
-   "num": "4.1",
-   "page": 33
+   "num": "4.2",
+   "page": 45
   },
   {
    "id": "6UAA3.ex.035",
@@ -975,7 +1215,7 @@
    "etiquettes": [],
    "ancre": "ch4-aires-et-volumes/1-aire-dune-surface-plane.html#6UAA3.ex.035",
    "num": "4.1",
-   "page": 34
+   "page": 45
   },
   {
    "id": "6UAA3.ex.036",
@@ -985,7 +1225,7 @@
    "etiquettes": [],
    "ancre": "ch4-aires-et-volumes/1-aire-dune-surface-plane.html#6UAA3.ex.036",
    "num": "4.2",
-   "page": 34
+   "page": 45
   },
   {
    "id": "6UAA3.aire-entre-courbes",
@@ -1005,7 +1245,7 @@
    "etiquettes": [],
    "ancre": "ch4-aires-et-volumes/2-aire-entre-deux-courbes.html#6UAA3.droite-parabole",
    "num": "4.2",
-   "page": 34
+   "page": 45
   },
   {
    "id": "6UAA3.aire-deux-courbes",
@@ -1015,7 +1255,17 @@
    "etiquettes": [],
    "ancre": "ch4-aires-et-volumes/2-aire-entre-deux-courbes.html#6UAA3.aire-deux-courbes",
    "num": "4.2",
-   "page": 35
+   "page": 46
+  },
+  {
+   "id": "6UAA3.rem.deux-courbes",
+   "type": "remarque",
+   "titre": "Remarque 4.3 — illustration",
+   "parent": "6UAA3.aire-entre-courbes",
+   "etiquettes": [],
+   "ancre": "ch4-aires-et-volumes/2-aire-entre-deux-courbes.html#6UAA3.rem.deux-courbes",
+   "num": "4.3",
+   "page": 47
   },
   {
    "id": "6UAA3.ex.037",
@@ -1025,7 +1275,7 @@
    "etiquettes": [],
    "ancre": "ch4-aires-et-volumes/2-aire-entre-deux-courbes.html#6UAA3.ex.037",
    "num": "4.3",
-   "page": 36
+   "page": 47
   },
   {
    "id": "6UAA3.ex.038",
@@ -1037,7 +1287,7 @@
    ],
    "ancre": "ch4-aires-et-volumes/2-aire-entre-deux-courbes.html#6UAA3.ex.038",
    "num": "4.4",
-   "page": 36
+   "page": 47
   },
   {
    "id": "6UAA3.ex.047",
@@ -1047,7 +1297,7 @@
    "etiquettes": [],
    "ancre": "ch4-aires-et-volumes/2-aire-entre-deux-courbes.html#6UAA3.ex.047",
    "num": "4.5",
-   "page": 37
+   "page": 48
   },
   {
    "id": "6UAA3.ex.039",
@@ -1057,7 +1307,7 @@
    "etiquettes": [],
    "ancre": "ch4-aires-et-volumes/2-aire-entre-deux-courbes.html#6UAA3.ex.039",
    "num": "4.6",
-   "page": 37
+   "page": 49
   },
   {
    "id": "6UAA3.volume-solide-revolution",
@@ -1077,7 +1327,7 @@
    "etiquettes": [],
    "ancre": "ch4-aires-et-volumes/3-volume-dun-solide-de-revolution.html#6UAA3.volume-cone",
    "num": "4.3",
-   "page": 38
+   "page": 50
   },
   {
    "id": "6UAA3.volume-revolution",
@@ -1087,7 +1337,17 @@
    "etiquettes": [],
    "ancre": "ch4-aires-et-volumes/3-volume-dun-solide-de-revolution.html#6UAA3.volume-revolution",
    "num": "4.3",
-   "page": 39
+   "page": 50
+  },
+  {
+   "id": "6UAA3.rem.volume",
+   "type": "remarque",
+   "titre": "Remarque 4.4 — illustration",
+   "parent": "6UAA3.volume-solide-revolution",
+   "etiquettes": [],
+   "ancre": "ch4-aires-et-volumes/3-volume-dun-solide-de-revolution.html#6UAA3.rem.volume",
+   "num": "4.4",
+   "page": 51
   },
   {
    "id": "6UAA3.volume-boule",
@@ -1097,7 +1357,7 @@
    "etiquettes": [],
    "ancre": "ch4-aires-et-volumes/3-volume-dun-solide-de-revolution.html#6UAA3.volume-boule",
    "num": "4.1",
-   "page": 39
+   "page": 51
   },
   {
    "id": "6UAA3.ex.040",
@@ -1107,7 +1367,7 @@
    "etiquettes": [],
    "ancre": "ch4-aires-et-volumes/3-volume-dun-solide-de-revolution.html#6UAA3.ex.040",
    "num": "4.7",
-   "page": 40
+   "page": 51
   },
   {
    "id": "6UAA3.ex.041",
@@ -1119,7 +1379,7 @@
    ],
    "ancre": "ch4-aires-et-volumes/3-volume-dun-solide-de-revolution.html#6UAA3.ex.041",
    "num": "4.8",
-   "page": 40
+   "page": 52
   },
   {
    "id": "6UAA3.ex.042",
@@ -1129,7 +1389,7 @@
    "etiquettes": [],
    "ancre": "ch4-aires-et-volumes/3-volume-dun-solide-de-revolution.html#6UAA3.ex.042",
    "num": "4.9",
-   "page": 40
+   "page": 52
   },
   {
    "id": "6UAA3.problemes",
@@ -1149,7 +1409,7 @@
    "etiquettes": [],
    "ancre": "ch4-aires-et-volumes/4-problemes.html#6UAA3.ex.043",
    "num": "4.10",
-   "page": 40
+   "page": 52
   },
   {
    "id": "6UAA3.ex.044",
@@ -1159,7 +1419,7 @@
    "etiquettes": [],
    "ancre": "ch4-aires-et-volumes/4-problemes.html#6UAA3.ex.044",
    "num": "4.11",
-   "page": 41
+   "page": 52
   },
   {
    "id": "6UAA3.ex.045",
@@ -1171,7 +1431,7 @@
    ],
    "ancre": "ch4-aires-et-volumes/4-problemes.html#6UAA3.ex.045",
    "num": "4.12",
-   "page": 41
+   "page": 53
   },
   {
    "id": "6UAA3.ex.048",
@@ -1181,7 +1441,7 @@
    "etiquettes": [],
    "ancre": "ch4-aires-et-volumes/4-problemes.html#6UAA3.ex.048",
    "num": "4.13",
-   "page": 42
+   "page": 53
   },
   {
    "id": "6UAA3.ex.049",
@@ -1193,7 +1453,7 @@
    ],
    "ancre": "ch4-aires-et-volumes/4-problemes.html#6UAA3.ex.049",
    "num": "4.14",
-   "page": 42
+   "page": 54
   },
   {
    "id": "6UAA3.ex.050",
@@ -1203,7 +1463,7 @@
    "etiquettes": [],
    "ancre": "ch4-aires-et-volumes/4-problemes.html#6UAA3.ex.050",
    "num": "4.15",
-   "page": 43
+   "page": 54
   }
  ],
  "retires": []

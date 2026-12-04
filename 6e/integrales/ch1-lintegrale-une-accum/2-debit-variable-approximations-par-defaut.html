@@ -36,7 +36,7 @@ ul.task-list li input[type="checkbox"] {
 <script src="../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../">
 <link href="../ch1-lintegrale-une-accum/3-lintegrale-definie.html" rel="next">
-<link href="../ch1-lintegrale-une-accum/1-accumuler-a-partir-dun-debit.html" rel="prev">
+<link href="../ch1-lintegrale-une-accum/1-accumuler-a-debit-constant-par.html" rel="prev">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="../site_libs/quarto-html/popper.min.js"></script>
@@ -175,7 +175,7 @@ window.Quarto = {
       <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../ch1-lintegrale-une-accum/1-accumuler-a-partir-dun-debit.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Accumuler à partir d’un débit</span></a>
+  <a href="../ch1-lintegrale-une-accum/1-accumuler-a-debit-constant-par.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Accumuler à débit constant par paliers</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -190,7 +190,7 @@ window.Quarto = {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../ch1-lintegrale-une-accum/4-proprietes-de-lintegrale.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Propriétés de l’intégrale</span></a>
+  <a href="../ch1-lintegrale-une-accum/4-enchainer-des-integrales.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Enchaîner des intégrales</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -257,12 +257,12 @@ window.Quarto = {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../ch3-calculer-des-primiti/4-calculer-des-integrales.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Calculer des intégrales</span></a>
+  <a href="../ch3-calculer-des-primiti/4-choisir-une-methode.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Choisir une méthode</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../ch3-calculer-des-primiti/5-choisir-une-methode.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Choisir une méthode</span></a>
+  <a href="../ch3-calculer-des-primiti/5-calculer-des-integrales.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Calculer des intégrales</span></a>
   </div>
 </li>
       </ul>
@@ -349,14 +349,30 @@ window.Quarto = {
 
 
 <!-- GÉNÉRÉ par typweb à partir des notes Typst : NE PAS ÉDITER (les modifications seraient écrasées). -->
-<p>Quand le débit change à chaque instant, on découpe l’intervalle en morceaux et on remplace, sur chaque morceau, le débit par une valeur constante.</p>
-<div id="activite-1-2" class="theo theo-activite" data-sorte="activite" data-num="1.2" data-page="6" data-phys="9" data-id="6UAA3.encadrer-aire-signee" data-type="activite" data-tags="">
+<p>Sur un vrai téléphone, le débit ne change pas par paliers : il change à chaque instant. On parle alors du <em>débit à un instant</em>. C’est le débit moyen sur une durée très courte, comme la vitesse affichée par le compteur d’une voiture.</p>
+<p>Comment calculer la variation de la grandeur dans ce cas ? On découpe la durée en petits morceaux. Sur chaque morceau, on fait comme si le débit était constant : on retrouve des rectangles, comme à la section 1.1. Mais quelle valeur constante choisir ?</p>
+<ul>
+<li>Si on prend, sur chaque morceau, la <em>plus petite</em> valeur du débit, chaque rectangle est sous le graphique : on obtient une valeur <em>trop petite</em> de la variation.</li>
+<li>Si on prend la <em>plus grande</em> valeur du débit, chaque rectangle est au-dessus du graphique : on obtient une valeur <em>trop grande</em>.</li>
+</ul>
+<p>La vraie variation est donc coincée entre ces deux valeurs. L’activité suivante montre qu’en prenant des morceaux de plus en plus petits, ces deux valeurs se rapprochent.</p>
+<div id="activite-1-2" class="theo theo-activite" data-sorte="activite" data-num="1.2" data-page="8" data-phys="10" data-id="6UAA3.encadrer-aire-signee" data-type="activite" data-tags="">
 <div class="theo-head">
 <p><strong>Activité 1.2</strong> — encadrer une aire signée</p>
 </div>
 <div class="theo-body">
-<p>On cherche l’aire signée <span class="math inline">\(I\)</span> entre le graphique de <span class="math inline">\(f(x) = x^{2} - 1\)</span> et l’axe des abscisses sur <span class="math inline">\([0 ; 2]\)</span>. On découpe <span class="math inline">\([0 ; 2]\)</span> en 4 morceaux de même longueur.</p>
-<div class="ia" data-ia="riemann" data-cfg="{&quot;f&quot;: {&quot;js&quot;: &quot;((x * x) - 1.0)&quot;}, &quot;xmin&quot;: -0.5, &quot;xmax&quot;: 2.5, &quot;ymin&quot;: -1.5, &quot;ymax&quot;: 3.5, &quot;a&quot;: 0.0, &quot;b&quot;: 2.0, &quot;n&quot;: 4, &quot;methode&quot;: &quot;encadrement&quot;, &quot;encadrement&quot;: true}"></div>
+<p>Lina part en randonnée à 07 h 00. Son GPS fait baisser le niveau de la batterie de 12&nbsp;%/h, et elle branche son téléphone sur un petit panneau solaire portable. Le soleil monte : le panneau charge de plus en plus. On modélise le débit de la batterie, en %/h, <span class="math inline">\(t\)</span> heures après 07 h 00, par</p>
+<p><span class="math display">\[
+r(t) = 12 (t^{2} - 1), \quad 0 \leq t \leq 2.
+\]</span></p>
+<p>La variation du niveau de la batterie entre 07 h 00 et 09 h 00 est l’aire signée <span class="math inline">\(I\)</span> entre le graphique de <span class="math inline">\(r\)</span> et l’axe des abscisses sur <span class="math inline">\([0 ; 2]\)</span>, en %.</p>
+<p>Le débit change à chaque instant : on découpe <span class="math inline">\([0 ; 2]\)</span> en 4 morceaux de <span class="math inline">\(0{,}5\)</span> h et, sur chaque morceau, on remplace le débit par une constante :</p>
+<ul>
+<li>la <em>somme par défaut</em> <span class="math inline">\(D_{4}\)</span> utilise, sur chaque morceau, la plus petite valeur de <span class="math inline">\(r\)</span> (rectangles en trait plein) ;</li>
+<li>la <em>somme par excès</em> <span class="math inline">\(E_{4}\)</span> utilise, sur chaque morceau, la plus grande valeur de <span class="math inline">\(r\)</span> (rectangles en tirets).</li>
+</ul>
+<div class="ia" data-ia="riemann" data-cfg="{&quot;f&quot;: {&quot;js&quot;: &quot;(12.0 * ((x * x) - 1.0))&quot;}, &quot;xmin&quot;: -0.3, &quot;xmax&quot;: 2.3, &quot;ymin&quot;: -16.0, &quot;ymax&quot;: 40.0, &quot;a&quot;: 0.0, &quot;b&quot;: 2.0, &quot;n&quot;: 4, &quot;methode&quot;: &quot;encadrement&quot;, &quot;encadrement&quot;: true}"></div>
+<p>Axe horizontal : <span class="math inline">\(t\)</span> (h). Axe vertical : débit <span class="math inline">\(r\)</span> (%/h).</p>
 <ol type="a">
 <li>Complète le tableau.</li>
 </ol>
@@ -372,7 +388,7 @@ window.Quarto = {
 </colgroup>
 <thead>
 <tr class="header">
-<th style="text-align: center;"><span class="math inline">\(x\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(t\)</span> (h)</th>
 <th style="text-align: center;">0</th>
 <th style="text-align: center;"><span class="math inline">\(0{,}5\)</span></th>
 <th style="text-align: center;">1</th>
@@ -382,33 +398,33 @@ window.Quarto = {
 </thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: center;"><span class="math inline">\(f(x)\)</span></td>
-<td style="text-align: center;"><span class="rep"><span class="math inline">\(-1\)</span></span></td>
-<td style="text-align: center;"><span class="rep"><span class="math inline">\(-0{,}75\)</span></span></td>
+<td style="text-align: center;"><span class="math inline">\(r(t)\)</span> (%/h)</td>
+<td style="text-align: center;"><span class="rep"><span class="math inline">\(-12\)</span></span></td>
+<td style="text-align: center;"><span class="rep"><span class="math inline">\(-9\)</span></span></td>
 <td style="text-align: center;"><span class="rep">0</span></td>
-<td style="text-align: center;"><span class="rep"><span class="math inline">\(1{,}25\)</span></span></td>
-<td style="text-align: center;"><span class="rep">3</span></td>
+<td style="text-align: center;"><span class="rep">15</span></td>
+<td style="text-align: center;"><span class="rep">36</span></td>
 </tr>
 </tbody>
 </table>
 </div>
 <ol start="2" type="a">
-<li>Sur <span class="math inline">\([0 ; 2]\)</span>, <span class="math inline">\(f\)</span> est croissante. Sur chaque morceau, où <span class="math inline">\(f\)</span> prend-elle sa plus petite valeur ? sa plus grande valeur ?</li>
+<li>Sur <span class="math inline">\([0 ; 2]\)</span>, <span class="math inline">\(r\)</span> est croissante. Sur chaque morceau, où <span class="math inline">\(r\)</span> prend-elle sa plus petite valeur ? Sa plus grande valeur ?</li>
 </ol>
 <div class="rep-bloc">
 <p>La plus petite à gauche du morceau, la plus grande à droite.</p>
 </div>
 <ol start="3" type="a">
-<li>La <em>somme par défaut</em> <span class="math inline">\(D_{4}\)</span> utilise, sur chaque morceau, la plus petite valeur de <span class="math inline">\(f\)</span> ; la <em>somme par excès</em> <span class="math inline">\(E_{4}\)</span>, la plus grande. Calcule-les.</li>
+<li>Calcule <span class="math inline">\(D_{4}\)</span> et <span class="math inline">\(E_{4}\)</span>. Quelle est leur unité ?</li>
 </ol>
 <div class="rep-bloc">
-<p><span class="math inline">\(D_{4} = 0{,}5 \cdot (-1 - 0{,}75 + 0 + 1{,}25) = -0{,}25\)</span> ; <span class="math inline">\(E_{4} = 0{,}5 \cdot (-0{,}75 + 0 + 1{,}25 + 3) = 1{,}75\)</span>.</p>
+<p><span class="math inline">\(D_{4} = 0{,}5 \cdot (-12 - 9 + 0 + 15) = -3\)</span>&nbsp;% ; <span class="math inline">\(E_{4} = 0{,}5 \cdot (-9 + 0 + 15 + 36) = 21\)</span>&nbsp;%.</p>
 </div>
 <ol start="4" type="a">
-<li>Explique pourquoi <span class="math inline">\(D_{4} \leq I \leq E_{4}\)</span>.</li>
+<li>Explique pourquoi <span class="math inline">\(D_{4} \leq I \leq E_{4}\)</span>. Sur chaque morceau, compare le rectangle en trait plein, la partie de l’aire signée et le rectangle en tirets.</li>
 </ol>
 <div class="rep-bloc">
-<p>Sur chaque morceau, le rectangle de la somme par défaut est sous le graphique et celui de la somme par excès au-dessus. En aire signée, le premier compte moins que la partie de <span class="math inline">\(I\)</span> sur ce morceau, le second plus. On additionne sur les quatre morceaux.</p>
+<p>Sur chaque morceau, le rectangle en trait plein est sous le graphique et celui en tirets au-dessus. En aire signée, le premier compte moins que la partie de <span class="math inline">\(I\)</span> sur ce morceau, le second plus. On additionne sur les quatre morceaux.</p>
 </div>
 <ol start="5" type="a">
 <li>Avec un tableur ou sur le site du cours, complète le tableau pour <span class="math inline">\(n\)</span> morceaux.</li>
@@ -434,51 +450,71 @@ window.Quarto = {
 <tbody>
 <tr class="odd">
 <td style="text-align: center;"><span class="math inline">\(D_{n}\)</span></td>
-<td style="text-align: center;"><span class="math inline">\(-0{,}25\)</span></td>
-<td style="text-align: center;"><span class="rep"><span class="math inline">\(0{,}1875\)</span></span></td>
-<td style="text-align: center;"><span class="rep"><span class="math inline">\(0{,}4219\)</span></span></td>
-<td style="text-align: center;"><span class="rep"><span class="math inline">\(0{,}6268\)</span></span></td>
+<td style="text-align: center;"><span class="math inline">\(-3\)</span></td>
+<td style="text-align: center;"><span class="rep"><span class="math inline">\(2{,}25\)</span></span></td>
+<td style="text-align: center;"><span class="rep"><span class="math inline">\(5{,}0625\)</span></span></td>
+<td style="text-align: center;"><span class="rep"><span class="math inline">\(7{,}5216\)</span></span></td>
 </tr>
 <tr class="even">
 <td style="text-align: center;"><span class="math inline">\(E_{n}\)</span></td>
-<td style="text-align: center;"><span class="math inline">\(1{,}75\)</span></td>
-<td style="text-align: center;"><span class="rep"><span class="math inline">\(1{,}1875\)</span></span></td>
-<td style="text-align: center;"><span class="rep"><span class="math inline">\(0{,}9219\)</span></span></td>
-<td style="text-align: center;"><span class="rep"><span class="math inline">\(0{,}7068\)</span></span></td>
+<td style="text-align: center;">21</td>
+<td style="text-align: center;"><span class="rep"><span class="math inline">\(14{,}25\)</span></span></td>
+<td style="text-align: center;"><span class="rep"><span class="math inline">\(11{,}0625\)</span></span></td>
+<td style="text-align: center;"><span class="rep"><span class="math inline">\(8{,}4816\)</span></span></td>
 </tr>
 <tr class="odd">
 <td style="text-align: center;"><span class="math inline">\(E_{n} - D_{n}\)</span></td>
-<td style="text-align: center;">2</td>
-<td style="text-align: center;"><span class="rep">1</span></td>
-<td style="text-align: center;"><span class="rep"><span class="math inline">\(0{,}5\)</span></span></td>
-<td style="text-align: center;"><span class="rep"><span class="math inline">\(0{,}08\)</span></span></td>
+<td style="text-align: center;">24</td>
+<td style="text-align: center;"><span class="rep">12</span></td>
+<td style="text-align: center;"><span class="rep">6</span></td>
+<td style="text-align: center;"><span class="rep"><span class="math inline">\(0{,}96\)</span></span></td>
 </tr>
 </tbody>
 </table>
 </div>
 <ol start="6" type="a">
-<li>Que devient l’écart <span class="math inline">\(E_{n} - D_{n}\)</span> quand on double <span class="math inline">\(n\)</span> ? Lis sur la figure pourquoi <span class="math inline">\(E_{n} - D_{n} = (f(2) - f(0)) \cdot \frac{2}{n}\)</span>.</li>
+<li>Que devient l’écart <span class="math inline">\(E_{n} - D_{n}\)</span> quand on double <span class="math inline">\(n\)</span> ? Vérifie dans le tableau que <span class="math inline">\(E_{n} - D_{n} = \frac{96}{n}\)</span>.</li>
 </ol>
 <div class="rep-bloc">
-<p>Il est divisé par 2. Les rectangles de différence, empilés, forment une colonne de largeur <span class="math inline">\(\frac{2}{n}\)</span> et de hauteur <span class="math inline">\(f(2) - f(0) = 4\)</span> : <span class="math inline">\(E_{n} - D_{n} = \frac{8}{n}\)</span>.</p>
+<p>Il est divisé par 2. <span class="math inline">\(\frac{96}{4} = 24\)</span> ; <span class="math inline">\(\frac{96}{8} = 12\)</span> ; <span class="math inline">\(\frac{96}{16} = 6\)</span> ; <span class="math inline">\(\frac{96}{100} = 0{,}96\)</span>.</p>
 </div>
 <ol start="7" type="a">
-<li>Vers quel nombre <span class="math inline">\(D_{n}\)</span> et <span class="math inline">\(E_{n}\)</span> semblent-ils se rapprocher ?</li>
+<li>Vers quel nombre <span class="math inline">\(D_{n}\)</span> et <span class="math inline">\(E_{n}\)</span> semblent-ils se rapprocher ? Interprète pour la batterie.</li>
 </ol>
 <div class="rep-bloc">
-<p>Vers <span class="math inline">\(0{,}667\)</span> environ, c’est-à-dire <span class="math inline">\(\frac{2}{3}\)</span>.</p>
-</div>
-<ol start="8" type="a">
-<li>Dans chaque morceau, on choisit maintenant le milieu, et on calcule la somme <span class="math inline">\(M_{4}\)</span> des produits « valeur de <span class="math inline">\(f\)</span> au milieu × longueur du morceau ». Calcule <span class="math inline">\(M_{4}\)</span> et situe-la par rapport à <span class="math inline">\(D_{4}\)</span> et <span class="math inline">\(E_{4}\)</span>.</li>
-</ol>
-<div class="rep-bloc">
-<p>Milieux : <span class="math inline">\(0{,}25\)</span> ; <span class="math inline">\(0{,}75\)</span> ; <span class="math inline">\(1{,}25\)</span> ; <span class="math inline">\(1{,}75\)</span>. <span class="math inline">\(M_{4} = 0{,}5 \cdot (-0{,}9375 - 0{,}4375 + 0{,}5625 + 2{,}0625) = 0{,}625\)</span>, compris entre <span class="math inline">\(D_{4} = -0{,}25\)</span> et <span class="math inline">\(E_{4} = 1{,}75\)</span>.</p>
+<p>Vers 8 : entre 07 h 00 et 09 h 00, le niveau de la batterie augmente d’environ 8&nbsp;%. Il a d’abord baissé, puis le panneau a pris le dessus.</p>
 </div>
 </div>
 </div>
-<div id="exercice-1-5" class="exo" data-sorte="exercice" data-num="1.5" data-page="8" data-phys="11" data-id="6UAA3.ex.005" data-type="exercice" data-tags="">
+<div id="propriete-1-2" class="theo theo-propriete" data-sorte="propriete" data-num="1.2" data-page="9" data-phys="11" data-id="6UAA3.encadrement" data-type="propriete" data-tags="">
+<div class="theo-head">
+<p><strong>Propriété 1.2</strong> — encadrement</p>
+</div>
+<div class="theo-body">
+<p>Soit <span class="math inline">\(f\)</span> une fonction définie sur <span class="math inline">\([a ; b]\)</span>, avec <span class="math inline">\(a &lt; b\)</span>, et <span class="math inline">\(I\)</span> l’aire signée entre son graphique et l’axe des abscisses sur <span class="math inline">\([a ; b]\)</span>. On découpe <span class="math inline">\([a ; b]\)</span> en <span class="math inline">\(n\)</span> morceaux de même longueur <span class="math inline">\(\Delta x = \frac{b - a}{n}\)</span>.</p>
+<ul>
+<li>La <em>somme par défaut</em> <span class="math inline">\(D_{n}\)</span> est la somme des produits « plus petite valeur de <span class="math inline">\(f\)</span> sur le morceau <span class="math inline">\(\times \Delta x\)</span> ».</li>
+<li>La <em>somme par excès</em> <span class="math inline">\(E_{n}\)</span> est la somme des produits « plus grande valeur de <span class="math inline">\(f\)</span> sur le morceau <span class="math inline">\(\times \Delta x\)</span> ».</li>
+</ul>
+<p>Alors</p>
+<p><span class="math display">\[
+D_{n} \leq I \leq E_{n}.
+\]</span></p>
+<p>Si l’écart <span class="math inline">\(E_{n} - D_{n}\)</span> tend vers 0 quand <span class="math inline">\(n\)</span> augmente, <span class="math inline">\(D_{n}\)</span> et <span class="math inline">\(E_{n}\)</span> se rapprochent de <span class="math inline">\(I\)</span> autant qu’on veut.</p>
+</div>
+</div>
+<div id="remarque-1-4" class="theo theo-remarque" data-sorte="remarque" data-num="1.4" data-page="10" data-phys="12" data-id="6UAA3.rem.encadrement" data-type="remarque" data-tags="">
+<div class="theo-head">
+<p><strong>Remarque 1.4</strong> — illustration</p>
+</div>
+<div class="theo-body">
+<div class="ia" data-ia="riemann" data-cfg="{&quot;f&quot;: {&quot;js&quot;: &quot;(((0.25 * x) * x) + 0.4)&quot;}, &quot;xmin&quot;: -0.1, &quot;xmax&quot;: 2.9, &quot;ymin&quot;: -0.2, &quot;ymax&quot;: 2.3, &quot;a&quot;: 0.5, &quot;b&quot;: 2.5, &quot;n&quot;: 4, &quot;methode&quot;: &quot;encadrement&quot;, &quot;encadrement&quot;: true}"></div>
+<p>Pour <span class="math inline">\(n = 4\)</span> : les rectangles en trait plein sont sous le graphique, leur aire est <span class="math inline">\(D_{4}\)</span> ; les rectangles en tirets sont au-dessus, leur aire est <span class="math inline">\(E_{4}\)</span>. Si <span class="math inline">\(f\)</span> est un débit, <span class="math inline">\(D_{n}\)</span> et <span class="math inline">\(E_{n}\)</span> encadrent la variation de la grandeur.</p>
+</div>
+</div>
+<div id="exercice-1-4" class="exo" data-sorte="exercice" data-num="1.4" data-page="10" data-phys="12" data-id="6UAA3.ex.005" data-type="exercice" data-tags="">
 <div class="exo-tete">
-<p><span class="exo-titre">✎ Exercice 1.5</span> <span class="exo-meta"><span class="exo-comp" data-tip="C3 : Relier des intégrales définies à des aires délimitées par une ou plusieurs fonctions." tabindex="0">C3</span> ★☆☆</span></p>
+<p><span class="exo-titre">✎ Exercice 1.4</span> <span class="exo-meta"><span class="exo-comp" data-tip="C3 : Relier des intégrales définies à des aires délimitées par une ou plusieurs fonctions." tabindex="0">C3</span> ★☆☆</span></p>
 </div>
 <div class="exo-corps">
 <p>Soit <span class="math inline">\(f(x) = 1 - x\)</span> sur <span class="math inline">\([0 ; 3]\)</span>, découpé en 3 morceaux de longueur 1.</p>
@@ -498,7 +534,7 @@ window.Quarto = {
 <ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">Indice 1</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">Indice 2</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-3" role="tab" aria-controls="tabset-1-3" aria-selected="false" href="">Indice 3</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-4-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-4" role="tab" aria-controls="tabset-1-4" aria-selected="false" href="">Solution</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-5-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-5" role="tab" aria-controls="tabset-1-5" aria-selected="false" href="">Pièges</a></li></ul>
 <div class="tab-content">
 <div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
-<p>Relis l’<a href="#activite-1-2">activité 1.2</a> (questions b et c).</p>
+<p>Relis l’<a href="#activite-1-2">activité 1.2</a> (questions b et c) et la <a href="#propriete-1-2">propriété 1.2</a>.</p>
 </div>
 <div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
 <p><span class="math inline">\(f\)</span> est-elle croissante ou décroissante ? Où est sa plus petite valeur sur chaque morceau ?</p>
@@ -532,9 +568,9 @@ Je veux plus de détails
 </div>
 </div>
 </div>
-<div id="exercice-1-6" class="exo" data-sorte="exercice" data-num="1.6" data-page="8" data-phys="11" data-id="6UAA3.ex.006" data-type="exercice" data-tags="maison">
+<div id="exercice-1-5" class="exo" data-sorte="exercice" data-num="1.5" data-page="10" data-phys="12" data-id="6UAA3.ex.006" data-type="exercice" data-tags="maison">
 <div class="exo-tete">
-<p><span class="exo-titre">✎ Exercice 1.6</span> <span class="exo-maison">⟵ à faire à la maison</span> <span class="exo-meta"><span class="exo-comp" data-tip="A6 : Approximer une aire par une somme d’aires élémentaires à l’aide d’un outil informatique. †" tabindex="0">A6</span> ★★☆</span></p>
+<p><span class="exo-titre">✎ Exercice 1.5</span> <span class="exo-maison">⟵ à faire à la maison</span> <span class="exo-meta"><span class="exo-comp" data-tip="A6 : Approximer une aire par une somme d’aires élémentaires à l’aide d’un outil informatique. †" tabindex="0">A6</span> ★★☆</span></p>
 </div>
 <div class="exo-corps">
 <p>Soit <span class="math inline">\(f(x) = x^{3}\)</span> sur <span class="math inline">\([-1 ; 2]\)</span>.</p>
@@ -588,12 +624,12 @@ Je veux plus de détails
 </div>
 </div>
 </div>
-<div id="exercice-1-7" class="exo" data-sorte="exercice" data-num="1.7" data-page="8" data-phys="11" data-id="6UAA3.ex.007" data-type="exercice" data-tags="">
+<div id="exercice-1-6" class="exo" data-sorte="exercice" data-num="1.6" data-page="11" data-phys="13" data-id="6UAA3.ex.007" data-type="exercice" data-tags="">
 <div class="exo-tete">
-<p><span class="exo-titre">✎ Exercice 1.7</span> <span class="exo-meta"><span class="exo-comp" data-tip="C3 : Relier des intégrales définies à des aires délimitées par une ou plusieurs fonctions." tabindex="0">C3</span> ★★☆</span></p>
+<p><span class="exo-titre">✎ Exercice 1.6</span> <span class="exo-meta"><span class="exo-comp" data-tip="C3 : Relier des intégrales définies à des aires délimitées par une ou plusieurs fonctions." tabindex="0">C3</span> ★★☆</span></p>
 </div>
 <div class="exo-corps">
-<p><em>Trouve l’erreur.</em> Pour <span class="math inline">\(f(x) = 3 - x^{2}\)</span> sur <span class="math inline">\([0 ; 2]\)</span>, découpé en 2 morceaux, un élève écrit : « somme par défaut : <span class="math inline">\(1 \cdot f(0) + 1 \cdot f(1) = 3 + 2 = 5\)</span> ». Explique l’erreur, puis corrige.</p>
+<p>Pour <span class="math inline">\(f(x) = 3 - x^{2}\)</span> sur <span class="math inline">\([0 ; 2]\)</span>, découpé en 2 morceaux, le raisonnement suivant est incorrect : « somme par défaut : <span class="math inline">\(1 \cdot f(0) + 1 \cdot f(1) = 3 + 2 = 5\)</span> ». Explique pourquoi, puis corrige.</p>
 <div class="rep-bloc">
 <p>Sur <span class="math inline">\([0 ; 2]\)</span>, <span class="math inline">\(f\)</span> est décroissante : la plus petite valeur de chaque morceau est à droite. L’élève a calculé la somme par excès, <span class="math inline">\(E_{2} = 5\)</span>. Somme par défaut : <span class="math inline">\(D_{2} = f(1) + f(2) = 2 + (-1) = 1\)</span>.</p>
 </div>
@@ -604,7 +640,7 @@ Je veux plus de détails
 <ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-3-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-3-1" role="tab" aria-controls="tabset-3-1" aria-selected="true" href="">Indice 1</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-3-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-3-2" role="tab" aria-controls="tabset-3-2" aria-selected="false" href="">Indice 2</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-3-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-3-3" role="tab" aria-controls="tabset-3-3" aria-selected="false" href="">Indice 3</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-3-4-tab" data-bs-toggle="tab" data-bs-target="#tabset-3-4" role="tab" aria-controls="tabset-3-4" aria-selected="false" href="">Solution</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-3-5-tab" data-bs-toggle="tab" data-bs-target="#tabset-3-5" role="tab" aria-controls="tabset-3-5" aria-selected="false" href="">Pièges</a></li></ul>
 <div class="tab-content">
 <div id="tabset-3-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-3-1-tab">
-<p>Relis la définition des sommes par défaut et par excès (<a href="#activite-1-2">activité 1.2</a>, question c).</p>
+<p>Relis la définition des sommes par défaut et par excès (<a href="#propriete-1-2">propriété 1.2</a>).</p>
 </div>
 <div id="tabset-3-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-3-2-tab">
 <p><span class="math inline">\(f\)</span> est-elle croissante ou décroissante sur <span class="math inline">\([0 ; 2]\)</span> ?</p>
@@ -628,6 +664,64 @@ Je veux plus de détails
 <div id="tabset-3-5" class="tab-pane" role="tabpanel" aria-labelledby="tabset-3-5-tab">
 <ul>
 <li>Retenir « défaut = à gauche » : cela ne vaut que pour une fonction croissante.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div id="exercice-1-7" class="exo" data-sorte="exercice" data-num="1.7" data-page="11" data-phys="13" data-id="6UAA3.ex.051" data-type="exercice" data-tags="maison">
+<div class="exo-tete">
+<p><span class="exo-titre">✎ Exercice 1.7</span> <span class="exo-maison">⟵ à faire à la maison</span> <span class="exo-meta"><span class="exo-comp" data-tip="A6 : Approximer une aire par une somme d’aires élémentaires à l’aide d’un outil informatique. †" tabindex="0">A6</span> ★★☆</span></p>
+</div>
+<div class="exo-corps">
+<p>On cherche <span class="math inline">\(\int_{0}^{1} e^{-x^{2}} \,\mathrm{d} x\)</span>. Cette fonction intervient dans la loi normale ; on ne connaît pas d’expression simple de ses primitives, et on approxime l’intégrale avec un tableur.</p>
+<ol type="a">
+<li><p>Sur <span class="math inline">\([0 ; 1]\)</span>, <span class="math inline">\(e^{-x^{2}}\)</span> est décroissante. Sur chaque morceau, où se trouve sa plus petite valeur ?</p></li>
+<li><p>Avec un tableur, calcule <span class="math inline">\(D_{n}\)</span> et <span class="math inline">\(E_{n}\)</span> pour <span class="math inline">\(n = 10\)</span> et <span class="math inline">\(n = 100\)</span>.</p></li>
+<li><p>Donne un encadrement de l’intégrale d’amplitude inférieure à <span class="math inline">\(0{,}01\)</span>.</p></li>
+</ol>
+<div class="rep-bloc">
+<ol type="a">
+<li>À droite du morceau. b) <span class="math inline">\(n = 10\)</span> : <span class="math inline">\(D_{10} \approx 0{,}7146\)</span>, <span class="math inline">\(E_{10} \approx 0{,}7778\)</span> ; <span class="math inline">\(n = 100\)</span> : <span class="math inline">\(D_{100} \approx 0{,}7437\)</span>, <span class="math inline">\(E_{100} \approx 0{,}7500\)</span>. c) <span class="math inline">\(0{,}7437 \leq \int_{0}^{1} e^{-x^{2}} \,\mathrm{d} x \leq 0{,}7500\)</span> (amplitude <span class="math inline">\(0{,}0063\)</span>).</li>
+</ol>
+</div>
+</div>
+</div>
+<div class="aides">
+<div class="tabset-margin-container"></div><div class="panel-tabset">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-4-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-4-1" role="tab" aria-controls="tabset-4-1" aria-selected="true" href="">Indice 1</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-4-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-4-2" role="tab" aria-controls="tabset-4-2" aria-selected="false" href="">Indice 2</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-4-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-4-3" role="tab" aria-controls="tabset-4-3" aria-selected="false" href="">Indice 3</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-4-4-tab" data-bs-toggle="tab" data-bs-target="#tabset-4-4" role="tab" aria-controls="tabset-4-4" aria-selected="false" href="">Solution</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-4-5-tab" data-bs-toggle="tab" data-bs-target="#tabset-4-5" role="tab" aria-controls="tabset-4-5" aria-selected="false" href="">Pièges</a></li></ul>
+<div class="tab-content">
+<div id="tabset-4-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-4-1-tab">
+<p>Relis l’<a href="#activite-1-2">activité 1.2</a> et la <a href="#propriete-1-2">propriété 1.2</a>.</p>
+</div>
+<div id="tabset-4-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-4-2-tab">
+<p>Pour une fonction décroissante, quelle somme utilise les valeurs à gauche des morceaux ?</p>
+</div>
+<div id="tabset-4-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-4-3-tab">
+<p>Dans le tableur : une colonne <span class="math inline">\(x_{i} = \frac{i}{n}\)</span>, une colonne <span class="math inline">\(e^{-x_{i}^{2}}\)</span> ; <span class="math inline">\(D_{n}\)</span> et <span class="math inline">\(E_{n}\)</span> se calculent à partir de la même colonne.</p>
+</div>
+<div id="tabset-4-4" class="tab-pane" role="tabpanel" aria-labelledby="tabset-4-4-tab">
+<div class="reponse">
+<ol start="2" type="a">
+<li><span class="math inline">\(D_{100} \approx 0{,}7437\)</span>, <span class="math inline">\(E_{100} \approx 0{,}7500\)</span>. c) <span class="math inline">\(0{,}7437 \leq I \leq 0{,}7500\)</span>.</li>
+</ol>
+</div>
+<details class="tw-details">
+<summary>
+Je veux plus de détails
+</summary>
+<div class="tw-expl">
+<ol type="a">
+<li><p>La fonction est décroissante : sa plus petite valeur sur chaque morceau est à droite, sa plus grande à gauche.</p></li>
+<li><p><span class="math inline">\(n = 10\)</span> : <span class="math inline">\(D_{10} \approx 0{,}7146\)</span> et <span class="math inline">\(E_{10} \approx 0{,}7778\)</span>. <span class="math inline">\(n = 100\)</span> : <span class="math inline">\(D_{100} \approx 0{,}7437\)</span> et <span class="math inline">\(E_{100} \approx 0{,}7500\)</span>.</p></li>
+<li><p>D’après la propriété 1.2, <span class="math inline">\(D_{100} \leq \int_{0}^{1} e^{-x^{2}} \,\mathrm{d} x \leq E_{100}\)</span> : <span class="math inline">\(0{,}7437 \leq \int_{0}^{1} e^{-x^{2}} \,\mathrm{d} x \leq 0{,}7500\)</span>, encadrement d’amplitude <span class="math inline">\(0{,}0063 &lt; 0{,}01\)</span>.</p></li>
+</ol>
+</div>
+</details>
+</div>
+<div id="tabset-4-5" class="tab-pane" role="tabpanel" aria-labelledby="tabset-4-5-tab">
+<ul>
+<li>Inverser <span class="math inline">\(D_{n}\)</span> et <span class="math inline">\(E_{n}\)</span> pour une fonction décroissante.</li>
 </ul>
 </div>
 </div>
@@ -1388,8 +1482,8 @@ window.TYPWEB = {"cle": "integrales", "uaa": "6UAA3", "pdf": "integrales.pdf", "
   </script>
 <nav class="page-navigation">
   <div class="nav-page nav-page-previous">
-      <a href="../ch1-lintegrale-une-accum/1-accumuler-a-partir-dun-debit.html" class="pagination-link" aria-label="Accumuler à partir d’un débit">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-title">Accumuler à partir d’un débit</span></span>
+      <a href="../ch1-lintegrale-une-accum/1-accumuler-a-debit-constant-par.html" class="pagination-link" aria-label="Accumuler à débit constant par paliers">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-title">Accumuler à débit constant par paliers</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">

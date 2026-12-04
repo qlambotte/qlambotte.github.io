@@ -35,7 +35,7 @@ ul.task-list li input[type="checkbox"] {
 <script src="../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../">
-<link href="../ch3-calculer-des-primiti/4-calculer-des-integrales.html" rel="next">
+<link href="../ch3-calculer-des-primiti/4-choisir-une-methode.html" rel="next">
 <link href="../ch3-calculer-des-primiti/2-fonctions-composees.html" rel="prev">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
@@ -175,7 +175,7 @@ window.Quarto = {
       <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../ch1-lintegrale-une-accum/1-accumuler-a-partir-dun-debit.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Accumuler à partir d’un débit</span></a>
+  <a href="../ch1-lintegrale-une-accum/1-accumuler-a-debit-constant-par.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Accumuler à débit constant par paliers</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -190,7 +190,7 @@ window.Quarto = {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../ch1-lintegrale-une-accum/4-proprietes-de-lintegrale.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Propriétés de l’intégrale</span></a>
+  <a href="../ch1-lintegrale-une-accum/4-enchainer-des-integrales.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Enchaîner des intégrales</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -257,12 +257,12 @@ window.Quarto = {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../ch3-calculer-des-primiti/4-calculer-des-integrales.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Calculer des intégrales</span></a>
+  <a href="../ch3-calculer-des-primiti/4-choisir-une-methode.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Choisir une méthode</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../ch3-calculer-des-primiti/5-choisir-une-methode.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Choisir une méthode</span></a>
+  <a href="../ch3-calculer-des-primiti/5-calculer-des-integrales.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Calculer des intégrales</span></a>
   </div>
 </li>
       </ul>
@@ -349,54 +349,69 @@ window.Quarto = {
 
 
 <!-- GÉNÉRÉ par typweb à partir des notes Typst : NE PAS ÉDITER (les modifications seraient écrasées). -->
-<p>La dérivée d’un produit est <span class="math inline">\((u v)' = u' v + u v'\)</span>. Donc <span class="math inline">\(u v' = (u v)' - u' v\)</span> et, en prenant les primitives :</p>
-<div id="propriete-3-3" class="theo theo-propriete" data-sorte="propriete" data-num="3.3" data-page="27" data-phys="30" data-id="6UAA3.integration-parties-2" data-type="propriete" data-tags="">
+<p>La dérivée d’un produit est <span class="math inline">\((f g)' = f' g + f g'\)</span>. Donc <span class="math inline">\(f g' = (f g)' - f' g\)</span> et, en prenant les primitives :</p>
+<div id="propriete-3-3" class="theo theo-propriete" data-sorte="propriete" data-num="3.3" data-page="37" data-phys="39" data-id="6UAA3.integration-parties-2" data-type="propriete" data-tags="">
 <div class="theo-head">
 <p><strong>Propriété 3.3</strong> — intégration par parties</p>
 </div>
 <div class="theo-body">
-<p>Pour deux fonctions dérivables <span class="math inline">\(u\)</span> et <span class="math inline">\(v\)</span> :</p>
+<p>Soit <span class="math inline">\(f\)</span> et <span class="math inline">\(g\)</span> deux fonctions dérivables sur un intervalle <span class="math inline">\(I\)</span>, dont les dérivées sont des fonctions de ce cours. Sur <span class="math inline">\(I\)</span> :</p>
 <p><span class="math display">\[
-\int u(x) v'(x) \,\mathrm{d} x = u(x) v(x) - \int u'(x) v(x) \,\mathrm{d} x.
+\int f(x) g'(x) \,\mathrm{d} x = f(x) g(x) - \int f'(x) g(x) \,\mathrm{d} x.
 \]</span></p>
 </div>
 </div>
-<div id="exemple-3-1" class="theo theo-exemple" data-sorte="exemple" data-num="3.1" data-page="27" data-phys="30" data-id="6UAA3.exemple-parties" data-type="exemple" data-tags="">
+<div id="remarque-3-4" class="theo theo-remarque" data-sorte="remarque" data-num="3.4" data-page="37" data-phys="39" data-id="6UAA3.rem.parties" data-type="remarque" data-tags="">
+<div class="theo-head">
+<p><strong>Remarque 3.4</strong> — quand l’utiliser</p>
+</div>
+<div class="theo-body">
+<p>On dérive le facteur <span class="math inline">\(f\)</span> et on primitive le facteur <span class="math inline">\(g'\)</span>. La méthode est utile quand la nouvelle intégrale, <span class="math inline">\(\int f'(x) g(x) \,\mathrm{d} x\)</span>, est plus simple que la première.</p>
+</div>
+</div>
+<div id="exemple-3-1" class="theo theo-exemple" data-sorte="exemple" data-num="3.1" data-page="37" data-phys="39" data-id="6UAA3.exemple-parties" data-type="exemple" data-tags="">
 <div class="theo-head">
 <p><strong>Exemple 3.1</strong> — <span class="math inline">\(\int x e^{x} \,\mathrm{d} x\)</span> et <span class="math inline">\(\int \ln x \,\mathrm{d} x\)</span></p>
 </div>
 <div class="theo-body">
-<p>On pose <span class="math inline">\(u(x) = x\)</span> et <span class="math inline">\(v'(x) = e^{x}\)</span> : <span class="math inline">\(u'(x) = 1\)</span>, <span class="math inline">\(v(x) = e^{x}\)</span>.</p>
+<p>On pose <span class="math inline">\(f(x) = x\)</span> et <span class="math inline">\(g'(x) = e^{x}\)</span> : <span class="math inline">\(f'(x) = 1\)</span>, <span class="math inline">\(g(x) = e^{x}\)</span>.</p>
 <p><span class="math display">\[
 \int x e^{x} \,\mathrm{d} x = x e^{x} - \int e^{x} \,\mathrm{d} x = x e^{x} - e^{x} + c = (x - 1) e^{x} + c.
 \]</span></p>
 <p>Vérification : <span class="math inline">\(((x - 1) e^{x})' = e^{x} + (x - 1) e^{x} = x e^{x}\)</span>.</p>
-<p>Pour <span class="math inline">\(\int \ln x \,\mathrm{d} x\)</span>, on écrit <span class="math inline">\(\ln x = 1 \cdot \ln x\)</span> : <span class="math inline">\(u(x) = \ln x\)</span>, <span class="math inline">\(v'(x) = 1\)</span>, <span class="math inline">\(u'(x) = \frac{1}{x}\)</span>, <span class="math inline">\(v(x) = x\)</span>.</p>
+<p>Pour <span class="math inline">\(\int \ln x \,\mathrm{d} x\)</span>, on écrit <span class="math inline">\(\ln x = 1 \cdot \ln x\)</span> : <span class="math inline">\(f(x) = \ln x\)</span>, <span class="math inline">\(g'(x) = 1\)</span>, <span class="math inline">\(f'(x) = \frac{1}{x}\)</span>, <span class="math inline">\(g(x) = x\)</span>.</p>
 <p><span class="math display">\[
 \int \ln x \,\mathrm{d} x = x \ln x - \int x \cdot \frac{1}{x} \,\mathrm{d} x = x \ln x - x + c.
 \]</span></p>
 </div>
 </div>
-<div id="remarque-3-3" class="theo theo-remarque" data-sorte="remarque" data-num="3.3" data-page="28" data-phys="31" data-id="6UAA3.rem.005" data-type="remarque" data-tags="">
-<div class="theo-head">
-<p><strong>Remarque 3.3</strong></p>
+<div id="cadre-choisir-f-et-g" class="cadre-info">
+<p><strong>Choisir <span class="math inline">\(f\)</span> et <span class="math inline">\(g'\)</span>.</strong> On regarde, dans l’ordre :</p>
+<ol type="1">
+<li>Le produit contient-il <span class="math inline">\(\ln x\)</span> ? Alors <span class="math inline">\(f(x) = \ln x\)</span> (sa dérivée <span class="math inline">\(\frac{1}{x}\)</span> est simple, et on ne connaît pas encore de primitive de <span class="math inline">\(\ln x\)</span>) et <span class="math inline">\(g'\)</span> est l’autre facteur.</li>
+<li>Sinon, contient-il <span class="math inline">\(e^{x}\)</span>, <span class="math inline">\(\sin x\)</span> ou <span class="math inline">\(\cos x\)</span> (ou <span class="math inline">\(e^{a x}\)</span>, <span class="math inline">\(\sin(a x)\)</span>, <span class="math inline">\(\cos(a x)\)</span>) ? Alors <span class="math inline">\(g'\)</span> est ce facteur (on connaît sa primitive) et <span class="math inline">\(f\)</span> est la puissance de <span class="math inline">\(x\)</span> (sa dérivée fait baisser le degré).</li>
+</ol>
+<p>Pour des formes plus complexes, on utilise un logiciel de calcul symbolique (GeoGebra : <code>Intégrale(x^2 * exp(x))</code>) ou une table, et on vérifie le résultat en le dérivant.</p>
 </div>
-<div class="theo-body">
-<p>On choisit pour <span class="math inline">\(u\)</span> le facteur qui se simplifie en le dérivant (<span class="math inline">\(x\)</span>, <span class="math inline">\(\ln x\)</span>), et pour <span class="math inline">\(v'\)</span> un facteur dont on connaît une primitive (<span class="math inline">\(e^{x}\)</span>, <span class="math inline">\(\cos x\)</span>, <span class="math inline">\(\sin x\)</span>). Pour des formes plus complexes, on utilise un logiciel de calcul symbolique (GeoGebra : <code>Intégrale(x^2 * exp(x))</code>) ou une table, et on vérifie le résultat en le dérivant.</p>
-</div>
-</div>
-<div id="exercice-3-6" class="exo" data-sorte="exercice" data-num="3.6" data-page="28" data-phys="31" data-id="6UAA3.ex.029" data-type="exercice" data-tags="">
+<div id="exercice-3-7" class="exo" data-sorte="exercice" data-num="3.7" data-page="38" data-phys="40" data-id="6UAA3.ex.056" data-type="exercice" data-tags="">
 <div class="exo-tete">
-<p><span class="exo-titre">✎ Exercice 3.6</span> <span class="exo-meta"><span class="exo-comp" data-tip="A1 : Déterminer les primitives (intégrale indéfinie) d’une fonction donnée en utilisant soit : la méthode de décomposition en sommes de fonctions ; les formules des fonctions composées (ou la substitution) ; la méthode d’intégration par parties." tabindex="0">A1</span> ★★☆</span></p>
+<p><span class="exo-titre">✎ Exercice 3.7</span> <span class="exo-meta"><span class="exo-comp" data-tip="A1 : Déterminer les primitives (intégrale indéfinie) d’une fonction donnée en utilisant soit : la méthode de décomposition en sommes de fonctions ; les formules des fonctions composées (ou la substitution) ; la méthode d’intégration par parties." tabindex="0">A1</span> ★☆☆</span></p>
 </div>
 <div class="exo-corps">
-<p>Détermine une primitive par parties.</p>
+<p><em>Reconnaître la structure.</em> Chaque fonction est un produit. Indique ce que tu choisis comme <span class="math inline">\(f\)</span> (le facteur qu’on dérive) et comme <span class="math inline">\(g'\)</span> (le facteur qu’on primitive), puis donne <span class="math inline">\(f'\)</span> et <span class="math inline">\(g\)</span>. Ne calcule pas la primitive.</p>
+<div class="colonnes" style="--n:2">
 <ol type="a">
-<li><span class="math inline">\(x \cos x\)</span> b) <span class="math inline">\(x e^{2x}\)</span> c) <span class="math inline">\(x \ln x\)</span> sur <span class="math inline">\(]0 ; +\infty[\)</span></li>
+<li><p><span class="math inline">\(x e^{3x}\)</span></p></li>
+<li><p><span class="math inline">\(x^{2} \sin x\)</span></p></li>
+<li><p><span class="math inline">\(x^{3} \ln x\)</span></p></li>
+<li><p><span class="math inline">\((x + 1) \cos x\)</span></p></li>
+<li><p><span class="math inline">\(\ln x\)</span></p></li>
+<li><p><span class="math inline">\(x e^{x^{2}}\)</span></p></li>
 </ol>
+</div>
 <div class="rep-bloc">
 <ol type="a">
-<li><span class="math inline">\(u = x\)</span>, <span class="math inline">\(v' = \cos x\)</span> : <span class="math inline">\(u' = 1\)</span>, <span class="math inline">\(v = \sin x\)</span>. <span class="math inline">\(x \sin x - \int \sin x \,\mathrm{d} x = x \sin x + \cos x\)</span>. b) <span class="math inline">\(u = x\)</span>, <span class="math inline">\(v' = e^{2x}\)</span> : <span class="math inline">\(u' = 1\)</span>, <span class="math inline">\(v = \frac{e^{2x}}{2}\)</span>. <span class="math inline">\(\frac{x e^{2x}}{2} - \int \frac{e^{2x}}{2} \,\mathrm{d} x = \frac{x e^{2x}}{2} - \frac{e^{2x}}{4} = (\frac{x}{2} - \frac{1}{4}) e^{2x}\)</span>. c) <span class="math inline">\(u = \ln x\)</span>, <span class="math inline">\(v' = x\)</span> : <span class="math inline">\(u' = \frac{1}{x}\)</span>, <span class="math inline">\(v = \frac{x^{2}}{2}\)</span>. <span class="math inline">\(\frac{x^{2}}{2} \ln x - \int \frac{x}{2} \,\mathrm{d} x = \frac{x^{2}}{2} \ln x - \frac{x^{2}}{4}\)</span>.</li>
+<li><span class="math inline">\(f = x\)</span>, <span class="math inline">\(g' = e^{3x}\)</span> : <span class="math inline">\(f' = 1\)</span>, <span class="math inline">\(g = \frac{e^{3x}}{3}\)</span>. b) <span class="math inline">\(f = x^{2}\)</span>, <span class="math inline">\(g' = \sin x\)</span> : <span class="math inline">\(f' = 2x\)</span>, <span class="math inline">\(g = -\cos x\)</span>. c) Le produit contient <span class="math inline">\(\ln x\)</span> : <span class="math inline">\(f = \ln x\)</span>, <span class="math inline">\(g' = x^{3}\)</span> : <span class="math inline">\(f' = \frac{1}{x}\)</span>, <span class="math inline">\(g = \frac{x^{4}}{4}\)</span>. d) <span class="math inline">\(f = x + 1\)</span>, <span class="math inline">\(g' = \cos x\)</span> : <span class="math inline">\(f' = 1\)</span>, <span class="math inline">\(g = \sin x\)</span>. e) <span class="math inline">\(\ln x = 1 \cdot \ln x\)</span> : <span class="math inline">\(f = \ln x\)</span>, <span class="math inline">\(g' = 1\)</span> : <span class="math inline">\(f' = \frac{1}{x}\)</span>, <span class="math inline">\(g = x\)</span>. f) Piège : c’est la structure <span class="math inline">\(k \cdot u' \cdot g(u)\)</span> avec <span class="math inline">\(u = x^{2}\)</span>, <span class="math inline">\(u' = 2x\)</span>, <span class="math inline">\(k = \frac{1}{2}\)</span>. On utilise les fonctions composées, pas les parties.</li>
 </ol>
 </div>
 </div>
@@ -406,17 +421,74 @@ window.Quarto = {
 <ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">Indice 1</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">Indice 2</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-3" role="tab" aria-controls="tabset-1-3" aria-selected="false" href="">Indice 3</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-4-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-4" role="tab" aria-controls="tabset-1-4" aria-selected="false" href="">Solution</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-5-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-5" role="tab" aria-controls="tabset-1-5" aria-selected="false" href="">Pièges</a></li></ul>
 <div class="tab-content">
 <div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
-<p>Relis la <a href="#propriete-3-3">propriété 3.3</a>, l’<a href="#exemple-3-1">exemple 3.1</a> et la <a href="#remarque-3-3">remarque 3.3</a>.</p>
+<p>Relis la <a href="#propriete-3-3">propriété 3.3</a> et le cadre « Choisir <span class="math inline">\(f\)</span> et <span class="math inline">\(g'\)</span> ».</p>
 </div>
 <div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
-<p>Quel facteur se simplifie en le dérivant ?</p>
+<p>Le produit contient-il <span class="math inline">\(\ln x\)</span> ? Sinon, contient-il <span class="math inline">\(e^{x}\)</span>, <span class="math inline">\(\sin x\)</span> ou <span class="math inline">\(\cos x\)</span> ?</p>
 </div>
 <div id="tabset-1-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-3-tab">
-<ol type="a">
-<li><span class="math inline">\(u(x) = x\)</span>, <span class="math inline">\(v'(x) = \cos x\)</span>, donc <span class="math inline">\(v(x) = \sin x\)</span>.</li>
+<ol start="3" type="a">
+<li>Le produit contient <span class="math inline">\(\ln x\)</span> : <span class="math inline">\(f = \ln x\)</span>.</li>
 </ol>
 </div>
 <div id="tabset-1-4" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-4-tab">
+<div class="reponse">
+<ol type="a">
+<li><span class="math inline">\(f = x\)</span>, <span class="math inline">\(g' = e^{3x}\)</span>. b) <span class="math inline">\(f = x^{2}\)</span>, <span class="math inline">\(g' = \sin x\)</span>. c) <span class="math inline">\(f = \ln x\)</span>, <span class="math inline">\(g' = x^{3}\)</span>. d) <span class="math inline">\(f = x + 1\)</span>, <span class="math inline">\(g' = \cos x\)</span>. e) <span class="math inline">\(f = \ln x\)</span>, <span class="math inline">\(g' = 1\)</span>. f) Composée, pas les parties.</li>
+</ol>
+</div>
+<details class="tw-details">
+<summary>
+Je veux plus de détails
+</summary>
+<div class="tw-expl">
+<ol type="a">
+<li><span class="math inline">\(f = x\)</span>, <span class="math inline">\(g' = e^{3x}\)</span> : <span class="math inline">\(f' = 1\)</span>, <span class="math inline">\(g = \frac{e^{3x}}{3}\)</span>. b) <span class="math inline">\(f = x^{2}\)</span>, <span class="math inline">\(g' = \sin x\)</span> : <span class="math inline">\(f' = 2x\)</span>, <span class="math inline">\(g = -\cos x\)</span>. c) <span class="math inline">\(f = \ln x\)</span>, <span class="math inline">\(g' = x^{3}\)</span> : <span class="math inline">\(f' = \frac{1}{x}\)</span>, <span class="math inline">\(g = \frac{x^{4}}{4}\)</span>. d) <span class="math inline">\(f = x + 1\)</span>, <span class="math inline">\(g' = \cos x\)</span> : <span class="math inline">\(f' = 1\)</span>, <span class="math inline">\(g = \sin x\)</span>. e) <span class="math inline">\(f = \ln x\)</span>, <span class="math inline">\(g' = 1\)</span> : <span class="math inline">\(f' = \frac{1}{x}\)</span>, <span class="math inline">\(g = x\)</span>. f) <span class="math inline">\(x e^{x^{2}} = \frac{1}{2} \cdot 2x e^{x^{2}}\)</span> : structure <span class="math inline">\(k \cdot u' \cdot g(u)\)</span> avec <span class="math inline">\(u = x^{2}\)</span>. La question 2 de la démarche passe avant les parties.</li>
+</ol>
+</div>
+</details>
+</div>
+<div id="tabset-1-5" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-5-tab">
+<ul>
+<li>Choisir <span class="math inline">\(g' = \ln x\)</span> : on ne connaît pas encore de primitive de <span class="math inline">\(\ln x\)</span>.</li>
+<li>Intégrer par parties en f) : la structure d’une composée se reconnaît d’abord.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div id="exercice-3-8" class="exo" data-sorte="exercice" data-num="3.8" data-page="38" data-phys="40" data-id="6UAA3.ex.029" data-type="exercice" data-tags="">
+<div class="exo-tete">
+<p><span class="exo-titre">✎ Exercice 3.8</span> <span class="exo-meta"><span class="exo-comp" data-tip="A1 : Déterminer les primitives (intégrale indéfinie) d’une fonction donnée en utilisant soit : la méthode de décomposition en sommes de fonctions ; les formules des fonctions composées (ou la substitution) ; la méthode d’intégration par parties." tabindex="0">A1</span> ★★☆</span></p>
+</div>
+<div class="exo-corps">
+<p>Détermine une primitive par parties.</p>
+<ol type="a">
+<li><span class="math inline">\(x \cos x\)</span> b) <span class="math inline">\(x e^{2x}\)</span> c) <span class="math inline">\(x \ln x\)</span> sur <span class="math inline">\(]0 ; +\infty[\)</span></li>
+</ol>
+<div class="rep-bloc">
+<ol type="a">
+<li><span class="math inline">\(f = x\)</span>, <span class="math inline">\(g' = \cos x\)</span> : <span class="math inline">\(f' = 1\)</span>, <span class="math inline">\(g = \sin x\)</span>. <span class="math inline">\(x \sin x - \int \sin x \,\mathrm{d} x = x \sin x + \cos x\)</span>. b) <span class="math inline">\(f = x\)</span>, <span class="math inline">\(g' = e^{2x}\)</span> : <span class="math inline">\(f' = 1\)</span>, <span class="math inline">\(g = \frac{e^{2x}}{2}\)</span>. <span class="math inline">\(\frac{x e^{2x}}{2} - \int \frac{e^{2x}}{2} \,\mathrm{d} x = \frac{x e^{2x}}{2} - \frac{e^{2x}}{4} = (\frac{x}{2} - \frac{1}{4}) e^{2x}\)</span>. c) <span class="math inline">\(f = \ln x\)</span>, <span class="math inline">\(g' = x\)</span> : <span class="math inline">\(f' = \frac{1}{x}\)</span>, <span class="math inline">\(g = \frac{x^{2}}{2}\)</span>. <span class="math inline">\(\frac{x^{2}}{2} \ln x - \int \frac{x}{2} \,\mathrm{d} x = \frac{x^{2}}{2} \ln x - \frac{x^{2}}{4}\)</span>.</li>
+</ol>
+</div>
+</div>
+</div>
+<div class="aides">
+<div class="tabset-margin-container"></div><div class="panel-tabset">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-2-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-1" role="tab" aria-controls="tabset-2-1" aria-selected="true" href="">Indice 1</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-2-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-2" role="tab" aria-controls="tabset-2-2" aria-selected="false" href="">Indice 2</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-2-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-3" role="tab" aria-controls="tabset-2-3" aria-selected="false" href="">Indice 3</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-2-4-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-4" role="tab" aria-controls="tabset-2-4" aria-selected="false" href="">Solution</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-2-5-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-5" role="tab" aria-controls="tabset-2-5" aria-selected="false" href="">Pièges</a></li></ul>
+<div class="tab-content">
+<div id="tabset-2-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-2-1-tab">
+<p>Relis la <a href="#propriete-3-3">propriété 3.3</a>, l’<a href="#exemple-3-1">exemple 3.1</a> et le cadre « Choisir <span class="math inline">\(f\)</span> et <span class="math inline">\(g'\)</span> ».</p>
+</div>
+<div id="tabset-2-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-2-2-tab">
+<p>Quel facteur se simplifie en le dérivant ?</p>
+</div>
+<div id="tabset-2-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-2-3-tab">
+<ol type="a">
+<li><span class="math inline">\(f(x) = x\)</span>, <span class="math inline">\(g'(x) = \cos x\)</span>, donc <span class="math inline">\(g(x) = \sin x\)</span>.</li>
+</ol>
+</div>
+<div id="tabset-2-4" class="tab-pane" role="tabpanel" aria-labelledby="tabset-2-4-tab">
 <div class="reponse">
 <ol type="a">
 <li><span class="math inline">\(x \sin x + \cos x + c\)</span>. b) <span class="math inline">\((\frac{x}{2} - \frac{1}{4}) e^{2x} + c\)</span>. c) <span class="math inline">\(\frac{x^{2}}{2} \ln x - \frac{x^{2}}{4} + c\)</span>.</li>
@@ -428,24 +500,24 @@ Je veux plus de détails
 </summary>
 <div class="tw-expl">
 <ol type="a">
-<li><p><span class="math inline">\(u = x\)</span>, <span class="math inline">\(v' = \cos x\)</span> : <span class="math inline">\(u' = 1\)</span>, <span class="math inline">\(v = \sin x\)</span>. <span class="math inline">\(\int x \cos x \,\mathrm{d} x = x \sin x - \int \sin x \,\mathrm{d} x = x \sin x + \cos x + c\)</span>.</p></li>
-<li><p><span class="math inline">\(u = x\)</span>, <span class="math inline">\(v' = e^{2x}\)</span> : <span class="math inline">\(u' = 1\)</span>, <span class="math inline">\(v = \frac{e^{2x}}{2}\)</span>. <span class="math inline">\(\int x e^{2x} \,\mathrm{d} x = \frac{x e^{2x}}{2} - \int \frac{e^{2x}}{2} \,\mathrm{d} x = (\frac{x}{2} - \frac{1}{4}) e^{2x} + c\)</span>.</p></li>
-<li><p><span class="math inline">\(u = \ln x\)</span>, <span class="math inline">\(v' = x\)</span> : <span class="math inline">\(u' = \frac{1}{x}\)</span>, <span class="math inline">\(v = \frac{x^{2}}{2}\)</span>. <span class="math inline">\(\int x \ln x \,\mathrm{d} x = \frac{x^{2}}{2} \ln x - \int \frac{x}{2} \,\mathrm{d} x = \frac{x^{2}}{2} \ln x - \frac{x^{2}}{4} + c\)</span>.</p></li>
+<li><p><span class="math inline">\(f = x\)</span>, <span class="math inline">\(g' = \cos x\)</span> : <span class="math inline">\(f' = 1\)</span>, <span class="math inline">\(g = \sin x\)</span>. <span class="math inline">\(\int x \cos x \,\mathrm{d} x = x \sin x - \int \sin x \,\mathrm{d} x = x \sin x + \cos x + c\)</span>.</p></li>
+<li><p><span class="math inline">\(f = x\)</span>, <span class="math inline">\(g' = e^{2x}\)</span> : <span class="math inline">\(f' = 1\)</span>, <span class="math inline">\(g = \frac{e^{2x}}{2}\)</span>. <span class="math inline">\(\int x e^{2x} \,\mathrm{d} x = \frac{x e^{2x}}{2} - \int \frac{e^{2x}}{2} \,\mathrm{d} x = (\frac{x}{2} - \frac{1}{4}) e^{2x} + c\)</span>.</p></li>
+<li><p><span class="math inline">\(f = \ln x\)</span>, <span class="math inline">\(g' = x\)</span> : <span class="math inline">\(f' = \frac{1}{x}\)</span>, <span class="math inline">\(g = \frac{x^{2}}{2}\)</span>. <span class="math inline">\(\int x \ln x \,\mathrm{d} x = \frac{x^{2}}{2} \ln x - \int \frac{x}{2} \,\mathrm{d} x = \frac{x^{2}}{2} \ln x - \frac{x^{2}}{4} + c\)</span>.</p></li>
 </ol>
 </div>
 </details>
 </div>
-<div id="tabset-1-5" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-5-tab">
+<div id="tabset-2-5" class="tab-pane" role="tabpanel" aria-labelledby="tabset-2-5-tab">
 <ul>
-<li>En c), choisir <span class="math inline">\(u = x\)</span> : il faudrait alors une primitive de <span class="math inline">\(\ln x\)</span>.</li>
+<li>En c), choisir <span class="math inline">\(f = x\)</span> : il faudrait alors une primitive de <span class="math inline">\(\ln x\)</span>.</li>
 </ul>
 </div>
 </div>
 </div>
 </div>
-<div id="exercice-3-7" class="exo" data-sorte="exercice" data-num="3.7" data-page="28" data-phys="31" data-id="6UAA3.ex.030" data-type="exercice" data-tags="maison">
+<div id="exercice-3-9" class="exo" data-sorte="exercice" data-num="3.9" data-page="38" data-phys="40" data-id="6UAA3.ex.030" data-type="exercice" data-tags="maison">
 <div class="exo-tete">
-<p><span class="exo-titre">✎ Exercice 3.7</span> <span class="exo-maison">⟵ à faire à la maison</span> <span class="exo-meta"><span class="exo-comp" data-tip="A2 : Vérifier qu’une fonction donnée est une primitive d’une autre fonction." tabindex="0">A2</span> ★☆☆</span></p>
+<p><span class="exo-titre">✎ Exercice 3.9</span> <span class="exo-maison">⟵ à faire à la maison</span> <span class="exo-meta"><span class="exo-comp" data-tip="A2 : Vérifier qu’une fonction donnée est une primitive d’une autre fonction." tabindex="0">A2</span> ★☆☆</span></p>
 </div>
 <div class="exo-corps">
 <p>Vérifie que <span class="math inline">\(F\)</span> est une primitive de <span class="math inline">\(f\)</span>.</p>
@@ -463,20 +535,20 @@ Je veux plus de détails
 </div>
 <div class="aides">
 <div class="tabset-margin-container"></div><div class="panel-tabset">
-<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-2-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-1" role="tab" aria-controls="tabset-2-1" aria-selected="true" href="">Indice 1</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-2-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-2" role="tab" aria-controls="tabset-2-2" aria-selected="false" href="">Indice 2</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-2-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-3" role="tab" aria-controls="tabset-2-3" aria-selected="false" href="">Indice 3</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-2-4-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-4" role="tab" aria-controls="tabset-2-4" aria-selected="false" href="">Solution</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-2-5-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-5" role="tab" aria-controls="tabset-2-5" aria-selected="false" href="">Pièges</a></li></ul>
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-3-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-3-1" role="tab" aria-controls="tabset-3-1" aria-selected="true" href="">Indice 1</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-3-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-3-2" role="tab" aria-controls="tabset-3-2" aria-selected="false" href="">Indice 2</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-3-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-3-3" role="tab" aria-controls="tabset-3-3" aria-selected="false" href="">Indice 3</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-3-4-tab" data-bs-toggle="tab" data-bs-target="#tabset-3-4" role="tab" aria-controls="tabset-3-4" aria-selected="false" href="">Solution</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-3-5-tab" data-bs-toggle="tab" data-bs-target="#tabset-3-5" role="tab" aria-controls="tabset-3-5" aria-selected="false" href="">Pièges</a></li></ul>
 <div class="tab-content">
-<div id="tabset-2-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-2-1-tab">
+<div id="tabset-3-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-3-1-tab">
 <p>Relis la <a href="../ch2-fonction-aire-et-pri/3-primitives.html#definition-2-2">définition 2.2</a>.</p>
 </div>
-<div id="tabset-2-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-2-2-tab">
+<div id="tabset-3-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-3-2-tab">
 <p>Quelle règle de dérivation faut-il pour chaque <span class="math inline">\(F\)</span> ?</p>
 </div>
-<div id="tabset-2-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-2-3-tab">
+<div id="tabset-3-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-3-3-tab">
 <ol start="3" type="a">
 <li><span class="math inline">\(F\)</span> est un produit de <span class="math inline">\(x^{2} - 2x + 2\)</span> et de <span class="math inline">\(e^{x}\)</span>.</li>
 </ol>
 </div>
-<div id="tabset-2-4" class="tab-pane" role="tabpanel" aria-labelledby="tabset-2-4-tab">
+<div id="tabset-3-4" class="tab-pane" role="tabpanel" aria-labelledby="tabset-3-4-tab">
 <div class="reponse">
 <p>Dans les trois cas, <span class="math inline">\(F'(x) = f(x)\)</span>.</p>
 </div>
@@ -491,7 +563,7 @@ Je veux plus de détails
 </div>
 </details>
 </div>
-<div id="tabset-2-5" class="tab-pane" role="tabpanel" aria-labelledby="tabset-2-5-tab">
+<div id="tabset-3-5" class="tab-pane" role="tabpanel" aria-labelledby="tabset-3-5-tab">
 <ul>
 <li>En b), oublier le facteur 2 de la dérivée de <span class="math inline">\(2x\)</span>.</li>
 </ul>
@@ -1259,8 +1331,8 @@ window.TYPWEB = {"cle": "integrales", "uaa": "6UAA3", "pdf": "integrales.pdf", "
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="../ch3-calculer-des-primiti/4-calculer-des-integrales.html" class="pagination-link" aria-label="Calculer des intégrales">
-        <span class="nav-page-text"><span class="chapter-title">Calculer des intégrales</span></span> <i class="bi bi-arrow-right-short"></i>
+      <a href="../ch3-calculer-des-primiti/4-choisir-une-methode.html" class="pagination-link" aria-label="Choisir une méthode">
+        <span class="nav-page-text"><span class="chapter-title">Choisir une méthode</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>

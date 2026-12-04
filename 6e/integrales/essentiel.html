@@ -175,7 +175,7 @@ window.Quarto = {
       <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./ch1-lintegrale-une-accum/1-accumuler-a-partir-dun-debit.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Accumuler à partir d’un débit</span></a>
+  <a href="./ch1-lintegrale-une-accum/1-accumuler-a-debit-constant-par.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Accumuler à débit constant par paliers</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -190,7 +190,7 @@ window.Quarto = {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./ch1-lintegrale-une-accum/4-proprietes-de-lintegrale.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Propriétés de l’intégrale</span></a>
+  <a href="./ch1-lintegrale-une-accum/4-enchainer-des-integrales.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Enchaîner des intégrales</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -257,12 +257,12 @@ window.Quarto = {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./ch3-calculer-des-primiti/4-calculer-des-integrales.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Calculer des intégrales</span></a>
+  <a href="./ch3-calculer-des-primiti/4-choisir-une-methode.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Choisir une méthode</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./ch3-calculer-des-primiti/5-choisir-une-methode.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Choisir une méthode</span></a>
+  <a href="./ch3-calculer-des-primiti/5-calculer-des-integrales.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Calculer des intégrales</span></a>
   </div>
 </li>
       </ul>
@@ -330,9 +330,10 @@ window.Quarto = {
   <ul>
   <li><a href="#chapitre-1-lintégrale-une-accumulation" id="toc-chapitre-1-lintégrale-une-accumulation" class="nav-link active" data-scroll-target="#chapitre-1-lintégrale-une-accumulation">Chapitre 1 — L’intégrale, une accumulation</a>
   <ul class="collapse">
-  <li><a href="#accumuler-à-partir-dun-débit" id="toc-accumuler-à-partir-dun-débit" class="nav-link" data-scroll-target="#accumuler-à-partir-dun-débit">Accumuler à partir d’un débit</a></li>
+  <li><a href="#accumuler-à-débit-constant-par-paliers" id="toc-accumuler-à-débit-constant-par-paliers" class="nav-link" data-scroll-target="#accumuler-à-débit-constant-par-paliers">Accumuler à débit constant par paliers</a></li>
+  <li><a href="#débit-variable-approximations-par-défaut-et-par-excès" id="toc-débit-variable-approximations-par-défaut-et-par-excès" class="nav-link" data-scroll-target="#débit-variable-approximations-par-défaut-et-par-excès">Débit variable : approximations par défaut et par excès</a></li>
   <li><a href="#lintégrale-définie" id="toc-lintégrale-définie" class="nav-link" data-scroll-target="#lintégrale-définie">L’intégrale définie</a></li>
-  <li><a href="#propriétés-de-lintégrale" id="toc-propriétés-de-lintégrale" class="nav-link" data-scroll-target="#propriétés-de-lintégrale">Propriétés de l’intégrale</a></li>
+  <li><a href="#enchaîner-des-intégrales" id="toc-enchaîner-des-intégrales" class="nav-link" data-scroll-target="#enchaîner-des-intégrales">Enchaîner des intégrales</a></li>
   </ul></li>
   <li><a href="#chapitre-2-fonction-aire-et-primitive" id="toc-chapitre-2-fonction-aire-et-primitive" class="nav-link" data-scroll-target="#chapitre-2-fonction-aire-et-primitive">Chapitre 2 — Fonction aire et primitive</a>
   <ul class="collapse">
@@ -396,54 +397,87 @@ window.Quarto = {
 </div>
 <section id="chapitre-1-lintégrale-une-accumulation" class="level2">
 <h2 class="anchored" data-anchor-id="chapitre-1-lintégrale-une-accumulation">Chapitre 1 — L’intégrale, une accumulation</h2>
-<section id="accumuler-à-partir-dun-débit" class="level3">
-<h3 class="anchored" data-anchor-id="accumuler-à-partir-dun-débit">Accumuler à partir d’un débit</h3>
-<div id="ess-propriete-1-1" class="theo theo-propriete" data-sorte="propriete" data-num="1.1" data-page="4" data-phys="7" data-id="6UAA3.variation-debit-constant-morceaux" data-type="propriete" data-tags="">
+<section id="accumuler-à-débit-constant-par-paliers" class="level3">
+<h3 class="anchored" data-anchor-id="accumuler-à-débit-constant-par-paliers">Accumuler à débit constant par paliers</h3>
+<div id="ess-definition-1-1" class="theo theo-definition" data-sorte="definition" data-num="1.1" data-page="3" data-phys="5" data-id="6UAA3.debit" data-type="definition" data-tags="">
 <div class="theo-head">
-<p><strong>Propriété 1.1</strong> — variation à débit constant par morceaux</p>
+<p><strong>Définition 1.1</strong> — débit</p>
 </div>
 <div class="theo-body">
-<p>Une grandeur varie à un débit constant <span class="math inline">\(r\)</span> pendant une durée <span class="math inline">\(\Delta t\)</span> : elle varie de <span class="math inline">\(r \cdot \Delta t\)</span>. Si le débit vaut <span class="math inline">\(r_{1}\)</span> pendant <span class="math inline">\(\Delta t_{1}\)</span>, puis <span class="math inline">\(r_{2}\)</span> pendant <span class="math inline">\(\Delta t_{2}\)</span>, …, puis <span class="math inline">\(r_{n}\)</span> pendant <span class="math inline">\(\Delta t_{n}\)</span>, la variation totale de la grandeur vaut</p>
+<p>Une grandeur <span class="math inline">\(Q\)</span> varie au cours du temps. Entre les instants <span class="math inline">\(t_{1}\)</span> et <span class="math inline">\(t_{2}\)</span>, elle passe de la valeur <span class="math inline">\(Q_{1}\)</span> à la valeur <span class="math inline">\(Q_{2}\)</span>. Le <em>débit moyen</em> de <span class="math inline">\(Q\)</span> entre <span class="math inline">\(t_{1}\)</span> et <span class="math inline">\(t_{2}\)</span> est</p>
+<p><span class="math display">\[
+r = \frac{Q_{2} - Q_{1}}{t_{2} - t_{1}}.
+\]</span></p>
+<p>Le débit est <em>constant</em> si <span class="math inline">\(Q\)</span> varie de la même quantité pendant des durées égales.</p>
+</div>
+</div>
+<div class="ess-lien">
+<p><a href="./ch1-lintegrale-une-accum/1-accumuler-a-debit-constant-par.html#definition-1-1">↗ dans le cours</a></p>
+</div>
+<div id="ess-propriete-1-1" class="theo theo-propriete" data-sorte="propriete" data-num="1.1" data-page="4" data-phys="6" data-id="6UAA3.variation-debit-constant-morceaux" data-type="propriete" data-tags="">
+<div class="theo-head">
+<p><strong>Propriété 1.1</strong> — débit constant par paliers</p>
+</div>
+<div class="theo-body">
+<p>Soit une grandeur dont le débit est constant par paliers : il vaut <span class="math inline">\(r_{1}\)</span> pendant une durée <span class="math inline">\(\Delta t_{1}\)</span>, puis <span class="math inline">\(r_{2}\)</span> pendant <span class="math inline">\(\Delta t_{2}\)</span>, …, puis <span class="math inline">\(r_{n}\)</span> pendant <span class="math inline">\(\Delta t_{n}\)</span> (les durées <span class="math inline">\(\Delta t_{i}\)</span> sont positives). Alors la grandeur varie de</p>
 <p><span class="math display">\[
 r_{1} \Delta t_{1} + r_{2} \Delta t_{2} + \ldots + r_{n} \Delta t_{n}.
 \]</span></p>
-<p>Sur le graphique du débit, chaque produit <span class="math inline">\(r_{i} \Delta t_{i}\)</span> est l’aire d’un rectangle, comptée positivement si <span class="math inline">\(r_{i} &gt; 0\)</span> (la grandeur augmente) et négativement si <span class="math inline">\(r_{i} &lt; 0\)</span> (la grandeur diminue). L’unité du résultat est le produit de l’unité du débit par l’unité du temps.</p>
 </div>
 </div>
 <div class="ess-lien">
-<p><a href="./ch1-lintegrale-une-accum/1-accumuler-a-partir-dun-debit.html#propriete-1-1">↗ dans le cours</a></p>
+<p><a href="./ch1-lintegrale-une-accum/1-accumuler-a-debit-constant-par.html#propriete-1-1">↗ dans le cours</a></p>
 </div>
-<div id="ess-definition-1-1" class="theo theo-definition" data-sorte="definition" data-num="1.1" data-page="4" data-phys="7" data-id="6UAA3.aire-signee" data-type="definition" data-tags="">
+<div id="ess-definition-1-2" class="theo theo-definition" data-sorte="definition" data-num="1.2" data-page="5" data-phys="7" data-id="6UAA3.aire-signee" data-type="definition" data-tags="">
 <div class="theo-head">
-<p><strong>Définition 1.1</strong> — aire signée</p>
+<p><strong>Définition 1.2</strong> — aire signée</p>
 </div>
 <div class="theo-body">
 <p>Soit <span class="math inline">\(f\)</span> une fonction définie sur <span class="math inline">\([a ; b]\)</span>, avec <span class="math inline">\(a &lt; b\)</span>. L’<em>aire signée</em> entre le graphique de <span class="math inline">\(f\)</span> et l’axe des abscisses, sur <span class="math inline">\([a ; b]\)</span>, est l’aire des parties situées au-dessus de l’axe moins l’aire des parties situées en dessous de l’axe.</p>
-<div class="ia" data-ia="graphique" data-cfg="{&quot;xmin&quot;: -1.0, &quot;xmax&quot;: 2.4, &quot;ymin&quot;: -1.4, &quot;ymax&quot;: 3.4, &quot;courbes&quot;: [{&quot;f&quot;: {&quot;js&quot;: &quot;((x * x) - 1.0)&quot;}, &quot;style&quot;: &quot;plein&quot;}], &quot;zones&quot;: [{&quot;f&quot;: {&quot;js&quot;: &quot;((x * x) - 1.0)&quot;}, &quot;g&quot;: null, &quot;a&quot;: -0.6, &quot;b&quot;: 1.0, &quot;style&quot;: &quot;neg&quot;}, {&quot;f&quot;: {&quot;js&quot;: &quot;((x * x) - 1.0)&quot;}, &quot;g&quot;: null, &quot;a&quot;: 1.0, &quot;b&quot;: 2.0, &quot;style&quot;: &quot;&quot;}], &quot;rectangles&quot;: [], &quot;segments&quot;: [[-0.6, -1.3, -0.6, 3.3, &quot;tirets&quot;], [2.0, -1.3, 2.0, 3.3, &quot;tirets&quot;]], &quot;points&quot;: [], &quot;textes&quot;: [[0.2, -0.45, &quot;A₂&quot;], [1.72, 0.75, &quot;A₁&quot;], [-0.75, 3.1, &quot;a&quot;], [2.12, 3.1, &quot;b&quot;]], &quot;grille&quot;: false, &quot;xlabel&quot;: &quot;x&quot;, &quot;ylabel&quot;: &quot;y&quot;}"></div>
-<p>Sur la figure, l’aire signée vaut <span class="math inline">\(A_{1} - A_{2}\)</span>.</p>
 </div>
 </div>
 <div class="ess-lien">
-<p><a href="./ch1-lintegrale-une-accum/1-accumuler-a-partir-dun-debit.html#definition-1-1">↗ dans le cours</a></p>
+<p><a href="./ch1-lintegrale-une-accum/1-accumuler-a-debit-constant-par.html#definition-1-2">↗ dans le cours</a></p>
+</div>
+</section>
+<section id="débit-variable-approximations-par-défaut-et-par-excès" class="level3">
+<h3 class="anchored" data-anchor-id="débit-variable-approximations-par-défaut-et-par-excès">Débit variable : approximations par défaut et par excès</h3>
+<div id="ess-propriete-1-2" class="theo theo-propriete" data-sorte="propriete" data-num="1.2" data-page="9" data-phys="11" data-id="6UAA3.encadrement" data-type="propriete" data-tags="">
+<div class="theo-head">
+<p><strong>Propriété 1.2</strong> — encadrement</p>
+</div>
+<div class="theo-body">
+<p>Soit <span class="math inline">\(f\)</span> une fonction définie sur <span class="math inline">\([a ; b]\)</span>, avec <span class="math inline">\(a &lt; b\)</span>, et <span class="math inline">\(I\)</span> l’aire signée entre son graphique et l’axe des abscisses sur <span class="math inline">\([a ; b]\)</span>. On découpe <span class="math inline">\([a ; b]\)</span> en <span class="math inline">\(n\)</span> morceaux de même longueur <span class="math inline">\(\Delta x = \frac{b - a}{n}\)</span>.</p>
+<ul>
+<li>La <em>somme par défaut</em> <span class="math inline">\(D_{n}\)</span> est la somme des produits « plus petite valeur de <span class="math inline">\(f\)</span> sur le morceau <span class="math inline">\(\times \Delta x\)</span> ».</li>
+<li>La <em>somme par excès</em> <span class="math inline">\(E_{n}\)</span> est la somme des produits « plus grande valeur de <span class="math inline">\(f\)</span> sur le morceau <span class="math inline">\(\times \Delta x\)</span> ».</li>
+</ul>
+<p>Alors</p>
+<p><span class="math display">\[
+D_{n} \leq I \leq E_{n}.
+\]</span></p>
+<p>Si l’écart <span class="math inline">\(E_{n} - D_{n}\)</span> tend vers 0 quand <span class="math inline">\(n\)</span> augmente, <span class="math inline">\(D_{n}\)</span> et <span class="math inline">\(E_{n}\)</span> se rapprochent de <span class="math inline">\(I\)</span> autant qu’on veut.</p>
+</div>
+</div>
+<div class="ess-lien">
+<p><a href="./ch1-lintegrale-une-accum/2-debit-variable-approximations-par-defaut.html#propriete-1-2">↗ dans le cours</a></p>
 </div>
 </section>
 <section id="lintégrale-définie" class="level3">
 <h3 class="anchored" data-anchor-id="lintégrale-définie">L’intégrale définie</h3>
-<div id="ess-definition-1-2" class="theo theo-definition" data-sorte="definition" data-num="1.2" data-page="9" data-phys="12" data-id="6UAA3.integrale-definie-2" data-type="definition" data-tags="">
+<div id="ess-definition-1-3" class="theo theo-definition" data-sorte="definition" data-num="1.3" data-page="12" data-phys="14" data-id="6UAA3.integrale-definie-2" data-type="definition" data-tags="">
 <div class="theo-head">
-<p><strong>Définition 1.2</strong> — intégrale définie</p>
+<p><strong>Définition 1.3</strong> — intégrale définie</p>
 </div>
 <div class="theo-body">
-<p>Soit <span class="math inline">\(f\)</span> une fonction définie sur <span class="math inline">\([a ; b]\)</span>, avec <span class="math inline">\(a &lt; b\)</span>. Pour un naturel <span class="math inline">\(n \geq 1\)</span>, on découpe <span class="math inline">\([a ; b]\)</span> en <span class="math inline">\(n\)</span> morceaux de même longueur <span class="math inline">\(\Delta x = \frac{b - a}{n}\)</span> :</p>
+<p>Soit <span class="math inline">\(f\)</span> une fonction définie sur <span class="math inline">\([a ; b]\)</span>, avec <span class="math inline">\(a &lt; b\)</span>. Pour un naturel <span class="math inline">\(n \geq 1\)</span>, on découpe <span class="math inline">\([a ; b]\)</span> en <span class="math inline">\(n\)</span> morceaux de même longueur <span class="math inline">\(\Delta x = \frac{b - a}{n}\)</span>, d’extrémités</p>
 <p><span class="math display">\[
 x_{0} = a, \quad x_{1} = a + \Delta x, \quad \ldots, \quad x_{i} = a + i \Delta x, \quad \ldots, \quad x_{n} = b.
 \]</span></p>
 <p>Dans chaque morceau <span class="math inline">\([x_{i-1} ; x_{i}]\)</span>, on choisit un nombre <span class="math inline">\(d_{i}\)</span>, et on note</p>
 <p><span class="math display">\[
-S_{n} = f(d_{1})(x_{1} - x_{0}) + f(d_{2})(x_{2} - x_{1}) + \ldots + f(d_{n})(x_{n} - x_{n-1}).
+S_{n} = f(d_{1}) \Delta x + f(d_{2}) \Delta x + \ldots + f(d_{n}) \Delta x.
 \]</span></p>
-<div class="ia" data-ia="graphique" data-cfg="{&quot;xmin&quot;: -0.3, &quot;xmax&quot;: 2.4, &quot;ymin&quot;: -1.5, &quot;ymax&quot;: 3.2, &quot;courbes&quot;: [{&quot;f&quot;: {&quot;js&quot;: &quot;((x * x) - 1.0)&quot;}, &quot;style&quot;: &quot;plein&quot;}], &quot;zones&quot;: [], &quot;rectangles&quot;: [[0.0, 0.5, -0.96, &quot;&quot;], [0.5, 1.0, -0.51, &quot;&quot;], [1.0, 1.5, 0.69, &quot;&quot;], [1.5, 2.0, 2.24, &quot;&quot;]], &quot;segments&quot;: [], &quot;points&quot;: [[0.2, -0.96], [0.7, -0.51], [1.3, 0.69], [1.8, 2.24]], &quot;textes&quot;: [[0.0, 0.25, &quot;x₀&quot;], [0.5, 0.25, &quot;x₁&quot;], [1.0, -0.3, &quot;x₂&quot;], [1.5, -0.3, &quot;x₃&quot;], [2.0, -0.3, &quot;x₄&quot;], [0.2, -1.25, &quot;d₁&quot;], [0.7, -0.8, &quot;d₂&quot;], [1.3, 0.95, &quot;d₃&quot;], [1.8, 2.5, &quot;d₄&quot;]], &quot;grille&quot;: false, &quot;xlabel&quot;: &quot;x&quot;, &quot;ylabel&quot;: &quot;y&quot;}"></div>
-<p>Pour <span class="math inline">\(n = 4\)</span> : chaque produit <span class="math inline">\(f(d_{i})(x_{i} - x_{i-1})\)</span> est l’aire signée d’un rectangle.</p>
 <p>Si la suite <span class="math inline">\((S_{n})\)</span> a une limite, cette limite est l’<em>intégrale de <span class="math inline">\(f\)</span> de <span class="math inline">\(a\)</span> à <span class="math inline">\(b\)</span></em>, notée</p>
 <p><span class="math display">\[
 \int_{a}^{b} f(x) \,\mathrm{d} x = \lim\limits_{n \to +\infty} S_{n}.
@@ -451,74 +485,95 @@ S_{n} = f(d_{1})(x_{1} - x_{0}) + f(d_{2})(x_{2} - x_{1}) + \ldots + f(d_{n})(x_
 </div>
 </div>
 <div class="ess-lien">
-<p><a href="./ch1-lintegrale-une-accum/3-lintegrale-definie.html#definition-1-2">↗ dans le cours</a></p>
+<p><a href="./ch1-lintegrale-une-accum/3-lintegrale-definie.html#definition-1-3">↗ dans le cours</a></p>
 </div>
-<div id="ess-propriete-1-2" class="theo theo-propriete" data-sorte="propriete" data-num="1.2" data-page="9" data-phys="12" data-id="6UAA3.encadrement" data-type="propriete" data-tags="">
+<div id="ess-propriete-1-3" class="theo theo-propriete" data-sorte="propriete" data-num="1.3" data-page="13" data-phys="15" data-id="6UAA3.integrale-aire-signee" data-type="propriete" data-tags="">
 <div class="theo-head">
-<p><strong>Propriété 1.2</strong> — encadrement</p>
+<p><strong>Propriété 1.3</strong> — intégrale, variation et aire signée</p>
 </div>
 <div class="theo-body">
-<p>Avec les notations de la définition 1.2, on note <span class="math inline">\(D_{n}\)</span> la somme par défaut (plus petite valeur de <span class="math inline">\(f\)</span> sur chaque morceau) et <span class="math inline">\(E_{n}\)</span> la somme par excès (plus grande valeur de <span class="math inline">\(f\)</span> sur chaque morceau). Quels que soient les nombres <span class="math inline">\(d_{i}\)</span> choisis,</p>
-<p><span class="math display">\[
-D_{n} \leq S_{n} \leq E_{n}.
-\]</span></p>
-<p>Si <span class="math inline">\(\lim\limits_{n \to +\infty} (E_{n} - D_{n}) = 0\)</span>, les suites <span class="math inline">\((D_{n})\)</span>, <span class="math inline">\((S_{n})\)</span> et <span class="math inline">\((E_{n})\)</span> ont la même limite : <span class="math inline">\(\int_{a}^{b} f(x) \,\mathrm{d} x\)</span> ne dépend pas du choix des <span class="math inline">\(d_{i}\)</span>.</p>
-</div>
-</div>
-<div class="ess-lien">
-<p><a href="./ch1-lintegrale-une-accum/3-lintegrale-definie.html#propriete-1-2">↗ dans le cours</a></p>
-</div>
-<div id="ess-propriete-1-3" class="theo theo-propriete" data-sorte="propriete" data-num="1.3" data-page="10" data-phys="13" data-id="6UAA3.integrale-aire-signee" data-type="propriete" data-tags="">
-<div class="theo-head">
-<p><strong>Propriété 1.3</strong> — intégrale et aire signée</p>
-</div>
-<div class="theo-body">
-<p>Pour <span class="math inline">\(a &lt; b\)</span>, <span class="math inline">\(\int_{a}^{b} f(x) \,\mathrm{d} x\)</span> est l’aire signée entre le graphique de <span class="math inline">\(f\)</span> et l’axe des abscisses sur <span class="math inline">\([a ; b]\)</span> : l’aire au-dessus de l’axe moins l’aire en dessous. Si <span class="math inline">\(f\)</span> est le débit d’une grandeur, <span class="math inline">\(\int_{a}^{b} f(t) \,\mathrm{d} t\)</span> est la variation de cette grandeur entre les instants <span class="math inline">\(a\)</span> et <span class="math inline">\(b\)</span>.</p>
-<div class="ia" data-ia="graphique" data-cfg="{&quot;xmin&quot;: -1.8, &quot;xmax&quot;: 2.3, &quot;ymin&quot;: -1.4, &quot;ymax&quot;: 3.4, &quot;courbes&quot;: [{&quot;f&quot;: {&quot;js&quot;: &quot;((x * x) - 1.0)&quot;}, &quot;style&quot;: &quot;plein&quot;}], &quot;zones&quot;: [{&quot;f&quot;: {&quot;js&quot;: &quot;((x * x) - 1.0)&quot;}, &quot;g&quot;: null, &quot;a&quot;: -1.5, &quot;b&quot;: -1.0, &quot;style&quot;: &quot;&quot;}, {&quot;f&quot;: {&quot;js&quot;: &quot;((x * x) - 1.0)&quot;}, &quot;g&quot;: null, &quot;a&quot;: -1.0, &quot;b&quot;: 1.0, &quot;style&quot;: &quot;neg&quot;}, {&quot;f&quot;: {&quot;js&quot;: &quot;((x * x) - 1.0)&quot;}, &quot;g&quot;: null, &quot;a&quot;: 1.0, &quot;b&quot;: 2.0, &quot;style&quot;: &quot;&quot;}], &quot;rectangles&quot;: [], &quot;segments&quot;: [[-1.5, -1.3, -1.5, 3.3, &quot;tirets&quot;], [2.0, -1.3, 2.0, 3.3, &quot;tirets&quot;]], &quot;points&quot;: [], &quot;textes&quot;: [[-1.3, 0.75, &quot;A₁&quot;], [0.0, -0.45, &quot;A₂&quot;], [1.72, 0.75, &quot;A₃&quot;], [-1.35, 3.1, &quot;a&quot;], [2.1, 3.1, &quot;b&quot;]], &quot;grille&quot;: false, &quot;xlabel&quot;: &quot;x&quot;, &quot;ylabel&quot;: &quot;y&quot;}"></div>
-<p><span class="math display">\[
-\int_{a}^{b} f(x) \,\mathrm{d} x = A_{1} - A_{2} + A_{3}.
-\]</span></p>
+<p>Soit <span class="math inline">\(f\)</span> une fonction de ce cours définie sur <span class="math inline">\([a ; b]\)</span>, avec <span class="math inline">\(a &lt; b\)</span>.</p>
+<ul>
+<li><span class="math inline">\(\int_{a}^{b} f(x) \,\mathrm{d} x\)</span> est l’aire signée entre le graphique de <span class="math inline">\(f\)</span> et l’axe des abscisses sur <span class="math inline">\([a ; b]\)</span>.</li>
+<li>Si <span class="math inline">\(f\)</span> est le débit d’une grandeur, <span class="math inline">\(\int_{a}^{b} f(t) \,\mathrm{d} t\)</span> est la variation de cette grandeur entre les instants <span class="math inline">\(a\)</span> et <span class="math inline">\(b\)</span>.</li>
+</ul>
 </div>
 </div>
 <div class="ess-lien">
 <p><a href="./ch1-lintegrale-une-accum/3-lintegrale-definie.html#propriete-1-3">↗ dans le cours</a></p>
 </div>
-<div id="ess-definition-1-3" class="theo theo-definition" data-sorte="definition" data-num="1.3" data-page="10" data-phys="13" data-id="6UAA3.bornes-egales-inversees" data-type="definition" data-tags="">
+</section>
+<section id="enchaîner-des-intégrales" class="level3">
+<h3 class="anchored" data-anchor-id="enchaîner-des-intégrales">Enchaîner des intégrales</h3>
+<div id="ess-definition-1-4" class="theo theo-definition" data-sorte="definition" data-num="1.4" data-page="16" data-phys="18" data-id="6UAA3.bornes-egales-inversees" data-type="definition" data-tags="">
 <div class="theo-head">
-<p><strong>Définition 1.3</strong> — bornes égales ou inversées</p>
+<p><strong>Définition 1.4</strong> — bornes égales ou inversées</p>
 </div>
 <div class="theo-body">
 <p>Pour <span class="math inline">\(a &lt; b\)</span> :</p>
 <p><span class="math display">\[
 \int_{a}^{a} f(x) \,\mathrm{d} x = 0 \quad \text{et} \quad \int_{b}^{a} f(x) \,\mathrm{d} x = - \int_{a}^{b} f(x) \,\mathrm{d} x.
 \]</span></p>
-<p>En parcourant <span class="math inline">\([a ; b]\)</span> de <span class="math inline">\(b\)</span> vers <span class="math inline">\(a\)</span>, les longueurs <span class="math inline">\(x_{i} - x_{i-1}\)</span> sont négatives : chaque produit change de signe.</p>
 </div>
 </div>
 <div class="ess-lien">
-<p><a href="./ch1-lintegrale-une-accum/3-lintegrale-definie.html#definition-1-3">↗ dans le cours</a></p>
+<p><a href="./ch1-lintegrale-une-accum/4-enchainer-des-integrales.html#definition-1-4">↗ dans le cours</a></p>
 </div>
-</section>
-<section id="propriétés-de-lintégrale" class="level3">
-<h3 class="anchored" data-anchor-id="propriétés-de-lintégrale">Propriétés de l’intégrale</h3>
-<div id="ess-propriete-1-4" class="theo theo-propriete" data-sorte="propriete" data-num="1.4" data-page="12" data-phys="15" data-id="6UAA3.proprietes-integrale-2" data-type="propriete" data-tags="">
+<div id="ess-propriete-1-4" class="theo theo-propriete" data-sorte="propriete" data-num="1.4" data-page="16" data-phys="18" data-id="6UAA3.proprietes-integrale-2" data-type="propriete" data-tags="">
 <div class="theo-head">
-<p><strong>Propriété 1.4</strong> — propriétés de l’intégrale</p>
+<p><strong>Propriété 1.4</strong> — relation de Chasles</p>
 </div>
 <div class="theo-body">
-<p>Pour des fonctions <span class="math inline">\(f\)</span> et <span class="math inline">\(g\)</span> et des nombres <span class="math inline">\(a\)</span>, <span class="math inline">\(b\)</span>, <span class="math inline">\(c\)</span>, <span class="math inline">\(k\)</span> :</p>
-<ul>
-<li><em>relation de Chasles</em> : <span class="math inline">\(\int_{a}^{b} f(x) \,\mathrm{d} x + \int_{b}^{c} f(x) \,\mathrm{d} x = \int_{a}^{c} f(x) \,\mathrm{d} x\)</span> ;</li>
-<li><span class="math inline">\(\int_{a}^{b} k f(x) \,\mathrm{d} x = k \int_{a}^{b} f(x) \,\mathrm{d} x\)</span> ;</li>
-<li><span class="math inline">\(\int_{a}^{b} (f(x) + g(x)) \,\mathrm{d} x = \int_{a}^{b} f(x) \,\mathrm{d} x + \int_{a}^{b} g(x) \,\mathrm{d} x\)</span> ;</li>
-<li>si <span class="math inline">\(a &lt; b\)</span> et <span class="math inline">\(f(x) \geq 0\)</span> pour tout <span class="math inline">\(x\)</span> de <span class="math inline">\([a ; b]\)</span>, alors <span class="math inline">\(\int_{a}^{b} f(x) \,\mathrm{d} x \geq 0\)</span>.</li>
-</ul>
-<div class="ia" data-ia="graphique" data-cfg="{&quot;xmin&quot;: -0.3, &quot;xmax&quot;: 3.4, &quot;ymin&quot;: -0.4, &quot;ymax&quot;: 3.4, &quot;courbes&quot;: [{&quot;f&quot;: {&quot;js&quot;: &quot;(((0.3 * x) * x) + 0.5)&quot;}, &quot;style&quot;: &quot;plein&quot;}], &quot;zones&quot;: [{&quot;f&quot;: {&quot;js&quot;: &quot;(((0.3 * x) * x) + 0.5)&quot;}, &quot;g&quot;: null, &quot;a&quot;: 0.4, &quot;b&quot;: 1.8, &quot;style&quot;: &quot;&quot;}, {&quot;f&quot;: {&quot;js&quot;: &quot;(((0.3 * x) * x) + 0.5)&quot;}, &quot;g&quot;: null, &quot;a&quot;: 1.8, &quot;b&quot;: 2.9, &quot;style&quot;: &quot;&quot;}], &quot;rectangles&quot;: [], &quot;segments&quot;: [[0.4, 0.0, 0.4, 3.3, &quot;tirets&quot;], [1.8, 0.0, 1.8, 3.3, &quot;tirets&quot;], [2.9, 0.0, 2.9, 3.3, &quot;tirets&quot;]], &quot;points&quot;: [], &quot;textes&quot;: [[0.5, 3.1, &quot;a&quot;], [1.9, 3.1, &quot;b&quot;], [3.0, 3.1, &quot;c&quot;], [1.1, 1.6, &quot;intₐᵇ f&quot;], [2.35, 3.0, &quot;int_bᶜ f&quot;]], &quot;grille&quot;: false, &quot;xlabel&quot;: &quot;x&quot;, &quot;ylabel&quot;: &quot;y&quot;}"></div>
-<p>Relation de Chasles : les deux zones forment la zone de <span class="math inline">\(a\)</span> à <span class="math inline">\(c\)</span>.</p>
+<p>Soit <span class="math inline">\(f\)</span> une fonction de ce cours définie sur un intervalle <span class="math inline">\(I\)</span>, et <span class="math inline">\(a\)</span>, <span class="math inline">\(b\)</span>, <span class="math inline">\(c\)</span> trois nombres de <span class="math inline">\(I\)</span>. Alors</p>
+<p><span class="math display">\[
+\int_{a}^{b} f(x) \,\mathrm{d} x + \int_{b}^{c} f(x) \,\mathrm{d} x = \int_{a}^{c} f(x) \,\mathrm{d} x.
+\]</span></p>
 </div>
 </div>
 <div class="ess-lien">
-<p><a href="./ch1-lintegrale-une-accum/4-proprietes-de-lintegrale.html#propriete-1-4">↗ dans le cours</a></p>
+<p><a href="./ch1-lintegrale-une-accum/4-enchainer-des-integrales.html#propriete-1-4">↗ dans le cours</a></p>
+</div>
+<div id="ess-propriete-1-5" class="theo theo-propriete" data-sorte="propriete" data-num="1.5" data-page="17" data-phys="19" data-id="6UAA3.propriete-constante" data-type="propriete" data-tags="">
+<div class="theo-head">
+<p><strong>Propriété 1.5</strong> — multiplier par une constante</p>
+</div>
+<div class="theo-body">
+<p>Soit <span class="math inline">\(f\)</span> une fonction de ce cours définie sur un intervalle <span class="math inline">\(I\)</span>, <span class="math inline">\(a\)</span> et <span class="math inline">\(b\)</span> deux nombres de <span class="math inline">\(I\)</span>, et <span class="math inline">\(k\)</span> un nombre réel. Alors</p>
+<p><span class="math display">\[
+\int_{a}^{b} k f(x) \,\mathrm{d} x = k \int_{a}^{b} f(x) \,\mathrm{d} x.
+\]</span></p>
+</div>
+</div>
+<div class="ess-lien">
+<p><a href="./ch1-lintegrale-une-accum/4-enchainer-des-integrales.html#propriete-1-5">↗ dans le cours</a></p>
+</div>
+<div id="ess-propriete-1-6" class="theo theo-propriete" data-sorte="propriete" data-num="1.6" data-page="18" data-phys="20" data-id="6UAA3.propriete-somme" data-type="propriete" data-tags="">
+<div class="theo-head">
+<p><strong>Propriété 1.6</strong> — intégrale d’une somme</p>
+</div>
+<div class="theo-body">
+<p>Soit <span class="math inline">\(f\)</span> et <span class="math inline">\(g\)</span> deux fonctions de ce cours définies sur un intervalle <span class="math inline">\(I\)</span>, et <span class="math inline">\(a\)</span> et <span class="math inline">\(b\)</span> deux nombres de <span class="math inline">\(I\)</span>. Alors</p>
+<p><span class="math display">\[
+\int_{a}^{b} (f(x) + g(x)) \,\mathrm{d} x = \int_{a}^{b} f(x) \,\mathrm{d} x + \int_{a}^{b} g(x) \,\mathrm{d} x.
+\]</span></p>
+</div>
+</div>
+<div class="ess-lien">
+<p><a href="./ch1-lintegrale-une-accum/4-enchainer-des-integrales.html#propriete-1-6">↗ dans le cours</a></p>
+</div>
+<div id="ess-propriete-1-7" class="theo theo-propriete" data-sorte="propriete" data-num="1.7" data-page="18" data-phys="20" data-id="6UAA3.propriete-positive" data-type="propriete" data-tags="">
+<div class="theo-head">
+<p><strong>Propriété 1.7</strong> — intégrale d’une fonction positive</p>
+</div>
+<div class="theo-body">
+<p>Soit <span class="math inline">\(f\)</span> une fonction de ce cours définie sur <span class="math inline">\([a ; b]\)</span>, avec <span class="math inline">\(a &lt; b\)</span>. Si <span class="math inline">\(f(x) \geq 0\)</span> pour tout <span class="math inline">\(x\)</span> de <span class="math inline">\([a ; b]\)</span>, alors</p>
+<p><span class="math display">\[
+\int_{a}^{b} f(x) \,\mathrm{d} x \geq 0.
+\]</span></p>
+</div>
+</div>
+<div class="ess-lien">
+<p><a href="./ch1-lintegrale-une-accum/4-enchainer-des-integrales.html#propriete-1-7">↗ dans le cours</a></p>
 </div>
 </section>
 </section>
@@ -526,7 +581,7 @@ D_{n} \leq S_{n} \leq E_{n}.
 <h2 class="anchored" data-anchor-id="chapitre-2-fonction-aire-et-primitive">Chapitre 2 — Fonction aire et primitive</h2>
 <section id="la-fonction-aire" class="level3">
 <h3 class="anchored" data-anchor-id="la-fonction-aire">La fonction aire</h3>
-<div id="ess-definition-2-1" class="theo theo-definition" data-sorte="definition" data-num="2.1" data-page="14" data-phys="17" data-id="6UAA3.fonction-aire-signee" data-type="definition" data-tags="">
+<div id="ess-definition-2-1" class="theo theo-definition" data-sorte="definition" data-num="2.1" data-page="21" data-phys="23" data-id="6UAA3.fonction-aire-signee" data-type="definition" data-tags="">
 <div class="theo-head">
 <p><strong>Définition 2.1</strong> — fonction aire signée</p>
 </div>
@@ -535,22 +590,20 @@ D_{n} \leq S_{n} \leq E_{n}.
 <p><span class="math display">\[
 A_{a} : x \mapsto \int_{a}^{x} f(t) \,\mathrm{d} t, \quad x \in I.
 \]</span></p>
-<p>Pour <span class="math inline">\(x &gt; a\)</span>, <span class="math inline">\(A_{a} (x)\)</span> est l’aire signée sur <span class="math inline">\([a ; x]\)</span>. Pour <span class="math inline">\(x &lt; a\)</span>, <span class="math inline">\(A_{a} (x) = - \int_{x}^{a} f(t) \,\mathrm{d} t\)</span> (définition 1.3). Enfin, <span class="math inline">\(A_{a} (a) = 0\)</span>.</p>
 </div>
 </div>
 <div class="ess-lien">
 <p><a href="./ch2-fonction-aire-et-pri/1-la-fonction-aire.html#definition-2-1">↗ dans le cours</a></p>
 </div>
-<div id="ess-propriete-2-1" class="theo theo-propriete" data-sorte="propriete" data-num="2.1" data-page="16" data-phys="19" data-id="6UAA3.changer-borne" data-type="propriete" data-tags="">
+<div id="ess-propriete-2-1" class="theo theo-propriete" data-sorte="propriete" data-num="2.1" data-page="23" data-phys="25" data-id="6UAA3.changer-borne" data-type="propriete" data-tags="">
 <div class="theo-head">
 <p><strong>Propriété 2.1</strong> — changer la borne <span class="math inline">\(a\)</span></p>
 </div>
 <div class="theo-body">
-<p>Pour deux nombres <span class="math inline">\(a\)</span> et <span class="math inline">\(b\)</span> de <span class="math inline">\(I\)</span> :</p>
+<p>Soit <span class="math inline">\(f\)</span> une fonction de ce cours définie sur un intervalle <span class="math inline">\(I\)</span>, et <span class="math inline">\(a\)</span> et <span class="math inline">\(b\)</span> deux nombres de <span class="math inline">\(I\)</span>. Pour tout <span class="math inline">\(x\)</span> de <span class="math inline">\(I\)</span> :</p>
 <p><span class="math display">\[
 A_{a} (x) = \int_{a}^{b} f(t) \,\mathrm{d} t + A_{b} (x).
 \]</span></p>
-<p>Deux fonctions aires d’une même fonction <span class="math inline">\(f\)</span> diffèrent d’une constante : leurs graphiques se déduisent l’un de l’autre par une translation verticale.</p>
 </div>
 </div>
 <div class="ess-lien">
@@ -559,7 +612,7 @@ A_{a} (x) = \int_{a}^{b} f(t) \,\mathrm{d} t + A_{b} (x).
 </section>
 <section id="la-pente-de-la-fonction-aire" class="level3">
 <h3 class="anchored" data-anchor-id="la-pente-de-la-fonction-aire">La pente de la fonction aire</h3>
-<div id="ess-propriete-2-2" class="theo theo-propriete" data-sorte="propriete" data-num="2.2" data-page="18" data-phys="21" data-id="6UAA3.theoreme-fondamental" data-type="propriete" data-tags="">
+<div id="ess-propriete-2-2" class="theo theo-propriete" data-sorte="propriete" data-num="2.2" data-page="26" data-phys="28" data-id="6UAA3.theoreme-fondamental" data-type="propriete" data-tags="">
 <div class="theo-head">
 <p><strong>Propriété 2.2</strong> — théorème fondamental du calcul intégral</p>
 </div>
@@ -576,7 +629,7 @@ A_{a} ' (x) = f(x).
 </section>
 <section id="primitives" class="level3">
 <h3 class="anchored" data-anchor-id="primitives">Primitives</h3>
-<div id="ess-definition-2-2" class="theo theo-definition" data-sorte="definition" data-num="2.2" data-page="20" data-phys="23" data-id="6UAA3.primitive" data-type="definition" data-tags="">
+<div id="ess-definition-2-2" class="theo theo-definition" data-sorte="definition" data-num="2.2" data-page="28" data-phys="30" data-id="6UAA3.primitive" data-type="definition" data-tags="">
 <div class="theo-head">
 <p><strong>Définition 2.2</strong> — primitive</p>
 </div>
@@ -587,12 +640,12 @@ A_{a} ' (x) = f(x).
 <div class="ess-lien">
 <p><a href="./ch2-fonction-aire-et-pri/3-primitives.html#definition-2-2">↗ dans le cours</a></p>
 </div>
-<div id="ess-propriete-2-3" class="theo theo-propriete" data-sorte="propriete" data-num="2.3" data-page="20" data-phys="23" data-id="6UAA3.toutes-primitives" data-type="propriete" data-tags="">
+<div id="ess-propriete-2-3" class="theo theo-propriete" data-sorte="propriete" data-num="2.3" data-page="28" data-phys="30" data-id="6UAA3.toutes-primitives" data-type="propriete" data-tags="">
 <div class="theo-head">
 <p><strong>Propriété 2.3</strong> — toutes les primitives</p>
 </div>
 <div class="theo-body">
-<p>Si <span class="math inline">\(F\)</span> est une primitive de <span class="math inline">\(f\)</span> sur un intervalle <span class="math inline">\(I\)</span>, les primitives de <span class="math inline">\(f\)</span> sur <span class="math inline">\(I\)</span> sont les fonctions <span class="math inline">\(F(x) + c\)</span>, où <span class="math inline">\(c\)</span> est un nombre réel. On note</p>
+<p>Soit <span class="math inline">\(f\)</span> une fonction définie sur un intervalle <span class="math inline">\(I\)</span>. Si <span class="math inline">\(F\)</span> est une primitive de <span class="math inline">\(f\)</span> sur <span class="math inline">\(I\)</span>, les primitives de <span class="math inline">\(f\)</span> sur <span class="math inline">\(I\)</span> sont les fonctions <span class="math inline">\(F(x) + c\)</span>, où <span class="math inline">\(c\)</span> est un nombre réel. On note</p>
 <p><span class="math display">\[
 \int f(x) \,\mathrm{d} x = F(x) + c
 \]</span></p>
@@ -605,12 +658,12 @@ A_{a} ' (x) = f(x).
 </section>
 <section id="calculer-une-intégrale-avec-une-primitive" class="level3">
 <h3 class="anchored" data-anchor-id="calculer-une-intégrale-avec-une-primitive">Calculer une intégrale avec une primitive</h3>
-<div id="ess-propriete-2-4" class="theo theo-propriete" data-sorte="propriete" data-num="2.4" data-page="21" data-phys="24" data-id="6UAA3.calcul-integrale" data-type="propriete" data-tags="">
+<div id="ess-propriete-2-4" class="theo theo-propriete" data-sorte="propriete" data-num="2.4" data-page="29" data-phys="31" data-id="6UAA3.calcul-integrale" data-type="propriete" data-tags="">
 <div class="theo-head">
 <p><strong>Propriété 2.4</strong> — calcul d’une intégrale</p>
 </div>
 <div class="theo-body">
-<p>Si <span class="math inline">\(F\)</span> est une primitive de <span class="math inline">\(f\)</span> sur un intervalle qui contient <span class="math inline">\(a\)</span> et <span class="math inline">\(b\)</span>,</p>
+<p>Soit <span class="math inline">\(f\)</span> une fonction de ce cours définie sur un intervalle <span class="math inline">\(I\)</span>, <span class="math inline">\(a\)</span> et <span class="math inline">\(b\)</span> deux nombres de <span class="math inline">\(I\)</span>, et <span class="math inline">\(F\)</span> une primitive de <span class="math inline">\(f\)</span> sur <span class="math inline">\(I\)</span>. Alors</p>
 <p><span class="math display">\[
 \int_{a}^{b} f(x) \,\mathrm{d} x = F(b) - F(a).
 \]</span></p>
@@ -626,12 +679,12 @@ A_{a} ' (x) = f(x).
 <h2 class="anchored" data-anchor-id="chapitre-3-calculer-des-primitives">Chapitre 3 — Calculer des primitives</h2>
 <section id="primitives-immédiates" class="level3">
 <h3 class="anchored" data-anchor-id="primitives-immédiates">Primitives immédiates</h3>
-<div id="ess-propriete-3-1" class="theo theo-propriete" data-sorte="propriete" data-num="3.1" data-page="24" data-phys="27" data-id="6UAA3.primitives-immediates-2" data-type="propriete" data-tags="">
+<div id="ess-propriete-3-1" class="theo theo-propriete" data-sorte="propriete" data-num="3.1" data-page="33" data-phys="35" data-id="6UAA3.primitives-immediates-2" data-type="propriete" data-tags="">
 <div class="theo-head">
 <p><strong>Propriété 3.1</strong> — primitives immédiates</p>
 </div>
 <div class="theo-body">
-<p>Sur tout <em>intervalle</em> où la fonction est définie (<span class="math inline">\(c \in \mathbb{R}\)</span>) :</p>
+<p>Sur tout <em>intervalle</em> où la fonction <span class="math inline">\(f\)</span> est définie, avec <span class="math inline">\(c \in \mathbb{R}\)</span> :</p>
 <div class="tableau">
 <table class="caption-top table">
 <colgroup>
@@ -677,7 +730,7 @@ A_{a} ' (x) = f(x).
 </table>
 </div>
 <p>(*) sur l’intervalle <span class="math inline">\(]0 ; +\infty[\)</span> ou sur l’intervalle <span class="math inline">\(]-\infty ; 0[\)</span>, pas sur <span class="math inline">\(\mathbb{R}_{0}\)</span> (activité 3.2).</p>
-<p>Décomposition en sommes : <span class="math inline">\(\int (f(x) + g(x)) \,\mathrm{d} x = \int f(x) \,\mathrm{d} x + \int g(x) \,\mathrm{d} x\)</span> et <span class="math inline">\(\int k f(x) \,\mathrm{d} x = k \int f(x) \,\mathrm{d} x\)</span>.</p>
+<p>Décomposition en sommes : soit <span class="math inline">\(f\)</span> et <span class="math inline">\(g\)</span> deux fonctions qui ont des primitives sur un intervalle <span class="math inline">\(I\)</span>, et <span class="math inline">\(k\)</span> un nombre réel. Sur <span class="math inline">\(I\)</span>, <span class="math inline">\(\int (f(x) + g(x)) \,\mathrm{d} x = \int f(x) \,\mathrm{d} x + \int g(x) \,\mathrm{d} x\)</span> et <span class="math inline">\(\int k f(x) \,\mathrm{d} x = k \int f(x) \,\mathrm{d} x\)</span>.</p>
 </div>
 </div>
 <div class="ess-lien">
@@ -686,12 +739,12 @@ A_{a} ' (x) = f(x).
 </section>
 <section id="fonctions-composées" class="level3">
 <h3 class="anchored" data-anchor-id="fonctions-composées">Fonctions composées</h3>
-<div id="ess-propriete-3-2" class="theo theo-propriete" data-sorte="propriete" data-num="3.2" data-page="26" data-phys="29" data-id="6UAA3.primitives-composees" data-type="propriete" data-tags="">
+<div id="ess-propriete-3-2" class="theo theo-propriete" data-sorte="propriete" data-num="3.2" data-page="35" data-phys="37" data-id="6UAA3.primitives-composees" data-type="propriete" data-tags="">
 <div class="theo-head">
 <p><strong>Propriété 3.2</strong> — primitives de fonctions composées</p>
 </div>
 <div class="theo-body">
-<p>Soit <span class="math inline">\(u\)</span> une fonction dérivable (<span class="math inline">\(c \in \mathbb{R}\)</span>) :</p>
+<p>Soit <span class="math inline">\(u\)</span> une fonction dérivable sur un intervalle <span class="math inline">\(I\)</span>, et <span class="math inline">\(c \in \mathbb{R}\)</span>. Sur tout intervalle inclus dans <span class="math inline">\(I\)</span> où l’expression de <span class="math inline">\(f\)</span> est définie :</p>
 <div class="tableau">
 <table class="caption-top table">
 <thead>
@@ -724,7 +777,8 @@ A_{a} ' (x) = f(x).
 </tbody>
 </table>
 </div>
-<p>En particulier, si <span class="math inline">\(F\)</span> est une primitive de <span class="math inline">\(f\)</span> et <span class="math inline">\(a \neq 0\)</span>, une primitive de <span class="math inline">\(f(a x + b)\)</span> est <span class="math inline">\(\frac{F(a x + b)}{a}\)</span>.</p>
+<p>En particulier, soit <span class="math inline">\(F\)</span> une primitive d’une fonction <span class="math inline">\(f\)</span> sur un intervalle <span class="math inline">\(J\)</span>, et <span class="math inline">\(a\)</span>, <span class="math inline">\(b\)</span> deux nombres avec <span class="math inline">\(a \neq 0\)</span>. Sur tout intervalle où <span class="math inline">\(a x + b\)</span> appartient à <span class="math inline">\(J\)</span>, une primitive de <span class="math inline">\(f(a x + b)\)</span> est <span class="math inline">\(\frac{F(a x + b)}{a}\)</span>.</p>
+<p>Plus généralement, soit <span class="math inline">\(G\)</span> une primitive d’une fonction <span class="math inline">\(g\)</span> sur un intervalle <span class="math inline">\(J\)</span>, et <span class="math inline">\(k\)</span> un nombre réel. Sur tout intervalle inclus dans <span class="math inline">\(I\)</span> où <span class="math inline">\(u(x)\)</span> appartient à <span class="math inline">\(J\)</span>, une primitive de <span class="math inline">\(k \cdot u'(x) \cdot g(u(x))\)</span> est <span class="math inline">\(k \cdot G(u(x))\)</span>.</p>
 </div>
 </div>
 <div class="ess-lien">
@@ -733,14 +787,14 @@ A_{a} ' (x) = f(x).
 </section>
 <section id="intégration-par-parties" class="level3">
 <h3 class="anchored" data-anchor-id="intégration-par-parties">Intégration par parties</h3>
-<div id="ess-propriete-3-3" class="theo theo-propriete" data-sorte="propriete" data-num="3.3" data-page="27" data-phys="30" data-id="6UAA3.integration-parties-2" data-type="propriete" data-tags="">
+<div id="ess-propriete-3-3" class="theo theo-propriete" data-sorte="propriete" data-num="3.3" data-page="37" data-phys="39" data-id="6UAA3.integration-parties-2" data-type="propriete" data-tags="">
 <div class="theo-head">
 <p><strong>Propriété 3.3</strong> — intégration par parties</p>
 </div>
 <div class="theo-body">
-<p>Pour deux fonctions dérivables <span class="math inline">\(u\)</span> et <span class="math inline">\(v\)</span> :</p>
+<p>Soit <span class="math inline">\(f\)</span> et <span class="math inline">\(g\)</span> deux fonctions dérivables sur un intervalle <span class="math inline">\(I\)</span>, dont les dérivées sont des fonctions de ce cours. Sur <span class="math inline">\(I\)</span> :</p>
 <p><span class="math display">\[
-\int u(x) v'(x) \,\mathrm{d} x = u(x) v(x) - \int u'(x) v(x) \,\mathrm{d} x.
+\int f(x) g'(x) \,\mathrm{d} x = f(x) g(x) - \int f'(x) g(x) \,\mathrm{d} x.
 \]</span></p>
 </div>
 </div>
@@ -753,17 +807,16 @@ A_{a} ' (x) = f(x).
 <h2 class="anchored" data-anchor-id="chapitre-4-aires-et-volumes">Chapitre 4 — Aires et volumes</h2>
 <section id="aire-dune-surface-plane" class="level3">
 <h3 class="anchored" data-anchor-id="aire-dune-surface-plane">Aire d’une surface plane</h3>
-<div id="ess-propriete-4-1" class="theo theo-propriete" data-sorte="propriete" data-num="4.1" data-page="33" data-phys="36" data-id="6UAA3.aire-graphique-axe" data-type="propriete" data-tags="">
+<div id="ess-propriete-4-1" class="theo theo-propriete" data-sorte="propriete" data-num="4.1" data-page="44" data-phys="46" data-id="6UAA3.aire-graphique-axe" data-type="propriete" data-tags="">
 <div class="theo-head">
 <p><strong>Propriété 4.1</strong> — aire entre un graphique et l’axe des abscisses</p>
 </div>
 <div class="theo-body">
-<p>Soit <span class="math inline">\(a &lt; b\)</span> et <span class="math inline">\(r_{1} &lt; r_{2} &lt; \ldots &lt; r_{k}\)</span> les zéros de <span class="math inline">\(f\)</span> dans <span class="math inline">\(]a ; b[\)</span>. L’aire de la surface comprise entre le graphique de <span class="math inline">\(f\)</span>, l’axe des abscisses et les droites <span class="math inline">\(x = a\)</span> et <span class="math inline">\(x = b\)</span> vaut</p>
+<p>Soit <span class="math inline">\(f\)</span> une fonction de ce cours définie sur <span class="math inline">\([a ; b]\)</span>, avec <span class="math inline">\(a &lt; b\)</span>, et <span class="math inline">\(r_{1} &lt; r_{2} &lt; \ldots &lt; r_{k}\)</span> les zéros de <span class="math inline">\(f\)</span> dans <span class="math inline">\(]a ; b[\)</span>. L’aire de la surface comprise entre le graphique de <span class="math inline">\(f\)</span>, l’axe des abscisses et les droites <span class="math inline">\(x = a\)</span> et <span class="math inline">\(x = b\)</span> vaut</p>
 <p><span class="math display">\[
 \left\vert \int_{a}^{r_{1}} f(x) \,\mathrm{d} x\right\vert{} + \left\vert \int_{r_{1}}^{r_{2}} f(x) \,\mathrm{d} x\right\vert{} + \ldots + \left\vert \int_{r_{k}}^{b} f(x) \,\mathrm{d} x\right\vert{}.
 \]</span></p>
 <p>Si <span class="math inline">\(f\)</span> n’a pas de zéro dans <span class="math inline">\(]a ; b[\)</span>, l’aire vaut <span class="math inline">\(\left\vert \int_{a}^{b} f(x) \,\mathrm{d} x\right\vert{}\)</span>.</p>
-<div class="ia" data-ia="graphique" data-cfg="{&quot;xmin&quot;: -2.3, &quot;xmax&quot;: 2.9, &quot;ymin&quot;: -2.8, &quot;ymax&quot;: 2.9, &quot;courbes&quot;: [{&quot;f&quot;: {&quot;js&quot;: &quot;(((0.5 * (x + 1.5)) * (x - 0.5)) * (x - 2.0))&quot;}, &quot;style&quot;: &quot;plein&quot;}], &quot;zones&quot;: [{&quot;f&quot;: {&quot;js&quot;: &quot;(((0.5 * (x + 1.5)) * (x - 0.5)) * (x - 2.0))&quot;}, &quot;g&quot;: null, &quot;a&quot;: -2.0, &quot;b&quot;: -1.5, &quot;style&quot;: &quot;neg&quot;}, {&quot;f&quot;: {&quot;js&quot;: &quot;(((0.5 * (x + 1.5)) * (x - 0.5)) * (x - 2.0))&quot;}, &quot;g&quot;: null, &quot;a&quot;: -1.5, &quot;b&quot;: 0.5, &quot;style&quot;: &quot;&quot;}, {&quot;f&quot;: {&quot;js&quot;: &quot;(((0.5 * (x + 1.5)) * (x - 0.5)) * (x - 2.0))&quot;}, &quot;g&quot;: null, &quot;a&quot;: 0.5, &quot;b&quot;: 2.0, &quot;style&quot;: &quot;neg&quot;}, {&quot;f&quot;: {&quot;js&quot;: &quot;(((0.5 * (x + 1.5)) * (x - 0.5)) * (x - 2.0))&quot;}, &quot;g&quot;: null, &quot;a&quot;: 2.0, &quot;b&quot;: 2.6, &quot;style&quot;: &quot;&quot;}], &quot;rectangles&quot;: [], &quot;segments&quot;: [[-2.0, -2.7, -2.0, 2.8, &quot;tirets&quot;], [2.6, -2.7, 2.6, 2.8, &quot;tirets&quot;]], &quot;points&quot;: [], &quot;textes&quot;: [[-2.15, 0.3, &quot;a&quot;], [-1.5, -0.3, &quot;r₁&quot;], [0.5, 0.3, &quot;r₂&quot;], [2.0, -0.3, &quot;r₃&quot;], [2.75, 0.3, &quot;b&quot;]], &quot;grille&quot;: false, &quot;xlabel&quot;: &quot;x&quot;, &quot;ylabel&quot;: &quot;y&quot;}"></div>
 </div>
 </div>
 <div class="ess-lien">
@@ -772,22 +825,20 @@ A_{a} ' (x) = f(x).
 </section>
 <section id="aire-entre-deux-courbes" class="level3">
 <h3 class="anchored" data-anchor-id="aire-entre-deux-courbes">Aire entre deux courbes</h3>
-<div id="ess-propriete-4-2" class="theo theo-propriete" data-sorte="propriete" data-num="4.2" data-page="35" data-phys="38" data-id="6UAA3.aire-deux-courbes" data-type="propriete" data-tags="">
+<div id="ess-propriete-4-2" class="theo theo-propriete" data-sorte="propriete" data-num="4.2" data-page="46" data-phys="48" data-id="6UAA3.aire-deux-courbes" data-type="propriete" data-tags="">
 <div class="theo-head">
 <p><strong>Propriété 4.2</strong> — aire entre deux courbes</p>
 </div>
 <div class="theo-body">
-<p>Soit <span class="math inline">\(a &lt; b\)</span>. Si <span class="math inline">\(f(x) \geq g(x)\)</span> pour tout <span class="math inline">\(x\)</span> de <span class="math inline">\([a ; b]\)</span>, l’aire de la surface comprise entre les graphiques de <span class="math inline">\(f\)</span> et <span class="math inline">\(g\)</span> et les droites <span class="math inline">\(x = a\)</span> et <span class="math inline">\(x = b\)</span> vaut</p>
+<p>Soit <span class="math inline">\(f\)</span> et <span class="math inline">\(g\)</span> deux fonctions de ce cours définies sur <span class="math inline">\([a ; b]\)</span>, avec <span class="math inline">\(a &lt; b\)</span>. Si <span class="math inline">\(f(x) \geq g(x)\)</span> pour tout <span class="math inline">\(x\)</span> de <span class="math inline">\([a ; b]\)</span>, l’aire de la surface comprise entre les graphiques de <span class="math inline">\(f\)</span> et <span class="math inline">\(g\)</span> et les droites <span class="math inline">\(x = a\)</span> et <span class="math inline">\(x = b\)</span> vaut</p>
 <p><span class="math display">\[
 \int_{a}^{b} (f(x) - g(x)) \,\mathrm{d} x,
 \]</span></p>
-<p>quelle que soit la position des graphiques par rapport à l’axe des abscisses. Pour <span class="math inline">\(g = 0\)</span>, on retrouve l’aire entre le graphique de <span class="math inline">\(f\)</span> et l’axe.</p>
+<p>quelle que soit la position des graphiques par rapport à l’axe des abscisses.</p>
 <p>Si les graphiques se croisent en <span class="math inline">\(r_{1} &lt; \ldots &lt; r_{k}\)</span> (les zéros de <span class="math inline">\(f - g\)</span> dans <span class="math inline">\(]a ; b[\)</span>), l’aire vaut</p>
 <p><span class="math display">\[
 \left\vert \int_{a}^{r_{1}} (f(x) - g(x)) \,\mathrm{d} x\right\vert{} + \ldots + \left\vert \int_{r_{k}}^{b} (f(x) - g(x)) \,\mathrm{d} x\right\vert{}.
 \]</span></p>
-<div class="ia" data-ia="graphique" data-cfg="{&quot;xmin&quot;: -1.4, &quot;xmax&quot;: 1.4, &quot;ymin&quot;: -1.6, &quot;ymax&quot;: 1.6, &quot;courbes&quot;: [{&quot;f&quot;: {&quot;js&quot;: &quot;x&quot;}, &quot;style&quot;: &quot;plein&quot;}, {&quot;f&quot;: {&quot;js&quot;: &quot;((x * x) * x)&quot;}, &quot;style&quot;: &quot;plein&quot;}], &quot;zones&quot;: [{&quot;f&quot;: {&quot;js&quot;: &quot;x&quot;}, &quot;g&quot;: {&quot;js&quot;: &quot;((x * x) * x)&quot;}, &quot;a&quot;: -1.0, &quot;b&quot;: 0.0, &quot;style&quot;: &quot;&quot;}, {&quot;f&quot;: {&quot;js&quot;: &quot;x&quot;}, &quot;g&quot;: {&quot;js&quot;: &quot;((x * x) * x)&quot;}, &quot;a&quot;: 0.0, &quot;b&quot;: 1.0, &quot;style&quot;: &quot;&quot;}], &quot;rectangles&quot;: [], &quot;segments&quot;: [[-1.0, -1.5, -1.0, 1.5, &quot;tirets&quot;], [1.0, -1.5, 1.0, 1.5, &quot;tirets&quot;]], &quot;points&quot;: [], &quot;textes&quot;: [[1.25, 1.45, &quot;g&quot;], [1.3, 1.0, &quot;f&quot;], [-1.1, 0.3, &quot;a&quot;], [0.12, -0.25, &quot;r₁&quot;], [1.1, -0.3, &quot;b&quot;]], &quot;grille&quot;: false, &quot;xlabel&quot;: &quot;x&quot;, &quot;ylabel&quot;: &quot;y&quot;}"></div>
-<p>Sur la figure, <span class="math inline">\(f(x) = x\)</span>, <span class="math inline">\(g(x) = x^{3}\)</span> : l’aire vaut <span class="math inline">\(\left\vert \int_{-1}^{0} (x - x^{3}) \,\mathrm{d} x\right\vert{} + \left\vert \int_{0}^{1} (x - x^{3}) \,\mathrm{d} x\right\vert{} = \frac{1}{4} + \frac{1}{4} = \frac{1}{2}\)</span>.</p>
 </div>
 </div>
 <div class="ess-lien">
@@ -796,17 +847,15 @@ A_{a} ' (x) = f(x).
 </section>
 <section id="volume-dun-solide-de-révolution" class="level3">
 <h3 class="anchored" data-anchor-id="volume-dun-solide-de-révolution">Volume d’un solide de révolution</h3>
-<div id="ess-propriete-4-3" class="theo theo-propriete" data-sorte="propriete" data-num="4.3" data-page="39" data-phys="42" data-id="6UAA3.volume-revolution" data-type="propriete" data-tags="">
+<div id="ess-propriete-4-3" class="theo theo-propriete" data-sorte="propriete" data-num="4.3" data-page="50" data-phys="52" data-id="6UAA3.volume-revolution" data-type="propriete" data-tags="">
 <div class="theo-head">
 <p><strong>Propriété 4.3</strong> — volume d’un solide de révolution</p>
 </div>
 <div class="theo-body">
-<p>Soit <span class="math inline">\(a &lt; b\)</span> et <span class="math inline">\(f\)</span> une fonction définie sur <span class="math inline">\([a ; b]\)</span>. Le volume du solide engendré par la rotation autour de l’axe des abscisses de la surface comprise entre le graphique de <span class="math inline">\(f\)</span>, l’axe des abscisses et les droites <span class="math inline">\(x = a\)</span> et <span class="math inline">\(x = b\)</span> vaut</p>
+<p>Soit <span class="math inline">\(f\)</span> une fonction de ce cours définie sur <span class="math inline">\([a ; b]\)</span>, avec <span class="math inline">\(a &lt; b\)</span>. Le volume du solide engendré par la rotation autour de l’axe des abscisses de la surface comprise entre le graphique de <span class="math inline">\(f\)</span>, l’axe des abscisses et les droites <span class="math inline">\(x = a\)</span> et <span class="math inline">\(x = b\)</span> vaut</p>
 <p><span class="math display">\[
 V = \pi \int_{a}^{b} f(x)^{2} \,\mathrm{d} x.
 \]</span></p>
-<p>Chaque produit <span class="math inline">\(\pi f(d_{i})^{2} \Delta x\)</span> est le volume d’un cylindre de rayon <span class="math inline">\(f(d_{i})\)</span> et de hauteur <span class="math inline">\(\Delta x\)</span> ; l’intégrale est la limite de la somme de ces volumes.</p>
-<div class="ia" data-ia="cylindres" data-cfg="{&quot;f&quot;: {&quot;js&quot;: &quot;(Math.sqrt(x) + 0.3)&quot;}, &quot;a&quot;: 0.0, &quot;b&quot;: 4.0, &quot;n&quot;: 6, &quot;methode&quot;: &quot;milieu&quot;, &quot;xmin&quot;: -0.32, &quot;xmax&quot;: 4.6}"></div>
 </div>
 </div>
 <div class="ess-lien">

@@ -35,7 +35,7 @@ ul.task-list li input[type="checkbox"] {
 <script src="../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../">
-<link href="../ch1-lintegrale-une-accum/4-proprietes-de-lintegrale.html" rel="next">
+<link href="../ch1-lintegrale-une-accum/4-enchainer-des-integrales.html" rel="next">
 <link href="../ch1-lintegrale-une-accum/2-debit-variable-approximations-par-defaut.html" rel="prev">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
@@ -175,7 +175,7 @@ window.Quarto = {
       <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../ch1-lintegrale-une-accum/1-accumuler-a-partir-dun-debit.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Accumuler à partir d’un débit</span></a>
+  <a href="../ch1-lintegrale-une-accum/1-accumuler-a-debit-constant-par.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Accumuler à débit constant par paliers</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -190,7 +190,7 @@ window.Quarto = {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../ch1-lintegrale-une-accum/4-proprietes-de-lintegrale.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Propriétés de l’intégrale</span></a>
+  <a href="../ch1-lintegrale-une-accum/4-enchainer-des-integrales.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Enchaîner des intégrales</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -257,12 +257,12 @@ window.Quarto = {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../ch3-calculer-des-primiti/4-calculer-des-integrales.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Calculer des intégrales</span></a>
+  <a href="../ch3-calculer-des-primiti/4-choisir-une-methode.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Choisir une méthode</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../ch3-calculer-des-primiti/5-choisir-une-methode.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Choisir une méthode</span></a>
+  <a href="../ch3-calculer-des-primiti/5-calculer-des-integrales.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Calculer des intégrales</span></a>
   </div>
 </li>
       </ul>
@@ -349,75 +349,125 @@ window.Quarto = {
 
 
 <!-- GÉNÉRÉ par typweb à partir des notes Typst : NE PAS ÉDITER (les modifications seraient écrasées). -->
-<div id="definition-1-2" class="theo theo-definition" data-sorte="definition" data-num="1.2" data-page="9" data-phys="12" data-id="6UAA3.integrale-definie-2" data-type="definition" data-tags="">
+<div id="activite-1-3" class="theo theo-activite" data-sorte="activite" data-num="1.3" data-page="11" data-phys="13" data-id="6UAA3.point-quelconque" data-type="activite" data-tags="">
 <div class="theo-head">
-<p><strong>Définition 1.2</strong> — intégrale définie</p>
+<p><strong>Activité 1.3</strong> — n’importe quel point</p>
 </div>
 <div class="theo-body">
-<p>Soit <span class="math inline">\(f\)</span> une fonction définie sur <span class="math inline">\([a ; b]\)</span>, avec <span class="math inline">\(a &lt; b\)</span>. Pour un naturel <span class="math inline">\(n \geq 1\)</span>, on découpe <span class="math inline">\([a ; b]\)</span> en <span class="math inline">\(n\)</span> morceaux de même longueur <span class="math inline">\(\Delta x = \frac{b - a}{n}\)</span> :</p>
+<p>On reprend l’activité 1.2 : <span class="math inline">\(r(t) = 12 (t^{2} - 1)\)</span> sur <span class="math inline">\([0 ; 2]\)</span>, découpé en 4 morceaux de longueur <span class="math inline">\(0{,}5\)</span>.</p>
+<ol type="a">
+<li>Dans chaque morceau, on choisit le milieu. Calcule la somme <span class="math inline">\(M_{4}\)</span> des produits « valeur de <span class="math inline">\(r\)</span> au milieu <span class="math inline">\(\times 0{,}5\)</span> ». Situe-la par rapport à <span class="math inline">\(D_{4}\)</span> et <span class="math inline">\(E_{4}\)</span>.</li>
+</ol>
+<div class="rep-bloc">
+<p>Milieux : <span class="math inline">\(0{,}25\)</span> ; <span class="math inline">\(0{,}75\)</span> ; <span class="math inline">\(1{,}25\)</span> ; <span class="math inline">\(1{,}75\)</span>. <span class="math inline">\(M_{4} = 0{,}5 \cdot (-11{,}25 - 5{,}25 + 6{,}75 + 24{,}75) = 7{,}5\)</span>&nbsp;%, compris entre <span class="math inline">\(D_{4} = -3\)</span> et <span class="math inline">\(E_{4} = 21\)</span>.</p>
+</div>
+<ol start="2" type="a">
+<li>On choisit un autre nombre dans chaque morceau et on calcule la même somme. Entre quelles valeurs le résultat est-il toujours compris ? Pourquoi ?</li>
+</ol>
+<div class="rep-bloc">
+<p>Entre <span class="math inline">\(D_{4}\)</span> et <span class="math inline">\(E_{4}\)</span> : sur chaque morceau, la valeur de <span class="math inline">\(r\)</span> au point choisi est comprise entre la plus petite et la plus grande valeur de <span class="math inline">\(r\)</span>.</p>
+</div>
+<ol start="3" type="a">
+<li>Que devient une telle somme quand <span class="math inline">\(n\)</span> augmente ?</li>
+</ol>
+<div class="rep-bloc">
+<p>Elle reste coincée entre <span class="math inline">\(D_{n}\)</span> et <span class="math inline">\(E_{n}\)</span>, qui se rapprochent de 8 : elle se rapproche aussi de 8.</p>
+</div>
+</div>
+</div>
+<div id="definition-1-3" class="theo theo-definition" data-sorte="definition" data-num="1.3" data-page="12" data-phys="14" data-id="6UAA3.integrale-definie-2" data-type="definition" data-tags="">
+<div class="theo-head">
+<p><strong>Définition 1.3</strong> — intégrale définie</p>
+</div>
+<div class="theo-body">
+<p>Soit <span class="math inline">\(f\)</span> une fonction définie sur <span class="math inline">\([a ; b]\)</span>, avec <span class="math inline">\(a &lt; b\)</span>. Pour un naturel <span class="math inline">\(n \geq 1\)</span>, on découpe <span class="math inline">\([a ; b]\)</span> en <span class="math inline">\(n\)</span> morceaux de même longueur <span class="math inline">\(\Delta x = \frac{b - a}{n}\)</span>, d’extrémités</p>
 <p><span class="math display">\[
 x_{0} = a, \quad x_{1} = a + \Delta x, \quad \ldots, \quad x_{i} = a + i \Delta x, \quad \ldots, \quad x_{n} = b.
 \]</span></p>
 <p>Dans chaque morceau <span class="math inline">\([x_{i-1} ; x_{i}]\)</span>, on choisit un nombre <span class="math inline">\(d_{i}\)</span>, et on note</p>
 <p><span class="math display">\[
-S_{n} = f(d_{1})(x_{1} - x_{0}) + f(d_{2})(x_{2} - x_{1}) + \ldots + f(d_{n})(x_{n} - x_{n-1}).
+S_{n} = f(d_{1}) \Delta x + f(d_{2}) \Delta x + \ldots + f(d_{n}) \Delta x.
 \]</span></p>
-<div class="ia" data-ia="graphique" data-cfg="{&quot;xmin&quot;: -0.3, &quot;xmax&quot;: 2.4, &quot;ymin&quot;: -1.5, &quot;ymax&quot;: 3.2, &quot;courbes&quot;: [{&quot;f&quot;: {&quot;js&quot;: &quot;((x * x) - 1.0)&quot;}, &quot;style&quot;: &quot;plein&quot;}], &quot;zones&quot;: [], &quot;rectangles&quot;: [[0.0, 0.5, -0.96, &quot;&quot;], [0.5, 1.0, -0.51, &quot;&quot;], [1.0, 1.5, 0.69, &quot;&quot;], [1.5, 2.0, 2.24, &quot;&quot;]], &quot;segments&quot;: [], &quot;points&quot;: [[0.2, -0.96], [0.7, -0.51], [1.3, 0.69], [1.8, 2.24]], &quot;textes&quot;: [[0.0, 0.25, &quot;x₀&quot;], [0.5, 0.25, &quot;x₁&quot;], [1.0, -0.3, &quot;x₂&quot;], [1.5, -0.3, &quot;x₃&quot;], [2.0, -0.3, &quot;x₄&quot;], [0.2, -1.25, &quot;d₁&quot;], [0.7, -0.8, &quot;d₂&quot;], [1.3, 0.95, &quot;d₃&quot;], [1.8, 2.5, &quot;d₄&quot;]], &quot;grille&quot;: false, &quot;xlabel&quot;: &quot;x&quot;, &quot;ylabel&quot;: &quot;y&quot;}"></div>
-<p>Pour <span class="math inline">\(n = 4\)</span> : chaque produit <span class="math inline">\(f(d_{i})(x_{i} - x_{i-1})\)</span> est l’aire signée d’un rectangle.</p>
 <p>Si la suite <span class="math inline">\((S_{n})\)</span> a une limite, cette limite est l’<em>intégrale de <span class="math inline">\(f\)</span> de <span class="math inline">\(a\)</span> à <span class="math inline">\(b\)</span></em>, notée</p>
 <p><span class="math display">\[
 \int_{a}^{b} f(x) \,\mathrm{d} x = \lim\limits_{n \to +\infty} S_{n}.
 \]</span></p>
 </div>
 </div>
-<div id="propriete-1-2" class="theo theo-propriete" data-sorte="propriete" data-num="1.2" data-page="9" data-phys="12" data-id="6UAA3.encadrement" data-type="propriete" data-tags="">
+<div id="remarque-1-5" class="theo theo-remarque" data-sorte="remarque" data-num="1.5" data-page="12" data-phys="14" data-id="6UAA3.rem.somme-sn" data-type="remarque" data-tags="">
 <div class="theo-head">
-<p><strong>Propriété 1.2</strong> — encadrement</p>
+<p><strong>Remarque 1.5</strong> — illustration</p>
 </div>
 <div class="theo-body">
-<p>Avec les notations de la définition 1.2, on note <span class="math inline">\(D_{n}\)</span> la somme par défaut (plus petite valeur de <span class="math inline">\(f\)</span> sur chaque morceau) et <span class="math inline">\(E_{n}\)</span> la somme par excès (plus grande valeur de <span class="math inline">\(f\)</span> sur chaque morceau). Quels que soient les nombres <span class="math inline">\(d_{i}\)</span> choisis,</p>
+<div class="ia" data-ia="graphique" data-cfg="{&quot;xmin&quot;: -0.3, &quot;xmax&quot;: 2.4, &quot;ymin&quot;: -1.5, &quot;ymax&quot;: 3.2, &quot;courbes&quot;: [{&quot;f&quot;: {&quot;js&quot;: &quot;((x * x) - 1.0)&quot;}, &quot;style&quot;: &quot;plein&quot;}], &quot;zones&quot;: [], &quot;rectangles&quot;: [[0.0, 0.5, -0.96, &quot;&quot;], [0.5, 1.0, -0.51, &quot;&quot;], [1.0, 1.5, 0.69, &quot;&quot;], [1.5, 2.0, 2.24, &quot;&quot;]], &quot;segments&quot;: [[0.2, 0.0, 0.2, -0.96, &quot;tirets&quot;], [0.7, 0.0, 0.7, -0.51, &quot;tirets&quot;], [1.3, 0.0, 1.3, 0.69, &quot;tirets&quot;], [1.8, 0.0, 1.8, 2.24, &quot;tirets&quot;]], &quot;points&quot;: [[0.2, -0.96], [0.7, -0.51], [1.3, 0.69], [1.8, 2.24], [0.2, 0.0], [0.7, 0.0], [1.3, 0.0], [1.8, 0.0]], &quot;textes&quot;: [[0.0, 0.28, &quot;x₀&quot;], [0.5, 0.28, &quot;x₁&quot;], [1.0, -0.3, &quot;x₂&quot;], [1.5, -0.3, &quot;x₃&quot;], [2.0, -0.3, &quot;x₄&quot;], [0.2, 0.28, &quot;d₁&quot;], [0.7, 0.28, &quot;d₂&quot;], [1.3, -0.3, &quot;d₃&quot;], [1.8, -0.3, &quot;d₄&quot;]], &quot;grille&quot;: false, &quot;xlabel&quot;: &quot;x&quot;, &quot;ylabel&quot;: &quot;y&quot;}"></div>
+<p>Pour <span class="math inline">\(n = 4\)</span> : les <span class="math inline">\(d_{i}\)</span> sont des abscisses, et chaque produit <span class="math inline">\(f(d_{i}) \Delta x\)</span> est l’aire signée d’un rectangle.</p>
+</div>
+</div>
+<div id="cadre-lidee-centrale-du-chapitre" class="cadre-info">
+<p><strong>L’idée centrale du chapitre.</strong> Une intégrale s’approche par une somme d’aires élémentaires : les aires signées de rectangles de largeur <span class="math inline">\(\Delta x\)</span>. Plus les rectangles sont étroits, meilleure est l’approximation, et l’intégrale est la limite de ces sommes :</p>
 <p><span class="math display">\[
-D_{n} \leq S_{n} \leq E_{n}.
+\int_{a}^{b} f(x) \,\mathrm{d} x \approx f(d_{1}) \Delta x + f(d_{2}) \Delta x + \ldots + f(d_{n}) \Delta x \quad \text{pour} n \text{grand}.
 \]</span></p>
-<p>Si <span class="math inline">\(\lim\limits_{n \to +\infty} (E_{n} - D_{n}) = 0\)</span>, les suites <span class="math inline">\((D_{n})\)</span>, <span class="math inline">\((S_{n})\)</span> et <span class="math inline">\((E_{n})\)</span> ont la même limite : <span class="math inline">\(\int_{a}^{b} f(x) \,\mathrm{d} x\)</span> ne dépend pas du choix des <span class="math inline">\(d_{i}\)</span>.</p>
+<p>Pour <span class="math inline">\(f(x) = x^{2} - 1\)</span> sur <span class="math inline">\([0 ; 2]\)</span>, avec le milieu de chaque morceau :</p>
+<div class="grille" style="--n:3">
+<div class="cellule">
+<div class="ia" data-ia="graphique" data-cfg="{&quot;xmin&quot;: -0.4, &quot;xmax&quot;: 2.4, &quot;ymin&quot;: -1.3, &quot;ymax&quot;: 3.2, &quot;courbes&quot;: [{&quot;f&quot;: {&quot;js&quot;: &quot;((x * x) - 1.0)&quot;}, &quot;style&quot;: &quot;plein&quot;}], &quot;zones&quot;: [], &quot;rectangles&quot;: [[0.0, 0.5, -0.9375, &quot;&quot;], [0.5, 1.0, -0.4375, &quot;&quot;], [1.0, 1.5, 0.5625, &quot;&quot;], [1.5, 2.0, 2.062, &quot;&quot;]], &quot;segments&quot;: [], &quot;points&quot;: [], &quot;textes&quot;: [], &quot;grille&quot;: false, &quot;xlabel&quot;: &quot;x&quot;, &quot;ylabel&quot;: &quot;y&quot;}"></div>
+</div>
+<div class="cellule">
+<div class="ia" data-ia="graphique" data-cfg="{&quot;xmin&quot;: -0.4, &quot;xmax&quot;: 2.4, &quot;ymin&quot;: -1.3, &quot;ymax&quot;: 3.2, &quot;courbes&quot;: [{&quot;f&quot;: {&quot;js&quot;: &quot;((x * x) - 1.0)&quot;}, &quot;style&quot;: &quot;plein&quot;}], &quot;zones&quot;: [], &quot;rectangles&quot;: [[0.0, 0.25, -0.9844, &quot;&quot;], [0.25, 0.5, -0.8594, &quot;&quot;], [0.5, 0.75, -0.6094, &quot;&quot;], [0.75, 1.0, -0.2344, &quot;&quot;], [1.0, 1.25, 0.2656, &quot;&quot;], [1.25, 1.5, 0.8906, &quot;&quot;], [1.5, 1.75, 1.641, &quot;&quot;], [1.75, 2.0, 2.516, &quot;&quot;]], &quot;segments&quot;: [], &quot;points&quot;: [], &quot;textes&quot;: [], &quot;grille&quot;: false, &quot;xlabel&quot;: &quot;x&quot;, &quot;ylabel&quot;: &quot;y&quot;}"></div>
+</div>
+<div class="cellule">
+<div class="ia" data-ia="graphique" data-cfg="{&quot;xmin&quot;: -0.4, &quot;xmax&quot;: 2.4, &quot;ymin&quot;: -1.3, &quot;ymax&quot;: 3.2, &quot;courbes&quot;: [{&quot;f&quot;: {&quot;js&quot;: &quot;((x * x) - 1.0)&quot;}, &quot;style&quot;: &quot;plein&quot;}], &quot;zones&quot;: [], &quot;rectangles&quot;: [[0.0, 0.0625, -0.999, &quot;&quot;], [0.0625, 0.125, -0.9912, &quot;&quot;], [0.125, 0.1875, -0.9756, &quot;&quot;], [0.1875, 0.25, -0.9521, &quot;&quot;], [0.25, 0.3125, -0.9209, &quot;&quot;], [0.3125, 0.375, -0.8818, &quot;&quot;], [0.375, 0.4375, -0.835, &quot;&quot;], [0.4375, 0.5, -0.7803, &quot;&quot;], [0.5, 0.5625, -0.7178, &quot;&quot;], [0.5625, 0.625, -0.6475, &quot;&quot;], [0.625, 0.6875, -0.5693, &quot;&quot;], [0.6875, 0.75, -0.4834, &quot;&quot;], [0.75, 0.8125, -0.3896, &quot;&quot;], [0.8125, 0.875, -0.2881, &quot;&quot;], [0.875, 0.9375, -0.1787, &quot;&quot;], [0.9375, 1.0, -0.06152, &quot;&quot;], [1.0, 1.062, 0.06348, &quot;&quot;], [1.062, 1.125, 0.1963, &quot;&quot;], [1.125, 1.188, 0.3369, &quot;&quot;], [1.188, 1.25, 0.4854, &quot;&quot;], [1.25, 1.312, 0.6416, &quot;&quot;], [1.312, 1.375, 0.8057, &quot;&quot;], [1.375, 1.438, 0.9775, &quot;&quot;], [1.438, 1.5, 1.157, &quot;&quot;], [1.5, 1.562, 1.345, &quot;&quot;], [1.562, 1.625, 1.54, &quot;&quot;], [1.625, 1.688, 1.743, &quot;&quot;], [1.688, 1.75, 1.954, &quot;&quot;], [1.75, 1.812, 2.173, &quot;&quot;], [1.812, 1.875, 2.399, &quot;&quot;], [1.875, 1.938, 2.634, &quot;&quot;], [1.938, 2.0, 2.876, &quot;&quot;]], &quot;segments&quot;: [], &quot;points&quot;: [], &quot;textes&quot;: [], &quot;grille&quot;: false, &quot;xlabel&quot;: &quot;x&quot;, &quot;ylabel&quot;: &quot;y&quot;}"></div>
+</div>
+<div class="cellule">
+<p><span class="math inline">\(n = 4\)</span> : <span class="math inline">\(S_{4} = 0{,}625\)</span></p>
+</div>
+<div class="cellule">
+<p><span class="math inline">\(n = 8\)</span> : <span class="math inline">\(S_{8} \approx 0{,}656\)</span></p>
+</div>
+<div class="cellule">
+<p><span class="math inline">\(n = 32\)</span> : <span class="math inline">\(S_{32} \approx 0{,}666\)</span></p>
 </div>
 </div>
-<div id="remarque-1-2" class="theo theo-remarque" data-sorte="remarque" data-num="1.2" data-page="9" data-phys="12" data-id="6UAA3.rem.002" data-type="remarque" data-tags="">
-<div class="theo-head">
-<p><strong>Remarque 1.2</strong></p>
-</div>
-<div class="theo-body">
-<p>Les fonctions de ce cours ont une intégrale sur tout intervalle <span class="math inline">\([a ; b]\)</span> inclus dans leur domaine, et cette intégrale ne dépend pas du choix des <span class="math inline">\(d_{i}\)</span>. À l’activité 1.2, <span class="math inline">\(E_{n} - D_{n} = \frac{8}{n}\)</span> a pour limite 0.</p>
-</div>
+<p>Les sommes se rapprochent de <span class="math inline">\(\int_{0}^{2} (x^{2} - 1) \,\mathrm{d} x = \frac{2}{3} \approx 0{,}667\)</span>.</p>
 </div>
 <div id="cadre-lire-la-notation" class="cadre-info">
-<p><strong>Lire la notation.</strong> Le signe <span class="math inline">\(\int\)</span> est un S allongé : il rappelle une somme. <span class="math inline">\(f(x) \,\mathrm{d} x\)</span> rappelle les produits <span class="math inline">\(f(d_{i})(x_{i} - x_{i-1})\)</span> : <span class="math inline">\(\,\mathrm{d} x\)</span> désigne la longueur d’un morceau. <span class="math inline">\(a\)</span> est la <em>borne inférieure</em>, <span class="math inline">\(b\)</span> la <em>borne supérieure</em>. La lettre <span class="math inline">\(x\)</span> peut être remplacée par une autre : <span class="math inline">\(\int_{0}^{2} (x^{2} - 1) \,\mathrm{d} x = \int_{0}^{2} (t^{2} - 1) \,\mathrm{d} t\)</span>.</p>
+<p><strong>Lire la notation.</strong> Le signe <span class="math inline">\(\int\)</span> est un S allongé : il rappelle une somme. <span class="math inline">\(f(x) \,\mathrm{d} x\)</span> rappelle les produits <span class="math inline">\(f(d_{i}) \Delta x\)</span> : <span class="math inline">\(\,\mathrm{d} x\)</span> rappelle la longueur <span class="math inline">\(\Delta x\)</span> d’un morceau. <span class="math inline">\(a\)</span> est la <em>borne inférieure</em>, <span class="math inline">\(b\)</span> la <em>borne supérieure</em>. La lettre <span class="math inline">\(x\)</span> peut être remplacée par une autre : <span class="math inline">\(\int_{0}^{2} (x^{2} - 1) \,\mathrm{d} x = \int_{0}^{2} (t^{2} - 1) \,\mathrm{d} t\)</span>.</p>
 </div>
-<div id="propriete-1-3" class="theo theo-propriete" data-sorte="propriete" data-num="1.3" data-page="10" data-phys="13" data-id="6UAA3.integrale-aire-signee" data-type="propriete" data-tags="">
+<div id="remarque-1-6" class="theo theo-remarque" data-sorte="remarque" data-num="1.6" data-page="13" data-phys="15" data-id="6UAA3.rem.002" data-type="remarque" data-tags="">
 <div class="theo-head">
-<p><strong>Propriété 1.3</strong> — intégrale et aire signée</p>
+<p><strong>Remarque 1.6</strong></p>
 </div>
 <div class="theo-body">
-<p>Pour <span class="math inline">\(a &lt; b\)</span>, <span class="math inline">\(\int_{a}^{b} f(x) \,\mathrm{d} x\)</span> est l’aire signée entre le graphique de <span class="math inline">\(f\)</span> et l’axe des abscisses sur <span class="math inline">\([a ; b]\)</span> : l’aire au-dessus de l’axe moins l’aire en dessous. Si <span class="math inline">\(f\)</span> est le débit d’une grandeur, <span class="math inline">\(\int_{a}^{b} f(t) \,\mathrm{d} t\)</span> est la variation de cette grandeur entre les instants <span class="math inline">\(a\)</span> et <span class="math inline">\(b\)</span>.</p>
-<div class="ia" data-ia="graphique" data-cfg="{&quot;xmin&quot;: -1.8, &quot;xmax&quot;: 2.3, &quot;ymin&quot;: -1.4, &quot;ymax&quot;: 3.4, &quot;courbes&quot;: [{&quot;f&quot;: {&quot;js&quot;: &quot;((x * x) - 1.0)&quot;}, &quot;style&quot;: &quot;plein&quot;}], &quot;zones&quot;: [{&quot;f&quot;: {&quot;js&quot;: &quot;((x * x) - 1.0)&quot;}, &quot;g&quot;: null, &quot;a&quot;: -1.5, &quot;b&quot;: -1.0, &quot;style&quot;: &quot;&quot;}, {&quot;f&quot;: {&quot;js&quot;: &quot;((x * x) - 1.0)&quot;}, &quot;g&quot;: null, &quot;a&quot;: -1.0, &quot;b&quot;: 1.0, &quot;style&quot;: &quot;neg&quot;}, {&quot;f&quot;: {&quot;js&quot;: &quot;((x * x) - 1.0)&quot;}, &quot;g&quot;: null, &quot;a&quot;: 1.0, &quot;b&quot;: 2.0, &quot;style&quot;: &quot;&quot;}], &quot;rectangles&quot;: [], &quot;segments&quot;: [[-1.5, -1.3, -1.5, 3.3, &quot;tirets&quot;], [2.0, -1.3, 2.0, 3.3, &quot;tirets&quot;]], &quot;points&quot;: [], &quot;textes&quot;: [[-1.3, 0.75, &quot;A₁&quot;], [0.0, -0.45, &quot;A₂&quot;], [1.72, 0.75, &quot;A₃&quot;], [-1.35, 3.1, &quot;a&quot;], [2.1, 3.1, &quot;b&quot;]], &quot;grille&quot;: false, &quot;xlabel&quot;: &quot;x&quot;, &quot;ylabel&quot;: &quot;y&quot;}"></div>
+<p>Quels que soient les <span class="math inline">\(d_{i}\)</span> choisis, <span class="math inline">\(D_{n} \leq S_{n} \leq E_{n}\)</span> (activité 1.3). Si l’écart <span class="math inline">\(E_{n} - D_{n}\)</span> tend vers 0, toutes ces sommes ont donc la même limite : l’intégrale ne dépend pas du choix des <span class="math inline">\(d_{i}\)</span>. Les fonctions de ce cours ont une intégrale sur tout intervalle <span class="math inline">\([a ; b]\)</span> inclus dans leur domaine. À l’activité 1.2, <span class="math inline">\(E_{n} - D_{n} = \frac{96}{n}\)</span> tend vers 0, et <span class="math inline">\(\int_{0}^{2} 12 (t^{2} - 1) \,\mathrm{d} t\)</span> semble valoir 8.</p>
+</div>
+</div>
+<div id="propriete-1-3" class="theo theo-propriete" data-sorte="propriete" data-num="1.3" data-page="13" data-phys="15" data-id="6UAA3.integrale-aire-signee" data-type="propriete" data-tags="">
+<div class="theo-head">
+<p><strong>Propriété 1.3</strong> — intégrale, variation et aire signée</p>
+</div>
+<div class="theo-body">
+<p>Soit <span class="math inline">\(f\)</span> une fonction de ce cours définie sur <span class="math inline">\([a ; b]\)</span>, avec <span class="math inline">\(a &lt; b\)</span>.</p>
+<ul>
+<li><span class="math inline">\(\int_{a}^{b} f(x) \,\mathrm{d} x\)</span> est l’aire signée entre le graphique de <span class="math inline">\(f\)</span> et l’axe des abscisses sur <span class="math inline">\([a ; b]\)</span>.</li>
+<li>Si <span class="math inline">\(f\)</span> est le débit d’une grandeur, <span class="math inline">\(\int_{a}^{b} f(t) \,\mathrm{d} t\)</span> est la variation de cette grandeur entre les instants <span class="math inline">\(a\)</span> et <span class="math inline">\(b\)</span>.</li>
+</ul>
+</div>
+</div>
+<div id="remarque-1-7" class="theo theo-remarque" data-sorte="remarque" data-num="1.7" data-page="13" data-phys="15" data-id="6UAA3.rem.integrale-aire" data-type="remarque" data-tags="">
+<div class="theo-head">
+<p><strong>Remarque 1.7</strong> — illustration</p>
+</div>
+<div class="theo-body">
+<div class="ia" data-ia="graphique" data-cfg="{&quot;xmin&quot;: -1.8, &quot;xmax&quot;: 2.3, &quot;ymin&quot;: -1.4, &quot;ymax&quot;: 3.4, &quot;courbes&quot;: [{&quot;f&quot;: {&quot;js&quot;: &quot;((x * x) - 1.0)&quot;}, &quot;style&quot;: &quot;plein&quot;}], &quot;zones&quot;: [{&quot;f&quot;: {&quot;js&quot;: &quot;((x * x) - 1.0)&quot;}, &quot;g&quot;: null, &quot;a&quot;: -1.5, &quot;b&quot;: -1.0, &quot;style&quot;: &quot;&quot;}, {&quot;f&quot;: {&quot;js&quot;: &quot;((x * x) - 1.0)&quot;}, &quot;g&quot;: null, &quot;a&quot;: -1.0, &quot;b&quot;: 1.0, &quot;style&quot;: &quot;neg&quot;}, {&quot;f&quot;: {&quot;js&quot;: &quot;((x * x) - 1.0)&quot;}, &quot;g&quot;: null, &quot;a&quot;: 1.0, &quot;b&quot;: 2.0, &quot;style&quot;: &quot;&quot;}], &quot;rectangles&quot;: [], &quot;segments&quot;: [[-1.5, -1.3, -1.5, 3.3, &quot;tirets&quot;], [2.0, -1.3, 2.0, 3.3, &quot;tirets&quot;]], &quot;points&quot;: [], &quot;textes&quot;: [[-1.3, 0.75, &quot;A₁&quot;], [0.0, -0.45, &quot;A₂&quot;], [1.8, 0.4, &quot;A₃&quot;], [-1.35, 3.1, &quot;a&quot;], [2.1, 3.1, &quot;b&quot;]], &quot;grille&quot;: false, &quot;xlabel&quot;: &quot;x&quot;, &quot;ylabel&quot;: &quot;y&quot;}"></div>
+<p>Sur la figure, l’aire au-dessus de l’axe compte positivement, celle en dessous négativement :</p>
 <p><span class="math display">\[
 \int_{a}^{b} f(x) \,\mathrm{d} x = A_{1} - A_{2} + A_{3}.
 \]</span></p>
+<p>Chaque somme <span class="math inline">\(S_{n}\)</span> est une somme d’aires signées de rectangles : à la limite, elle donne l’aire signée entre le graphique et l’axe. L’unité de l’intégrale d’un débit est l’unité du débit multipliée par l’unité du temps.</p>
 </div>
 </div>
-<div id="definition-1-3" class="theo theo-definition" data-sorte="definition" data-num="1.3" data-page="10" data-phys="13" data-id="6UAA3.bornes-egales-inversees" data-type="definition" data-tags="">
-<div class="theo-head">
-<p><strong>Définition 1.3</strong> — bornes égales ou inversées</p>
-</div>
-<div class="theo-body">
-<p>Pour <span class="math inline">\(a &lt; b\)</span> :</p>
-<p><span class="math display">\[
-\int_{a}^{a} f(x) \,\mathrm{d} x = 0 \quad \text{et} \quad \int_{b}^{a} f(x) \,\mathrm{d} x = - \int_{a}^{b} f(x) \,\mathrm{d} x.
-\]</span></p>
-<p>En parcourant <span class="math inline">\([a ; b]\)</span> de <span class="math inline">\(b\)</span> vers <span class="math inline">\(a\)</span>, les longueurs <span class="math inline">\(x_{i} - x_{i-1}\)</span> sont négatives : chaque produit change de signe.</p>
-</div>
-</div>
-<div id="exemple-1-1" class="theo theo-exemple" data-sorte="exemple" data-num="1.1" data-page="10" data-phys="13" data-id="6UAA3.calculer-integrale-aires" data-type="exemple" data-tags="">
+<div id="exemple-1-1" class="theo theo-exemple" data-sorte="exemple" data-num="1.1" data-page="13" data-phys="15" data-id="6UAA3.calculer-integrale-aires" data-type="exemple" data-tags="">
 <div class="theo-head">
 <p><strong>Exemple 1.1</strong> — calculer une intégrale avec des aires</p>
 </div>
@@ -430,7 +480,7 @@ D_{n} \leq S_{n} \leq E_{n}.
 \]</span></p>
 </div>
 </div>
-<div id="exercice-1-8" class="exo" data-sorte="exercice" data-num="1.8" data-page="11" data-phys="14" data-id="6UAA3.ex.008" data-type="exercice" data-tags="">
+<div id="exercice-1-8" class="exo" data-sorte="exercice" data-num="1.8" data-page="14" data-phys="16" data-id="6UAA3.ex.008" data-type="exercice" data-tags="">
 <div class="exo-tete">
 <p><span class="exo-titre">✎ Exercice 1.8</span> <span class="exo-meta"><span class="exo-comp" data-tip="A3 : Calculer la valeur d’une intégrale définie." tabindex="0">A3</span> ★☆☆</span></p>
 </div>
@@ -441,14 +491,13 @@ D_{n} \leq S_{n} \leq E_{n}.
 <li><p><span class="math inline">\(\int_{-3}^{3} 2 \,\mathrm{d} x\)</span></p></li>
 <li><p><span class="math inline">\(\int_{0}^{3} (-2) \,\mathrm{d} x\)</span></p></li>
 <li><p><span class="math inline">\(\int_{0}^{4} (x - 1) \,\mathrm{d} x\)</span></p></li>
-<li><p><span class="math inline">\(\int_{1}^{-2} 3 \,\mathrm{d} x\)</span></p></li>
 <li><p><span class="math inline">\(\int_{-1}^{1} x^{3} \,\mathrm{d} x\)</span></p></li>
 <li><p><span class="math inline">\(\int_{-2}^{2} \sqrt{4 - x^{2}} \,\mathrm{d} x\)</span></p></li>
 </ol>
 </div>
 <div class="rep-bloc">
 <ol type="a">
-<li>Rectangle <span class="math inline">\(6 \cdot 2 = 12\)</span>. b) Rectangle sous l’axe : <span class="math inline">\(-(3 \cdot 2) = -6\)</span>. c) Sous l’axe sur <span class="math inline">\([0 ; 1]\)</span> : <span class="math inline">\(0{,}5\)</span> ; au-dessus sur <span class="math inline">\([1 ; 4]\)</span> : <span class="math inline">\(\frac{3 \cdot 3}{2} = 4{,}5\)</span> ; intégrale : <span class="math inline">\(4{,}5 - 0{,}5 = 4\)</span>. d) <span class="math inline">\(\int_{1}^{-2} 3 \,\mathrm{d} x = - \int_{-2}^{1} 3 \,\mathrm{d} x = -(3 \cdot 3) = -9\)</span>. e) Le graphique de <span class="math inline">\(x^{3}\)</span> est symétrique par rapport à l’origine : la partie sous l’axe sur <span class="math inline">\([-1 ; 0]\)</span> a la même aire que la partie au-dessus sur <span class="math inline">\([0 ; 1]\)</span> ; intégrale : 0. f) Le graphique est le demi-cercle de centre <span class="math inline">\((0 ; 0)\)</span> et de rayon 2, au-dessus de l’axe : <span class="math inline">\(\frac{\pi \cdot 2^{2}}{2} = 2 \pi\)</span>.</li>
+<li>Rectangle <span class="math inline">\(6 \cdot 2 = 12\)</span>. b) Rectangle sous l’axe : <span class="math inline">\(-(3 \cdot 2) = -6\)</span>. c) Sous l’axe sur <span class="math inline">\([0 ; 1]\)</span> : <span class="math inline">\(0{,}5\)</span> ; au-dessus sur <span class="math inline">\([1 ; 4]\)</span> : <span class="math inline">\(\frac{3 \cdot 3}{2} = 4{,}5\)</span> ; intégrale : <span class="math inline">\(4{,}5 - 0{,}5 = 4\)</span>. d) Le graphique de <span class="math inline">\(x^{3}\)</span> est symétrique par rapport à l’origine : la partie sous l’axe sur <span class="math inline">\([-1 ; 0]\)</span> a la même aire que la partie au-dessus sur <span class="math inline">\([0 ; 1]\)</span> ; intégrale : 0. e) Le graphique est le demi-cercle de centre <span class="math inline">\((0 ; 0)\)</span> et de rayon 2, au-dessus de l’axe : <span class="math inline">\(\frac{\pi \cdot 2^{2}}{2} = 2 \pi\)</span>.</li>
 </ol>
 </div>
 </div>
@@ -458,10 +507,10 @@ D_{n} \leq S_{n} \leq E_{n}.
 <ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">Indice 1</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">Indice 2</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-3" role="tab" aria-controls="tabset-1-3" aria-selected="false" href="">Indice 3</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-4-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-4" role="tab" aria-controls="tabset-1-4" aria-selected="false" href="">Solution</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-5-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-5" role="tab" aria-controls="tabset-1-5" aria-selected="false" href="">Pièges</a></li></ul>
 <div class="tab-content">
 <div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
-<p>Relis la <a href="#propriete-1-3">propriété 1.3</a> et la <a href="#definition-1-3">définition 1.3</a>.</p>
+<p>Relis la <a href="#propriete-1-3">propriété 1.3</a>.</p>
 </div>
 <div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
-<p>La figure est-elle au-dessus ou en dessous de l’axe ? Les bornes sont-elles dans l’ordre ?</p>
+<p>La figure est-elle au-dessus ou en dessous de l’axe ?</p>
 </div>
 <div id="tabset-1-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-3-tab">
 <p>Dessine le graphique de la fonction sur l’intervalle avant de calculer.</p>
@@ -471,7 +520,7 @@ D_{n} \leq S_{n} \leq E_{n}.
 <ol type="a">
 <li><ol start="12" type="1">
 <li><ol start="2" type="a">
-<li><span class="math inline">\(-6\)</span>. c) 4. d) <span class="math inline">\(-9\)</span>. e) 0. f) <span class="math inline">\(2 \pi\)</span>.</li>
+<li><span class="math inline">\(-6\)</span>. c) 4. d) 0. e) <span class="math inline">\(2 \pi\)</span>.</li>
 </ol></li>
 </ol></li>
 </ol>
@@ -485,7 +534,6 @@ Je veux plus de détails
 <li><p>Rectangle au-dessus de l’axe : <span class="math inline">\(6 \cdot 2 = 12\)</span>.</p></li>
 <li><p>Rectangle sous l’axe : <span class="math inline">\(\int_{0}^{3} (-2) \,\mathrm{d} x = -(3 \cdot 2) = -6\)</span>.</p></li>
 <li><p>Sous l’axe sur <span class="math inline">\([0 ; 1]\)</span> : triangle d’aire <span class="math inline">\(0{,}5\)</span>. Au-dessus sur <span class="math inline">\([1 ; 4]\)</span> : triangle d’aire <span class="math inline">\(\frac{3 \cdot 3}{2} = 4{,}5\)</span>. <span class="math inline">\(\int_{0}^{4} (x - 1) \,\mathrm{d} x = 4{,}5 - 0{,}5 = 4\)</span>.</p></li>
-<li><p>Bornes inversées : <span class="math inline">\(\int_{1}^{-2} 3 \,\mathrm{d} x = - \int_{-2}^{1} 3 \,\mathrm{d} x = -(3 \cdot 3) = -9\)</span>.</p></li>
 <li><p>Le graphique de <span class="math inline">\(x^{3}\)</span> est symétrique par rapport à l’origine : la partie sous l’axe sur <span class="math inline">\([-1 ; 0]\)</span> a la même aire que la partie au-dessus sur <span class="math inline">\([0 ; 1]\)</span>. <span class="math inline">\(\int_{-1}^{1} x^{3} \,\mathrm{d} x = 0\)</span>.</p></li>
 <li><p><span class="math inline">\(y = \sqrt{4 - x^{2}}\)</span> donne <span class="math inline">\(x^{2} + y^{2} = 4\)</span> avec <span class="math inline">\(y \geq 0\)</span> : le graphique est le demi-cercle de centre <span class="math inline">\((0 ; 0)\)</span> et de rayon 2, au-dessus de l’axe. <span class="math inline">\(\int_{-2}^{2} \sqrt{4 - x^{2}} \,\mathrm{d} x = \frac{\pi \cdot 2^{2}}{2} = 2 \pi\)</span>.</p></li>
 </ol>
@@ -495,13 +543,12 @@ Je veux plus de détails
 <div id="tabset-1-5" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-5-tab">
 <ul>
 <li>Donner 6 en b) : la partie sous l’axe compte négativement.</li>
-<li>Oublier le signe moins en d) quand la borne inférieure est plus grande que la borne supérieure.</li>
 </ul>
 </div>
 </div>
 </div>
 </div>
-<div id="exercice-1-9" class="exo" data-sorte="exercice" data-num="1.9" data-page="11" data-phys="14" data-id="6UAA3.ex.009" data-type="exercice" data-tags="">
+<div id="exercice-1-9" class="exo" data-sorte="exercice" data-num="1.9" data-page="14" data-phys="16" data-id="6UAA3.ex.009" data-type="exercice" data-tags="">
 <div class="exo-tete">
 <p><span class="exo-titre">✎ Exercice 1.9</span> <span class="exo-meta"><span class="exo-comp" data-tip="C3 : Relier des intégrales définies à des aires délimitées par une ou plusieurs fonctions." tabindex="0">C3</span> ★★☆</span></p>
 </div>
@@ -524,7 +571,7 @@ Je veux plus de détails
 <ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-2-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-1" role="tab" aria-controls="tabset-2-1" aria-selected="true" href="">Indice 1</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-2-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-2" role="tab" aria-controls="tabset-2-2" aria-selected="false" href="">Indice 2</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-2-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-3" role="tab" aria-controls="tabset-2-3" aria-selected="false" href="">Indice 3</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-2-4-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-4" role="tab" aria-controls="tabset-2-4" aria-selected="false" href="">Solution</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-2-5-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-5" role="tab" aria-controls="tabset-2-5" aria-selected="false" href="">Pièges</a></li></ul>
 <div class="tab-content">
 <div id="tabset-2-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-2-1-tab">
-<p>Relis la <a href="#propriete-1-3">propriété 1.3</a> et la <a href="../ch1-lintegrale-une-accum/1-accumuler-a-partir-dun-debit.html#definition-1-1">définition 1.1</a>.</p>
+<p>Relis la <a href="#propriete-1-3">propriété 1.3</a> et la <a href="../ch1-lintegrale-une-accum/1-accumuler-a-debit-constant-par.html#definition-1-2">définition 1.2</a>.</p>
 </div>
 <div id="tabset-2-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-2-2-tab">
 <p>Où le graphique coupe-t-il l’axe des abscisses ?</p>
@@ -558,12 +605,12 @@ Je veux plus de détails
 </div>
 </div>
 </div>
-<div id="exercice-1-10" class="exo" data-sorte="exercice" data-num="1.10" data-page="12" data-phys="15" data-id="6UAA3.ex.010" data-type="exercice" data-tags="maison">
+<div id="exercice-1-10" class="exo" data-sorte="exercice" data-num="1.10" data-page="15" data-phys="17" data-id="6UAA3.ex.010" data-type="exercice" data-tags="maison">
 <div class="exo-tete">
 <p><span class="exo-titre">✎ Exercice 1.10</span> <span class="exo-maison">⟵ à faire à la maison</span> <span class="exo-meta"><span class="exo-comp" data-tip="C3 : Relier des intégrales définies à des aires délimitées par une ou plusieurs fonctions." tabindex="0">C3</span> ★★☆</span></p>
 </div>
 <div class="exo-corps">
-<p><em>Trouve l’erreur.</em> Un élève écrit : « <span class="math inline">\(\int_{-1}^{2} x \,\mathrm{d} x = \frac{1}{2} + 2 = \frac{5}{2}\)</span>, car l’aire du triangle sur <span class="math inline">\([-1 ; 0]\)</span> vaut <span class="math inline">\(\frac{1}{2}\)</span> et celle du triangle sur <span class="math inline">\([0 ; 2]\)</span> vaut 2. » Explique l’erreur, puis corrige.</p>
+<p>Le raisonnement suivant est incorrect : « <span class="math inline">\(\int_{-1}^{2} x \,\mathrm{d} x = \frac{1}{2} + 2 = \frac{5}{2}\)</span>, car l’aire du triangle sur <span class="math inline">\([-1 ; 0]\)</span> vaut <span class="math inline">\(\frac{1}{2}\)</span> et celle du triangle sur <span class="math inline">\([0 ; 2]\)</span> vaut 2. » Explique pourquoi, puis corrige.</p>
 <div class="rep-bloc">
 <p>Sur <span class="math inline">\([-1 ; 0]\)</span>, le graphique est sous l’axe : cette aire compte négativement. <span class="math inline">\(\int_{-1}^{2} x \,\mathrm{d} x = 2 - \frac{1}{2} = \frac{3}{2}\)</span>.</p>
 </div>
@@ -603,8 +650,72 @@ Je veux plus de détails
 </div>
 </div>
 </div>
+<div id="exercice-1-11" class="exo" data-sorte="exercice" data-num="1.11" data-page="15" data-phys="17" data-id="6UAA3.ex.004" data-type="exercice" data-tags="">
+<div class="exo-tete">
+<p><span class="exo-titre">✎ Exercice 1.11</span> <span class="exo-meta"><span class="exo-comp" data-tip="T1 : Résoudre un problème nécessitant le calcul intégral (calculs d’aires ou de volumes)." tabindex="0">T1</span> ★★★</span></p>
+</div>
+<div class="exo-corps">
+<p>En 2025, les émissions mondiales de CO₂ sont estimées à 38,1 milliards de tonnes (Gt) pour les combustibles fossiles et 4,1 Gt pour les changements d’utilisation des terres. Le Global Carbon Project estime que quatre années d’émissions au niveau de 2025 suffisent pour atteindre un réchauffement de 1,5 °C, avec une chance sur deux<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a>. On appelle <em>budget carbone</em> <span class="math inline">\(B\)</span> la quantité de CO₂ qui peut encore être émise.</p>
+<ol type="a">
+<li><p>Calcule le débit d’émission de 2025, en Gt/an, puis <span class="math inline">\(B\)</span>.</p></li>
+<li><p>On suppose que le débit diminue de façon régulière, en ligne droite, jusqu’à 0 en <span class="math inline">\(T\)</span> années. Représente le débit en fonction du temps et exprime les émissions totales en fonction de <span class="math inline">\(T\)</span>.</p></li>
+<li><p>Quelle valeur de <span class="math inline">\(T\)</span> épuise exactement le budget <span class="math inline">\(B\)</span> ?</p></li>
+</ol>
+<div class="rep-bloc">
+<ol type="a">
+<li><span class="math inline">\(38{,}1 + 4{,}1 = 42{,}2\)</span> Gt/an ; <span class="math inline">\(B = 4 \cdot 42{,}2 = 168{,}8\)</span> Gt. b) Le graphique du débit est un segment de <span class="math inline">\((0 ; 42{,}2)\)</span> à <span class="math inline">\((T ; 0)\)</span>. Les émissions totales sont l’aire du triangle : <span class="math inline">\(\frac{42{,}2 \cdot T}{2} = 21{,}1 T\)</span> Gt. c) <span class="math inline">\(21{,}1 T = 168{,}8\)</span> donne <span class="math inline">\(T = 8\)</span> ans : une diminution régulière jusqu’à zéro en 8 ans épuise le budget.</li>
+</ol>
+</div>
+</div>
+</div>
+<div class="aides">
+<div class="tabset-margin-container"></div><div class="panel-tabset">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-4-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-4-1" role="tab" aria-controls="tabset-4-1" aria-selected="true" href="">Indice 1</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-4-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-4-2" role="tab" aria-controls="tabset-4-2" aria-selected="false" href="">Indice 2</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-4-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-4-3" role="tab" aria-controls="tabset-4-3" aria-selected="false" href="">Indice 3</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-4-4-tab" data-bs-toggle="tab" data-bs-target="#tabset-4-4" role="tab" aria-controls="tabset-4-4" aria-selected="false" href="">Solution</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-4-5-tab" data-bs-toggle="tab" data-bs-target="#tabset-4-5" role="tab" aria-controls="tabset-4-5" aria-selected="false" href="">Pièges</a></li></ul>
+<div class="tab-content">
+<div id="tabset-4-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-4-1-tab">
+<p>Relis la <a href="#propriete-1-3">propriété 1.3</a> : la quantité émise est l’aire sous le graphique du débit.</p>
+</div>
+<div id="tabset-4-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-4-2-tab">
+<p>Quelle figure le graphique du débit forme-t-il avec les axes ?</p>
+</div>
+<div id="tabset-4-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-4-3-tab">
+<p>Le triangle a pour base <span class="math inline">\(T\)</span> et pour hauteur 42,2.</p>
+</div>
+<div id="tabset-4-4" class="tab-pane" role="tabpanel" aria-labelledby="tabset-4-4-tab">
+<div class="reponse">
+<ol type="a">
+<li>42,2 Gt/an ; <span class="math inline">\(B = 168{,}8\)</span> Gt. b) <span class="math inline">\(21{,}1 T\)</span> Gt. c) <span class="math inline">\(T = 8\)</span> ans.</li>
+</ol>
+</div>
+<details class="tw-details">
+<summary>
+Je veux plus de détails
+</summary>
+<div class="tw-expl">
+<ol type="a">
+<li><p>Débit de 2025 : <span class="math inline">\(38{,}1 + 4{,}1 = 42{,}2\)</span> Gt/an. <span class="math inline">\(B = 4 \cdot 42{,}2 = 168{,}8\)</span> Gt.</p></li>
+<li><p>Le graphique du débit est le segment qui joint <span class="math inline">\((0 ; 42{,}2)\)</span> à <span class="math inline">\((T ; 0)\)</span>. La quantité émise est l’aire du triangle formé avec les axes : <span class="math inline">\(\frac{42{,}2 \cdot T}{2} = 21{,}1 T\)</span> Gt.</p></li>
+<li><p><span class="math inline">\(21{,}1 T = 168{,}8\)</span> donne <span class="math inline">\(T = 8\)</span>. Une diminution régulière jusqu’à zéro en 8 ans épuise exactement le budget.</p></li>
+</ol>
+</div>
+</details>
+</div>
+<div id="tabset-4-5" class="tab-pane" role="tabpanel" aria-labelledby="tabset-4-5-tab">
+<ul>
+<li>Prendre le rectangle <span class="math inline">\(42{,}2 \cdot T\)</span> : le débit diminue, il ne reste pas constant.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
 
 
+<section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
+<hr>
+<ol>
+<li id="fn1"><p>Global Carbon Project (2025). <em>The Global Carbon Budget FAQs 2025</em>, globalcarbonbudget.org, consulté le 4 novembre 2026.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section>
 
 </main> <!-- /main -->
 <script>
@@ -1363,8 +1474,8 @@ window.TYPWEB = {"cle": "integrales", "uaa": "6UAA3", "pdf": "integrales.pdf", "
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="../ch1-lintegrale-une-accum/4-proprietes-de-lintegrale.html" class="pagination-link" aria-label="Propriétés de l’intégrale">
-        <span class="nav-page-text"><span class="chapter-title">Propriétés de l’intégrale</span></span> <i class="bi bi-arrow-right-short"></i>
+      <a href="../ch1-lintegrale-une-accum/4-enchainer-des-integrales.html" class="pagination-link" aria-label="Enchaîner des intégrales">
+        <span class="nav-page-text"><span class="chapter-title">Enchaîner des intégrales</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>

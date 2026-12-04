@@ -175,7 +175,7 @@ window.Quarto = {
       <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../ch1-lintegrale-une-accum/1-accumuler-a-partir-dun-debit.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Accumuler à partir d’un débit</span></a>
+  <a href="../ch1-lintegrale-une-accum/1-accumuler-a-debit-constant-par.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Accumuler à débit constant par paliers</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -190,7 +190,7 @@ window.Quarto = {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../ch1-lintegrale-une-accum/4-proprietes-de-lintegrale.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Propriétés de l’intégrale</span></a>
+  <a href="../ch1-lintegrale-une-accum/4-enchainer-des-integrales.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Enchaîner des intégrales</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -257,12 +257,12 @@ window.Quarto = {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../ch3-calculer-des-primiti/4-calculer-des-integrales.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Calculer des intégrales</span></a>
+  <a href="../ch3-calculer-des-primiti/4-choisir-une-methode.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Choisir une méthode</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../ch3-calculer-des-primiti/5-choisir-une-methode.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Choisir une méthode</span></a>
+  <a href="../ch3-calculer-des-primiti/5-calculer-des-integrales.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Calculer des intégrales</span></a>
   </div>
 </li>
       </ul>
@@ -349,7 +349,7 @@ window.Quarto = {
 
 
 <!-- GÉNÉRÉ par typweb à partir des notes Typst : NE PAS ÉDITER (les modifications seraient écrasées). -->
-<div id="definition-2-1" class="theo theo-definition" data-sorte="definition" data-num="2.1" data-page="14" data-phys="17" data-id="6UAA3.fonction-aire-signee" data-type="definition" data-tags="">
+<div id="definition-2-1" class="theo theo-definition" data-sorte="definition" data-num="2.1" data-page="21" data-phys="23" data-id="6UAA3.fonction-aire-signee" data-type="definition" data-tags="">
 <div class="theo-head">
 <p><strong>Définition 2.1</strong> — fonction aire signée</p>
 </div>
@@ -358,57 +358,58 @@ window.Quarto = {
 <p><span class="math display">\[
 A_{a} : x \mapsto \int_{a}^{x} f(t) \,\mathrm{d} t, \quad x \in I.
 \]</span></p>
-<p>Pour <span class="math inline">\(x &gt; a\)</span>, <span class="math inline">\(A_{a} (x)\)</span> est l’aire signée sur <span class="math inline">\([a ; x]\)</span>. Pour <span class="math inline">\(x &lt; a\)</span>, <span class="math inline">\(A_{a} (x) = - \int_{x}^{a} f(t) \,\mathrm{d} t\)</span> (définition 1.3). Enfin, <span class="math inline">\(A_{a} (a) = 0\)</span>.</p>
 </div>
 </div>
-<div id="activite-2-1" class="theo theo-activite" data-sorte="activite" data-num="2.1" data-page="14" data-phys="17" data-id="6UAA3.conjecturer-fonction-aire" data-type="activite" data-tags="">
+<div id="remarque-2-1" class="theo theo-remarque" data-sorte="remarque" data-num="2.1" data-page="21" data-phys="23" data-id="6UAA3.rem.fonction-aire" data-type="remarque" data-tags="">
+<div class="theo-head">
+<p><strong>Remarque 2.1</strong> — lire <span class="math inline">\(A_{a} (x)\)</span></p>
+</div>
+<div class="theo-body">
+<ul>
+<li>Si <span class="math inline">\(x &gt; a\)</span>, <span class="math inline">\(A_{a} (x)\)</span> est l’aire signée sur <span class="math inline">\([a ; x]\)</span>.</li>
+<li>Si <span class="math inline">\(x = a\)</span>, <span class="math inline">\(A_{a} (a) = 0\)</span>.</li>
+<li>Si <span class="math inline">\(x &lt; a\)</span>, les bornes sont inversées (définition 1.4) : <span class="math inline">\(A_{a} (x) = - \int_{x}^{a} f(t) \,\mathrm{d} t\)</span> est l’<em>opposé</em> de l’aire signée sur <span class="math inline">\([x ; a]\)</span>.</li>
+</ul>
+<p>Pour un débit <span class="math inline">\(f\)</span>, <span class="math inline">\(A_{a} (x)\)</span> est la variation de la grandeur entre l’instant <span class="math inline">\(a\)</span> et l’instant <span class="math inline">\(x\)</span> : la quantité à l’instant <span class="math inline">\(x\)</span> moins la quantité à l’instant <span class="math inline">\(a\)</span>, avant comme après <span class="math inline">\(a\)</span>.</p>
+</div>
+</div>
+<div id="activite-2-1" class="theo theo-activite" data-sorte="activite" data-num="2.1" data-page="22" data-phys="24" data-id="6UAA3.conjecturer-fonction-aire" data-type="activite" data-tags="">
 <div class="theo-head">
 <p><strong>Activité 2.1</strong> — conjecturer l’expression de la fonction aire</p>
 </div>
 <div class="theo-body">
-<p>Sur le site du cours, le traceur dépose les points <span class="math inline">\((x ; A_{a} (x))\)</span> pas à pas, pour plusieurs fonctions <span class="math inline">\(f\)</span>. Dans le PDF, la figure montre <span class="math inline">\(f(x) = x\)</span> et <span class="math inline">\(a = -1\)</span>.</p>
+<p>Sur le site du cours, le traceur dépose les points <span class="math inline">\((x ; A_{a} (x))\)</span> pas à pas, pour plusieurs fonctions <span class="math inline">\(f\)</span>. Dans le PDF, la figure montre <span class="math inline">\(f(x) = x\)</span> et <span class="math inline">\(a = -1\)</span>. On commence par les valeurs de <span class="math inline">\(x\)</span> situées à droite de <span class="math inline">\(a\)</span>.</p>
 <div class="ia" data-ia="aire" data-cfg="{&quot;fs&quot;: [{&quot;js&quot;: &quot;x&quot;}, {&quot;js&quot;: &quot;(-2.0)&quot;}, {&quot;js&quot;: &quot;(x * x)&quot;}, {&quot;js&quot;: &quot;((x * x) * x)&quot;}], &quot;noms&quot;: [&quot;x&quot;, &quot;−2&quot;, &quot;x²&quot;, &quot;x³&quot;], &quot;xmin&quot;: -3.0, &quot;xmax&quot;: 3.0, &quot;fen&quot;: [[-3.24, 3.24], [-3.0, 0.30000000000000004], [-0.7875000000000001, 8.932500000000001], [-23.619600000000005, 23.619600000000005]], &quot;a&quot;: -1.0, &quot;xfin&quot;: 2.0, &quot;amobile&quot;: true, &quot;gauche&quot;: true, &quot;libre&quot;: false, &quot;conjecture&quot;: true, &quot;fixe&quot;: false, &quot;bas&quot;: true, &quot;xlabel&quot;: &quot;x&quot;, &quot;ylabel&quot;: &quot;y&quot;, &quot;aylabel&quot;: &quot;A(x)&quot;, &quot;reponse&quot;: [{&quot;js&quot;: &quot;(((x * x) / 2.0) - ((a * a) / 2.0))&quot;}, {&quot;js&quot;: &quot;((-2.0) * (x - a))&quot;}, {&quot;js&quot;: &quot;((((x * x) * x) / 3.0) - (((a * a) * a) / 3.0))&quot;}, {&quot;js&quot;: &quot;(((((x * x) * x) * x) / 4.0) - ((((a * a) * a) * a) / 4.0))&quot;}]}"></div>
 <ol type="a">
-<li>Pour <span class="math inline">\(f(x) = x\)</span> et <span class="math inline">\(a = -1\)</span>, calcule à l’aide de triangles <span class="math inline">\(A_{-1}(0)\)</span>, <span class="math inline">\(A_{-1}(1)\)</span>, <span class="math inline">\(A_{-1}(2)\)</span>, <span class="math inline">\(A_{-1}(3)\)</span> et <span class="math inline">\(A_{-1}(-2)\)</span>. Place les points dans le second repère.</li>
+<li>Pour <span class="math inline">\(f(x) = x\)</span> et <span class="math inline">\(a = -1\)</span>, calcule à l’aide de triangles <span class="math inline">\(A_{-1}(0)\)</span>, <span class="math inline">\(A_{-1}(1)\)</span>, <span class="math inline">\(A_{-1}(2)\)</span> et <span class="math inline">\(A_{-1}(3)\)</span>. Place les points dans le second repère.</li>
 </ol>
 <div class="rep-bloc">
-<p><span class="math inline">\(A_{-1}(0) = -0{,}5\)</span> (triangle sous l’axe) ; <span class="math inline">\(A_{-1}(1) = -0{,}5 + 0{,}5 = 0\)</span> ; <span class="math inline">\(A_{-1}(2) = -0{,}5 + 2 = 1{,}5\)</span> ; <span class="math inline">\(A_{-1}(3) = -0{,}5 + 4{,}5 = 4\)</span> ; <span class="math inline">\(A_{-1}(-2) = - \int_{-2}^{-1} t \,\mathrm{d} t = -(-1{,}5) = 1{,}5\)</span>.</p>
+<p><span class="math inline">\(A_{-1}(0) = -0{,}5\)</span> (triangle sous l’axe) ; <span class="math inline">\(A_{-1}(1) = -0{,}5 + 0{,}5 = 0\)</span> ; <span class="math inline">\(A_{-1}(2) = -0{,}5 + 2 = 1{,}5\)</span> ; <span class="math inline">\(A_{-1}(3) = -0{,}5 + 4{,}5 = 4\)</span>.</p>
 </div>
 <ol start="2" type="a">
 <li>Compare ces valeurs à <span class="math inline">\(\frac{x^{2}}{2}\)</span>. Conjecture une expression de <span class="math inline">\(A_{-1}(x)\)</span>.</li>
 </ol>
 <div class="rep-bloc">
-<p><span class="math inline">\(\frac{x^{2}}{2}\)</span> vaut <span class="math inline">\(0\)</span> ; <span class="math inline">\(0{,}5\)</span> ; 2 ; <span class="math inline">\(4{,}5\)</span> ; 2 : chaque fois <span class="math inline">\(0{,}5\)</span> de plus que <span class="math inline">\(A_{-1}(x)\)</span>. Conjecture : <span class="math inline">\(A_{-1}(x) = \frac{x^{2}}{2} - \frac{1}{2}\)</span>.</p>
+<p><span class="math inline">\(\frac{x^{2}}{2}\)</span> vaut <span class="math inline">\(0\)</span> ; <span class="math inline">\(0{,}5\)</span> ; 2 ; <span class="math inline">\(4{,}5\)</span> : chaque fois <span class="math inline">\(0{,}5\)</span> de plus que <span class="math inline">\(A_{-1}(x)\)</span>. Conjecture : <span class="math inline">\(A_{-1}(x) = \frac{x^{2}}{2} - \frac{1}{2}\)</span>.</p>
 </div>
 <ol start="3" type="a">
-<li>Pour <span class="math inline">\(f(x) = -2\)</span> et <span class="math inline">\(a = 1\)</span>, calcule <span class="math inline">\(A_{1}(3)\)</span>, <span class="math inline">\(A_{1}(4)\)</span> et <span class="math inline">\(A_{1}(0)\)</span>, puis conjecture une expression de <span class="math inline">\(A_{1}(x)\)</span>.</li>
+<li>Pour <span class="math inline">\(f(x) = -2\)</span> et <span class="math inline">\(a = 1\)</span>, calcule <span class="math inline">\(A_{1}(2)\)</span>, <span class="math inline">\(A_{1}(3)\)</span> et <span class="math inline">\(A_{1}(4)\)</span>, puis conjecture une expression de <span class="math inline">\(A_{1}(x)\)</span>.</li>
 </ol>
 <div class="rep-bloc">
-<p><span class="math inline">\(A_{1}(3) = -2 \cdot 2 = -4\)</span> ; <span class="math inline">\(A_{1}(4) = -6\)</span> ; <span class="math inline">\(A_{1}(0) = - \int_{0}^{1} (-2) \,\mathrm{d} t = 2\)</span>. Conjecture : <span class="math inline">\(A_{1}(x) = -2(x - 1) = -2x + 2\)</span>.</p>
+<p><span class="math inline">\(A_{1}(2) = -2\)</span> ; <span class="math inline">\(A_{1}(3) = -2 \cdot 2 = -4\)</span> ; <span class="math inline">\(A_{1}(4) = -6\)</span>. Conjecture : <span class="math inline">\(A_{1}(x) = -2(x - 1) = -2x + 2\)</span>.</p>
 </div>
 <ol start="4" type="a">
 <li>Pour <span class="math inline">\(f(x) = x^{2}\)</span> et <span class="math inline">\(a = 0\)</span>, le site donne les valeurs suivantes (arrondies au millième). Compare-les à <span class="math inline">\(x^{3}\)</span> et conjecture une expression de <span class="math inline">\(A_{0}(x)\)</span>.</li>
 </ol>
 <div class="tableau">
 <table class="caption-top table">
-<colgroup>
-<col style="width: 12%">
-<col style="width: 12%">
-<col style="width: 12%">
-<col style="width: 12%">
-<col style="width: 12%">
-<col style="width: 12%">
-<col style="width: 12%">
-<col style="width: 12%">
-</colgroup>
 <thead>
 <tr class="header">
 <th style="text-align: center;"><span class="math inline">\(x\)</span></th>
-<th style="text-align: center;"><span class="math inline">\(-3\)</span></th>
-<th style="text-align: center;"><span class="math inline">\(-2\)</span></th>
-<th style="text-align: center;"><span class="math inline">\(-1\)</span></th>
 <th style="text-align: center;">0</th>
+<th style="text-align: center;"><span class="math inline">\(0{,}5\)</span></th>
 <th style="text-align: center;">1</th>
+<th style="text-align: center;"><span class="math inline">\(1{,}5\)</span></th>
 <th style="text-align: center;">2</th>
 <th style="text-align: center;">3</th>
 </tr>
@@ -416,11 +417,10 @@ A_{a} : x \mapsto \int_{a}^{x} f(t) \,\mathrm{d} t, \quad x \in I.
 <tbody>
 <tr class="odd">
 <td style="text-align: center;"><span class="math inline">\(A_{0}(x)\)</span></td>
-<td style="text-align: center;"><span class="math inline">\(-9\)</span></td>
-<td style="text-align: center;"><span class="math inline">\(-2{,}667\)</span></td>
-<td style="text-align: center;"><span class="math inline">\(-0{,}333\)</span></td>
 <td style="text-align: center;">0</td>
+<td style="text-align: center;"><span class="math inline">\(0{,}042\)</span></td>
 <td style="text-align: center;"><span class="math inline">\(0{,}333\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(1{,}125\)</span></td>
 <td style="text-align: center;"><span class="math inline">\(2{,}667\)</span></td>
 <td style="text-align: center;">9</td>
 </tr>
@@ -428,13 +428,13 @@ A_{a} : x \mapsto \int_{a}^{x} f(t) \,\mathrm{d} t, \quad x \in I.
 </table>
 </div>
 <div class="rep-bloc">
-<p>Chaque valeur est le tiers de <span class="math inline">\(x^{3}\)</span> : <span class="math inline">\(-27 : 3 = -9\)</span>, <span class="math inline">\(8 : 3 \approx 2{,}667\)</span>… Conjecture : <span class="math inline">\(A_{0}(x) = \frac{x^{3}}{3}\)</span>.</p>
+<p>Chaque valeur est le tiers de <span class="math inline">\(x^{3}\)</span> : <span class="math inline">\(3{,}375 : 3 = 1{,}125\)</span>, <span class="math inline">\(8 : 3 \approx 2{,}667\)</span>, <span class="math inline">\(27 : 3 = 9\)</span>… Conjecture : <span class="math inline">\(A_{0}(x) = \frac{x^{3}}{3}\)</span>.</p>
 </div>
 <ol start="5" type="a">
-<li>Pour <span class="math inline">\(f(x) = x^{3}\)</span> et <span class="math inline">\(a = 0\)</span>, le site donne <span class="math inline">\(A_{0}(1) = 0{,}25\)</span>, <span class="math inline">\(A_{0}(2) = 4\)</span>, <span class="math inline">\(A_{0}(3) = 20{,}25\)</span> et <span class="math inline">\(A_{0}(-2) = 4\)</span>. Conjecture une expression de <span class="math inline">\(A_{0}(x)\)</span>.</li>
+<li>Pour <span class="math inline">\(f(x) = x^{3}\)</span> et <span class="math inline">\(a = 0\)</span>, le site donne <span class="math inline">\(A_{0}(1) = 0{,}25\)</span>, <span class="math inline">\(A_{0}(2) = 4\)</span> et <span class="math inline">\(A_{0}(3) = 20{,}25\)</span>. Conjecture une expression de <span class="math inline">\(A_{0}(x)\)</span>.</li>
 </ol>
 <div class="rep-bloc">
-<p><span class="math inline">\(\frac{1}{4}\)</span>, <span class="math inline">\(\frac{16}{4}\)</span>, <span class="math inline">\(\frac{81}{4}\)</span>, <span class="math inline">\(\frac{16}{4}\)</span> : <span class="math inline">\(A_{0}(x) = \frac{x^{4}}{4}\)</span>.</p>
+<p><span class="math inline">\(\frac{1}{4}\)</span>, <span class="math inline">\(\frac{16}{4}\)</span>, <span class="math inline">\(\frac{81}{4}\)</span> : <span class="math inline">\(A_{0}(x) = \frac{x^{4}}{4}\)</span>.</p>
 </div>
 <ol start="6" type="a">
 <li>Complète, pour <span class="math inline">\(a = 0\)</span> : <span class="math inline">\(f(x) = 1\)</span> donne <span class="math inline">\(A_{0}(x) = \class{rep}{x}\)</span> ; <span class="math inline">\(f(x) = x\)</span> donne <span class="math inline">\(A_{0}(x) = \class{rep}{\frac{x^{2}}{2}}\)</span> ; <span class="math inline">\(f(x) = x^{2}\)</span> donne <span class="math inline">\(A_{0}(x) = \class{rep}{\frac{x^{3}}{3}}\)</span> ; <span class="math inline">\(f(x) = x^{3}\)</span> donne <span class="math inline">\(A_{0}(x) = \class{rep}{\frac{x^{4}}{4}}\)</span>. Quelle expression conjectures-tu pour <span class="math inline">\(f(x) = x^{n}\)</span> ?</li>
@@ -448,25 +448,31 @@ A_{a} : x \mapsto \int_{a}^{x} f(t) \,\mathrm{d} t, \quad x \in I.
 <div class="rep-bloc">
 <p><span class="math inline">\(A_{-1}(x) = \frac{x^{2}}{2} - \frac{1}{2}\)</span> et <span class="math inline">\(A_{0}(x) = \frac{x^{2}}{2}\)</span> : elles diffèrent de la constante <span class="math inline">\(-\frac{1}{2}\)</span>. Chasles : <span class="math inline">\(A_{-1}(x) = \int_{-1}^{0} t \,\mathrm{d} t + \int_{0}^{x} t \,\mathrm{d} t = -\frac{1}{2} + A_{0}(x)\)</span>.</p>
 </div>
+<ol start="8" type="a">
+<li><em>À gauche de <span class="math inline">\(a\)</span>.</em> Avec la conjecture de b), prédis <span class="math inline">\(A_{-1}(-2)\)</span>, puis vérifie avec la définition 2.1. Fais de même pour <span class="math inline">\(A_{0}(-2)\)</span> avec la conjecture de d). Pourquoi <span class="math inline">\(A_{0}(-2)\)</span> est-il négatif alors que <span class="math inline">\(x^{2} \geq 0\)</span> ?</li>
+</ol>
+<div class="rep-bloc">
+<p>Prédiction : <span class="math inline">\(\frac{(-2)^{2}}{2} - \frac{1}{2} = 1{,}5\)</span>. Vérification : sur <span class="math inline">\([-2 ; -1]\)</span>, le graphique est sous l’axe, l’aire signée vaut <span class="math inline">\(-1{,}5\)</span>, donc <span class="math inline">\(A_{-1}(-2) = -(-1{,}5) = 1{,}5\)</span>. Prédiction : <span class="math inline">\(\frac{(-2)^{3}}{3} = -\frac{8}{3}\)</span> ; vérification : l’aire signée sur <span class="math inline">\([-2 ; 0]\)</span> vaut <span class="math inline">\(\frac{8}{3}\)</span>, donc <span class="math inline">\(A_{0}(-2) = -\frac{8}{3}\)</span>. Pour <span class="math inline">\(x &lt; a\)</span>, <span class="math inline">\(A_{a} (x)\)</span> est l’opposé de l’aire signée : pour un débit positif, il y avait moins de grandeur à l’instant <span class="math inline">\(-2\)</span> qu’à l’instant 0.</p>
 </div>
 </div>
-<div id="propriete-2-1" class="theo theo-propriete" data-sorte="propriete" data-num="2.1" data-page="16" data-phys="19" data-id="6UAA3.changer-borne" data-type="propriete" data-tags="">
+</div>
+<div id="propriete-2-1" class="theo theo-propriete" data-sorte="propriete" data-num="2.1" data-page="23" data-phys="25" data-id="6UAA3.changer-borne" data-type="propriete" data-tags="">
 <div class="theo-head">
 <p><strong>Propriété 2.1</strong> — changer la borne <span class="math inline">\(a\)</span></p>
 </div>
 <div class="theo-body">
-<p>Pour deux nombres <span class="math inline">\(a\)</span> et <span class="math inline">\(b\)</span> de <span class="math inline">\(I\)</span> :</p>
+<p>Soit <span class="math inline">\(f\)</span> une fonction de ce cours définie sur un intervalle <span class="math inline">\(I\)</span>, et <span class="math inline">\(a\)</span> et <span class="math inline">\(b\)</span> deux nombres de <span class="math inline">\(I\)</span>. Pour tout <span class="math inline">\(x\)</span> de <span class="math inline">\(I\)</span> :</p>
 <p><span class="math display">\[
 A_{a} (x) = \int_{a}^{b} f(t) \,\mathrm{d} t + A_{b} (x).
 \]</span></p>
-<p>Deux fonctions aires d’une même fonction <span class="math inline">\(f\)</span> diffèrent d’une constante : leurs graphiques se déduisent l’un de l’autre par une translation verticale.</p>
 </div>
 </div>
+<p>Deux fonctions aires d’une même fonction <span class="math inline">\(f\)</span> diffèrent donc d’une constante : leurs graphiques se déduisent l’un de l’autre par une translation verticale.</p>
 <p>Pour <span class="math inline">\(f(x) = x\)</span>, <span class="math inline">\(a = -1\)</span> et <span class="math inline">\(b = 0\)</span> : l’aire signée de <span class="math inline">\(-1\)</span> à <span class="math inline">\(x\)</span> est celle de <span class="math inline">\(-1\)</span> à 0, qui ne dépend pas de <span class="math inline">\(x\)</span>, plus celle de 0 à <span class="math inline">\(x\)</span>.</p>
 <div class="ia" data-ia="graphique" data-cfg="{&quot;xmin&quot;: -1.6, &quot;xmax&quot;: 2.6, &quot;ymin&quot;: -1.4, &quot;ymax&quot;: 2.6, &quot;courbes&quot;: [{&quot;f&quot;: {&quot;js&quot;: &quot;x&quot;}, &quot;style&quot;: &quot;plein&quot;}], &quot;zones&quot;: [{&quot;f&quot;: {&quot;js&quot;: &quot;x&quot;}, &quot;g&quot;: null, &quot;a&quot;: -1.0, &quot;b&quot;: 0.0, &quot;style&quot;: &quot;neg&quot;}, {&quot;f&quot;: {&quot;js&quot;: &quot;x&quot;}, &quot;g&quot;: null, &quot;a&quot;: 0.0, &quot;b&quot;: 2.0, &quot;style&quot;: &quot;&quot;}], &quot;rectangles&quot;: [], &quot;segments&quot;: [[2.0, -1.3, 2.0, 2.5, &quot;tirets&quot;]], &quot;points&quot;: [], &quot;textes&quot;: [[-0.55, -0.3, &quot;-1/2&quot;], [1.35, 0.55, &quot;A₀ (x)&quot;], [-1.0, 0.2, &quot;-1&quot;], [2.12, -0.3, &quot;x&quot;]], &quot;grille&quot;: false, &quot;xlabel&quot;: &quot;x&quot;, &quot;ylabel&quot;: &quot;y&quot;}"></div>
 <p>Pour tout <span class="math inline">\(x\)</span>, <span class="math inline">\(A_{-1}(x) = -\frac{1}{2} + A_{0}(x)\)</span> : le graphique de <span class="math inline">\(A_{-1}\)</span> (en tirets) est celui de <span class="math inline">\(A_{0}\)</span> descendu de <span class="math inline">\(\frac{1}{2}\)</span>.</p>
 <div class="ia" data-ia="graphique" data-cfg="{&quot;xmin&quot;: -2.6, &quot;xmax&quot;: 2.6, &quot;ymin&quot;: -1.0, &quot;ymax&quot;: 3.4, &quot;courbes&quot;: [{&quot;f&quot;: {&quot;js&quot;: &quot;((x * x) / 2.0)&quot;}, &quot;style&quot;: &quot;plein&quot;}, {&quot;f&quot;: {&quot;js&quot;: &quot;(((x * x) / 2.0) - 0.5)&quot;}, &quot;style&quot;: &quot;tirets&quot;}], &quot;zones&quot;: [], &quot;rectangles&quot;: [], &quot;segments&quot;: [[-2.0, 2.0, -2.0, 1.5, &quot;fleche&quot;], [0.0, 0.0, 0.0, -0.5, &quot;fleche&quot;], [2.0, 2.0, 2.0, 1.5, &quot;fleche&quot;]], &quot;points&quot;: [], &quot;textes&quot;: [[-1.65, 1.75, &quot;-1/2&quot;], [0.35, -0.25, &quot;-1/2&quot;], [1.65, 1.75, &quot;-1/2&quot;], [2.3, 3.1, &quot;A₀&quot;], [2.35, 2.2, &quot;A₋₁&quot;]], &quot;grille&quot;: false, &quot;xlabel&quot;: &quot;x&quot;, &quot;ylabel&quot;: &quot;y&quot;}"></div>
-<div id="exercice-2-1" class="exo" data-sorte="exercice" data-num="2.1" data-page="16" data-phys="19" data-id="6UAA3.ex.013" data-type="exercice" data-tags="">
+<div id="exercice-2-1" class="exo" data-sorte="exercice" data-num="2.1" data-page="24" data-phys="26" data-id="6UAA3.ex.013" data-type="exercice" data-tags="">
 <div class="exo-tete">
 <p><span class="exo-titre">✎ Exercice 2.1</span> <span class="exo-meta"><span class="exo-comp" data-tip="C3 : Relier des intégrales définies à des aires délimitées par une ou plusieurs fonctions." tabindex="0">C3</span> ★☆☆</span></p>
 </div>
@@ -522,7 +528,7 @@ Je veux plus de détails
 </div>
 </div>
 </div>
-<div id="exercice-2-2" class="exo" data-sorte="exercice" data-num="2.2" data-page="17" data-phys="20" data-id="6UAA3.ex.014" data-type="exercice" data-tags="maison">
+<div id="exercice-2-2" class="exo" data-sorte="exercice" data-num="2.2" data-page="24" data-phys="26" data-id="6UAA3.ex.014" data-type="exercice" data-tags="maison">
 <div class="exo-tete">
 <p><span class="exo-titre">✎ Exercice 2.2</span> <span class="exo-maison">⟵ à faire à la maison</span> <span class="exo-meta"><span class="exo-comp" data-tip="C3 : Relier des intégrales définies à des aires délimitées par une ou plusieurs fonctions." tabindex="0">C3</span> ★★☆</span></p>
 </div>

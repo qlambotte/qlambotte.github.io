@@ -175,7 +175,7 @@ window.Quarto = {
       <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../ch1-lintegrale-une-accum/1-accumuler-a-partir-dun-debit.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Accumuler à partir d’un débit</span></a>
+  <a href="../ch1-lintegrale-une-accum/1-accumuler-a-debit-constant-par.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Accumuler à débit constant par paliers</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -190,7 +190,7 @@ window.Quarto = {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../ch1-lintegrale-une-accum/4-proprietes-de-lintegrale.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Propriétés de l’intégrale</span></a>
+  <a href="../ch1-lintegrale-une-accum/4-enchainer-des-integrales.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Enchaîner des intégrales</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -257,12 +257,12 @@ window.Quarto = {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../ch3-calculer-des-primiti/4-calculer-des-integrales.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Calculer des intégrales</span></a>
+  <a href="../ch3-calculer-des-primiti/4-choisir-une-methode.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Choisir une méthode</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../ch3-calculer-des-primiti/5-choisir-une-methode.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Choisir une méthode</span></a>
+  <a href="../ch3-calculer-des-primiti/5-calculer-des-integrales.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Calculer des intégrales</span></a>
   </div>
 </li>
       </ul>
@@ -349,12 +349,12 @@ window.Quarto = {
 
 
 <!-- GÉNÉRÉ par typweb à partir des notes Typst : NE PAS ÉDITER (les modifications seraient écrasées). -->
-<div id="propriete-2-4" class="theo theo-propriete" data-sorte="propriete" data-num="2.4" data-page="21" data-phys="24" data-id="6UAA3.calcul-integrale" data-type="propriete" data-tags="">
+<div id="propriete-2-4" class="theo theo-propriete" data-sorte="propriete" data-num="2.4" data-page="29" data-phys="31" data-id="6UAA3.calcul-integrale" data-type="propriete" data-tags="">
 <div class="theo-head">
 <p><strong>Propriété 2.4</strong> — calcul d’une intégrale</p>
 </div>
 <div class="theo-body">
-<p>Si <span class="math inline">\(F\)</span> est une primitive de <span class="math inline">\(f\)</span> sur un intervalle qui contient <span class="math inline">\(a\)</span> et <span class="math inline">\(b\)</span>,</p>
+<p>Soit <span class="math inline">\(f\)</span> une fonction de ce cours définie sur un intervalle <span class="math inline">\(I\)</span>, <span class="math inline">\(a\)</span> et <span class="math inline">\(b\)</span> deux nombres de <span class="math inline">\(I\)</span>, et <span class="math inline">\(F\)</span> une primitive de <span class="math inline">\(f\)</span> sur <span class="math inline">\(I\)</span>. Alors</p>
 <p><span class="math display">\[
 \int_{a}^{b} f(x) \,\mathrm{d} x = F(b) - F(a).
 \]</span></p>
@@ -372,23 +372,23 @@ window.Quarto = {
 <li>Calculer <span class="math inline">\(F(b)\)</span> et <span class="math inline">\(F(a)\)</span>, puis <span class="math inline">\(F(b) - F(a)\)</span>.</li>
 </ol>
 </div>
-<div id="exemple-2-1" class="theo theo-exemple" data-sorte="exemple" data-num="2.1" data-page="21" data-phys="24" data-id="6UAA3.retrouver-resultats" data-type="exemple" data-tags="">
+<div id="exemple-2-1" class="theo theo-exemple" data-sorte="exemple" data-num="2.1" data-page="30" data-phys="32" data-id="6UAA3.retrouver-resultats" data-type="exemple" data-tags="">
 <div class="theo-head">
 <p><strong>Exemple 2.1</strong> — retrouver les résultats du chapitre 1</p>
 </div>
 <div class="theo-body">
-<p>Activité 1.2 : <span class="math inline">\(\frac{x^{3}}{3} - x\)</span> est une primitive de <span class="math inline">\(x^{2} - 1\)</span>.</p>
+<p>Activité 1.2 : <span class="math inline">\(4t^{3} - 12t\)</span> est une primitive de <span class="math inline">\(12(t^{2} - 1) = 12t^{2} - 12\)</span>.</p>
 <p><span class="math display">\[
-\int_{0}^{2} (x^{2} - 1) \,\mathrm{d} x = [\frac{x^{3}}{3} - x]_{0}^{2} = (\frac{8}{3} - 2) - 0 = \frac{2}{3}.
+\int_{0}^{2} 12 (t^{2} - 1) \,\mathrm{d} t = [4t^{3} - 12t]_{0}^{2} = (32 - 24) - 0 = 8.
 \]</span></p>
-<p>Exercice 1.6 : <span class="math inline">\(\frac{x^{4}}{4}\)</span> est une primitive de <span class="math inline">\(x^{3}\)</span>.</p>
+<p>Exercice 1.5 : <span class="math inline">\(\frac{x^{4}}{4}\)</span> est une primitive de <span class="math inline">\(x^{3}\)</span>.</p>
 <p><span class="math display">\[
 \int_{-1}^{2} x^{3} \,\mathrm{d} x = [\frac{x^{4}}{4}]_{-1}^{2} = \frac{16}{4} - \frac{1}{4} = \frac{15}{4} = 3{,}75.
 \]</span></p>
 <p>Ces deux valeurs avaient été conjecturées avec des sommes par défaut et par excès.</p>
 </div>
 </div>
-<div id="exercice-2-8" class="exo" data-sorte="exercice" data-num="2.8" data-page="22" data-phys="25" data-id="6UAA3.ex.020" data-type="exercice" data-tags="">
+<div id="exercice-2-8" class="exo" data-sorte="exercice" data-num="2.8" data-page="30" data-phys="32" data-id="6UAA3.ex.020" data-type="exercice" data-tags="">
 <div class="exo-tete">
 <p><span class="exo-titre">✎ Exercice 2.8</span> <span class="exo-meta"><span class="exo-comp" data-tip="A3 : Calculer la valeur d’une intégrale définie." tabindex="0">A3</span> ★☆☆</span></p>
 </div>
@@ -453,7 +453,7 @@ Je veux plus de détails
 </div>
 </div>
 </div>
-<div id="exercice-2-9" class="exo" data-sorte="exercice" data-num="2.9" data-page="22" data-phys="25" data-id="6UAA3.ex.021" data-type="exercice" data-tags="maison">
+<div id="exercice-2-9" class="exo" data-sorte="exercice" data-num="2.9" data-page="30" data-phys="32" data-id="6UAA3.ex.021" data-type="exercice" data-tags="maison">
 <div class="exo-tete">
 <p><span class="exo-titre">✎ Exercice 2.9</span> <span class="exo-maison">⟵ à faire à la maison</span> <span class="exo-meta"><span class="exo-comp" data-tip="A3 : Calculer la valeur d’une intégrale définie." tabindex="0">A3</span> ★★☆</span></p>
 </div>
@@ -499,12 +499,12 @@ Je veux plus de détails
 </div>
 </div>
 </div>
-<div id="exercice-2-10" class="exo" data-sorte="exercice" data-num="2.10" data-page="22" data-phys="25" data-id="6UAA3.ex.022" data-type="exercice" data-tags="">
+<div id="exercice-2-10" class="exo" data-sorte="exercice" data-num="2.10" data-page="30" data-phys="32" data-id="6UAA3.ex.022" data-type="exercice" data-tags="">
 <div class="exo-tete">
 <p><span class="exo-titre">✎ Exercice 2.10</span> <span class="exo-meta"><span class="exo-comp" data-tip="C5 : Énoncer la procédure à suivre pour calculer une intégrale définie." tabindex="0">C5</span> ★★☆</span></p>
 </div>
 <div class="exo-corps">
-<p><em>Trouve l’erreur.</em> Un élève écrit : « <span class="math inline">\(\int_{-1}^{1} \frac{1}{x^{2}} \,\mathrm{d} x = [-\frac{1}{x}]_{-1}^{1} = -1 - 1 = -2\)</span>. » Explique l’erreur.</p>
+<p>Le raisonnement suivant est incorrect : « <span class="math inline">\(\int_{-1}^{1} \frac{1}{x^{2}} \,\mathrm{d} x = [-\frac{1}{x}]_{-1}^{1} = -1 - 1 = -2\)</span>. » Explique pourquoi.</p>
 <div class="rep-bloc">
 <p><span class="math inline">\(\frac{1}{x^{2}}\)</span> n’est pas définie en 0, qui appartient à <span class="math inline">\([-1 ; 1]\)</span> : la procédure ne s’applique pas (première étape). Le résultat est d’ailleurs absurde : la fonction est positive, une intégrale de <span class="math inline">\(-1\)</span> à 1 ne peut pas être négative.</p>
 </div>
@@ -544,7 +544,7 @@ Je veux plus de détails
 </div>
 </div>
 </div>
-<div id="exercice-2-11" class="exo" data-sorte="exercice" data-num="2.11" data-page="22" data-phys="25" data-id="6UAA3.ex.023" data-type="exercice" data-tags="maison">
+<div id="exercice-2-11" class="exo" data-sorte="exercice" data-num="2.11" data-page="31" data-phys="33" data-id="6UAA3.ex.023" data-type="exercice" data-tags="maison">
 <div class="exo-tete">
 <p><span class="exo-titre">✎ Exercice 2.11</span> <span class="exo-maison">⟵ à faire à la maison</span> <span class="exo-meta"><span class="exo-comp" data-tip="T1 : Résoudre un problème nécessitant le calcul intégral (calculs d’aires ou de volumes)." tabindex="0">T1</span> ★★★</span></p>
 </div>

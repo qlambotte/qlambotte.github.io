@@ -175,7 +175,7 @@ window.Quarto = {
       <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../ch1-lintegrale-une-accum/1-accumuler-a-partir-dun-debit.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Accumuler à partir d’un débit</span></a>
+  <a href="../ch1-lintegrale-une-accum/1-accumuler-a-debit-constant-par.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Accumuler à débit constant par paliers</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -190,7 +190,7 @@ window.Quarto = {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../ch1-lintegrale-une-accum/4-proprietes-de-lintegrale.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Propriétés de l’intégrale</span></a>
+  <a href="../ch1-lintegrale-une-accum/4-enchainer-des-integrales.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Enchaîner des intégrales</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -257,12 +257,12 @@ window.Quarto = {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../ch3-calculer-des-primiti/4-calculer-des-integrales.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Calculer des intégrales</span></a>
+  <a href="../ch3-calculer-des-primiti/4-choisir-une-methode.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Choisir une méthode</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../ch3-calculer-des-primiti/5-choisir-une-methode.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Choisir une méthode</span></a>
+  <a href="../ch3-calculer-des-primiti/5-calculer-des-integrales.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Calculer des intégrales</span></a>
   </div>
 </li>
       </ul>
@@ -349,7 +349,7 @@ window.Quarto = {
 
 
 <!-- GÉNÉRÉ par typweb à partir des notes Typst : NE PAS ÉDITER (les modifications seraient écrasées). -->
-<div id="activite-4-2" class="theo theo-activite" data-sorte="activite" data-num="4.2" data-page="34" data-phys="37" data-id="6UAA3.droite-parabole" data-type="activite" data-tags="">
+<div id="activite-4-2" class="theo theo-activite" data-sorte="activite" data-num="4.2" data-page="45" data-phys="47" data-id="6UAA3.droite-parabole" data-type="activite" data-tags="">
 <div class="theo-head">
 <p><strong>Activité 4.2</strong> — aire entre une droite et une parabole</p>
 </div>
@@ -393,25 +393,33 @@ window.Quarto = {
 </div>
 </div>
 </div>
-<div id="propriete-4-2" class="theo theo-propriete" data-sorte="propriete" data-num="4.2" data-page="35" data-phys="38" data-id="6UAA3.aire-deux-courbes" data-type="propriete" data-tags="">
+<div id="propriete-4-2" class="theo theo-propriete" data-sorte="propriete" data-num="4.2" data-page="46" data-phys="48" data-id="6UAA3.aire-deux-courbes" data-type="propriete" data-tags="">
 <div class="theo-head">
 <p><strong>Propriété 4.2</strong> — aire entre deux courbes</p>
 </div>
 <div class="theo-body">
-<p>Soit <span class="math inline">\(a &lt; b\)</span>. Si <span class="math inline">\(f(x) \geq g(x)\)</span> pour tout <span class="math inline">\(x\)</span> de <span class="math inline">\([a ; b]\)</span>, l’aire de la surface comprise entre les graphiques de <span class="math inline">\(f\)</span> et <span class="math inline">\(g\)</span> et les droites <span class="math inline">\(x = a\)</span> et <span class="math inline">\(x = b\)</span> vaut</p>
+<p>Soit <span class="math inline">\(f\)</span> et <span class="math inline">\(g\)</span> deux fonctions de ce cours définies sur <span class="math inline">\([a ; b]\)</span>, avec <span class="math inline">\(a &lt; b\)</span>. Si <span class="math inline">\(f(x) \geq g(x)\)</span> pour tout <span class="math inline">\(x\)</span> de <span class="math inline">\([a ; b]\)</span>, l’aire de la surface comprise entre les graphiques de <span class="math inline">\(f\)</span> et <span class="math inline">\(g\)</span> et les droites <span class="math inline">\(x = a\)</span> et <span class="math inline">\(x = b\)</span> vaut</p>
 <p><span class="math display">\[
 \int_{a}^{b} (f(x) - g(x)) \,\mathrm{d} x,
 \]</span></p>
-<p>quelle que soit la position des graphiques par rapport à l’axe des abscisses. Pour <span class="math inline">\(g = 0\)</span>, on retrouve l’aire entre le graphique de <span class="math inline">\(f\)</span> et l’axe.</p>
+<p>quelle que soit la position des graphiques par rapport à l’axe des abscisses.</p>
 <p>Si les graphiques se croisent en <span class="math inline">\(r_{1} &lt; \ldots &lt; r_{k}\)</span> (les zéros de <span class="math inline">\(f - g\)</span> dans <span class="math inline">\(]a ; b[\)</span>), l’aire vaut</p>
 <p><span class="math display">\[
 \left\vert \int_{a}^{r_{1}} (f(x) - g(x)) \,\mathrm{d} x\right\vert{} + \ldots + \left\vert \int_{r_{k}}^{b} (f(x) - g(x)) \,\mathrm{d} x\right\vert{}.
 \]</span></p>
+</div>
+</div>
+<div id="remarque-4-3" class="theo theo-remarque" data-sorte="remarque" data-num="4.3" data-page="47" data-phys="49" data-id="6UAA3.rem.deux-courbes" data-type="remarque" data-tags="">
+<div class="theo-head">
+<p><strong>Remarque 4.3</strong> — illustration</p>
+</div>
+<div class="theo-body">
+<p>Pour <span class="math inline">\(g = 0\)</span>, on retrouve l’aire entre le graphique de <span class="math inline">\(f\)</span> et l’axe.</p>
 <div class="ia" data-ia="graphique" data-cfg="{&quot;xmin&quot;: -1.4, &quot;xmax&quot;: 1.4, &quot;ymin&quot;: -1.6, &quot;ymax&quot;: 1.6, &quot;courbes&quot;: [{&quot;f&quot;: {&quot;js&quot;: &quot;x&quot;}, &quot;style&quot;: &quot;plein&quot;}, {&quot;f&quot;: {&quot;js&quot;: &quot;((x * x) * x)&quot;}, &quot;style&quot;: &quot;plein&quot;}], &quot;zones&quot;: [{&quot;f&quot;: {&quot;js&quot;: &quot;x&quot;}, &quot;g&quot;: {&quot;js&quot;: &quot;((x * x) * x)&quot;}, &quot;a&quot;: -1.0, &quot;b&quot;: 0.0, &quot;style&quot;: &quot;&quot;}, {&quot;f&quot;: {&quot;js&quot;: &quot;x&quot;}, &quot;g&quot;: {&quot;js&quot;: &quot;((x * x) * x)&quot;}, &quot;a&quot;: 0.0, &quot;b&quot;: 1.0, &quot;style&quot;: &quot;&quot;}], &quot;rectangles&quot;: [], &quot;segments&quot;: [[-1.0, -1.5, -1.0, 1.5, &quot;tirets&quot;], [1.0, -1.5, 1.0, 1.5, &quot;tirets&quot;]], &quot;points&quot;: [], &quot;textes&quot;: [[1.25, 1.45, &quot;g&quot;], [1.3, 1.0, &quot;f&quot;], [-1.1, 0.3, &quot;a&quot;], [0.12, -0.25, &quot;r₁&quot;], [1.1, -0.3, &quot;b&quot;]], &quot;grille&quot;: false, &quot;xlabel&quot;: &quot;x&quot;, &quot;ylabel&quot;: &quot;y&quot;}"></div>
 <p>Sur la figure, <span class="math inline">\(f(x) = x\)</span>, <span class="math inline">\(g(x) = x^{3}\)</span> : l’aire vaut <span class="math inline">\(\left\vert \int_{-1}^{0} (x - x^{3}) \,\mathrm{d} x\right\vert{} + \left\vert \int_{0}^{1} (x - x^{3}) \,\mathrm{d} x\right\vert{} = \frac{1}{4} + \frac{1}{4} = \frac{1}{2}\)</span>.</p>
 </div>
 </div>
-<div id="exercice-4-3" class="exo" data-sorte="exercice" data-num="4.3" data-page="36" data-phys="39" data-id="6UAA3.ex.037" data-type="exercice" data-tags="">
+<div id="exercice-4-3" class="exo" data-sorte="exercice" data-num="4.3" data-page="47" data-phys="49" data-id="6UAA3.ex.037" data-type="exercice" data-tags="">
 <div class="exo-tete">
 <p><span class="exo-titre">✎ Exercice 4.3</span> <span class="exo-meta"><span class="exo-comp" data-tip="C4 : Écrire les intégrales définies qui permettent de calculer l’aire d’une zone sélectionnée sur un graphique." tabindex="0">C4</span> ★★☆</span></p>
 </div>
@@ -457,7 +465,7 @@ Je veux plus de détails
 </div>
 </div>
 </div>
-<div id="exercice-4-4" class="exo" data-sorte="exercice" data-num="4.4" data-page="36" data-phys="39" data-id="6UAA3.ex.038" data-type="exercice" data-tags="maison">
+<div id="exercice-4-4" class="exo" data-sorte="exercice" data-num="4.4" data-page="47" data-phys="49" data-id="6UAA3.ex.038" data-type="exercice" data-tags="maison">
 <div class="exo-tete">
 <p><span class="exo-titre">✎ Exercice 4.4</span> <span class="exo-maison">⟵ à faire à la maison</span> <span class="exo-meta"><span class="exo-comp" data-tip="C4 : Écrire les intégrales définies qui permettent de calculer l’aire d’une zone sélectionnée sur un graphique." tabindex="0">C4</span> ★★☆</span></p>
 </div>
@@ -503,7 +511,7 @@ Je veux plus de détails
 </div>
 </div>
 </div>
-<div id="exercice-4-5" class="exo" data-sorte="exercice" data-num="4.5" data-page="37" data-phys="40" data-id="6UAA3.ex.047" data-type="exercice" data-tags="">
+<div id="exercice-4-5" class="exo" data-sorte="exercice" data-num="4.5" data-page="48" data-phys="50" data-id="6UAA3.ex.047" data-type="exercice" data-tags="">
 <div class="exo-tete">
 <p><span class="exo-titre">✎ Exercice 4.5</span> <span class="exo-meta"><span class="exo-comp" data-tip="C4 : Écrire les intégrales définies qui permettent de calculer l’aire d’une zone sélectionnée sur un graphique." tabindex="0">C4</span> ★★☆</span></p>
 </div>
@@ -567,24 +575,24 @@ Je veux plus de détails
 </div>
 </div>
 </div>
-<div id="exercice-4-6" class="exo" data-sorte="exercice" data-num="4.6" data-page="37" data-phys="40" data-id="6UAA3.ex.039" data-type="exercice" data-tags="">
+<div id="exercice-4-6" class="exo" data-sorte="exercice" data-num="4.6" data-page="49" data-phys="51" data-id="6UAA3.ex.039" data-type="exercice" data-tags="">
 <div class="exo-tete">
 <p><span class="exo-titre">✎ Exercice 4.6</span> <span class="exo-meta"><span class="exo-comp" data-tip="T1 : Résoudre un problème nécessitant le calcul intégral (calculs d’aires ou de volumes)." tabindex="0">T1</span> ★★★</span></p>
 </div>
 <div class="exo-corps">
-<p>On range les ménages par revenu croissant. La <em>courbe de Lorenz</em> associe à chaque proportion <span class="math inline">\(p\)</span> des ménages les plus pauvres (<span class="math inline">\(0 \leq p \leq 1\)</span>) la part <span class="math inline">\(L(p)\)</span> du revenu total qu’ils reçoivent. Si les revenus étaient égaux, on aurait <span class="math inline">\(L(p) = p\)</span>. Le <em>coefficient de Gini</em> est le rapport entre l’aire comprise entre la droite <span class="math inline">\(y = p\)</span> et la courbe de Lorenz, et l’aire du triangle sous la droite <span class="math inline">\(y = p\)</span> :</p>
-<p><span class="math display">\[
-G = \frac{\int_{0}^{1} (p - L(p)) \,\mathrm{d} p}{\frac{1}{2}} = 2 \int_{0}^{1} (p - L(p)) \,\mathrm{d} p.
-\]</span></p>
-<p>En Belgique, <span class="math inline">\(G = 0{,}227\)</span> (enquête SILC 2025)<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a>.</p>
+<p><em>Mesurer les inégalités de revenus.</em> On range les ménages du plus pauvre au plus riche. La <em>courbe de Lorenz</em> donne, pour chaque proportion <span class="math inline">\(p\)</span> des ménages les plus pauvres, la part <span class="math inline">\(L(p)\)</span> du revenu total qu’ils reçoivent (<span class="math inline">\(0 \leq p \leq 1\)</span>). Par exemple, <span class="math inline">\(L(0{,}5) = 0{,}25\)</span> signifie : « les 50 % des ménages les plus pauvres reçoivent 25 % du revenu total ».</p>
+<p>Le graphique montre la courbe <span class="math inline">\(L(p) = p^{2}\)</span> et la droite <span class="math inline">\(y = p\)</span> (revenus égaux). La zone hachurée mesure l’écart à l’égalité.</p>
+<div class="ia" data-ia="graphique" data-cfg="{&quot;xmin&quot;: -0.05, &quot;xmax&quot;: 1.1, &quot;ymin&quot;: -0.05, &quot;ymax&quot;: 1.1, &quot;courbes&quot;: [{&quot;f&quot;: {&quot;js&quot;: &quot;x&quot;}, &quot;style&quot;: &quot;plein&quot;}, {&quot;f&quot;: {&quot;js&quot;: &quot;(x * x)&quot;}, &quot;style&quot;: &quot;plein&quot;}], &quot;zones&quot;: [{&quot;f&quot;: {&quot;js&quot;: &quot;x&quot;}, &quot;g&quot;: {&quot;js&quot;: &quot;(x * x)&quot;}, &quot;a&quot;: 0.0, &quot;b&quot;: 1.0, &quot;style&quot;: &quot;&quot;}], &quot;rectangles&quot;: [], &quot;segments&quot;: [[0.5, 0.0, 0.5, 0.25, &quot;tirets&quot;], [0.0, 0.25, 0.5, 0.25, &quot;tirets&quot;]], &quot;points&quot;: [[0.5, 0.25]], &quot;textes&quot;: [[0.72, 0.9, &quot;y = p&quot;], [0.9, 0.55, &quot;L(p) = p²&quot;]], &quot;grille&quot;: true, &quot;xlabel&quot;: &quot;p&quot;, &quot;ylabel&quot;: &quot;part du revenu&quot;}"></div>
 <ol type="a">
-<li><p>Pourquoi <span class="math inline">\(G\)</span> est-il compris entre 0 et 1 ? Que signifie <span class="math inline">\(G = 0\)</span> ?</p></li>
-<li><p>On modélise la courbe de Lorenz par <span class="math inline">\(L(p) = p^{k}\)</span>, avec <span class="math inline">\(k &gt; 1\)</span>. Calcule <span class="math inline">\(G\)</span> pour <span class="math inline">\(k = 2\)</span>, puis en fonction de <span class="math inline">\(k\)</span>.</p></li>
-<li><p>Quelle valeur de <span class="math inline">\(k\)</span> donne le coefficient de Gini de la Belgique ? Avec ce modèle, quelle part du revenu total les 20 % des ménages les plus pauvres reçoivent-ils ?</p></li>
+<li><p>Que vaudrait <span class="math inline">\(L(0{,}5)\)</span> si tous les ménages avaient le même revenu ? Pourquoi la courbe de Lorenz est-elle sous la droite <span class="math inline">\(y = p\)</span> ?</p></li>
+<li><p>Calcule l’aire <span class="math inline">\(S\)</span> de la zone hachurée pour <span class="math inline">\(L(p) = p^{2}\)</span>.</p></li>
+<li><p>Le <em>coefficient de Gini</em> est <span class="math inline">\(G = \frac{S}{\frac{1}{2}} = 2S\)</span> : c’est la part du triangle sous la droite <span class="math inline">\(y = p\)</span> occupée par la zone hachurée. Calcule <span class="math inline">\(G\)</span> pour <span class="math inline">\(L(p) = p^{2}\)</span>. Pourquoi <span class="math inline">\(G\)</span> est-il toujours compris entre 0 et 1 ? Que signifie <span class="math inline">\(G = 0\)</span> ?</p></li>
+<li><p>On prend plus généralement <span class="math inline">\(L(p) = p^{k}\)</span>, avec <span class="math inline">\(k &gt; 1\)</span>. Montre que <span class="math inline">\(G = \frac{k - 1}{k + 1}\)</span>.</p></li>
+<li><p>En Belgique, <span class="math inline">\(G = 0{,}227\)</span> (enquête SILC 2025)<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a>. Quelle valeur de <span class="math inline">\(k\)</span> donne ce coefficient ? Avec ce modèle, quelle part du revenu total les 20 % des ménages les plus pauvres reçoivent-ils ?</p></li>
 </ol>
 <div class="rep-bloc">
 <ol type="a">
-<li><span class="math inline">\(0 \leq L(p) \leq p\)</span>, donc l’aire entre la droite et la courbe est comprise entre 0 et celle du triangle, <span class="math inline">\(\frac{1}{2}\)</span>. <span class="math inline">\(G = 0\)</span> : <span class="math inline">\(L(p) = p\)</span>, les revenus sont égaux. b) <span class="math inline">\(k = 2\)</span> : <span class="math inline">\(G = 2[\frac{p^{2}}{2} - \frac{p^{3}}{3}]_{0}^{1} = 2(\frac{1}{2} - \frac{1}{3}) = \frac{1}{3}\)</span>. En général : <span class="math inline">\(G = 2(\frac{1}{2} - \frac{1}{k + 1}) = 1 - \frac{2}{k + 1} = \frac{k - 1}{k + 1}\)</span>. c) <span class="math inline">\(\frac{k - 1}{k + 1} = 0{,}227\)</span> donne <span class="math inline">\(k = \frac{1{,}227}{0{,}773} \approx 1{,}59\)</span>. <span class="math inline">\(L(0{,}2) = 0{,}2^{1{,}59} \approx 0{,}078\)</span> : environ 8 % du revenu total, selon ce modèle.</li>
+<li><span class="math inline">\(L(0{,}5) = 0{,}5\)</span> : la moitié des ménages recevrait la moitié du revenu. Les plus pauvres reçoivent moins que leur part : <span class="math inline">\(L(p) \leq p\)</span>. b) <span class="math inline">\(S = \int_{0}^{1} (p - p^{2}) \,\mathrm{d} p = [\frac{p^{2}}{2} - \frac{p^{3}}{3}]_{0}^{1} = \frac{1}{2} - \frac{1}{3} = \frac{1}{6}\)</span>. c) <span class="math inline">\(G = 2 \cdot \frac{1}{6} = \frac{1}{3}\)</span>. La zone hachurée est comprise dans le triangle d’aire <span class="math inline">\(\frac{1}{2}\)</span>, donc <span class="math inline">\(0 \leq S \leq \frac{1}{2}\)</span> et <span class="math inline">\(0 \leq G \leq 1\)</span>. <span class="math inline">\(G = 0\)</span> : <span class="math inline">\(L(p) = p\)</span>, les revenus sont égaux. d) <span class="math inline">\(S = \int_{0}^{1} (p - p^{k}) \,\mathrm{d} p = \frac{1}{2} - \frac{1}{k + 1}\)</span>, donc <span class="math inline">\(G = 1 - \frac{2}{k + 1} = \frac{k - 1}{k + 1}\)</span>. e) <span class="math inline">\(\frac{k - 1}{k + 1} = 0{,}227\)</span> donne <span class="math inline">\(k = \frac{1{,}227}{0{,}773} \approx 1{,}59\)</span>. <span class="math inline">\(L(0{,}2) = 0{,}2^{1{,}59} \approx 0{,}078\)</span> : environ 8 % du revenu total, selon ce modèle.</li>
 </ol>
 </div>
 </div>
@@ -594,18 +602,18 @@ G = \frac{\int_{0}^{1} (p - L(p)) \,\mathrm{d} p}{\frac{1}{2}} = 2 \int_{0}^{1} 
 <ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-4-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-4-1" role="tab" aria-controls="tabset-4-1" aria-selected="true" href="">Indice 1</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-4-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-4-2" role="tab" aria-controls="tabset-4-2" aria-selected="false" href="">Indice 2</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-4-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-4-3" role="tab" aria-controls="tabset-4-3" aria-selected="false" href="">Indice 3</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-4-4-tab" data-bs-toggle="tab" data-bs-target="#tabset-4-4" role="tab" aria-controls="tabset-4-4" aria-selected="false" href="">Solution</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-4-5-tab" data-bs-toggle="tab" data-bs-target="#tabset-4-5" role="tab" aria-controls="tabset-4-5" aria-selected="false" href="">Pièges</a></li></ul>
 <div class="tab-content">
 <div id="tabset-4-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-4-1-tab">
-<p>Relis la <a href="#propriete-4-2">propriété 4.2</a> : <span class="math inline">\(G\)</span> fait intervenir l’aire entre deux courbes.</p>
+<p>Relis la <a href="#propriete-4-2">propriété 4.2</a> : <span class="math inline">\(S\)</span> est l’aire entre deux courbes.</p>
 </div>
 <div id="tabset-4-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-4-2-tab">
-<p>Pour <span class="math inline">\(L(p) = p^{k}\)</span>, que vaut <span class="math inline">\(\int_{0}^{1} p^{k} \,\mathrm{d} p\)</span> ?</p>
+<p>Sur <span class="math inline">\([0 ; 1]\)</span>, quelle courbe est au-dessus : <span class="math inline">\(y = p\)</span> ou <span class="math inline">\(L(p)\)</span> ?</p>
 </div>
 <div id="tabset-4-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-4-3-tab">
-<p><span class="math inline">\(\int_{0}^{1} p^{k} \,\mathrm{d} p = \frac{1}{k + 1}\)</span>.</p>
+<p><span class="math inline">\(\int_{0}^{1} p^{k} \,\mathrm{d} p = [\frac{p^{k+1}}{k + 1}]_{0}^{1} = \frac{1}{k + 1}\)</span>.</p>
 </div>
 <div id="tabset-4-4" class="tab-pane" role="tabpanel" aria-labelledby="tabset-4-4-tab">
 <div class="reponse">
 <ol type="a">
-<li><span class="math inline">\(G = 0\)</span> : revenus égaux. b) <span class="math inline">\(\frac{1}{3}\)</span> ; <span class="math inline">\(\frac{k - 1}{k + 1}\)</span>. c) <span class="math inline">\(k \approx 1{,}59\)</span> ; environ 8 %.</li>
+<li>0,5. b) <span class="math inline">\(S = \frac{1}{6}\)</span>. c) <span class="math inline">\(G = \frac{1}{3}\)</span> ; <span class="math inline">\(G = 0\)</span> : revenus égaux. d) <span class="math inline">\(\frac{k - 1}{k + 1}\)</span>. e) <span class="math inline">\(k \approx 1{,}59\)</span> ; environ 8 %.</li>
 </ol>
 </div>
 <details class="tw-details">
@@ -614,8 +622,10 @@ Je veux plus de détails
 </summary>
 <div class="tw-expl">
 <ol type="a">
-<li><p><span class="math inline">\(0 \leq L(p) \leq p\)</span> : l’aire entre la droite et la courbe est comprise entre 0 et l’aire du triangle, <span class="math inline">\(\frac{1}{2}\)</span> ; donc <span class="math inline">\(0 \leq G \leq 1\)</span>. <span class="math inline">\(G = 0\)</span> signifie <span class="math inline">\(L(p) = p\)</span> : les revenus sont égaux.</p></li>
-<li><p><span class="math inline">\(k = 2\)</span> : <span class="math inline">\(G = 2 [\frac{p^{2}}{2} - \frac{p^{3}}{3}]_{0}^{1} = 2(\frac{1}{2} - \frac{1}{3}) = \frac{1}{3}\)</span>. En général : <span class="math inline">\(G = 2(\frac{1}{2} - \frac{1}{k + 1}) = \frac{k - 1}{k + 1}\)</span>.</p></li>
+<li><p>Avec des revenus égaux, <span class="math inline">\(L(0{,}5) = 0{,}5\)</span>. Les ménages les plus pauvres reçoivent moins que leur part, donc <span class="math inline">\(L(p) \leq p\)</span> : la courbe est sous la droite.</p></li>
+<li><p><span class="math inline">\(S = \int_{0}^{1} (p - p^{2}) \,\mathrm{d} p = [\frac{p^{2}}{2} - \frac{p^{3}}{3}]_{0}^{1} = \frac{1}{6}\)</span>.</p></li>
+<li><p><span class="math inline">\(G = 2S = \frac{1}{3}\)</span>. La zone est dans le triangle d’aire <span class="math inline">\(\frac{1}{2}\)</span>, donc <span class="math inline">\(0 \leq G \leq 1\)</span>. <span class="math inline">\(G = 0\)</span> signifie <span class="math inline">\(L(p) = p\)</span> : les revenus sont égaux.</p></li>
+<li><p><span class="math inline">\(S = \frac{1}{2} - \frac{1}{k + 1}\)</span>, donc <span class="math inline">\(G = 1 - \frac{2}{k + 1} = \frac{k - 1}{k + 1}\)</span>.</p></li>
 <li><p><span class="math inline">\(\frac{k - 1}{k + 1} = 0{,}227\)</span> donne <span class="math inline">\(k - 1 = 0{,}227 k + 0{,}227\)</span>, puis <span class="math inline">\(k = \frac{1{,}227}{0{,}773} \approx 1{,}59\)</span>. <span class="math inline">\(L(0{,}2) = 0{,}2^{1{,}59} \approx 0{,}078\)</span> : selon ce modèle, les 20 % des ménages les plus pauvres reçoivent environ 8 % du revenu total.</p></li>
 </ol>
 </div>
@@ -623,7 +633,7 @@ Je veux plus de détails
 </div>
 <div id="tabset-4-5" class="tab-pane" role="tabpanel" aria-labelledby="tabset-4-5-tab">
 <ul>
-<li>Oublier le facteur 2 dans <span class="math inline">\(G\)</span> : l’aire sous la diagonale vaut <span class="math inline">\(\frac{1}{2}\)</span>.</li>
+<li>Oublier le facteur 2 dans <span class="math inline">\(G\)</span> : l’aire du triangle sous la diagonale vaut <span class="math inline">\(\frac{1}{2}\)</span>.</li>
 </ul>
 </div>
 </div>

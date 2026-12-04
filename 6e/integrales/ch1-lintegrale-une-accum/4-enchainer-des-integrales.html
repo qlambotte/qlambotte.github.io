@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Accumuler à partir d’un débit – Intégrales</title>
+<title>Enchaîner des intégrales – Intégrales</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -35,8 +35,8 @@ ul.task-list li input[type="checkbox"] {
 <script src="../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../">
-<link href="../ch1-lintegrale-une-accum/2-debit-variable-approximations-par-defaut.html" rel="next">
-<link href="../ch1-lintegrale-une-accum/index.html" rel="prev">
+<link href="../ch1-lintegrale-une-accum/5-references.html" rel="next">
+<link href="../ch1-lintegrale-une-accum/3-lintegrale-definie.html" rel="prev">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="../site_libs/quarto-html/popper.min.js"></script>
@@ -129,7 +129,7 @@ window.Quarto = {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Basculer la barre latérale" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../ch1-lintegrale-une-accum/index.html">Chapitre 1 — L’intégrale, une accumulation</a></li><li class="breadcrumb-item"><a href="../ch1-lintegrale-une-accum/1-accumuler-a-partir-dun-debit.html"><span class="chapter-title">Accumuler à partir d’un débit</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../ch1-lintegrale-une-accum/index.html">Chapitre 1 — L’intégrale, une accumulation</a></li><li class="breadcrumb-item"><a href="../ch1-lintegrale-une-accum/4-enchainer-des-integrales.html"><span class="chapter-title">Enchaîner des intégrales</span></a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Basculer la barre latérale" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Recherche" onclick="window.quartoOpenSearch();">
@@ -175,7 +175,7 @@ window.Quarto = {
       <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../ch1-lintegrale-une-accum/1-accumuler-a-partir-dun-debit.html" class="sidebar-item-text sidebar-link active"><span class="chapter-title">Accumuler à partir d’un débit</span></a>
+  <a href="../ch1-lintegrale-une-accum/1-accumuler-a-debit-constant-par.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Accumuler à débit constant par paliers</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -190,7 +190,7 @@ window.Quarto = {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../ch1-lintegrale-une-accum/4-proprietes-de-lintegrale.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Propriétés de l’intégrale</span></a>
+  <a href="../ch1-lintegrale-une-accum/4-enchainer-des-integrales.html" class="sidebar-item-text sidebar-link active"><span class="chapter-title">Enchaîner des intégrales</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -257,12 +257,12 @@ window.Quarto = {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../ch3-calculer-des-primiti/4-calculer-des-integrales.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Calculer des intégrales</span></a>
+  <a href="../ch3-calculer-des-primiti/4-choisir-une-methode.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Choisir une méthode</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../ch3-calculer-des-primiti/5-choisir-une-methode.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Choisir une méthode</span></a>
+  <a href="../ch3-calculer-des-primiti/5-calculer-des-integrales.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Calculer des intégrales</span></a>
   </div>
 </li>
       </ul>
@@ -329,9 +329,9 @@ window.Quarto = {
 <!-- main -->
 <main class="content" id="quarto-document-content">
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../ch1-lintegrale-une-accum/index.html">Chapitre 1 — L’intégrale, une accumulation</a></li><li class="breadcrumb-item"><a href="../ch1-lintegrale-une-accum/1-accumuler-a-partir-dun-debit.html"><span class="chapter-title">Accumuler à partir d’un débit</span></a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../ch1-lintegrale-une-accum/index.html">Chapitre 1 — L’intégrale, une accumulation</a></li><li class="breadcrumb-item"><a href="../ch1-lintegrale-une-accum/4-enchainer-des-integrales.html"><span class="chapter-title">Enchaîner des intégrales</span></a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title"><span class="chapter-title">Accumuler à partir d’un débit</span></h1>
+<h1 class="title"><span class="chapter-title">Enchaîner des intégrales</span></h1>
 </div>
 
 
@@ -349,127 +349,170 @@ window.Quarto = {
 
 
 <!-- GÉNÉRÉ par typweb à partir des notes Typst : NE PAS ÉDITER (les modifications seraient écrasées). -->
-<div id="activite-1-1" class="theo theo-activite" data-sorte="activite" data-num="1.1" data-page="2" data-phys="5" data-id="6UAA3.maree-ostende" data-type="activite" data-tags="">
+<div id="activite-1-4" class="theo theo-activite" data-sorte="activite" data-num="1.4" data-page="16" data-phys="18" data-id="6UAA3.conjecturer-proprietes" data-type="activite" data-tags="">
 <div class="theo-head">
-<p><strong>Activité 1.1</strong> — la marée à Ostende</p>
+<p><strong>Activité 1.4</strong> — conjecturer des propriétés</p>
 </div>
 <div class="theo-body">
-<p>Le 25 novembre 2026, à Ostende, les prévisions de marée sont les suivantes<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a>.</p>
-<div class="tableau">
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th style="text-align: center;"><strong>Basse mer</strong></th>
-<th style="text-align: center;"><strong>Pleine mer</strong></th>
-<th style="text-align: center;"><strong>Basse mer</strong></th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: center;">07 h 29 : 0,27 m</td>
-<td style="text-align: center;">13 h 05 : 4,78 m</td>
-<td style="text-align: center;">19 h 55 : 0,19 m</td>
-</tr>
-</tbody>
-</table>
-</div>
-<p>Les navigateurs estiment la hauteur d’eau entre deux marées par la <em>règle des douzièmes</em><a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a> : on découpe la durée de la marée en six durées égales ; pendant chacune, la hauteur d’eau varie successivement de <span class="math inline">\(\frac{1}{12}\)</span>, <span class="math inline">\(\frac{2}{12}\)</span>, <span class="math inline">\(\frac{3}{12}\)</span>, <span class="math inline">\(\frac{3}{12}\)</span>, <span class="math inline">\(\frac{2}{12}\)</span> et <span class="math inline">\(\frac{1}{12}\)</span> du <em>marnage</em> (la différence entre la hauteur à pleine mer et la hauteur à basse mer).</p>
 <ol type="a">
-<li>Calcule le marnage de la marée montante (de 07 h 29 à 13 h 05).</li>
+<li>On reprend la journée de Lina (activité 1.1) : <span class="math inline">\(r\)</span> est le débit de la batterie. Calcule la variation du niveau de 07 h 00 à 12 h 00 (<span class="math inline">\(t\)</span> de 0 à 5), puis de 12 h 00 à 19 h 00 (<span class="math inline">\(t\)</span> de 5 à 12). Compare leur somme à la variation de 07 h 00 à 19 h 00. Écris cette égalité avec des intégrales.</li>
 </ol>
 <div class="rep-bloc">
-<p><span class="math inline">\(4{,}78 - 0{,}27 = 4{,}51\)</span> m.</p>
+<p>De 0 à 5 : <span class="math inline">\(-10 - 20 = -30\)</span>&nbsp;%. De 5 à 12 : <span class="math inline">\(-20 - 20 + 50 + 20 - 30 = 0\)</span>&nbsp;%. Somme : <span class="math inline">\(-30\)</span>&nbsp;%, la variation de 07 h 00 à 19 h 00. <span class="math inline">\(\int_{0}^{5} r(t) \,\mathrm{d} t + \int_{5}^{12} r(t) \,\mathrm{d} t = \int_{0}^{12} r(t) \,\mathrm{d} t\)</span>.</p>
 </div>
 <ol start="2" type="a">
-<li>Calcule la durée de la marée montante, puis celle de chacune des six durées.</li>
+<li>Entre 15 h 00 et 16 h 30, le niveau passe de 30&nbsp;% à 100&nbsp;%. Si on parcourt cette durée à l’envers, de 16 h 30 vers 15 h 00, de combien le niveau varie-t-il ? Quelle valeur est-il naturel de donner à <span class="math inline">\(\int_{9{,}5}^{8} r(t) \,\mathrm{d} t\)</span> ?</li>
 </ol>
 <div class="rep-bloc">
-<p>De 07 h 29 à 13 h 05 : 5 h 36 min, soit 336 min. Chaque durée vaut <span class="math inline">\(336 : 6 = 56\)</span> min.</p>
+<p>À l’envers, le niveau passe de 100&nbsp;% à 30&nbsp;% : il varie de <span class="math inline">\(-70\)</span>&nbsp;%. <span class="math inline">\(\int_{9{,}5}^{8} r(t) \,\mathrm{d} t = -70 = - \int_{8}^{9{,}5} r(t) \,\mathrm{d} t\)</span>.</p>
 </div>
 <ol start="3" type="a">
-<li>De combien la mer monte-t-elle pendant la troisième durée ? À quelle vitesse moyenne, en m/h ?</li>
+<li>On reprend <span class="math inline">\(f(x) = |x| - 1\)</span> (exercice 1.9). Calcule <span class="math inline">\(\int_{-3}^{0} f(x) \,\mathrm{d} x\)</span> et <span class="math inline">\(\int_{0}^{3} f(x) \,\mathrm{d} x\)</span>. Compare leur somme à <span class="math inline">\(\int_{-3}^{3} f(x) \,\mathrm{d} x\)</span>.</li>
 </ol>
 <div class="rep-bloc">
-<p>Elle monte de <span class="math inline">\(\frac{3}{12} \cdot 4{,}51 \approx 1{,}13\)</span> m en 56 min, soit en <span class="math inline">\(\frac{56}{60}\)</span> h. Vitesse : <span class="math inline">\(1{,}1275 : \frac{56}{60} \approx 1{,}21\)</span> m/h.</p>
+<p>Chacune vaut <span class="math inline">\(2 - 0{,}5 = 1{,}5\)</span> ; la somme vaut 3, comme <span class="math inline">\(\int_{-3}^{3} f(x) \,\mathrm{d} x\)</span>.</p>
 </div>
-<p>Le graphique ci-dessous donne la vitesse <span class="math inline">\(v\)</span> de variation de la hauteur d’eau (en m/h) selon la règle, en fonction du temps <span class="math inline">\(t\)</span> (en heures) écoulé depuis 07 h 29. Les valeurs sont arrondies au centième : 0,40 ; 0,81 ; 1,21 ; 1,21 ; 0,81 ; 0,40 pendant la marée montante (six durées de 56 min) ; <span class="math inline">\(-0{,}34\)</span> ; <span class="math inline">\(-0{,}67\)</span> ; <span class="math inline">\(-1{,}01\)</span> ; <span class="math inline">\(-1{,}01\)</span> ; <span class="math inline">\(-0{,}67\)</span> ; <span class="math inline">\(-0{,}34\)</span> pendant la marée descendante (six durées de 68 min 20 s, soit <span class="math inline">\(\frac{41}{36}\)</span> h).</p>
-<div class="ia" data-ia="aire" data-cfg="{&quot;fs&quot;: [{&quot;js&quot;: &quot;((x < 0.93333) ? 0.402679 : ((x < 1.86667) ? 0.805357 : ((x < 2.8) ? 1.208036 : ((x < 3.73333) ? 1.208036 : ((x < 4.66667) ? 0.805357 : ((x < 5.6) ? 0.402679 : ((x < 6.73889) ? (-0.335854) : ((x < 7.87778) ? (-0.671707) : ((x < 9.01667) ? (-1.007561) : ((x < 10.15556) ? (-1.007561) : ((x < 11.29444) ? (-0.671707) : ((x < 12.43333) ? (-0.335854) : 0.0))))))))))))&quot;}], &quot;xmin&quot;: 0.0, &quot;xmax&quot;: 12.6, &quot;fen&quot;: [[-1.4, 1.5]], &quot;a&quot;: 0.0, &quot;xfin&quot;: 12.43333, &quot;amobile&quot;: false, &quot;gauche&quot;: false, &quot;libre&quot;: false, &quot;conjecture&quot;: false, &quot;fixe&quot;: true, &quot;bas&quot;: true, &quot;xlabel&quot;: &quot;t&quot;, &quot;ylabel&quot;: &quot;v (m/h)&quot;, &quot;aylabel&quot;: &quot;Δ h (m)&quot;}"></div>
 <ol start="4" type="a">
-<li>Calcule l’aire du premier rectangle du graphique. En quelle unité s’exprime-t-elle ? Que représente-t-elle ?</li>
+<li>Deux robinets remplissent la même cuve. Le premier a un débit <span class="math inline">\(f(t)\)</span>, le second un débit <span class="math inline">\(g(t)\)</span>. Quel est le débit total ? Comment calculer la variation du volume entre les instants <span class="math inline">\(a\)</span> et <span class="math inline">\(b\)</span> de deux façons ?</li>
 </ol>
 <div class="rep-bloc">
-<p><span class="math inline">\(0{,}40 \cdot \frac{56}{60} \approx 0{,}37\)</span>. Unité : <span class="math inline">\(\text{m/h} \cdot \text{h} = \text{m}\)</span>. C’est la hauteur dont la mer monte pendant la première durée.</p>
-</div>
-<ol start="5" type="a">
-<li>À l’aide des aires des rectangles, calcule de combien la mer monte entre 07 h 29 et 13 h 05. Compare avec a).</li>
-</ol>
-<div class="rep-bloc">
-<p><span class="math inline">\(2 \cdot (0{,}37 + 0{,}76 + 1{,}13) = 4{,}52\)</span> m. On retrouve le marnage 4,51 m ; l’écart vient des arrondis des vitesses.</p>
-</div>
-<ol start="6" type="a">
-<li>Entre 13 h 05 et 19 h 55, la vitesse est négative. Calcule la variation de la hauteur d’eau à partir du tableau, puis à partir du graphique.</li>
-</ol>
-<div class="rep-bloc">
-<p>Tableau : <span class="math inline">\(0{,}19 - 4{,}78 = -4{,}59\)</span> m. Graphique : les rectangles sont sous l’axe ; leurs aires sont <span class="math inline">\(0{,}39\)</span> ; <span class="math inline">\(0{,}76\)</span> ; <span class="math inline">\(1{,}15\)</span> (deux fois chacune), soit <span class="math inline">\(4{,}60\)</span> ; la variation vaut <span class="math inline">\(-4{,}60\)</span> m.</p>
-</div>
-<ol start="7" type="a">
-<li>Quelle est la variation de la hauteur d’eau entre 07 h 29 et 19 h 55 ? Quelle est l’aire totale des douze rectangles ? Que représente chacun de ces deux nombres ?</li>
-</ol>
-<div class="rep-bloc">
-<p>Variation : <span class="math inline">\(4{,}52 - 4{,}60 = -0{,}08\)</span> m (le tableau donne <span class="math inline">\(0{,}19 - 0{,}27 = -0{,}08\)</span> m) : la mer est 8 cm plus bas à 19 h 55 qu’à 07 h 29. Aire totale : <span class="math inline">\(4{,}52 + 4{,}60 = 9{,}12\)</span> m : la distance parcourue par la surface de l’eau, en montant puis en descendant.</p>
-</div>
-<ol start="8" type="a">
-<li>Dans le second repère, place les points <span class="math inline">\((t ; \Delta h)\)</span>, où <span class="math inline">\(\Delta h\)</span> est la variation de hauteur depuis 07 h 29, pour <span class="math inline">\(t = 0\)</span> et à la fin de chacune des douze durées.</li>
-</ol>
-<div class="rep-bloc">
-<p>Points : <span class="math inline">\((0 ; 0)\)</span>, puis <span class="math inline">\(\Delta h \approx 0{,}38\)</span> ; <span class="math inline">\(1{,}13\)</span> ; <span class="math inline">\(2{,}26\)</span> ; <span class="math inline">\(3{,}38\)</span> ; <span class="math inline">\(4{,}13\)</span> ; <span class="math inline">\(4{,}51\)</span> (en <span class="math inline">\(t = 5{,}6\)</span>), puis <span class="math inline">\(4{,}13\)</span> ; <span class="math inline">\(3{,}36\)</span> ; <span class="math inline">\(2{,}21\)</span> ; <span class="math inline">\(1{,}07\)</span> ; <span class="math inline">\(0{,}30\)</span> ; <span class="math inline">\(-0{,}08\)</span> (en <span class="math inline">\(t \approx 12{,}43\)</span>).</p>
+<p>Le débit total est <span class="math inline">\(f(t) + g(t)\)</span>. Variation : <span class="math inline">\(\int_{a}^{b} (f(t) + g(t)) \,\mathrm{d} t\)</span>, ou bien la somme des variations dues à chaque robinet, <span class="math inline">\(\int_{a}^{b} f(t) \,\mathrm{d} t + \int_{a}^{b} g(t) \,\mathrm{d} t\)</span>.</p>
 </div>
 </div>
 </div>
-<div id="propriete-1-1" class="theo theo-propriete" data-sorte="propriete" data-num="1.1" data-page="4" data-phys="7" data-id="6UAA3.variation-debit-constant-morceaux" data-type="propriete" data-tags="">
+<div id="definition-1-4" class="theo theo-definition" data-sorte="definition" data-num="1.4" data-page="16" data-phys="18" data-id="6UAA3.bornes-egales-inversees" data-type="definition" data-tags="">
 <div class="theo-head">
-<p><strong>Propriété 1.1</strong> — variation à débit constant par morceaux</p>
+<p><strong>Définition 1.4</strong> — bornes égales ou inversées</p>
 </div>
 <div class="theo-body">
-<p>Une grandeur varie à un débit constant <span class="math inline">\(r\)</span> pendant une durée <span class="math inline">\(\Delta t\)</span> : elle varie de <span class="math inline">\(r \cdot \Delta t\)</span>. Si le débit vaut <span class="math inline">\(r_{1}\)</span> pendant <span class="math inline">\(\Delta t_{1}\)</span>, puis <span class="math inline">\(r_{2}\)</span> pendant <span class="math inline">\(\Delta t_{2}\)</span>, …, puis <span class="math inline">\(r_{n}\)</span> pendant <span class="math inline">\(\Delta t_{n}\)</span>, la variation totale de la grandeur vaut</p>
+<p>Pour <span class="math inline">\(a &lt; b\)</span> :</p>
 <p><span class="math display">\[
-r_{1} \Delta t_{1} + r_{2} \Delta t_{2} + \ldots + r_{n} \Delta t_{n}.
+\int_{a}^{a} f(x) \,\mathrm{d} x = 0 \quad \text{et} \quad \int_{b}^{a} f(x) \,\mathrm{d} x = - \int_{a}^{b} f(x) \,\mathrm{d} x.
 \]</span></p>
-<p>Sur le graphique du débit, chaque produit <span class="math inline">\(r_{i} \Delta t_{i}\)</span> est l’aire d’un rectangle, comptée positivement si <span class="math inline">\(r_{i} &gt; 0\)</span> (la grandeur augmente) et négativement si <span class="math inline">\(r_{i} &lt; 0\)</span> (la grandeur diminue). L’unité du résultat est le produit de l’unité du débit par l’unité du temps.</p>
 </div>
 </div>
-<div id="definition-1-1" class="theo theo-definition" data-sorte="definition" data-num="1.1" data-page="4" data-phys="7" data-id="6UAA3.aire-signee" data-type="definition" data-tags="">
+<div id="remarque-1-8" class="theo theo-remarque" data-sorte="remarque" data-num="1.8" data-page="16" data-phys="18" data-id="6UAA3.rem.bornes" data-type="remarque" data-tags="">
 <div class="theo-head">
-<p><strong>Définition 1.1</strong> — aire signée</p>
+<p><strong>Remarque 1.8</strong> — interprétation</p>
 </div>
 <div class="theo-body">
-<p>Soit <span class="math inline">\(f\)</span> une fonction définie sur <span class="math inline">\([a ; b]\)</span>, avec <span class="math inline">\(a &lt; b\)</span>. L’<em>aire signée</em> entre le graphique de <span class="math inline">\(f\)</span> et l’axe des abscisses, sur <span class="math inline">\([a ; b]\)</span>, est l’aire des parties situées au-dessus de l’axe moins l’aire des parties situées en dessous de l’axe.</p>
-<div class="ia" data-ia="graphique" data-cfg="{&quot;xmin&quot;: -1.0, &quot;xmax&quot;: 2.4, &quot;ymin&quot;: -1.4, &quot;ymax&quot;: 3.4, &quot;courbes&quot;: [{&quot;f&quot;: {&quot;js&quot;: &quot;((x * x) - 1.0)&quot;}, &quot;style&quot;: &quot;plein&quot;}], &quot;zones&quot;: [{&quot;f&quot;: {&quot;js&quot;: &quot;((x * x) - 1.0)&quot;}, &quot;g&quot;: null, &quot;a&quot;: -0.6, &quot;b&quot;: 1.0, &quot;style&quot;: &quot;neg&quot;}, {&quot;f&quot;: {&quot;js&quot;: &quot;((x * x) - 1.0)&quot;}, &quot;g&quot;: null, &quot;a&quot;: 1.0, &quot;b&quot;: 2.0, &quot;style&quot;: &quot;&quot;}], &quot;rectangles&quot;: [], &quot;segments&quot;: [[-0.6, -1.3, -0.6, 3.3, &quot;tirets&quot;], [2.0, -1.3, 2.0, 3.3, &quot;tirets&quot;]], &quot;points&quot;: [], &quot;textes&quot;: [[0.2, -0.45, &quot;A₂&quot;], [1.72, 0.75, &quot;A₁&quot;], [-0.75, 3.1, &quot;a&quot;], [2.12, 3.1, &quot;b&quot;]], &quot;grille&quot;: false, &quot;xlabel&quot;: &quot;x&quot;, &quot;ylabel&quot;: &quot;y&quot;}"></div>
-<p>Sur la figure, l’aire signée vaut <span class="math inline">\(A_{1} - A_{2}\)</span>.</p>
+<p>Pour un débit : sur une durée nulle, la grandeur ne varie pas ; parcourir la durée de <span class="math inline">\(b\)</span> vers <span class="math inline">\(a\)</span> donne la variation opposée (activité 1.4 b). Dans les sommes, <span class="math inline">\(\Delta x = \frac{a - b}{n}\)</span> est alors négatif : chaque produit change de signe.</p>
 </div>
 </div>
-<div id="remarque-1-1" class="theo theo-remarque" data-sorte="remarque" data-num="1.1" data-page="4" data-phys="7" data-id="6UAA3.rem.001" data-type="remarque" data-tags="">
+<div id="propriete-1-4" class="theo theo-propriete" data-sorte="propriete" data-num="1.4" data-page="16" data-phys="18" data-id="6UAA3.proprietes-integrale-2" data-type="propriete" data-tags="">
 <div class="theo-head">
-<p><strong>Remarque 1.1</strong></p>
+<p><strong>Propriété 1.4</strong> — relation de Chasles</p>
 </div>
 <div class="theo-body">
-<p>Sur le graphique d’un débit, une « aire » n’est pas une surface : son unité est le produit des unités des deux axes. À l’activité 1.1, <span class="math inline">\(\text{m/h} \cdot \text{h} = \text{m}\)</span> ; pour un débit en L/min et un temps en min, l’aire s’exprime en L.</p>
+<p>Soit <span class="math inline">\(f\)</span> une fonction de ce cours définie sur un intervalle <span class="math inline">\(I\)</span>, et <span class="math inline">\(a\)</span>, <span class="math inline">\(b\)</span>, <span class="math inline">\(c\)</span> trois nombres de <span class="math inline">\(I\)</span>. Alors</p>
+<p><span class="math display">\[
+\int_{a}^{b} f(x) \,\mathrm{d} x + \int_{b}^{c} f(x) \,\mathrm{d} x = \int_{a}^{c} f(x) \,\mathrm{d} x.
+\]</span></p>
 </div>
 </div>
-<div id="exercice-1-1" class="exo" data-sorte="exercice" data-num="1.1" data-page="5" data-phys="8" data-id="6UAA3.ex.001" data-type="exercice" data-tags="">
+<div id="remarque-1-9" class="theo theo-remarque" data-sorte="remarque" data-num="1.9" data-page="17" data-phys="19" data-id="6UAA3.rem.chasles" data-type="remarque" data-tags="">
+<div class="theo-head">
+<p><strong>Remarque 1.9</strong> — interprétation</p>
+</div>
+<div class="theo-body">
+<p>Enchaîner deux durées : la variation de <span class="math inline">\(a\)</span> à <span class="math inline">\(b\)</span>, plus la variation de <span class="math inline">\(b\)</span> à <span class="math inline">\(c\)</span>, donne la variation de <span class="math inline">\(a\)</span> à <span class="math inline">\(c\)</span>.</p>
+<div class="typst-fig">
+<p><img src="../_figures/1226151483e3f3.svg" class="img-fluid" alt="Figure du cours"></p>
+</div>
+<p>À gauche, <span class="math inline">\(\int_{a}^{c} f(x) \,\mathrm{d} x\)</span> : la partie sous l’axe (en pointillés) compte négativement. À droite, <span class="math inline">\(\int_{a}^{b} f(x) \,\mathrm{d} x\)</span> (hachures verticales) et <span class="math inline">\(\int_{b}^{c} f(x) \,\mathrm{d} x\)</span> (hachures horizontales) : chacune compte ses parties sous l’axe négativement. Ensemble, les deux zones de droite forment la zone de gauche.</p>
+<p><em>Pourquoi ?</em> Pour <span class="math inline">\(a &lt; b &lt; c\)</span>, on approche <span class="math inline">\(\int_{a}^{b} f(x) \,\mathrm{d} x\)</span> par une somme d’aires signées de rectangles posés sur <span class="math inline">\([a ; b]\)</span>, et <span class="math inline">\(\int_{b}^{c} f(x) \,\mathrm{d} x\)</span> par des rectangles posés sur <span class="math inline">\([b ; c]\)</span>. Mis côte à côte, tous ces rectangles forment une somme de rectangles posés sur <span class="math inline">\([a ; c]\)</span>, qui approche <span class="math inline">\(\int_{a}^{c} f(x) \,\mathrm{d} x\)</span>. Quand les rectangles deviennent de plus en plus étroits, les trois sommes se rapprochent des trois intégrales. Les autres positions de <span class="math inline">\(a\)</span>, <span class="math inline">\(b\)</span> et <span class="math inline">\(c\)</span> s’obtiennent avec la définition 1.4.</p>
+</div>
+</div>
+<div id="propriete-1-5" class="theo theo-propriete" data-sorte="propriete" data-num="1.5" data-page="17" data-phys="19" data-id="6UAA3.propriete-constante" data-type="propriete" data-tags="">
+<div class="theo-head">
+<p><strong>Propriété 1.5</strong> — multiplier par une constante</p>
+</div>
+<div class="theo-body">
+<p>Soit <span class="math inline">\(f\)</span> une fonction de ce cours définie sur un intervalle <span class="math inline">\(I\)</span>, <span class="math inline">\(a\)</span> et <span class="math inline">\(b\)</span> deux nombres de <span class="math inline">\(I\)</span>, et <span class="math inline">\(k\)</span> un nombre réel. Alors</p>
+<p><span class="math display">\[
+\int_{a}^{b} k f(x) \,\mathrm{d} x = k \int_{a}^{b} f(x) \,\mathrm{d} x.
+\]</span></p>
+</div>
+</div>
+<div id="remarque-1-10" class="theo theo-remarque" data-sorte="remarque" data-num="1.10" data-page="17" data-phys="19" data-id="6UAA3.rem.constante" data-type="remarque" data-tags="">
+<div class="theo-head">
+<p><strong>Remarque 1.10</strong> — interprétation</p>
+</div>
+<div class="theo-body">
+<p>Un débit multiplié par <span class="math inline">\(k\)</span> donne une variation multipliée par <span class="math inline">\(k\)</span>.</p>
+<p><em>Pourquoi ?</em> Dans la somme <span class="math inline">\(S_{n}\)</span> de la définition 1.3, chaque rectangle a pour hauteur <span class="math inline">\(f(d_{i})\)</span> et pour largeur <span class="math inline">\(\Delta x\)</span>. Pour la fonction <span class="math inline">\(k f\)</span>, la hauteur devient <span class="math inline">\(k f(d_{i})\)</span> et la largeur ne change pas : l’aire de chaque rectangle est multipliée par <span class="math inline">\(k\)</span>, donc la somme aussi :</p>
+<p><span class="math display">\[
+k f(d_{1}) \Delta x + \ldots + k f(d_{n}) \Delta x = k (f(d_{1}) \Delta x + \ldots + f(d_{n}) \Delta x).
+\]</span></p>
+<p>En faisant tendre <span class="math inline">\(n\)</span> vers l’infini, on obtient la propriété.</p>
+<div class="ia" data-ia="graphique" data-cfg="{&quot;xmin&quot;: -0.3, &quot;xmax&quot;: 3.4, &quot;ymin&quot;: -0.3, &quot;ymax&quot;: 3.4, &quot;courbes&quot;: [{&quot;f&quot;: {&quot;js&quot;: &quot;(0.4 + (0.3 * x))&quot;}, &quot;style&quot;: &quot;tirets&quot;}, {&quot;f&quot;: {&quot;js&quot;: &quot;(2.0 * (0.4 + (0.3 * x)))&quot;}, &quot;style&quot;: &quot;plein&quot;}], &quot;zones&quot;: [], &quot;rectangles&quot;: [[0.5, 1.1, 0.64, &quot;tirets&quot;], [1.1, 1.7, 0.82, &quot;tirets&quot;], [1.7, 2.3, 1.0, &quot;tirets&quot;], [2.3, 2.9, 1.18, &quot;tirets&quot;], [0.5, 1.1, 1.28, &quot;&quot;], [1.1, 1.7, 1.64, &quot;&quot;], [1.7, 2.3, 2.0, &quot;&quot;], [2.3, 2.9, 2.36, &quot;&quot;]], &quot;segments&quot;: [[0.5, 0.0, 0.5, 3.3, &quot;tirets&quot;], [2.9, 0.0, 2.9, 3.3, &quot;tirets&quot;]], &quot;points&quot;: [], &quot;textes&quot;: [[0.6, 3.1, &quot;a&quot;], [3.0, 3.1, &quot;b&quot;], [3.2, 1.15, &quot;f&quot;], [3.2, 2.45, &quot;2f&quot;]], &quot;grille&quot;: false, &quot;xlabel&quot;: &quot;x&quot;, &quot;ylabel&quot;: &quot;y&quot;}"></div>
+<p>Sur la figure (<span class="math inline">\(k = 2\)</span>, <span class="math inline">\(n = 4\)</span>) : chaque rectangle en trait plein (pour <span class="math inline">\(2 f\)</span>) est deux fois plus haut que le rectangle en tirets (pour <span class="math inline">\(f\)</span>) posé sur le même morceau.</p>
+</div>
+</div>
+<div id="propriete-1-6" class="theo theo-propriete" data-sorte="propriete" data-num="1.6" data-page="18" data-phys="20" data-id="6UAA3.propriete-somme" data-type="propriete" data-tags="">
+<div class="theo-head">
+<p><strong>Propriété 1.6</strong> — intégrale d’une somme</p>
+</div>
+<div class="theo-body">
+<p>Soit <span class="math inline">\(f\)</span> et <span class="math inline">\(g\)</span> deux fonctions de ce cours définies sur un intervalle <span class="math inline">\(I\)</span>, et <span class="math inline">\(a\)</span> et <span class="math inline">\(b\)</span> deux nombres de <span class="math inline">\(I\)</span>. Alors</p>
+<p><span class="math display">\[
+\int_{a}^{b} (f(x) + g(x)) \,\mathrm{d} x = \int_{a}^{b} f(x) \,\mathrm{d} x + \int_{a}^{b} g(x) \,\mathrm{d} x.
+\]</span></p>
+</div>
+</div>
+<div id="remarque-1-11" class="theo theo-remarque" data-sorte="remarque" data-num="1.11" data-page="18" data-phys="20" data-id="6UAA3.rem.somme" data-type="remarque" data-tags="">
+<div class="theo-head">
+<p><strong>Remarque 1.11</strong> — interprétation</p>
+</div>
+<div class="theo-body">
+<p>Deux robinets remplissent la même cuve, avec les débits <span class="math inline">\(f\)</span> et <span class="math inline">\(g\)</span> : le débit total est <span class="math inline">\(f + g\)</span>, et les variations dues aux deux robinets s’additionnent.</p>
+<p><em>Pourquoi ?</em> Pour la fonction <span class="math inline">\(f + g\)</span>, le rectangle posé sur le morceau <span class="math inline">\(i\)</span> a pour hauteur <span class="math inline">\(f(d_{i}) + g(d_{i})\)</span> : c’est un rectangle de hauteur <span class="math inline">\(g(d_{i})\)</span> surmonté d’un rectangle de hauteur <span class="math inline">\(f(d_{i})\)</span>, de même largeur <span class="math inline">\(\Delta x\)</span>. Donc</p>
+<p><span class="math display">\[
+(f(d_{1}) + g(d_{1})) \Delta x + \ldots = (f(d_{1}) \Delta x + \ldots) + (g(d_{1}) \Delta x + \ldots).
+\]</span></p>
+<p>En faisant tendre <span class="math inline">\(n\)</span> vers l’infini, on obtient la propriété.</p>
+<div class="ia" data-ia="graphique" data-cfg="{&quot;xmin&quot;: -0.3, &quot;xmax&quot;: 3.4, &quot;ymin&quot;: -0.3, &quot;ymax&quot;: 3.6, &quot;courbes&quot;: [{&quot;f&quot;: {&quot;js&quot;: &quot;(0.6 + (0.2 * x))&quot;}, &quot;style&quot;: &quot;tirets&quot;}, {&quot;f&quot;: {&quot;js&quot;: &quot;((1.3 + (0.2 * x)) + ((0.25 * x) * x))&quot;}, &quot;style&quot;: &quot;plein&quot;}], &quot;zones&quot;: [], &quot;rectangles&quot;: [[0.5, 1.1, 0.76, &quot;tirets&quot;], [1.1, 1.7, 0.88, &quot;tirets&quot;], [1.7, 2.3, 1.0, &quot;tirets&quot;], [2.3, 2.9, 1.12, &quot;tirets&quot;]], &quot;segments&quot;: [[0.5, 0.0, 0.5, 3.5, &quot;tirets&quot;], [2.9, 0.0, 2.9, 3.5, &quot;tirets&quot;], [0.5, 0.76, 1.1, 0.76, &quot;plein&quot;], [1.1, 0.76, 1.1, 1.62, &quot;plein&quot;], [1.1, 1.62, 0.5, 1.62, &quot;plein&quot;], [0.5, 1.62, 0.5, 0.76, &quot;plein&quot;], [1.1, 0.88, 1.7, 0.88, &quot;plein&quot;], [1.7, 0.88, 1.7, 2.07, &quot;plein&quot;], [1.7, 2.07, 1.1, 2.07, &quot;plein&quot;], [1.1, 2.07, 1.1, 0.88, &quot;plein&quot;], [1.7, 1.0, 2.3, 1.0, &quot;plein&quot;], [2.3, 1.0, 2.3, 2.7, &quot;plein&quot;], [2.3, 2.7, 1.7, 2.7, &quot;plein&quot;], [1.7, 2.7, 1.7, 1.0, &quot;plein&quot;], [2.3, 1.12, 2.9, 1.12, &quot;plein&quot;], [2.9, 1.12, 2.9, 3.51, &quot;plein&quot;], [2.9, 3.51, 2.3, 3.51, &quot;plein&quot;], [2.3, 3.51, 2.3, 1.12, &quot;plein&quot;]], &quot;points&quot;: [], &quot;textes&quot;: [[0.6, 3.3, &quot;a&quot;], [3.0, 3.3, &quot;b&quot;], [3.2, 1.35, &quot;g&quot;], [3.15, 3.05, &quot;f + g&quot;]], &quot;grille&quot;: false, &quot;xlabel&quot;: &quot;x&quot;, &quot;ylabel&quot;: &quot;y&quot;}"></div>
+<p>Sur la figure (<span class="math inline">\(n = 4\)</span>, avec <span class="math inline">\(f(x) = 0{,}7 + 0{,}25 x^{2}\)</span>) : rectangles en tirets pour <span class="math inline">\(g\)</span>, surmontés de rectangles en trait plein pour <span class="math inline">\(f\)</span>.</p>
+</div>
+</div>
+<div id="propriete-1-7" class="theo theo-propriete" data-sorte="propriete" data-num="1.7" data-page="18" data-phys="20" data-id="6UAA3.propriete-positive" data-type="propriete" data-tags="">
+<div class="theo-head">
+<p><strong>Propriété 1.7</strong> — intégrale d’une fonction positive</p>
+</div>
+<div class="theo-body">
+<p>Soit <span class="math inline">\(f\)</span> une fonction de ce cours définie sur <span class="math inline">\([a ; b]\)</span>, avec <span class="math inline">\(a &lt; b\)</span>. Si <span class="math inline">\(f(x) \geq 0\)</span> pour tout <span class="math inline">\(x\)</span> de <span class="math inline">\([a ; b]\)</span>, alors</p>
+<p><span class="math display">\[
+\int_{a}^{b} f(x) \,\mathrm{d} x \geq 0.
+\]</span></p>
+</div>
+</div>
+<div id="remarque-1-12" class="theo theo-remarque" data-sorte="remarque" data-num="1.12" data-page="19" data-phys="21" data-id="6UAA3.rem.positive" data-type="remarque" data-tags="">
+<div class="theo-head">
+<p><strong>Remarque 1.12</strong> — interprétation</p>
+</div>
+<div class="theo-body">
+<p>Un débit positif fait augmenter la grandeur.</p>
+<p><em>Pourquoi ?</em> Si <span class="math inline">\(a &lt; b\)</span>, la largeur <span class="math inline">\(\Delta x = \frac{b - a}{n}\)</span> est positive, et toutes les hauteurs <span class="math inline">\(f(d_{i})\)</span> sont positives : chaque rectangle est au-dessus de l’axe et la somme <span class="math inline">\(S_{n}\)</span> est positive. Une limite de nombres positifs est positive.</p>
+<div class="ia" data-ia="graphique" data-cfg="{&quot;xmin&quot;: -0.3, &quot;xmax&quot;: 3.4, &quot;ymin&quot;: -0.6, &quot;ymax&quot;: 2.4, &quot;courbes&quot;: [{&quot;f&quot;: {&quot;js&quot;: &quot;((0.3 + ((0.8 * Math.sin((1.6 * x))) * Math.sin((1.6 * x)))) + (0.2 * x))&quot;}, &quot;style&quot;: &quot;plein&quot;}], &quot;zones&quot;: [], &quot;rectangles&quot;: [[0.4, 0.9, 1.025, &quot;&quot;], [0.9, 1.4, 1.273, &quot;&quot;], [1.4, 1.9, 0.815, &quot;&quot;], [1.9, 2.4, 0.799, &quot;&quot;], [2.4, 2.9, 1.464, &quot;&quot;]], &quot;segments&quot;: [[0.4, -0.5, 0.4, 2.3, &quot;tirets&quot;], [2.9, -0.5, 2.9, 2.3, &quot;tirets&quot;]], &quot;points&quot;: [], &quot;textes&quot;: [[0.5, 2.15, &quot;a&quot;], [3.0, 2.15, &quot;b&quot;], [3.2, 1.6, &quot;f&quot;]], &quot;grille&quot;: false, &quot;xlabel&quot;: &quot;x&quot;, &quot;ylabel&quot;: &quot;y&quot;}"></div>
+</div>
+</div>
+<div id="exercice-1-12" class="exo" data-sorte="exercice" data-num="1.12" data-page="19" data-phys="21" data-id="6UAA3.ex.011" data-type="exercice" data-tags="">
 <div class="exo-tete">
-<p><span class="exo-titre">✎ Exercice 1.1</span> <span class="exo-meta"><span class="exo-comp" data-tip="C7 : Interpréter une intégrale définie comme l’accumulation d’une grandeur à partir de son débit, avec ses unités. ‡" tabindex="0">C7</span> ★☆☆</span></p>
+<p><span class="exo-titre">✎ Exercice 1.12</span> <span class="exo-meta"><span class="exo-comp" data-tip="A3 : Calculer la valeur d’une intégrale définie." tabindex="0">A3</span> ★☆☆</span></p>
 </div>
 <div class="exo-corps">
-<p>Le débit de l’eau qui entre dans une cuve est compté négativement quand l’eau sort. Il vaut 12 L/min pendant 10 min, puis <span class="math inline">\(-4\)</span> L/min pendant 15 min, puis 6 L/min pendant 5 min. La cuve contient 100 L au départ.</p>
+<p>On sait que <span class="math inline">\(\int_{0}^{2} f(x) \,\mathrm{d} x = 3\)</span>, <span class="math inline">\(\int_{2}^{5} f(x) \,\mathrm{d} x = -1\)</span> et <span class="math inline">\(\int_{0}^{5} g(x) \,\mathrm{d} x = 4\)</span>. Calcule :</p>
+<div class="colonnes" style="--n:2">
 <ol type="a">
-<li><p>Représente le débit en fonction du temps.</p></li>
-<li><p>Calcule la variation du volume d’eau pendant les 30 minutes, puis le volume final.</p></li>
-<li><p>Quel est le volume d’eau dans la cuve après 20 min ?</p></li>
+<li><p><span class="math inline">\(\int_{0}^{5} f(x) \,\mathrm{d} x\)</span></p></li>
+<li><p><span class="math inline">\(\int_{5}^{0} f(x) \,\mathrm{d} x\)</span></p></li>
+<li><p><span class="math inline">\(\int_{0}^{5} (2 f(x) - g(x)) \,\mathrm{d} x\)</span></p></li>
+<li><p><span class="math inline">\(\int_{2}^{2} f(x) \,\mathrm{d} x\)</span></p></li>
 </ol>
+</div>
 <div class="rep-bloc">
 <ol type="a">
-<li>Graphique en paliers : 12 sur <span class="math inline">\([0 ; 10]\)</span>, <span class="math inline">\(-4\)</span> sur <span class="math inline">\([10 ; 25]\)</span>, 6 sur <span class="math inline">\([25 ; 30]\)</span>. b) <span class="math inline">\(12 \cdot 10 + (-4) \cdot 15 + 6 \cdot 5 = 120 - 60 + 30 = 90\)</span> L. Volume final : <span class="math inline">\(100 + 90 = 190\)</span> L. c) <span class="math inline">\(12 \cdot 10 + (-4) \cdot 10 = 80\)</span> L ; volume : <span class="math inline">\(100 + 80 = 180\)</span> L.</li>
+<li>Chasles : <span class="math inline">\(3 + (-1) = 2\)</span>. b) <span class="math inline">\(-2\)</span>. c) <span class="math inline">\(2 \cdot 2 - 4 = 0\)</span>. d) 0.</li>
 </ol>
 </div>
 </div>
@@ -479,18 +522,24 @@ r_{1} \Delta t_{1} + r_{2} \Delta t_{2} + \ldots + r_{n} \Delta t_{n}.
 <ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">Indice 1</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">Indice 2</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-3" role="tab" aria-controls="tabset-1-3" aria-selected="false" href="">Indice 3</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-4-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-4" role="tab" aria-controls="tabset-1-4" aria-selected="false" href="">Solution</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-5-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-5" role="tab" aria-controls="tabset-1-5" aria-selected="false" href="">Pièges</a></li></ul>
 <div class="tab-content">
 <div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
-<p>Relis la <a href="#propriete-1-1">propriété 1.1</a>.</p>
+<p>Relis les <a href="#propriete-1-4">propriétés 1.4 à 1.6</a> et la <a href="#definition-1-4">définition 1.4</a>.</p>
 </div>
 <div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
-<p>Pendant combien de minutes chaque débit s’applique-t-il ? Avec quel signe ?</p>
+<p>Quelle propriété relie <span class="math inline">\(\int_{0}^{2}\)</span>, <span class="math inline">\(\int_{2}^{5}\)</span> et <span class="math inline">\(\int_{0}^{5}\)</span> ?</p>
 </div>
 <div id="tabset-1-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-3-tab">
-<p>Le premier produit vaut <span class="math inline">\(12 \cdot 10 = 120\)</span> L.</p>
+<ol type="a">
+<li>Relation de Chasles : <span class="math inline">\(\int_{0}^{5} f(x) \,\mathrm{d} x = \int_{0}^{2} f(x) \,\mathrm{d} x + \int_{2}^{5} f(x) \,\mathrm{d} x\)</span>.</li>
+</ol>
 </div>
 <div id="tabset-1-4" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-4-tab">
 <div class="reponse">
-<ol start="2" type="a">
-<li>90 L ; volume final : 190 L. c) 180 L.</li>
+<ol type="a">
+<li><ol start="2" type="1">
+<li><ol start="2" type="a">
+<li><span class="math inline">\(-2\)</span>. c) 0. d) 0.</li>
+</ol></li>
+</ol></li>
 </ol>
 </div>
 <details class="tw-details">
@@ -499,36 +548,34 @@ Je veux plus de détails
 </summary>
 <div class="tw-expl">
 <ol type="a">
-<li><p>Le graphique est formé de trois paliers : 12 L/min sur <span class="math inline">\([0 ; 10]\)</span>, <span class="math inline">\(-4\)</span> L/min sur <span class="math inline">\([10 ; 25]\)</span>, 6 L/min sur <span class="math inline">\([25 ; 30]\)</span>.</p></li>
-<li><p>Le débit est constant par morceaux : la variation du volume est <span class="math inline">\(12 \cdot 10 + (-4) \cdot 15 + 6 \cdot 5 = 120 - 60 + 30 = 90\)</span> L. Le volume final vaut <span class="math inline">\(100 + 90 = 190\)</span> L.</p></li>
-<li><p>Entre 0 et 20 min : <span class="math inline">\(12 \cdot 10 + (-4) \cdot 10 = 80\)</span> L. La cuve contient <span class="math inline">\(100 + 80 = 180\)</span> L après 20 min.</p></li>
+<li><p>Relation de Chasles : <span class="math inline">\(\int_{0}^{5} f(x) \,\mathrm{d} x = 3 + (-1) = 2\)</span>.</p></li>
+<li><p><span class="math inline">\(\int_{5}^{0} f(x) \,\mathrm{d} x = - \int_{0}^{5} f(x) \,\mathrm{d} x = -2\)</span>.</p></li>
+<li><p><span class="math inline">\(\int_{0}^{5} (2 f(x) - g(x)) \,\mathrm{d} x = 2 \int_{0}^{5} f(x) \,\mathrm{d} x - \int_{0}^{5} g(x) \,\mathrm{d} x = 2 \cdot 2 - 4 = 0\)</span>.</p></li>
+<li><p>Bornes égales : <span class="math inline">\(\int_{2}^{2} f(x) \,\mathrm{d} x = 0\)</span>.</p></li>
 </ol>
 </div>
 </details>
 </div>
 <div id="tabset-1-5" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-5-tab">
 <ul>
-<li>Additionner <span class="math inline">\(60\)</span> au lieu de le soustraire : pendant que l’eau sort, le produit est négatif.</li>
-<li>Oublier le volume de départ (100 L) : la somme des produits donne une variation, pas un volume.</li>
+<li>Calculer c) avec <span class="math inline">\(\int_{0}^{2} f(x) \,\mathrm{d} x = 3\)</span> au lieu de <span class="math inline">\(\int_{0}^{5} f(x) \,\mathrm{d} x = 2\)</span>.</li>
 </ul>
 </div>
 </div>
 </div>
 </div>
-<div id="exercice-1-2" class="exo" data-sorte="exercice" data-num="1.2" data-page="5" data-phys="8" data-id="6UAA3.ex.002" data-type="exercice" data-tags="maison">
+<div id="exercice-1-13" class="exo" data-sorte="exercice" data-num="1.13" data-page="19" data-phys="21" data-id="6UAA3.ex.012" data-type="exercice" data-tags="maison">
 <div class="exo-tete">
-<p><span class="exo-titre">✎ Exercice 1.2</span> <span class="exo-maison">⟵ à faire à la maison</span> <span class="exo-meta"><span class="exo-comp" data-tip="C7 : Interpréter une intégrale définie comme l’accumulation d’une grandeur à partir de son débit, avec ses unités. ‡" tabindex="0">C7</span> ★★☆</span></p>
+<p><span class="exo-titre">✎ Exercice 1.13</span> <span class="exo-maison">⟵ à faire à la maison</span> <span class="exo-meta"><span class="exo-comp" data-tip="C3 : Relier des intégrales définies à des aires délimitées par une ou plusieurs fonctions." tabindex="0">C3</span> ★★☆</span></p>
 </div>
 <div class="exo-corps">
-<p>Le 9 novembre 2026, à Ostende, la basse mer est prévue à 07 h 19 (0,43 m) et la pleine mer à 12 h 57 (4,55 m)<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a>. On utilise la règle des douzièmes (activité 1.1).</p>
+<p>Sans calculer, donne le signe de chaque intégrale. Justifie.</p>
 <ol type="a">
-<li><p>Calcule le marnage et la durée de chacune des six durées de la marée montante.</p></li>
-<li><p>Calcule la vitesse de montée de la mer pendant la quatrième durée, en m/h.</p></li>
-<li><p>Calcule la hauteur d’eau à la fin de la troisième durée. À quelle heure est-ce ?</p></li>
+<li><span class="math inline">\(\int_{-2}^{1} (x^{2} + 1) \,\mathrm{d} x\)</span> b) <span class="math inline">\(\int_{3}^{1} (x^{2} + 1) \,\mathrm{d} x\)</span> c) <span class="math inline">\(\int_{-\pi}^{\pi} \sin x \,\mathrm{d} x\)</span></li>
 </ol>
 <div class="rep-bloc">
 <ol type="a">
-<li>Marnage : <span class="math inline">\(4{,}55 - 0{,}43 = 4{,}12\)</span> m. Durée de la marée montante : 5 h 38 min, soit 338 min ; chaque durée vaut <span class="math inline">\(338 : 6 \approx 56{,}3\)</span> min. b) <span class="math inline">\(\frac{3}{12} \cdot 4{,}12 = 1{,}03\)</span> m en <span class="math inline">\(56{,}3\)</span> min, soit <span class="math inline">\(1{,}03 : (56{,}3 : 60) \approx 1{,}10\)</span> m/h. c) <span class="math inline">\(\frac{1 + 2 + 3}{12} = \frac{6}{12}\)</span> du marnage : <span class="math inline">\(0{,}43 + \frac{6}{12} \cdot 4{,}12 = 2{,}49\)</span> m, à 07 h 19 + 2 h 49 min = 10 h 08.</li>
+<li><span class="math inline">\(x^{2} + 1 &gt; 0\)</span> et <span class="math inline">\(-2 &lt; 1\)</span> : l’intégrale est positive. b) <span class="math inline">\(\int_{3}^{1} (x^{2} + 1) \,\mathrm{d} x = - \int_{1}^{3} (x^{2} + 1) \,\mathrm{d} x\)</span> : négative. c) Le graphique de <span class="math inline">\(\sin\)</span> est symétrique par rapport à l’origine : la partie sous l’axe sur <span class="math inline">\([-\pi ; 0]\)</span> compense la partie au-dessus sur <span class="math inline">\([0 ; \pi]\)</span> ; l’intégrale est nulle.</li>
 </ol>
 </div>
 </div>
@@ -538,18 +585,18 @@ Je veux plus de détails
 <ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-2-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-1" role="tab" aria-controls="tabset-2-1" aria-selected="true" href="">Indice 1</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-2-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-2" role="tab" aria-controls="tabset-2-2" aria-selected="false" href="">Indice 2</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-2-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-3" role="tab" aria-controls="tabset-2-3" aria-selected="false" href="">Indice 3</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-2-4-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-4" role="tab" aria-controls="tabset-2-4" aria-selected="false" href="">Solution</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-2-5-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-5" role="tab" aria-controls="tabset-2-5" aria-selected="false" href="">Pièges</a></li></ul>
 <div class="tab-content">
 <div id="tabset-2-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-2-1-tab">
-<p>Relis l’<a href="#activite-1-1">activité 1.1</a> (questions a, b et c).</p>
+<p>Relis la <a href="#propriete-1-7">propriété 1.7</a> et la <a href="#definition-1-4">définition 1.4</a>.</p>
 </div>
 <div id="tabset-2-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-2-2-tab">
-<p>Quelle fraction du marnage la mer a-t-elle montée après trois durées ?</p>
+<p>La fonction est-elle positive sur l’intervalle ? Les bornes sont-elles dans l’ordre ?</p>
 </div>
 <div id="tabset-2-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-2-3-tab">
-<p>Durée de la marée montante : de 07 h 19 à 12 h 57, soit 5 h 38 min = 338 min.</p>
+<p><span class="math inline">\(x^{2} + 1 \geq 1\)</span> pour tout <span class="math inline">\(x\)</span>.</p>
 </div>
 <div id="tabset-2-4" class="tab-pane" role="tabpanel" aria-labelledby="tabset-2-4-tab">
 <div class="reponse">
 <ol type="a">
-<li>4,12 m ; environ 56,3 min. b) Environ 1,10 m/h. c) 2,49 m, à 10 h 08.</li>
+<li>Positive. b) Négative. c) Nulle.</li>
 </ol>
 </div>
 <details class="tw-details">
@@ -558,28 +605,27 @@ Je veux plus de détails
 </summary>
 <div class="tw-expl">
 <ol type="a">
-<li><p>Marnage : <span class="math inline">\(4{,}55 - 0{,}43 = 4{,}12\)</span> m. La marée montante dure 5 h 38 min, soit 338 min ; chaque durée vaut <span class="math inline">\(338 : 6 \approx 56{,}3\)</span> min.</p></li>
-<li><p>Pendant la quatrième durée, la mer monte de <span class="math inline">\(\frac{3}{12} \cdot 4{,}12 = 1{,}03\)</span> m en <span class="math inline">\(56{,}3\)</span> min. Vitesse : <span class="math inline">\(1{,}03 : (56{,}3 : 60) \approx 1{,}10\)</span> m/h.</p></li>
-<li><p>Après trois durées, la mer a monté de <span class="math inline">\(\frac{1 + 2 + 3}{12} = \frac{6}{12}\)</span> du marnage : <span class="math inline">\(0{,}43 + \frac{6}{12} \cdot 4{,}12 = 2{,}49\)</span> m. Trois durées font <span class="math inline">\(3 \cdot 338 : 6 = 169\)</span> min, soit 2 h 49 min : il est 10 h 08.</p></li>
+<li><p><span class="math inline">\(x^{2} + 1 &gt; 0\)</span> pour tout <span class="math inline">\(x\)</span> et <span class="math inline">\(-2 &lt; 1\)</span> : <span class="math inline">\(\int_{-2}^{1} (x^{2} + 1) \,\mathrm{d} x &gt; 0\)</span>.</p></li>
+<li><p><span class="math inline">\(\int_{3}^{1} (x^{2} + 1) \,\mathrm{d} x = - \int_{1}^{3} (x^{2} + 1) \,\mathrm{d} x\)</span>, et <span class="math inline">\(\int_{1}^{3} (x^{2} + 1) \,\mathrm{d} x &gt; 0\)</span> : l’intégrale est négative.</p></li>
+<li><p>Le graphique de <span class="math inline">\(\sin\)</span> est symétrique par rapport à l’origine : la partie sous l’axe sur <span class="math inline">\([-\pi ; 0]\)</span> a la même aire que la partie au-dessus sur <span class="math inline">\([0 ; \pi]\)</span>. <span class="math inline">\(\int_{-\pi}^{\pi} \sin x \,\mathrm{d} x = 0\)</span>.</p></li>
 </ol>
 </div>
 </details>
 </div>
 <div id="tabset-2-5" class="tab-pane" role="tabpanel" aria-labelledby="tabset-2-5-tab">
 <ul>
-<li>Diviser des mètres par des minutes et donner le résultat en m/h : convertir d’abord la durée en heures.</li>
-<li>Oublier la hauteur de basse mer (0,43 m) dans la hauteur d’eau.</li>
+<li>Répondre « positive » en b) parce que la fonction est positive : l’ordre des bornes compte aussi.</li>
 </ul>
 </div>
 </div>
 </div>
 </div>
-<div id="exercice-1-3" class="exo" data-sorte="exercice" data-num="1.3" data-page="5" data-phys="8" data-id="6UAA3.ex.003" data-type="exercice" data-tags="">
+<div id="exercice-1-14" class="exo" data-sorte="exercice" data-num="1.14" data-page="19" data-phys="21" data-id="6UAA3.ex.003" data-type="exercice" data-tags="">
 <div class="exo-tete">
-<p><span class="exo-titre">✎ Exercice 1.3</span> <span class="exo-meta"><span class="exo-comp" data-tip="T1 : Résoudre un problème nécessitant le calcul intégral (calculs d’aires ou de volumes)." tabindex="0">T1</span> ★★☆</span></p>
+<p><span class="exo-titre">✎ Exercice 1.14</span> <span class="exo-meta"><span class="exo-comp" data-tip="T1 : Résoudre un problème nécessitant le calcul intégral (calculs d’aires ou de volumes)." tabindex="0">T1</span> ★★☆</span></p>
 </div>
 <div class="exo-corps">
-<p>Sciensano estime chaque jour les décès « attendus » à partir des cinq années précédentes. La <em>surmortalité</em> sur une période est la somme, jour après jour, de l’écart entre les décès observés et les décès attendus ; les jours où cet écart est négatif sont soustraits<a href="#fn4" class="footnote-ref" id="fnref4" role="doc-noteref"><sup>4</sup></a>. En Belgique :</p>
+<p>Sciensano estime chaque jour les décès « attendus » à partir des cinq années précédentes. La <em>surmortalité</em> sur une période est la somme, jour après jour, de l’écart entre les décès observés et les décès attendus ; les jours où cet écart est négatif sont soustraits<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a>. En Belgique :</p>
 <ul>
 <li>du 10 mars au 21 juin 2020 : 8 502 décès en excès ;</li>
 <li>du 20 mars au 28 avril 2020 (jours où l’excès est statistiquement significatif) : 7 893 décès en excès ;</li>
@@ -602,7 +648,7 @@ Je veux plus de détails
 <ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-3-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-3-1" role="tab" aria-controls="tabset-3-1" aria-selected="true" href="">Indice 1</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-3-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-3-2" role="tab" aria-controls="tabset-3-2" aria-selected="false" href="">Indice 2</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-3-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-3-3" role="tab" aria-controls="tabset-3-3" aria-selected="false" href="">Indice 3</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-3-4-tab" data-bs-toggle="tab" data-bs-target="#tabset-3-4" role="tab" aria-controls="tabset-3-4" aria-selected="false" href="">Solution</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-3-5-tab" data-bs-toggle="tab" data-bs-target="#tabset-3-5" role="tab" aria-controls="tabset-3-5" aria-selected="false" href="">Pièges</a></li></ul>
 <div class="tab-content">
 <div id="tabset-3-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-3-1-tab">
-<p>Relis la <a href="#propriete-1-1">propriété 1.1</a> : une somme de produits peut contenir des termes négatifs.</p>
+<p>Relis la <a href="#propriete-1-4">propriété 1.4</a> (relation de Chasles) : une somme de produits peut contenir des termes négatifs.</p>
 </div>
 <div id="tabset-3-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-3-2-tab">
 <p>La période du 10 mars au 21 juin contient-elle celle du 20 mars au 28 avril ?</p>
@@ -637,74 +683,12 @@ Je veux plus de détails
 </div>
 </div>
 </div>
-<div id="exercice-1-4" class="exo" data-sorte="exercice" data-num="1.4" data-page="6" data-phys="9" data-id="6UAA3.ex.004" data-type="exercice" data-tags="">
-<div class="exo-tete">
-<p><span class="exo-titre">✎ Exercice 1.4</span> <span class="exo-meta"><span class="exo-comp" data-tip="T1 : Résoudre un problème nécessitant le calcul intégral (calculs d’aires ou de volumes)." tabindex="0">T1</span> ★★★</span></p>
-</div>
-<div class="exo-corps">
-<p>En 2025, les émissions mondiales de CO₂ sont estimées à 38,1 milliards de tonnes (Gt) pour les combustibles fossiles et 4,1 Gt pour les changements d’utilisation des terres. Le Global Carbon Project estime que quatre années d’émissions au niveau de 2025 suffisent pour atteindre un réchauffement de 1,5 °C, avec une chance sur deux<a href="#fn5" class="footnote-ref" id="fnref5" role="doc-noteref"><sup>5</sup></a>. On appelle <em>budget carbone</em> <span class="math inline">\(B\)</span> la quantité de CO₂ qui peut encore être émise.</p>
-<ol type="a">
-<li><p>Calcule le débit d’émission de 2025, en Gt/an, puis <span class="math inline">\(B\)</span>.</p></li>
-<li><p>On suppose que le débit diminue de façon régulière, en ligne droite, jusqu’à 0 en <span class="math inline">\(T\)</span> années. Représente le débit en fonction du temps et exprime les émissions totales en fonction de <span class="math inline">\(T\)</span>.</p></li>
-<li><p>Quelle valeur de <span class="math inline">\(T\)</span> épuise exactement le budget <span class="math inline">\(B\)</span> ?</p></li>
-</ol>
-<div class="rep-bloc">
-<ol type="a">
-<li><span class="math inline">\(38{,}1 + 4{,}1 = 42{,}2\)</span> Gt/an ; <span class="math inline">\(B = 4 \cdot 42{,}2 = 168{,}8\)</span> Gt. b) Le graphique du débit est un segment de <span class="math inline">\((0 ; 42{,}2)\)</span> à <span class="math inline">\((T ; 0)\)</span>. Les émissions totales sont l’aire du triangle : <span class="math inline">\(\frac{42{,}2 \cdot T}{2} = 21{,}1 T\)</span> Gt. c) <span class="math inline">\(21{,}1 T = 168{,}8\)</span> donne <span class="math inline">\(T = 8\)</span> ans : une diminution régulière jusqu’à zéro en 8 ans épuise le budget.</li>
-</ol>
-</div>
-</div>
-</div>
-<div class="aides">
-<div class="tabset-margin-container"></div><div class="panel-tabset">
-<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-4-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-4-1" role="tab" aria-controls="tabset-4-1" aria-selected="true" href="">Indice 1</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-4-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-4-2" role="tab" aria-controls="tabset-4-2" aria-selected="false" href="">Indice 2</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-4-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-4-3" role="tab" aria-controls="tabset-4-3" aria-selected="false" href="">Indice 3</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-4-4-tab" data-bs-toggle="tab" data-bs-target="#tabset-4-4" role="tab" aria-controls="tabset-4-4" aria-selected="false" href="">Solution</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-4-5-tab" data-bs-toggle="tab" data-bs-target="#tabset-4-5" role="tab" aria-controls="tabset-4-5" aria-selected="false" href="">Pièges</a></li></ul>
-<div class="tab-content">
-<div id="tabset-4-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-4-1-tab">
-<p>Relis la <a href="#propriete-1-1">propriété 1.1</a> : la quantité émise est l’aire sous le graphique du débit.</p>
-</div>
-<div id="tabset-4-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-4-2-tab">
-<p>Quelle figure le graphique du débit forme-t-il avec les axes ?</p>
-</div>
-<div id="tabset-4-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-4-3-tab">
-<p>Le triangle a pour base <span class="math inline">\(T\)</span> et pour hauteur 42,2.</p>
-</div>
-<div id="tabset-4-4" class="tab-pane" role="tabpanel" aria-labelledby="tabset-4-4-tab">
-<div class="reponse">
-<ol type="a">
-<li>42,2 Gt/an ; <span class="math inline">\(B = 168{,}8\)</span> Gt. b) <span class="math inline">\(21{,}1 T\)</span> Gt. c) <span class="math inline">\(T = 8\)</span> ans.</li>
-</ol>
-</div>
-<details class="tw-details">
-<summary>
-Je veux plus de détails
-</summary>
-<div class="tw-expl">
-<ol type="a">
-<li><p>Débit de 2025 : <span class="math inline">\(38{,}1 + 4{,}1 = 42{,}2\)</span> Gt/an. <span class="math inline">\(B = 4 \cdot 42{,}2 = 168{,}8\)</span> Gt.</p></li>
-<li><p>Le graphique du débit est le segment qui joint <span class="math inline">\((0 ; 42{,}2)\)</span> à <span class="math inline">\((T ; 0)\)</span>. La quantité émise est l’aire du triangle formé avec les axes : <span class="math inline">\(\frac{42{,}2 \cdot T}{2} = 21{,}1 T\)</span> Gt.</p></li>
-<li><p><span class="math inline">\(21{,}1 T = 168{,}8\)</span> donne <span class="math inline">\(T = 8\)</span>. Une diminution régulière jusqu’à zéro en 8 ans épuise exactement le budget.</p></li>
-</ol>
-</div>
-</details>
-</div>
-<div id="tabset-4-5" class="tab-pane" role="tabpanel" aria-labelledby="tabset-4-5-tab">
-<ul>
-<li>Prendre le rectangle <span class="math inline">\(42{,}2 \cdot T\)</span> : le débit diminue, il ne reste pas constant.</li>
-</ul>
-</div>
-</div>
-</div>
-</div>
 
 
 <section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
 <hr>
 <ol>
-<li id="fn1"><p>Météo Consult Marine, horaires des marées d’Oostende, novembre 2026 (prévisions), marine.meteoconsult.fr, consulté le 4 novembre 2026.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn2"><p>« Marées, calculez les hauteurs d’eau et comprenez la règle des douzièmes », bateaux.com, consulté le 4 novembre 2026.<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn3"><p>Météo Consult Marine, horaires des marées d’Oostende, novembre 2026 (prévisions), consulté le 4 novembre 2026.<a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn4"><p>Bustos Sierra, N. et al.&nbsp;(2021). <em>Surmortalité durant l’épidémie de COVID-19 en Belgique</em>. Sciensano, D/2021/14.440/63.<a href="#fnref4" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn5"><p>Global Carbon Project (2025). <em>The Global Carbon Budget FAQs 2025</em>, globalcarbonbudget.org, consulté le 4 novembre 2026.<a href="#fnref5" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn1"><p>Bustos Sierra, N. et al.&nbsp;(2021). <em>Surmortalité durant l’épidémie de COVID-19 en Belgique</em>. Sciensano, D/2021/14.440/63.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 </ol>
 </section>
 
@@ -1460,13 +1444,13 @@ window.TYPWEB = {"cle": "integrales", "uaa": "6UAA3", "pdf": "integrales.pdf", "
   </script>
 <nav class="page-navigation">
   <div class="nav-page nav-page-previous">
-      <a href="../ch1-lintegrale-une-accum/index.html" class="pagination-link" aria-label="Chapitre 1 — L’intégrale, une accumulation">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Chapitre 1 — L’intégrale, une accumulation</span>
+      <a href="../ch1-lintegrale-une-accum/3-lintegrale-definie.html" class="pagination-link" aria-label="L’intégrale définie">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-title">L’intégrale définie</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="../ch1-lintegrale-une-accum/2-debit-variable-approximations-par-defaut.html" class="pagination-link" aria-label="Débit variable : approximations par défaut et par excès">
-        <span class="nav-page-text"><span class="chapter-title">Débit variable : approximations par défaut et par excès</span></span> <i class="bi bi-arrow-right-short"></i>
+      <a href="../ch1-lintegrale-une-accum/5-references.html" class="pagination-link" aria-label="Références">
+        <span class="nav-page-text"><span class="chapter-title">Références</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>

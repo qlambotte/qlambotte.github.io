@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Propriétés de l’intégrale – Intégrales</title>
+<title>Accumuler à débit constant par paliers – Intégrales</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -35,8 +35,8 @@ ul.task-list li input[type="checkbox"] {
 <script src="../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../">
-<link href="../ch1-lintegrale-une-accum/5-references.html" rel="next">
-<link href="../ch1-lintegrale-une-accum/3-lintegrale-definie.html" rel="prev">
+<link href="../ch1-lintegrale-une-accum/2-debit-variable-approximations-par-defaut.html" rel="next">
+<link href="../ch1-lintegrale-une-accum/index.html" rel="prev">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="../site_libs/quarto-html/popper.min.js"></script>
@@ -129,7 +129,7 @@ window.Quarto = {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Basculer la barre latérale" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../ch1-lintegrale-une-accum/index.html">Chapitre 1 — L’intégrale, une accumulation</a></li><li class="breadcrumb-item"><a href="../ch1-lintegrale-une-accum/4-proprietes-de-lintegrale.html"><span class="chapter-title">Propriétés de l’intégrale</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../ch1-lintegrale-une-accum/index.html">Chapitre 1 — L’intégrale, une accumulation</a></li><li class="breadcrumb-item"><a href="../ch1-lintegrale-une-accum/1-accumuler-a-debit-constant-par.html"><span class="chapter-title">Accumuler à débit constant par paliers</span></a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Basculer la barre latérale" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Recherche" onclick="window.quartoOpenSearch();">
@@ -175,7 +175,7 @@ window.Quarto = {
       <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../ch1-lintegrale-une-accum/1-accumuler-a-partir-dun-debit.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Accumuler à partir d’un débit</span></a>
+  <a href="../ch1-lintegrale-une-accum/1-accumuler-a-debit-constant-par.html" class="sidebar-item-text sidebar-link active"><span class="chapter-title">Accumuler à débit constant par paliers</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -190,7 +190,7 @@ window.Quarto = {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../ch1-lintegrale-une-accum/4-proprietes-de-lintegrale.html" class="sidebar-item-text sidebar-link active"><span class="chapter-title">Propriétés de l’intégrale</span></a>
+  <a href="../ch1-lintegrale-une-accum/4-enchainer-des-integrales.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Enchaîner des intégrales</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -257,12 +257,12 @@ window.Quarto = {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../ch3-calculer-des-primiti/4-calculer-des-integrales.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Calculer des intégrales</span></a>
+  <a href="../ch3-calculer-des-primiti/4-choisir-une-methode.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Choisir une méthode</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../ch3-calculer-des-primiti/5-choisir-une-methode.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Choisir une méthode</span></a>
+  <a href="../ch3-calculer-des-primiti/5-calculer-des-integrales.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Calculer des intégrales</span></a>
   </div>
 </li>
       </ul>
@@ -329,9 +329,9 @@ window.Quarto = {
 <!-- main -->
 <main class="content" id="quarto-document-content">
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../ch1-lintegrale-une-accum/index.html">Chapitre 1 — L’intégrale, une accumulation</a></li><li class="breadcrumb-item"><a href="../ch1-lintegrale-une-accum/4-proprietes-de-lintegrale.html"><span class="chapter-title">Propriétés de l’intégrale</span></a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../ch1-lintegrale-une-accum/index.html">Chapitre 1 — L’intégrale, une accumulation</a></li><li class="breadcrumb-item"><a href="../ch1-lintegrale-une-accum/1-accumuler-a-debit-constant-par.html"><span class="chapter-title">Accumuler à débit constant par paliers</span></a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title"><span class="chapter-title">Propriétés de l’intégrale</span></h1>
+<h1 class="title"><span class="chapter-title">Accumuler à débit constant par paliers</span></h1>
 </div>
 
 
@@ -349,65 +349,288 @@ window.Quarto = {
 
 
 <!-- GÉNÉRÉ par typweb à partir des notes Typst : NE PAS ÉDITER (les modifications seraient écrasées). -->
-<div id="activite-1-3" class="theo theo-activite" data-sorte="activite" data-num="1.3" data-page="12" data-phys="15" data-id="6UAA3.conjecturer-proprietes" data-type="activite" data-tags="">
+<div id="activite-1-1" class="theo theo-activite" data-sorte="activite" data-num="1.1" data-page="1" data-phys="3" data-id="6UAA3.batterie-telephone" data-type="activite" data-tags="">
 <div class="theo-head">
-<p><strong>Activité 1.3</strong> — conjecturer des propriétés</p>
+<p><strong>Activité 1.1</strong> — la batterie du téléphone</p>
 </div>
 <div class="theo-body">
-<p>On reprend <span class="math inline">\(f(x) = |x| - 1\)</span> (exercice 1.9) et <span class="math inline">\(g(x) = 2\)</span>.</p>
+<p>Le niveau de la batterie d’un téléphone s’exprime en pourcentage de sa capacité. Le <em>débit</em> de la batterie est la vitesse à laquelle ce niveau varie, en pour cent par heure (%/h). Il est négatif quand la batterie se vide et positif quand elle se charge : un débit de <span class="math inline">\(-10\)</span> %/h pendant 2 h fait baisser le niveau de 20&nbsp;%.</p>
+<p>Le mercredi à 07 h 00, la batterie du téléphone de Lina est à 100&nbsp;%. Le tableau donne le débit de la batterie pendant la journée. C’est une journée modèle, mais la charge suit les indications du fabricant : la charge rapide remplit la moitié de la batterie en 30 minutes<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a>, puis elle ralentit au-delà de 80&nbsp;% pour ménager la batterie<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a>.</p>
+<div class="tableau">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: center;"><strong>Plage horaire</strong></th>
+<th style="text-align: center;"><strong>Durée (h)</strong></th>
+<th style="text-align: center;"><strong>Utilisation</strong></th>
+<th style="text-align: center;"><strong>Débit (%/h)</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">07 h 00 – 08 h 00</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">bus : musique, réseaux sociaux</td>
+<td style="text-align: center;"><span class="math inline">\(-10\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">08 h 00 – 12 h 00</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">en cours, téléphone en veille</td>
+<td style="text-align: center;"><span class="math inline">\(-5\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">12 h 00 – 13 h 00</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">temps de midi : vidéos</td>
+<td style="text-align: center;"><span class="math inline">\(-20\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">13 h 00 – 15 h 00</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">jeux à la maison</td>
+<td style="text-align: center;"><span class="math inline">\(-10\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">15 h 00 – 15 h 30</td>
+<td style="text-align: center;"><span class="math inline">\(0{,}5\)</span></td>
+<td style="text-align: center;">charge rapide</td>
+<td style="text-align: center;"><span class="math inline">\(+100\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">15 h 30 – 16 h 30</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">charge lente</td>
+<td style="text-align: center;"><span class="math inline">\(+20\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">16 h 30 – 19 h 00</td>
+<td style="text-align: center;"><span class="math inline">\(2{,}5\)</span></td>
+<td style="text-align: center;">sortie : GPS, photos</td>
+<td style="text-align: center;"><span class="math inline">\(-12\)</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Le graphique représente ce débit <span class="math inline">\(r\)</span> en fonction du temps <span class="math inline">\(t\)</span>, en heures écoulées depuis 07 h 00 (<span class="math inline">\(t = 0\)</span> à 07 h 00, <span class="math inline">\(t = 8\)</span> à 15 h 00). La valeur du débit est écrite sur chaque palier.</p>
 <ol type="a">
-<li>Calcule <span class="math inline">\(\int_{-3}^{0} f(x) \,\mathrm{d} x\)</span> et <span class="math inline">\(\int_{0}^{3} f(x) \,\mathrm{d} x\)</span>. Compare leur somme à <span class="math inline">\(\int_{-3}^{3} f(x) \,\mathrm{d} x\)</span>.</li>
+<li>Pendant quelles plages horaires la batterie se vide-t-elle ? Pendant lesquelles se charge-t-elle ? Comment le voit-on sur le graphique ?</li>
 </ol>
 <div class="rep-bloc">
-<p>Chacune vaut <span class="math inline">\(2 - 0{,}5 = 1{,}5\)</span> ; la somme vaut 3, comme <span class="math inline">\(\int_{-3}^{3} f(x) \,\mathrm{d} x\)</span>.</p>
+<p>Elle se vide de 07 h 00 à 15 h 00 et de 16 h 30 à 19 h 00 : le débit est négatif, les paliers sont sous l’axe. Elle se charge de 15 h 00 à 16 h 30 : le débit est positif, les paliers sont au-dessus de l’axe.</p>
 </div>
 <ol start="2" type="a">
-<li>Calcule <span class="math inline">\(\int_{1}^{3} 2 f(x) \,\mathrm{d} x\)</span> en doublant les hauteurs du graphique. Compare à <span class="math inline">\(\int_{1}^{3} f(x) \,\mathrm{d} x\)</span>.</li>
+<li>De combien le niveau de la batterie varie-t-il entre 07 h 00 et 08 h 00 ? Entre 08 h 00 et 12 h 00 ?</li>
 </ol>
 <div class="rep-bloc">
-<p>Les hauteurs doublent, les aires aussi : <span class="math inline">\(\int_{1}^{3} 2 f(x) \,\mathrm{d} x = 4 = 2 \cdot \int_{1}^{3} f(x) \,\mathrm{d} x\)</span>.</p>
+<p><span class="math inline">\(-10 \cdot 1 = -10\)</span>&nbsp;% ; <span class="math inline">\(-5 \cdot 4 = -20\)</span>&nbsp;%.</p>
 </div>
 <ol start="3" type="a">
-<li>Le graphique de <span class="math inline">\(f + g\)</span> est celui de <span class="math inline">\(f\)</span> monté de 2 unités. Calcule <span class="math inline">\(\int_{-3}^{3} (f(x) + g(x)) \,\mathrm{d} x\)</span> et compare à <span class="math inline">\(\int_{-3}^{3} f(x) \,\mathrm{d} x + \int_{-3}^{3} g(x) \,\mathrm{d} x\)</span>.</li>
+<li>Sur le graphique, calcule l’aire du rectangle compris entre l’axe et le palier de 08 h 00 à 12 h 00 (de <span class="math inline">\(t = 1\)</span> à <span class="math inline">\(t = 5\)</span>). Son unité est le produit des unités des deux axes : laquelle est-ce ? Compare avec b).</li>
 </ol>
 <div class="rep-bloc">
-<p><span class="math inline">\(f(x) + 2 = |x| + 1 &gt; 0\)</span> : deux trapèzes d’aire <span class="math inline">\(\frac{(1 + 4) \cdot 3}{2} = 7{,}5\)</span>, total 15. Et <span class="math inline">\(3 + 12 = 15\)</span>.</p>
+<p>Aire : <span class="math inline">\(4 \cdot 5 = 20\)</span>. Unité : <span class="math inline">\(\text{\%/h} \cdot \text{h} = \text{\%}\)</span>. Le rectangle est sous l’axe : si on compte son aire négativement, on obtient <span class="math inline">\(-20\)</span>&nbsp;%, la variation du niveau entre 08 h 00 et 12 h 00.</p>
+</div>
+<ol start="4" type="a">
+<li>Quel est le niveau de la batterie à 15 h 00 ?</li>
+</ol>
+<div class="rep-bloc">
+<p><span class="math inline">\(100 - 10 - 20 - 20 - 20 = 30\)</span>&nbsp;%.</p>
+</div>
+<ol start="5" type="a">
+<li>Quel est le niveau de la batterie à 15 h 30 ? À 16 h 30 ?</li>
+</ol>
+<div class="rep-bloc">
+<p>À 15 h 30 : <span class="math inline">\(30 + 100 \cdot 0{,}5 = 80\)</span>&nbsp;%. À 16 h 30 : <span class="math inline">\(80 + 20 \cdot 1 = 100\)</span>&nbsp;%.</p>
+</div>
+<ol start="6" type="a">
+<li>Si la charge était restée rapide (100&nbsp;%/h) après 15 h 00, à quelle heure la batterie aurait-elle été pleine ?</li>
+</ol>
+<div class="rep-bloc">
+<p>Il manque <span class="math inline">\(100 - 30 = 70\)</span>&nbsp;% à 15 h 00 : <span class="math inline">\(70 : 100 = 0{,}7\)</span> h, soit 42 min. La batterie aurait été pleine à 15 h 42.</p>
+</div>
+<ol start="7" type="a">
+<li>Calcule la variation du niveau entre 07 h 00 et 19 h 00 en additionnant les aires de tous les rectangles, comptées positivement au-dessus de l’axe et négativement en dessous. Quel est le niveau à 19 h 00 ?</li>
+</ol>
+<div class="rep-bloc">
+<p><span class="math inline">\(-10 - 20 - 20 - 20 + 50 + 20 - 30 = -30\)</span>&nbsp;% : la batterie est à <span class="math inline">\(100 - 30 = 70\)</span>&nbsp;% à 19 h 00.</p>
+</div>
+<ol start="8" type="a">
+<li>On note <span class="math inline">\(A(t)\)</span> la variation du niveau entre 07 h 00 et l’instant <span class="math inline">\(t\)</span>. Complète le tableau, puis place les points <span class="math inline">\((t ; A(t))\)</span> dans le repère et relie-les.</li>
+</ol>
+<div class="tableau">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 11%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: center;"><span class="math inline">\(t\)</span> (h)</th>
+<th style="text-align: center;">0</th>
+<th style="text-align: center;">1</th>
+<th style="text-align: center;">5</th>
+<th style="text-align: center;">6</th>
+<th style="text-align: center;">8</th>
+<th style="text-align: center;"><span class="math inline">\(8{,}5\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(9{,}5\)</span></th>
+<th style="text-align: center;">12</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">\(A(t)\)</span> (%)</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;"><span class="rep"><span class="math inline">\(-10\)</span></span></td>
+<td style="text-align: center;"><span class="rep"><span class="math inline">\(-30\)</span></span></td>
+<td style="text-align: center;"><span class="rep"><span class="math inline">\(-50\)</span></span></td>
+<td style="text-align: center;"><span class="rep"><span class="math inline">\(-70\)</span></span></td>
+<td style="text-align: center;"><span class="rep"><span class="math inline">\(-20\)</span></span></td>
+<td style="text-align: center;"><span class="rep">0</span></td>
+<td style="text-align: center;"><span class="rep"><span class="math inline">\(-30\)</span></span></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="typst-fig">
+<p><img src="../_figures/a1bc23a05481f2.svg" class="img-fluid" alt="Figure du cours"></p>
 </div>
 </div>
 </div>
-<div id="propriete-1-4" class="theo theo-propriete" data-sorte="propriete" data-num="1.4" data-page="12" data-phys="15" data-id="6UAA3.proprietes-integrale-2" data-type="propriete" data-tags="">
+<div id="definition-1-1" class="theo theo-definition" data-sorte="definition" data-num="1.1" data-page="3" data-phys="5" data-id="6UAA3.debit" data-type="definition" data-tags="">
 <div class="theo-head">
-<p><strong>Propriété 1.4</strong> — propriétés de l’intégrale</p>
+<p><strong>Définition 1.1</strong> — débit</p>
 </div>
 <div class="theo-body">
-<p>Pour des fonctions <span class="math inline">\(f\)</span> et <span class="math inline">\(g\)</span> et des nombres <span class="math inline">\(a\)</span>, <span class="math inline">\(b\)</span>, <span class="math inline">\(c\)</span>, <span class="math inline">\(k\)</span> :</p>
+<p>Une grandeur <span class="math inline">\(Q\)</span> varie au cours du temps. Entre les instants <span class="math inline">\(t_{1}\)</span> et <span class="math inline">\(t_{2}\)</span>, elle passe de la valeur <span class="math inline">\(Q_{1}\)</span> à la valeur <span class="math inline">\(Q_{2}\)</span>. Le <em>débit moyen</em> de <span class="math inline">\(Q\)</span> entre <span class="math inline">\(t_{1}\)</span> et <span class="math inline">\(t_{2}\)</span> est</p>
+<p><span class="math display">\[
+r = \frac{Q_{2} - Q_{1}}{t_{2} - t_{1}}.
+\]</span></p>
+<p>Le débit est <em>constant</em> si <span class="math inline">\(Q\)</span> varie de la même quantité pendant des durées égales.</p>
+</div>
+</div>
+<div id="remarque-1-1" class="theo theo-remarque" data-sorte="remarque" data-num="1.1" data-page="3" data-phys="5" data-id="6UAA3.rem.debit" data-type="remarque" data-tags="">
+<div class="theo-head">
+<p><strong>Remarque 1.1</strong> — lire un débit</p>
+</div>
+<div class="theo-body">
+<p>Le débit moyen est la variation de la grandeur par unité de temps.</p>
 <ul>
-<li><em>relation de Chasles</em> : <span class="math inline">\(\int_{a}^{b} f(x) \,\mathrm{d} x + \int_{b}^{c} f(x) \,\mathrm{d} x = \int_{a}^{c} f(x) \,\mathrm{d} x\)</span> ;</li>
-<li><span class="math inline">\(\int_{a}^{b} k f(x) \,\mathrm{d} x = k \int_{a}^{b} f(x) \,\mathrm{d} x\)</span> ;</li>
-<li><span class="math inline">\(\int_{a}^{b} (f(x) + g(x)) \,\mathrm{d} x = \int_{a}^{b} f(x) \,\mathrm{d} x + \int_{a}^{b} g(x) \,\mathrm{d} x\)</span> ;</li>
-<li>si <span class="math inline">\(a &lt; b\)</span> et <span class="math inline">\(f(x) \geq 0\)</span> pour tout <span class="math inline">\(x\)</span> de <span class="math inline">\([a ; b]\)</span>, alors <span class="math inline">\(\int_{a}^{b} f(x) \,\mathrm{d} x \geq 0\)</span>.</li>
+<li>Il est positif quand la grandeur augmente, négatif quand elle diminue.</li>
+<li>Son unité est l’unité de la grandeur divisée par l’unité du temps.</li>
 </ul>
-<div class="ia" data-ia="graphique" data-cfg="{&quot;xmin&quot;: -0.3, &quot;xmax&quot;: 3.4, &quot;ymin&quot;: -0.4, &quot;ymax&quot;: 3.4, &quot;courbes&quot;: [{&quot;f&quot;: {&quot;js&quot;: &quot;(((0.3 * x) * x) + 0.5)&quot;}, &quot;style&quot;: &quot;plein&quot;}], &quot;zones&quot;: [{&quot;f&quot;: {&quot;js&quot;: &quot;(((0.3 * x) * x) + 0.5)&quot;}, &quot;g&quot;: null, &quot;a&quot;: 0.4, &quot;b&quot;: 1.8, &quot;style&quot;: &quot;&quot;}, {&quot;f&quot;: {&quot;js&quot;: &quot;(((0.3 * x) * x) + 0.5)&quot;}, &quot;g&quot;: null, &quot;a&quot;: 1.8, &quot;b&quot;: 2.9, &quot;style&quot;: &quot;&quot;}], &quot;rectangles&quot;: [], &quot;segments&quot;: [[0.4, 0.0, 0.4, 3.3, &quot;tirets&quot;], [1.8, 0.0, 1.8, 3.3, &quot;tirets&quot;], [2.9, 0.0, 2.9, 3.3, &quot;tirets&quot;]], &quot;points&quot;: [], &quot;textes&quot;: [[0.5, 3.1, &quot;a&quot;], [1.9, 3.1, &quot;b&quot;], [3.0, 3.1, &quot;c&quot;], [1.1, 1.6, &quot;intₐᵇ f&quot;], [2.35, 3.0, &quot;int_bᶜ f&quot;]], &quot;grille&quot;: false, &quot;xlabel&quot;: &quot;x&quot;, &quot;ylabel&quot;: &quot;y&quot;}"></div>
-<p>Relation de Chasles : les deux zones forment la zone de <span class="math inline">\(a\)</span> à <span class="math inline">\(c\)</span>.</p>
+<p>Sur le graphique de <span class="math inline">\(Q\)</span>, le débit moyen est la pente de la droite qui joint les points <span class="math inline">\((t_{1} ; Q_{1})\)</span> et <span class="math inline">\((t_{2} ; Q_{2})\)</span>. Quand le débit est constant, le graphique de <span class="math inline">\(Q\)</span> est une droite.</p>
+<div class="ia" data-ia="graphique" data-cfg="{&quot;xmin&quot;: -0.3, &quot;xmax&quot;: 6.0, &quot;ymin&quot;: -0.3, &quot;ymax&quot;: 3.4, &quot;courbes&quot;: [{&quot;f&quot;: {&quot;js&quot;: &quot;((0.6 + (0.9 * x)) - ((0.1 * x) * x))&quot;}, &quot;style&quot;: &quot;plein&quot;}], &quot;zones&quot;: [], &quot;rectangles&quot;: [], &quot;segments&quot;: [[1.0, 1.4, 4.5, 2.625, &quot;plein&quot;], [1.0, 0.0, 1.0, 1.4, &quot;tirets&quot;], [4.5, 0.0, 4.5, 2.625, &quot;tirets&quot;], [1.0, 1.4, 4.5, 1.4, &quot;tirets&quot;], [4.75, 1.4, 4.75, 2.625, &quot;fleche&quot;]], &quot;points&quot;: [[1.0, 1.4], [4.5, 2.625]], &quot;textes&quot;: [[1.0, -0.22, &quot;t₁&quot;], [4.5, -0.22, &quot;t₂&quot;], [0.65, 1.55, &quot;Q₁&quot;], [4.15, 2.85, &quot;Q₂&quot;], [5.45, 2.0, &quot;Q₂ - Q₁&quot;], [2.75, 1.2, &quot;t₂ - t₁&quot;]], &quot;grille&quot;: false, &quot;xlabel&quot;: &quot;t&quot;, &quot;ylabel&quot;: &quot;Q&quot;}"></div>
+<div class="tableau">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: center;"><strong>Grandeur</strong></th>
+<th style="text-align: center;"><strong>Débit (unité)</strong></th>
+<th style="text-align: center;"><strong>Exemple</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">volume d’eau d’une baignoire</td>
+<td style="text-align: center;">entrée moins sortie (L/min)</td>
+<td style="text-align: center;">bonde ouverte, robinet fermé : <span class="math inline">\(-15\)</span> L/min</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">position d’une voiture sur une route</td>
+<td style="text-align: center;">vitesse (km/h)</td>
+<td style="text-align: center;">négative en marche arrière</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">énergie produite par des panneaux solaires</td>
+<td style="text-align: center;">puissance (kW, c’est-à-dire kWh/h)</td>
+<td style="text-align: center;">2 kW pendant 3 h : 6 kWh produits</td>
+</tr>
+</tbody>
+</table>
 </div>
 </div>
-<div id="exercice-1-11" class="exo" data-sorte="exercice" data-num="1.11" data-page="13" data-phys="16" data-id="6UAA3.ex.011" data-type="exercice" data-tags="">
+</div>
+<div id="propriete-1-1" class="theo theo-propriete" data-sorte="propriete" data-num="1.1" data-page="4" data-phys="6" data-id="6UAA3.variation-debit-constant-morceaux" data-type="propriete" data-tags="">
+<div class="theo-head">
+<p><strong>Propriété 1.1</strong> — débit constant par paliers</p>
+</div>
+<div class="theo-body">
+<p>Soit une grandeur dont le débit est constant par paliers : il vaut <span class="math inline">\(r_{1}\)</span> pendant une durée <span class="math inline">\(\Delta t_{1}\)</span>, puis <span class="math inline">\(r_{2}\)</span> pendant <span class="math inline">\(\Delta t_{2}\)</span>, …, puis <span class="math inline">\(r_{n}\)</span> pendant <span class="math inline">\(\Delta t_{n}\)</span> (les durées <span class="math inline">\(\Delta t_{i}\)</span> sont positives). Alors la grandeur varie de</p>
+<p><span class="math display">\[
+r_{1} \Delta t_{1} + r_{2} \Delta t_{2} + \ldots + r_{n} \Delta t_{n}.
+\]</span></p>
+</div>
+</div>
+<div id="remarque-1-2" class="theo theo-remarque" data-sorte="remarque" data-num="1.2" data-page="4" data-phys="6" data-id="6UAA3.rem.paliers" data-type="remarque" data-tags="">
+<div class="theo-head">
+<p><strong>Remarque 1.2</strong> — lecture graphique</p>
+</div>
+<div class="theo-body">
+<p>Sur le graphique du débit, chaque produit <span class="math inline">\(r_{i} \Delta t_{i}\)</span> est l’aire d’un rectangle, comptée positivement s’il est au-dessus de l’axe (la grandeur augmente) et négativement s’il est en dessous (elle diminue).</p>
+<div class="ia" data-ia="graphique" data-cfg="{&quot;xmin&quot;: -0.3, &quot;xmax&quot;: 7.6, &quot;ymin&quot;: -2.6, &quot;ymax&quot;: 3.6, &quot;courbes&quot;: [], &quot;zones&quot;: [{&quot;f&quot;: {&quot;js&quot;: &quot;2.5&quot;}, &quot;g&quot;: null, &quot;a&quot;: 0.0, &quot;b&quot;: 2.5, &quot;style&quot;: &quot;&quot;}, {&quot;f&quot;: {&quot;js&quot;: &quot;(-1.8)&quot;}, &quot;g&quot;: null, &quot;a&quot;: 2.5, &quot;b&quot;: 4.0, &quot;style&quot;: &quot;neg&quot;}, {&quot;f&quot;: {&quot;js&quot;: &quot;1.2&quot;}, &quot;g&quot;: null, &quot;a&quot;: 4.0, &quot;b&quot;: 7.0, &quot;style&quot;: &quot;&quot;}], &quot;rectangles&quot;: [[0.0, 2.5, 2.5, &quot;&quot;], [2.5, 4.0, -1.8, &quot;&quot;], [4.0, 7.0, 1.2, &quot;&quot;]], &quot;segments&quot;: [[0.0, 3.2, 2.5, 3.2, &quot;fleche&quot;], [2.5, 0.5, 4.0, 0.5, &quot;fleche&quot;], [4.0, 1.8, 7.0, 1.8, &quot;fleche&quot;]], &quot;points&quot;: [], &quot;textes&quot;: [[1.25, 1.25, &quot;r₁ Δ t₁ > 0&quot;], [3.25, -0.9, &quot;r₂ Δ t₂ < 0&quot;], [5.5, 0.6, &quot;r₃ Δ t₃ > 0&quot;], [1.6, 3.45, &quot;Δ t₁&quot;], [3.25, 0.85, &quot;Δ t₂&quot;], [5.5, 2.15, &quot;Δ t₃&quot;], [-0.15, 2.5, &quot;r₁&quot;], [2.3, -1.8, &quot;r₂&quot;], [7.25, 1.2, &quot;r₃&quot;]], &quot;grille&quot;: false, &quot;xlabel&quot;: &quot;t&quot;, &quot;ylabel&quot;: &quot;débit&quot;}"></div>
+<p>Les durées <span class="math inline">\(\Delta t_{i}\)</span> sont positives : le temps s’écoule dans le sens des flèches. Sur la figure, la grandeur varie de <span class="math inline">\(r_{1} \Delta t_{1} + r_{2} \Delta t_{2} + r_{3} \Delta t_{3}\)</span> : les deux rectangles hachurés en trait plein comptent positivement, celui en pointillés négativement.</p>
+<p>Cette « aire » n’est pas une surface : son unité est l’unité du débit multipliée par l’unité du temps. Par exemple, <span class="math inline">\(\text{\%/h} \cdot \text{h} = \text{\%}\)</span> ; <span class="math inline">\(\text{L/min} \cdot \text{min} = \text{L}\)</span> ; <span class="math inline">\(\text{kW} \cdot \text{h} = \text{kWh}\)</span>.</p>
+</div>
+</div>
+<p>Sur le graphique de la batterie, les rectangles au-dessus de l’axe ont une aire totale de <span class="math inline">\(50 + 20 = 70\)</span> et ceux en dessous une aire totale de <span class="math inline">\(10 + 20 + 20 + 20 + 30 = 100\)</span> : le niveau varie de <span class="math inline">\(70 - 100 = -30\)</span>&nbsp;%. On a donc compté les aires <em>avec un signe</em> : « plus » au-dessus de l’axe, « moins » en dessous.</p>
+<p>Un vrai débit ne change pas par paliers : son graphique est une courbe, et les parties situées au-dessus et en dessous de l’axe ne sont plus des rectangles. On veut pourtant continuer à les compter de la même façon, avec un signe. C’est ce que fait l’aire signée, définie pour le graphique de n’importe quelle fonction.</p>
+<div id="definition-1-2" class="theo theo-definition" data-sorte="definition" data-num="1.2" data-page="5" data-phys="7" data-id="6UAA3.aire-signee" data-type="definition" data-tags="">
+<div class="theo-head">
+<p><strong>Définition 1.2</strong> — aire signée</p>
+</div>
+<div class="theo-body">
+<p>Soit <span class="math inline">\(f\)</span> une fonction définie sur <span class="math inline">\([a ; b]\)</span>, avec <span class="math inline">\(a &lt; b\)</span>. L’<em>aire signée</em> entre le graphique de <span class="math inline">\(f\)</span> et l’axe des abscisses, sur <span class="math inline">\([a ; b]\)</span>, est l’aire des parties situées au-dessus de l’axe moins l’aire des parties situées en dessous de l’axe.</p>
+</div>
+</div>
+<div id="remarque-1-3" class="theo theo-remarque" data-sorte="remarque" data-num="1.3" data-page="5" data-phys="7" data-id="6UAA3.rem.aire-signee" data-type="remarque" data-tags="">
+<div class="theo-head">
+<p><strong>Remarque 1.3</strong> — illustration</p>
+</div>
+<div class="theo-body">
+<div class="ia" data-ia="graphique" data-cfg="{&quot;xmin&quot;: -1.0, &quot;xmax&quot;: 2.4, &quot;ymin&quot;: -1.4, &quot;ymax&quot;: 3.4, &quot;courbes&quot;: [{&quot;f&quot;: {&quot;js&quot;: &quot;((x * x) - 1.0)&quot;}, &quot;style&quot;: &quot;plein&quot;}], &quot;zones&quot;: [{&quot;f&quot;: {&quot;js&quot;: &quot;((x * x) - 1.0)&quot;}, &quot;g&quot;: null, &quot;a&quot;: -0.6, &quot;b&quot;: 1.0, &quot;style&quot;: &quot;neg&quot;}, {&quot;f&quot;: {&quot;js&quot;: &quot;((x * x) - 1.0)&quot;}, &quot;g&quot;: null, &quot;a&quot;: 1.0, &quot;b&quot;: 2.0, &quot;style&quot;: &quot;&quot;}], &quot;rectangles&quot;: [], &quot;segments&quot;: [[-0.6, -1.3, -0.6, 3.3, &quot;tirets&quot;], [2.0, -1.3, 2.0, 3.3, &quot;tirets&quot;]], &quot;points&quot;: [], &quot;textes&quot;: [[0.2, -0.45, &quot;A₂&quot;], [1.72, 0.75, &quot;A₁&quot;], [-0.75, 3.1, &quot;a&quot;], [2.12, 3.1, &quot;b&quot;]], &quot;grille&quot;: false, &quot;xlabel&quot;: &quot;x&quot;, &quot;ylabel&quot;: &quot;y&quot;}"></div>
+<p>Sur la figure,</p>
+<p><span class="math display">\[
+\text{aire signée} = A_{1} - A_{2}.
+\]</span></p>
+<p>L’aire signée est négative quand la partie située sous l’axe est la plus grande. Pour un débit, c’est la variation de la grandeur (propriété 1.1).</p>
+</div>
+</div>
+<div id="exercice-1-1" class="exo" data-sorte="exercice" data-num="1.1" data-page="5" data-phys="7" data-id="6UAA3.ex.001" data-type="exercice" data-tags="">
 <div class="exo-tete">
-<p><span class="exo-titre">✎ Exercice 1.11</span> <span class="exo-meta"><span class="exo-comp" data-tip="A3 : Calculer la valeur d’une intégrale définie." tabindex="0">A3</span> ★☆☆</span></p>
+<p><span class="exo-titre">✎ Exercice 1.1</span> <span class="exo-meta"><span class="exo-comp" data-tip="C7 : Interpréter une intégrale définie comme l’accumulation d’une grandeur à partir de son débit, avec ses unités. ‡" tabindex="0">C7</span> ★☆☆</span></p>
 </div>
 <div class="exo-corps">
-<p>On sait que <span class="math inline">\(\int_{0}^{2} f(x) \,\mathrm{d} x = 3\)</span>, <span class="math inline">\(\int_{2}^{5} f(x) \,\mathrm{d} x = -1\)</span> et <span class="math inline">\(\int_{0}^{5} g(x) \,\mathrm{d} x = 4\)</span>. Calcule :</p>
-<div class="colonnes" style="--n:2">
+<p>Le débit de l’eau qui entre dans une cuve est compté négativement quand l’eau sort. Il vaut 12 L/min pendant 10 min, puis <span class="math inline">\(-4\)</span> L/min pendant 15 min, puis 6 L/min pendant 5 min. La cuve contient 100 L au départ.</p>
 <ol type="a">
-<li><p><span class="math inline">\(\int_{0}^{5} f(x) \,\mathrm{d} x\)</span></p></li>
-<li><p><span class="math inline">\(\int_{5}^{0} f(x) \,\mathrm{d} x\)</span></p></li>
-<li><p><span class="math inline">\(\int_{0}^{5} (2 f(x) - g(x)) \,\mathrm{d} x\)</span></p></li>
-<li><p><span class="math inline">\(\int_{2}^{2} f(x) \,\mathrm{d} x\)</span></p></li>
+<li>Représente le débit en fonction du temps.</li>
 </ol>
-</div>
+<div class="ia" data-ia="graphique" data-cfg="{&quot;xmin&quot;: 0.0, &quot;xmax&quot;: 32.0, &quot;ymin&quot;: -6.0, &quot;ymax&quot;: 14.0, &quot;courbes&quot;: [], &quot;zones&quot;: [], &quot;rectangles&quot;: [], &quot;segments&quot;: [], &quot;points&quot;: [], &quot;textes&quot;: [], &quot;grille&quot;: true, &quot;xlabel&quot;: &quot;t (min)&quot;, &quot;ylabel&quot;: &quot;débit (L/min)&quot;}"></div>
+<ol start="2" type="a">
+<li><p>Calcule la variation du volume d’eau pendant les 30 minutes, puis le volume final.</p></li>
+<li><p>Quel est le volume d’eau dans la cuve après 20 min ?</p></li>
+</ol>
 <div class="rep-bloc">
 <ol type="a">
-<li>Chasles : <span class="math inline">\(3 + (-1) = 2\)</span>. b) <span class="math inline">\(-2\)</span>. c) <span class="math inline">\(2 \cdot 2 - 4 = 0\)</span>. d) 0.</li>
+<li>Graphique en paliers : 12 sur <span class="math inline">\([0 ; 10]\)</span>, <span class="math inline">\(-4\)</span> sur <span class="math inline">\([10 ; 25]\)</span>, 6 sur <span class="math inline">\([25 ; 30]\)</span>. b) <span class="math inline">\(12 \cdot 10 + (-4) \cdot 15 + 6 \cdot 5 = 120 - 60 + 30 = 90\)</span> L. Volume final : <span class="math inline">\(100 + 90 = 190\)</span> L. c) <span class="math inline">\(12 \cdot 10 + (-4) \cdot 10 = 80\)</span> L ; volume : <span class="math inline">\(100 + 80 = 180\)</span> L.</li>
 </ol>
 </div>
 </div>
@@ -417,24 +640,18 @@ window.Quarto = {
 <ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">Indice 1</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">Indice 2</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-3" role="tab" aria-controls="tabset-1-3" aria-selected="false" href="">Indice 3</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-4-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-4" role="tab" aria-controls="tabset-1-4" aria-selected="false" href="">Solution</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-5-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-5" role="tab" aria-controls="tabset-1-5" aria-selected="false" href="">Pièges</a></li></ul>
 <div class="tab-content">
 <div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
-<p>Relis la <a href="#propriete-1-4">propriété 1.4</a> et la <a href="../ch1-lintegrale-une-accum/3-lintegrale-definie.html#definition-1-3">définition 1.3</a>.</p>
+<p>Relis la <a href="#propriete-1-1">propriété 1.1</a>.</p>
 </div>
 <div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
-<p>Quelle propriété relie <span class="math inline">\(\int_{0}^{2}\)</span>, <span class="math inline">\(\int_{2}^{5}\)</span> et <span class="math inline">\(\int_{0}^{5}\)</span> ?</p>
+<p>Pendant combien de minutes chaque débit s’applique-t-il ? Avec quel signe ?</p>
 </div>
 <div id="tabset-1-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-3-tab">
-<ol type="a">
-<li>Relation de Chasles : <span class="math inline">\(\int_{0}^{5} f(x) \,\mathrm{d} x = \int_{0}^{2} f(x) \,\mathrm{d} x + \int_{2}^{5} f(x) \,\mathrm{d} x\)</span>.</li>
-</ol>
+<p>Le premier produit vaut <span class="math inline">\(12 \cdot 10 = 120\)</span> L.</p>
 </div>
 <div id="tabset-1-4" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-4-tab">
 <div class="reponse">
-<ol type="a">
-<li><ol start="2" type="1">
-<li><ol start="2" type="a">
-<li><span class="math inline">\(-2\)</span>. c) 0. d) 0.</li>
-</ol></li>
-</ol></li>
+<ol start="2" type="a">
+<li>90 L ; volume final : 190 L. c) 180 L.</li>
 </ol>
 </div>
 <details class="tw-details">
@@ -443,34 +660,81 @@ Je veux plus de détails
 </summary>
 <div class="tw-expl">
 <ol type="a">
-<li><p>Relation de Chasles : <span class="math inline">\(\int_{0}^{5} f(x) \,\mathrm{d} x = 3 + (-1) = 2\)</span>.</p></li>
-<li><p><span class="math inline">\(\int_{5}^{0} f(x) \,\mathrm{d} x = - \int_{0}^{5} f(x) \,\mathrm{d} x = -2\)</span>.</p></li>
-<li><p><span class="math inline">\(\int_{0}^{5} (2 f(x) - g(x)) \,\mathrm{d} x = 2 \int_{0}^{5} f(x) \,\mathrm{d} x - \int_{0}^{5} g(x) \,\mathrm{d} x = 2 \cdot 2 - 4 = 0\)</span>.</p></li>
-<li><p>Bornes égales : <span class="math inline">\(\int_{2}^{2} f(x) \,\mathrm{d} x = 0\)</span>.</p></li>
+<li><p>Le graphique est formé de trois paliers : 12 L/min sur <span class="math inline">\([0 ; 10]\)</span>, <span class="math inline">\(-4\)</span> L/min sur <span class="math inline">\([10 ; 25]\)</span>, 6 L/min sur <span class="math inline">\([25 ; 30]\)</span>.</p></li>
+<li><p>Le débit est constant par morceaux : la variation du volume est <span class="math inline">\(12 \cdot 10 + (-4) \cdot 15 + 6 \cdot 5 = 120 - 60 + 30 = 90\)</span> L. Le volume final vaut <span class="math inline">\(100 + 90 = 190\)</span> L.</p></li>
+<li><p>Entre 0 et 20 min : <span class="math inline">\(12 \cdot 10 + (-4) \cdot 10 = 80\)</span> L. La cuve contient <span class="math inline">\(100 + 80 = 180\)</span> L après 20 min.</p></li>
 </ol>
 </div>
 </details>
 </div>
 <div id="tabset-1-5" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-5-tab">
 <ul>
-<li>Calculer c) avec <span class="math inline">\(\int_{0}^{2} f(x) \,\mathrm{d} x = 3\)</span> au lieu de <span class="math inline">\(\int_{0}^{5} f(x) \,\mathrm{d} x = 2\)</span>.</li>
+<li>Additionner <span class="math inline">\(60\)</span> au lieu de le soustraire : pendant que l’eau sort, le produit est négatif.</li>
+<li>Oublier le volume de départ (100 L) : la somme des produits donne une variation, pas un volume.</li>
 </ul>
 </div>
 </div>
 </div>
 </div>
-<div id="exercice-1-12" class="exo" data-sorte="exercice" data-num="1.12" data-page="13" data-phys="16" data-id="6UAA3.ex.012" data-type="exercice" data-tags="maison">
+<div id="exercice-1-2" class="exo" data-sorte="exercice" data-num="1.2" data-page="6" data-phys="8" data-id="6UAA3.ex.002" data-type="exercice" data-tags="maison">
 <div class="exo-tete">
-<p><span class="exo-titre">✎ Exercice 1.12</span> <span class="exo-maison">⟵ à faire à la maison</span> <span class="exo-meta"><span class="exo-comp" data-tip="C3 : Relier des intégrales définies à des aires délimitées par une ou plusieurs fonctions." tabindex="0">C3</span> ★★☆</span></p>
+<p><span class="exo-titre">✎ Exercice 1.2</span> <span class="exo-maison">⟵ à faire à la maison</span> <span class="exo-meta"><span class="exo-comp" data-tip="C7 : Interpréter une intégrale définie comme l’accumulation d’une grandeur à partir de son débit, avec ses unités. ‡" tabindex="0">C7</span> ★★☆</span></p>
 </div>
 <div class="exo-corps">
-<p>Sans calculer, donne le signe de chaque intégrale. Justifie.</p>
+<p>Une maison équipée de panneaux solaires a un compteur électrique qui compte séparément l’énergie <em>prélevée</em> sur le réseau et l’énergie <em>injectée</em> dans le réseau. On appelle <em>puissance nette</em> la puissance produite par les panneaux moins la puissance consommée par la maison, en kW : quand elle est positive, la maison injecte l’excédent dans le réseau ; quand elle est négative, elle prélève ce qui manque. Une puissance de 1 kW pendant 1 h correspond à une énergie de 1 kWh.</p>
+<p>Pour une journée ensoleillée de juin, on adopte le modèle suivant (valeurs arrondies).</p>
+<div class="tableau">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: center;"><strong>Plage horaire</strong></th>
+<th style="text-align: center;"><strong>Puissance nette (kW)</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">00 h – 06 h</td>
+<td style="text-align: center;"><span class="math inline">\(-0{,}3\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">06 h – 08 h</td>
+<td style="text-align: center;"><span class="math inline">\(-1{,}2\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">08 h – 12 h</td>
+<td style="text-align: center;"><span class="math inline">\(1{,}5\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">12 h – 16 h</td>
+<td style="text-align: center;"><span class="math inline">\(2{,}2\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">16 h – 19 h</td>
+<td style="text-align: center;"><span class="math inline">\(0{,}4\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">19 h – 22 h</td>
+<td style="text-align: center;"><span class="math inline">\(-1{,}6\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">22 h – 24 h</td>
+<td style="text-align: center;"><span class="math inline">\(-0{,}5\)</span></td>
+</tr>
+</tbody>
+</table>
+</div>
 <ol type="a">
-<li><span class="math inline">\(\int_{-2}^{1} (x^{2} + 1) \,\mathrm{d} x\)</span> b) <span class="math inline">\(\int_{3}^{1} (x^{2} + 1) \,\mathrm{d} x\)</span> c) <span class="math inline">\(\int_{-\pi}^{\pi} \sin x \,\mathrm{d} x\)</span></li>
+<li>Représente la puissance nette en fonction du temps.</li>
+</ol>
+<div class="ia" data-ia="graphique" data-cfg="{&quot;xmin&quot;: 0.0, &quot;xmax&quot;: 24.5, &quot;ymin&quot;: -2.0, &quot;ymax&quot;: 2.5, &quot;courbes&quot;: [], &quot;zones&quot;: [], &quot;rectangles&quot;: [], &quot;segments&quot;: [], &quot;points&quot;: [], &quot;textes&quot;: [], &quot;grille&quot;: true, &quot;xlabel&quot;: &quot;heure&quot;, &quot;ylabel&quot;: &quot;puissance nette (kW)&quot;}"></div>
+<ol start="2" type="a">
+<li><p>Calcule l’énergie injectée dans le réseau et l’énergie prélevée sur le réseau pendant la journée, puis le bilan net. En quelle unité s’expriment ces nombres ?</p></li>
+<li><p>Le fournisseur facture <span class="math inline">\(0{,}30\)</span> € par kWh prélevé et rachète <span class="math inline">\(0{,}04\)</span> € par kWh injecté (ordres de grandeur). Quel est le coût de la journée ? Quel serait-il si le compteur se contentait de faire le bilan net (en « tournant à l’envers ») et que chaque kWh valait <span class="math inline">\(0{,}30\)</span> € ?</p></li>
+<li><p>Dans le modèle, la famille lance son lave-vaisselle à 20 h ; il consomme <span class="math inline">\(1{,}2\)</span> kWh. Elle décide de le lancer à 13 h : entre 12 h et 16 h, la puissance nette reste positive. Que deviennent l’énergie injectée, l’énergie prélevée et le coût de la journée ?</p></li>
 </ol>
 <div class="rep-bloc">
 <ol type="a">
-<li><span class="math inline">\(x^{2} + 1 &gt; 0\)</span> et <span class="math inline">\(-2 &lt; 1\)</span> : l’intégrale est positive. b) <span class="math inline">\(\int_{3}^{1} (x^{2} + 1) \,\mathrm{d} x = - \int_{1}^{3} (x^{2} + 1) \,\mathrm{d} x\)</span> : négative. c) Le graphique de <span class="math inline">\(\sin\)</span> est symétrique par rapport à l’origine : la partie sous l’axe sur <span class="math inline">\([-\pi ; 0]\)</span> compense la partie au-dessus sur <span class="math inline">\([0 ; \pi]\)</span> ; l’intégrale est nulle.</li>
+<li>Graphique en paliers : sous l’axe de 0 h à 8 h et de 19 h à 24 h, au-dessus de l’axe de 8 h à 19 h. b) Injectée : <span class="math inline">\(1{,}5 \cdot 4 + 2{,}2 \cdot 4 + 0{,}4 \cdot 3 = 6 + 8{,}8 + 1{,}2 = 16\)</span> kWh. Prélevée : <span class="math inline">\(0{,}3 \cdot 6 + 1{,}2 \cdot 2 + 1{,}6 \cdot 3 + 0{,}5 \cdot 2 = 1{,}8 + 2{,}4 + 4{,}8 + 1 = 10\)</span> kWh. Bilan net : <span class="math inline">\(16 - 10 = 6\)</span> kWh. Unité : <span class="math inline">\(\text{kW} \cdot \text{h} = \text{kWh}\)</span>. c) <span class="math inline">\(10 \cdot 0{,}30 - 16 \cdot 0{,}04 = 3 - 0{,}64 = 2{,}36\)</span> €. Avec le bilan net, la maison aurait produit 6 kWh de plus qu’elle n’en a consommé : elle gagnerait <span class="math inline">\(6 \cdot 0{,}30 = 1{,}80\)</span> €. d) Injectée : <span class="math inline">\(16 - 1{,}2 = 14{,}8\)</span> kWh ; prélevée : <span class="math inline">\(10 - 1{,}2 = 8{,}8\)</span> kWh. Coût : <span class="math inline">\(8{,}8 \cdot 0{,}30 - 14{,}8 \cdot 0{,}04 = 2{,}64 - 0{,}592 \approx 2{,}05\)</span> € (économie d’environ 31 cents).</li>
 </ol>
 </div>
 </div>
@@ -480,18 +744,18 @@ Je veux plus de détails
 <ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-2-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-1" role="tab" aria-controls="tabset-2-1" aria-selected="true" href="">Indice 1</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-2-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-2" role="tab" aria-controls="tabset-2-2" aria-selected="false" href="">Indice 2</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-2-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-3" role="tab" aria-controls="tabset-2-3" aria-selected="false" href="">Indice 3</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-2-4-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-4" role="tab" aria-controls="tabset-2-4" aria-selected="false" href="">Solution</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-2-5-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-5" role="tab" aria-controls="tabset-2-5" aria-selected="false" href="">Pièges</a></li></ul>
 <div class="tab-content">
 <div id="tabset-2-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-2-1-tab">
-<p>Relis la <a href="#propriete-1-4">propriété 1.4</a> (dernier point) et la <a href="../ch1-lintegrale-une-accum/3-lintegrale-definie.html#definition-1-3">définition 1.3</a>.</p>
+<p>Relis la <a href="#propriete-1-1">propriété 1.1</a> et la question g) de l’<a href="#activite-1-1">activité 1.1</a>.</p>
 </div>
 <div id="tabset-2-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-2-2-tab">
-<p>La fonction est-elle positive sur l’intervalle ? Les bornes sont-elles dans l’ordre ?</p>
+<p>Quels paliers sont au-dessus de l’axe (injection) ? Lesquels sont en dessous (prélèvement) ?</p>
 </div>
 <div id="tabset-2-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-2-3-tab">
-<p><span class="math inline">\(x^{2} + 1 \geq 1\)</span> pour tout <span class="math inline">\(x\)</span>.</p>
+<p>Entre 8 h et 12 h, la maison injecte <span class="math inline">\(1{,}5 \cdot 4 = 6\)</span> kWh.</p>
 </div>
 <div id="tabset-2-4" class="tab-pane" role="tabpanel" aria-labelledby="tabset-2-4-tab">
 <div class="reponse">
-<ol type="a">
-<li>Positive. b) Négative. c) Nulle.</li>
+<ol start="2" type="a">
+<li>Injectée : 16 kWh ; prélevée : 10 kWh ; bilan : 6 kWh. c) 2,36 € ; avec le bilan net, un gain de 1,80 €. d) 14,8 kWh ; 8,8 kWh ; environ 2,05 €.</li>
 </ol>
 </div>
 <details class="tw-details">
@@ -499,36 +763,37 @@ Je veux plus de détails
 Je veux plus de détails
 </summary>
 <div class="tw-expl">
-<ol type="a">
-<li><p><span class="math inline">\(x^{2} + 1 &gt; 0\)</span> pour tout <span class="math inline">\(x\)</span> et <span class="math inline">\(-2 &lt; 1\)</span> : <span class="math inline">\(\int_{-2}^{1} (x^{2} + 1) \,\mathrm{d} x &gt; 0\)</span>.</p></li>
-<li><p><span class="math inline">\(\int_{3}^{1} (x^{2} + 1) \,\mathrm{d} x = - \int_{1}^{3} (x^{2} + 1) \,\mathrm{d} x\)</span>, et <span class="math inline">\(\int_{1}^{3} (x^{2} + 1) \,\mathrm{d} x &gt; 0\)</span> : l’intégrale est négative.</p></li>
-<li><p>Le graphique de <span class="math inline">\(\sin\)</span> est symétrique par rapport à l’origine : la partie sous l’axe sur <span class="math inline">\([-\pi ; 0]\)</span> a la même aire que la partie au-dessus sur <span class="math inline">\([0 ; \pi]\)</span>. <span class="math inline">\(\int_{-\pi}^{\pi} \sin x \,\mathrm{d} x = 0\)</span>.</p></li>
+<ol start="2" type="a">
+<li><p>Énergie injectée (paliers au-dessus de l’axe) : <span class="math inline">\(1{,}5 \cdot 4 + 2{,}2 \cdot 4 + 0{,}4 \cdot 3 = 16\)</span> kWh. Énergie prélevée (paliers sous l’axe) : <span class="math inline">\(0{,}3 \cdot 6 + 1{,}2 \cdot 2 + 1{,}6 \cdot 3 + 0{,}5 \cdot 2 = 10\)</span> kWh. Bilan net : <span class="math inline">\(16 - 10 = 6\)</span> kWh (aire signée). Unité : <span class="math inline">\(\text{kW} \cdot \text{h} = \text{kWh}\)</span>.</p></li>
+<li><p>Coût : <span class="math inline">\(10 \cdot 0{,}30 - 16 \cdot 0{,}04 = 2{,}36\)</span> €. Avec un compteur qui fait le bilan net, la maison produit 6 kWh de plus qu’elle ne consomme : gain de <span class="math inline">\(6 \cdot 0{,}30 = 1{,}80\)</span> €.</p></li>
+<li><p>Le lave-vaisselle consomme 1,2 kWh à midi au lieu du soir : injectée <span class="math inline">\(14{,}8\)</span> kWh, prélevée <span class="math inline">\(8{,}8\)</span> kWh. Coût : <span class="math inline">\(8{,}8 \cdot 0{,}30 - 14{,}8 \cdot 0{,}04 \approx 2{,}05\)</span> €.</p></li>
 </ol>
 </div>
 </details>
 </div>
 <div id="tabset-2-5" class="tab-pane" role="tabpanel" aria-labelledby="tabset-2-5-tab">
 <ul>
-<li>Répondre « positive » en b) parce que la fonction est positive : l’ordre des bornes compte aussi.</li>
+<li>Faire seulement le bilan net (6 kWh) en b) : le compteur compte l’injection et le prélèvement séparément.</li>
+<li>Oublier que la plage de 0 h à 6 h dure 6 h.</li>
 </ul>
 </div>
 </div>
 </div>
 </div>
-<div id="exercice-1-13" class="exo" data-sorte="exercice" data-num="1.13" data-page="13" data-phys="16" data-id="6UAA3.ex.051" data-type="exercice" data-tags="maison">
+<div id="exercice-1-3" class="exo" data-sorte="exercice" data-num="1.3" data-page="7" data-phys="9" data-id="6UAA3.ex.054" data-type="exercice" data-tags="">
 <div class="exo-tete">
-<p><span class="exo-titre">✎ Exercice 1.13</span> <span class="exo-maison">⟵ à faire à la maison</span> <span class="exo-meta"><span class="exo-comp" data-tip="A6 : Approximer une aire par une somme d’aires élémentaires à l’aide d’un outil informatique. †" tabindex="0">A6</span> ★★☆</span></p>
+<p><span class="exo-titre">✎ Exercice 1.3</span> <span class="exo-meta"><span class="exo-comp" data-tip="C7 : Interpréter une intégrale définie comme l’accumulation d’une grandeur à partir de son débit, avec ses unités. ‡" tabindex="0">C7</span> ★★☆</span></p>
 </div>
 <div class="exo-corps">
-<p>On cherche <span class="math inline">\(\int_{0}^{1} e^{-x^{2}} \,\mathrm{d} x\)</span>. Cette fonction intervient dans la loi normale ; on ne connaît pas d’expression simple de ses primitives, et on approxime l’intégrale avec un tableur.</p>
+<p>On reprend la journée de Lina (activité 1.1). Le soir, elle dit : « Aujourd’hui, mon téléphone a consommé 100&nbsp;% de batterie, et pourtant il n’a perdu que 30&nbsp;%. »</p>
 <ol type="a">
-<li><p>Sur <span class="math inline">\([0 ; 1]\)</span>, <span class="math inline">\(e^{-x^{2}}\)</span> est décroissante. Sur chaque morceau, où se trouve sa plus petite valeur ?</p></li>
-<li><p>Avec un tableur, calcule <span class="math inline">\(D_{n}\)</span> et <span class="math inline">\(E_{n}\)</span> pour <span class="math inline">\(n = 10\)</span> et <span class="math inline">\(n = 100\)</span>.</p></li>
-<li><p>Donne un encadrement de l’intégrale d’amplitude inférieure à <span class="math inline">\(0{,}01\)</span>.</p></li>
+<li><p>Calcule l’aire totale des rectangles situés sous l’axe, puis celle des rectangles situés au-dessus. Que représente chacun de ces nombres ?</p></li>
+<li><p>Lina a-t-elle raison ? Explique.</p></li>
+<li><p>Que représente la somme des aires de tous les rectangles, sans tenir compte des signes ?</p></li>
 </ol>
 <div class="rep-bloc">
 <ol type="a">
-<li>À droite du morceau. b) <span class="math inline">\(n = 10\)</span> : <span class="math inline">\(D_{10} \approx 0{,}7146\)</span>, <span class="math inline">\(E_{10} \approx 0{,}7778\)</span> ; <span class="math inline">\(n = 100\)</span> : <span class="math inline">\(D_{100} \approx 0{,}7437\)</span>, <span class="math inline">\(E_{100} \approx 0{,}7500\)</span>. c) <span class="math inline">\(0{,}7437 \leq \int_{0}^{1} e^{-x^{2}} \,\mathrm{d} x \leq 0{,}7500\)</span> (amplitude <span class="math inline">\(0{,}0063\)</span>).</li>
+<li>Sous l’axe : <span class="math inline">\(10 + 20 + 20 + 20 + 30 = 100\)</span>&nbsp;% : ce que le téléphone a consommé. Au-dessus : <span class="math inline">\(50 + 20 = 70\)</span>&nbsp;% : ce que la charge a rendu. b) Oui : le téléphone a consommé 100&nbsp;% et en a récupéré 70&nbsp;%. Le niveau a varié de <span class="math inline">\(70 - 100 = -30\)</span>&nbsp;% : c’est l’aire signée. c) <span class="math inline">\(100 + 70 = 170\)</span>&nbsp;% : tout ce qui est passé par la batterie, en sortant puis en entrant.</li>
 </ol>
 </div>
 </div>
@@ -538,18 +803,18 @@ Je veux plus de détails
 <ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-3-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-3-1" role="tab" aria-controls="tabset-3-1" aria-selected="true" href="">Indice 1</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-3-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-3-2" role="tab" aria-controls="tabset-3-2" aria-selected="false" href="">Indice 2</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-3-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-3-3" role="tab" aria-controls="tabset-3-3" aria-selected="false" href="">Indice 3</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-3-4-tab" data-bs-toggle="tab" data-bs-target="#tabset-3-4" role="tab" aria-controls="tabset-3-4" aria-selected="false" href="">Solution</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-3-5-tab" data-bs-toggle="tab" data-bs-target="#tabset-3-5" role="tab" aria-controls="tabset-3-5" aria-selected="false" href="">Pièges</a></li></ul>
 <div class="tab-content">
 <div id="tabset-3-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-3-1-tab">
-<p>Relis l’<a href="../ch1-lintegrale-une-accum/2-debit-variable-approximations-par-defaut.html#activite-1-2">activité 1.2</a> et la <a href="../ch1-lintegrale-une-accum/3-lintegrale-definie.html#propriete-1-2">propriété 1.2</a>.</p>
+<p>Relis la <a href="#definition-1-2">définition 1.2</a> (aire signée) et la question g) de l’<a href="#activite-1-1">activité 1.1</a>.</p>
 </div>
 <div id="tabset-3-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-3-2-tab">
-<p>Pour une fonction décroissante, quelle somme utilise les valeurs à gauche des morceaux ?</p>
+<p>Quels rectangles correspondent à la batterie qui se vide ? À la batterie qui se charge ?</p>
 </div>
 <div id="tabset-3-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-3-3-tab">
-<p>Dans le tableur : une colonne <span class="math inline">\(x_{i} = \frac{i}{n}\)</span>, une colonne <span class="math inline">\(e^{-x_{i}^{2}}\)</span> ; <span class="math inline">\(D_{n}\)</span> et <span class="math inline">\(E_{n}\)</span> se calculent à partir de la même colonne.</p>
+<p>Sous l’axe : <span class="math inline">\(10 \cdot 1 + 5 \cdot 4 + 20 \cdot 1 + 10 \cdot 2 + 12 \cdot 2{,}5\)</span>.</p>
 </div>
 <div id="tabset-3-4" class="tab-pane" role="tabpanel" aria-labelledby="tabset-3-4-tab">
 <div class="reponse">
-<ol start="2" type="a">
-<li><span class="math inline">\(D_{100} \approx 0{,}7437\)</span>, <span class="math inline">\(E_{100} \approx 0{,}7500\)</span>. c) <span class="math inline">\(0{,}7437 \leq I \leq 0{,}7500\)</span>.</li>
+<ol type="a">
+<li>100 % (consommé) ; 70 % (rechargé). b) Oui. c) 170 %.</li>
 </ol>
 </div>
 <details class="tw-details">
@@ -558,16 +823,16 @@ Je veux plus de détails
 </summary>
 <div class="tw-expl">
 <ol type="a">
-<li><p>La fonction est décroissante : sa plus petite valeur sur chaque morceau est à droite, sa plus grande à gauche.</p></li>
-<li><p><span class="math inline">\(n = 10\)</span> : <span class="math inline">\(D_{10} \approx 0{,}7146\)</span> et <span class="math inline">\(E_{10} \approx 0{,}7778\)</span>. <span class="math inline">\(n = 100\)</span> : <span class="math inline">\(D_{100} \approx 0{,}7437\)</span> et <span class="math inline">\(E_{100} \approx 0{,}7500\)</span>.</p></li>
-<li><p>D’après la propriété 1.2, <span class="math inline">\(D_{100} \leq \int_{0}^{1} e^{-x^{2}} \,\mathrm{d} x \leq E_{100}\)</span> : <span class="math inline">\(0{,}7437 \leq \int_{0}^{1} e^{-x^{2}} \,\mathrm{d} x \leq 0{,}7500\)</span>, encadrement d’amplitude <span class="math inline">\(0{,}0063 &lt; 0{,}01\)</span>.</p></li>
+<li><p>Sous l’axe : <span class="math inline">\(10 + 20 + 20 + 20 + 30 = 100\)</span> % : c’est ce que le téléphone a consommé. Au-dessus : <span class="math inline">\(50 + 20 = 70\)</span> % : c’est ce que la charge a rendu.</p></li>
+<li><p>Oui. Le niveau a varié de <span class="math inline">\(70 - 100 = -30\)</span> % : c’est l’aire signée. Le téléphone a consommé 100 %, mais il en a récupéré 70 %.</p></li>
+<li><p><span class="math inline">\(100 + 70 = 170\)</span> % : c’est tout ce qui est passé par la batterie, en sortant puis en entrant.</p></li>
 </ol>
 </div>
 </details>
 </div>
 <div id="tabset-3-5" class="tab-pane" role="tabpanel" aria-labelledby="tabset-3-5-tab">
 <ul>
-<li>Inverser <span class="math inline">\(D_{n}\)</span> et <span class="math inline">\(E_{n}\)</span> pour une fonction décroissante.</li>
+<li>Confondre l’aire signée (la variation, <span class="math inline">\(-30\)</span> %) et l’aire totale sans signes (170 %).</li>
 </ul>
 </div>
 </div>
@@ -575,6 +840,13 @@ Je veux plus de détails
 </div>
 
 
+<section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
+<hr>
+<ol>
+<li id="fn1"><p>Apple, « Recharger rapidement votre iPhone », support.apple.com/102574, consulté le 1<sup>er</sup> décembre 2026.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p>Apple, « Pourquoi le lithium-ion ? », apple.com/befr/batteries/why-lithium-ion, consulté le 1<sup>er</sup> décembre 2026.<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section>
 
 </main> <!-- /main -->
 <script>
@@ -1328,13 +1600,13 @@ window.TYPWEB = {"cle": "integrales", "uaa": "6UAA3", "pdf": "integrales.pdf", "
   </script>
 <nav class="page-navigation">
   <div class="nav-page nav-page-previous">
-      <a href="../ch1-lintegrale-une-accum/3-lintegrale-definie.html" class="pagination-link" aria-label="L’intégrale définie">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-title">L’intégrale définie</span></span>
+      <a href="../ch1-lintegrale-une-accum/index.html" class="pagination-link" aria-label="Chapitre 1 — L’intégrale, une accumulation">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Chapitre 1 — L’intégrale, une accumulation</span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="../ch1-lintegrale-une-accum/5-references.html" class="pagination-link" aria-label="Références">
-        <span class="nav-page-text"><span class="chapter-title">Références</span></span> <i class="bi bi-arrow-right-short"></i>
+      <a href="../ch1-lintegrale-une-accum/2-debit-variable-approximations-par-defaut.html" class="pagination-link" aria-label="Débit variable : approximations par défaut et par excès">
+        <span class="nav-page-text"><span class="chapter-title">Débit variable : approximations par défaut et par excès</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>

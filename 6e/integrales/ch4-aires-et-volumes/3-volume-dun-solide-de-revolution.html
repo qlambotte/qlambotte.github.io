@@ -175,7 +175,7 @@ window.Quarto = {
       <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../ch1-lintegrale-une-accum/1-accumuler-a-partir-dun-debit.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Accumuler à partir d’un débit</span></a>
+  <a href="../ch1-lintegrale-une-accum/1-accumuler-a-debit-constant-par.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Accumuler à débit constant par paliers</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -190,7 +190,7 @@ window.Quarto = {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../ch1-lintegrale-une-accum/4-proprietes-de-lintegrale.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Propriétés de l’intégrale</span></a>
+  <a href="../ch1-lintegrale-une-accum/4-enchainer-des-integrales.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Enchaîner des intégrales</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -257,12 +257,12 @@ window.Quarto = {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../ch3-calculer-des-primiti/4-calculer-des-integrales.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Calculer des intégrales</span></a>
+  <a href="../ch3-calculer-des-primiti/4-choisir-une-methode.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Choisir une méthode</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../ch3-calculer-des-primiti/5-choisir-une-methode.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Choisir une méthode</span></a>
+  <a href="../ch3-calculer-des-primiti/5-calculer-des-integrales.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Calculer des intégrales</span></a>
   </div>
 </li>
       </ul>
@@ -349,7 +349,7 @@ window.Quarto = {
 
 
 <!-- GÉNÉRÉ par typweb à partir des notes Typst : NE PAS ÉDITER (les modifications seraient écrasées). -->
-<div id="activite-4-3" class="theo theo-activite" data-sorte="activite" data-num="4.3" data-page="38" data-phys="41" data-id="6UAA3.volume-cone" data-type="activite" data-tags="">
+<div id="activite-4-3" class="theo theo-activite" data-sorte="activite" data-num="4.3" data-page="50" data-phys="52" data-id="6UAA3.volume-cone" data-type="activite" data-tags="">
 <div class="theo-head">
 <p><strong>Activité 4.3</strong> — le volume d’un cône</p>
 </div>
@@ -382,20 +382,27 @@ window.Quarto = {
 </div>
 </div>
 </div>
-<div id="propriete-4-3" class="theo theo-propriete" data-sorte="propriete" data-num="4.3" data-page="39" data-phys="42" data-id="6UAA3.volume-revolution" data-type="propriete" data-tags="">
+<div id="propriete-4-3" class="theo theo-propriete" data-sorte="propriete" data-num="4.3" data-page="50" data-phys="52" data-id="6UAA3.volume-revolution" data-type="propriete" data-tags="">
 <div class="theo-head">
 <p><strong>Propriété 4.3</strong> — volume d’un solide de révolution</p>
 </div>
 <div class="theo-body">
-<p>Soit <span class="math inline">\(a &lt; b\)</span> et <span class="math inline">\(f\)</span> une fonction définie sur <span class="math inline">\([a ; b]\)</span>. Le volume du solide engendré par la rotation autour de l’axe des abscisses de la surface comprise entre le graphique de <span class="math inline">\(f\)</span>, l’axe des abscisses et les droites <span class="math inline">\(x = a\)</span> et <span class="math inline">\(x = b\)</span> vaut</p>
+<p>Soit <span class="math inline">\(f\)</span> une fonction de ce cours définie sur <span class="math inline">\([a ; b]\)</span>, avec <span class="math inline">\(a &lt; b\)</span>. Le volume du solide engendré par la rotation autour de l’axe des abscisses de la surface comprise entre le graphique de <span class="math inline">\(f\)</span>, l’axe des abscisses et les droites <span class="math inline">\(x = a\)</span> et <span class="math inline">\(x = b\)</span> vaut</p>
 <p><span class="math display">\[
 V = \pi \int_{a}^{b} f(x)^{2} \,\mathrm{d} x.
 \]</span></p>
+</div>
+</div>
+<div id="remarque-4-4" class="theo theo-remarque" data-sorte="remarque" data-num="4.4" data-page="51" data-phys="53" data-id="6UAA3.rem.volume" data-type="remarque" data-tags="">
+<div class="theo-head">
+<p><strong>Remarque 4.4</strong> — illustration</p>
+</div>
+<div class="theo-body">
 <p>Chaque produit <span class="math inline">\(\pi f(d_{i})^{2} \Delta x\)</span> est le volume d’un cylindre de rayon <span class="math inline">\(f(d_{i})\)</span> et de hauteur <span class="math inline">\(\Delta x\)</span> ; l’intégrale est la limite de la somme de ces volumes.</p>
 <div class="ia" data-ia="cylindres" data-cfg="{&quot;f&quot;: {&quot;js&quot;: &quot;(Math.sqrt(x) + 0.3)&quot;}, &quot;a&quot;: 0.0, &quot;b&quot;: 4.0, &quot;n&quot;: 6, &quot;methode&quot;: &quot;milieu&quot;, &quot;xmin&quot;: -0.32, &quot;xmax&quot;: 4.6}"></div>
 </div>
 </div>
-<div id="exemple-4-1" class="theo theo-exemple" data-sorte="exemple" data-num="4.1" data-page="39" data-phys="42" data-id="6UAA3.volume-boule" data-type="exemple" data-tags="">
+<div id="exemple-4-1" class="theo theo-exemple" data-sorte="exemple" data-num="4.1" data-page="51" data-phys="53" data-id="6UAA3.volume-boule" data-type="exemple" data-tags="">
 <div class="theo-head">
 <p><strong>Exemple 4.1</strong> — volume d’une boule</p>
 </div>
@@ -407,7 +414,7 @@ V = \pi \int_{-r}^{r} (r^{2} - x^{2}) \,\mathrm{d} x = \pi [r^{2} x - \frac{x^{3
 \]</span></p>
 </div>
 </div>
-<div id="exercice-4-7" class="exo" data-sorte="exercice" data-num="4.7" data-page="40" data-phys="43" data-id="6UAA3.ex.040" data-type="exercice" data-tags="">
+<div id="exercice-4-7" class="exo" data-sorte="exercice" data-num="4.7" data-page="51" data-phys="53" data-id="6UAA3.ex.040" data-type="exercice" data-tags="">
 <div class="exo-tete">
 <p><span class="exo-titre">✎ Exercice 4.7</span> <span class="exo-meta"><span class="exo-comp" data-tip="A5 : Calculer le volume d’un solide de révolution." tabindex="0">A5</span> ★☆☆</span></p>
 </div>
@@ -463,7 +470,7 @@ Je veux plus de détails
 </div>
 </div>
 </div>
-<div id="exercice-4-8" class="exo" data-sorte="exercice" data-num="4.8" data-page="40" data-phys="43" data-id="6UAA3.ex.041" data-type="exercice" data-tags="maison">
+<div id="exercice-4-8" class="exo" data-sorte="exercice" data-num="4.8" data-page="52" data-phys="54" data-id="6UAA3.ex.041" data-type="exercice" data-tags="maison">
 <div class="exo-tete">
 <p><span class="exo-titre">✎ Exercice 4.8</span> <span class="exo-maison">⟵ à faire à la maison</span> <span class="exo-meta"><span class="exo-comp" data-tip="A5 : Calculer le volume d’un solide de révolution." tabindex="0">A5</span> ★★☆</span></p>
 </div>
@@ -508,12 +515,12 @@ Je veux plus de détails
 </div>
 </div>
 </div>
-<div id="exercice-4-9" class="exo" data-sorte="exercice" data-num="4.9" data-page="40" data-phys="43" data-id="6UAA3.ex.042" data-type="exercice" data-tags="">
+<div id="exercice-4-9" class="exo" data-sorte="exercice" data-num="4.9" data-page="52" data-phys="54" data-id="6UAA3.ex.042" data-type="exercice" data-tags="">
 <div class="exo-tete">
 <p><span class="exo-titre">✎ Exercice 4.9</span> <span class="exo-meta"><span class="exo-comp" data-tip="C6 : Illustrer graphiquement et justifier la formule du calcul d’un volume d’un solide de révolution. †" tabindex="0">C6</span> ★★☆</span></p>
 </div>
 <div class="exo-corps">
-<p><em>Trouve l’erreur.</em> Pour le volume engendré par <span class="math inline">\(f(x) = x\)</span> sur <span class="math inline">\([0 ; 3]\)</span>, un élève écrit : « <span class="math inline">\(V = \pi \int_{0}^{3} x \,\mathrm{d} x = \frac{9 \pi}{2}\)</span> ». Explique l’erreur à l’aide des cylindres, puis corrige.</p>
+<p>Pour le volume engendré par <span class="math inline">\(f(x) = x\)</span> sur <span class="math inline">\([0 ; 3]\)</span>, le raisonnement suivant est incorrect : « <span class="math inline">\(V = \pi \int_{0}^{3} x \,\mathrm{d} x = \frac{9 \pi}{2}\)</span> ». Explique pourquoi à l’aide des cylindres, puis corrige.</p>
 <div class="rep-bloc">
 <p>Le volume d’un cylindre de rayon <span class="math inline">\(f(d_{i})\)</span> est <span class="math inline">\(\pi f(d_{i})^{2} \Delta x\)</span> : le rayon est au carré. <span class="math inline">\(V = \pi \int_{0}^{3} x^{2} \,\mathrm{d} x = \pi [\frac{x^{3}}{3}]_{0}^{3} = 9 \pi\)</span> (cône de rayon 3 et de hauteur 3).</p>
 </div>

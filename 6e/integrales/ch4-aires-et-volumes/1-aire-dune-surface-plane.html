@@ -175,7 +175,7 @@ window.Quarto = {
       <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../ch1-lintegrale-une-accum/1-accumuler-a-partir-dun-debit.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Accumuler à partir d’un débit</span></a>
+  <a href="../ch1-lintegrale-une-accum/1-accumuler-a-debit-constant-par.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Accumuler à débit constant par paliers</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -190,7 +190,7 @@ window.Quarto = {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../ch1-lintegrale-une-accum/4-proprietes-de-lintegrale.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Propriétés de l’intégrale</span></a>
+  <a href="../ch1-lintegrale-une-accum/4-enchainer-des-integrales.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Enchaîner des intégrales</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -257,12 +257,12 @@ window.Quarto = {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../ch3-calculer-des-primiti/4-calculer-des-integrales.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Calculer des intégrales</span></a>
+  <a href="../ch3-calculer-des-primiti/4-choisir-une-methode.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Choisir une méthode</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../ch3-calculer-des-primiti/5-choisir-une-methode.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Choisir une méthode</span></a>
+  <a href="../ch3-calculer-des-primiti/5-calculer-des-integrales.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Calculer des intégrales</span></a>
   </div>
 </li>
       </ul>
@@ -349,7 +349,7 @@ window.Quarto = {
 
 
 <!-- GÉNÉRÉ par typweb à partir des notes Typst : NE PAS ÉDITER (les modifications seraient écrasées). -->
-<div id="activite-4-1" class="theo theo-activite" data-sorte="activite" data-num="4.1" data-page="32" data-phys="35" data-id="6UAA3.integrale-et-aire" data-type="activite" data-tags="">
+<div id="activite-4-1" class="theo theo-activite" data-sorte="activite" data-num="4.1" data-page="43" data-phys="45" data-id="6UAA3.integrale-et-aire" data-type="activite" data-tags="">
 <div class="theo-head">
 <p><strong>Activité 4.1</strong> — intégrale et aire</p>
 </div>
@@ -382,17 +382,25 @@ window.Quarto = {
 </div>
 </div>
 </div>
-<div id="propriete-4-1" class="theo theo-propriete" data-sorte="propriete" data-num="4.1" data-page="33" data-phys="36" data-id="6UAA3.aire-graphique-axe" data-type="propriete" data-tags="">
+<div id="propriete-4-1" class="theo theo-propriete" data-sorte="propriete" data-num="4.1" data-page="44" data-phys="46" data-id="6UAA3.aire-graphique-axe" data-type="propriete" data-tags="">
 <div class="theo-head">
 <p><strong>Propriété 4.1</strong> — aire entre un graphique et l’axe des abscisses</p>
 </div>
 <div class="theo-body">
-<p>Soit <span class="math inline">\(a &lt; b\)</span> et <span class="math inline">\(r_{1} &lt; r_{2} &lt; \ldots &lt; r_{k}\)</span> les zéros de <span class="math inline">\(f\)</span> dans <span class="math inline">\(]a ; b[\)</span>. L’aire de la surface comprise entre le graphique de <span class="math inline">\(f\)</span>, l’axe des abscisses et les droites <span class="math inline">\(x = a\)</span> et <span class="math inline">\(x = b\)</span> vaut</p>
+<p>Soit <span class="math inline">\(f\)</span> une fonction de ce cours définie sur <span class="math inline">\([a ; b]\)</span>, avec <span class="math inline">\(a &lt; b\)</span>, et <span class="math inline">\(r_{1} &lt; r_{2} &lt; \ldots &lt; r_{k}\)</span> les zéros de <span class="math inline">\(f\)</span> dans <span class="math inline">\(]a ; b[\)</span>. L’aire de la surface comprise entre le graphique de <span class="math inline">\(f\)</span>, l’axe des abscisses et les droites <span class="math inline">\(x = a\)</span> et <span class="math inline">\(x = b\)</span> vaut</p>
 <p><span class="math display">\[
 \left\vert \int_{a}^{r_{1}} f(x) \,\mathrm{d} x\right\vert{} + \left\vert \int_{r_{1}}^{r_{2}} f(x) \,\mathrm{d} x\right\vert{} + \ldots + \left\vert \int_{r_{k}}^{b} f(x) \,\mathrm{d} x\right\vert{}.
 \]</span></p>
 <p>Si <span class="math inline">\(f\)</span> n’a pas de zéro dans <span class="math inline">\(]a ; b[\)</span>, l’aire vaut <span class="math inline">\(\left\vert \int_{a}^{b} f(x) \,\mathrm{d} x\right\vert{}\)</span>.</p>
+</div>
+</div>
+<div id="remarque-4-1" class="theo theo-remarque" data-sorte="remarque" data-num="4.1" data-page="44" data-phys="46" data-id="6UAA3.rem.aire-axe" data-type="remarque" data-tags="">
+<div class="theo-head">
+<p><strong>Remarque 4.1</strong> — illustration</p>
+</div>
+<div class="theo-body">
 <div class="ia" data-ia="graphique" data-cfg="{&quot;xmin&quot;: -2.3, &quot;xmax&quot;: 2.9, &quot;ymin&quot;: -2.8, &quot;ymax&quot;: 2.9, &quot;courbes&quot;: [{&quot;f&quot;: {&quot;js&quot;: &quot;(((0.5 * (x + 1.5)) * (x - 0.5)) * (x - 2.0))&quot;}, &quot;style&quot;: &quot;plein&quot;}], &quot;zones&quot;: [{&quot;f&quot;: {&quot;js&quot;: &quot;(((0.5 * (x + 1.5)) * (x - 0.5)) * (x - 2.0))&quot;}, &quot;g&quot;: null, &quot;a&quot;: -2.0, &quot;b&quot;: -1.5, &quot;style&quot;: &quot;neg&quot;}, {&quot;f&quot;: {&quot;js&quot;: &quot;(((0.5 * (x + 1.5)) * (x - 0.5)) * (x - 2.0))&quot;}, &quot;g&quot;: null, &quot;a&quot;: -1.5, &quot;b&quot;: 0.5, &quot;style&quot;: &quot;&quot;}, {&quot;f&quot;: {&quot;js&quot;: &quot;(((0.5 * (x + 1.5)) * (x - 0.5)) * (x - 2.0))&quot;}, &quot;g&quot;: null, &quot;a&quot;: 0.5, &quot;b&quot;: 2.0, &quot;style&quot;: &quot;neg&quot;}, {&quot;f&quot;: {&quot;js&quot;: &quot;(((0.5 * (x + 1.5)) * (x - 0.5)) * (x - 2.0))&quot;}, &quot;g&quot;: null, &quot;a&quot;: 2.0, &quot;b&quot;: 2.6, &quot;style&quot;: &quot;&quot;}], &quot;rectangles&quot;: [], &quot;segments&quot;: [[-2.0, -2.7, -2.0, 2.8, &quot;tirets&quot;], [2.6, -2.7, 2.6, 2.8, &quot;tirets&quot;]], &quot;points&quot;: [], &quot;textes&quot;: [[-2.15, 0.3, &quot;a&quot;], [-1.5, -0.3, &quot;r₁&quot;], [0.5, 0.3, &quot;r₂&quot;], [2.0, -0.3, &quot;r₃&quot;], [2.75, 0.3, &quot;b&quot;]], &quot;grille&quot;: false, &quot;xlabel&quot;: &quot;x&quot;, &quot;ylabel&quot;: &quot;y&quot;}"></div>
+<p>Sur la figure, <span class="math inline">\(f\)</span> a trois zéros <span class="math inline">\(r_{1}\)</span>, <span class="math inline">\(r_{2}\)</span>, <span class="math inline">\(r_{3}\)</span> dans <span class="math inline">\(]a ; b[\)</span> : l’aire est la somme des valeurs absolues de quatre intégrales. Entre deux bornes consécutives, <span class="math inline">\(f\)</span> garde le même signe.</p>
 </div>
 </div>
 <div id="cadre-procedure-pour-calculer-une-aire" class="cadre-info">
@@ -405,15 +413,15 @@ window.Quarto = {
 </ol>
 <p>Les valeurs absolues dispensent d’étudier le signe de <span class="math inline">\(f\)</span>.</p>
 </div>
-<div id="remarque-4-1" class="theo theo-remarque" data-sorte="remarque" data-num="4.1" data-page="33" data-phys="36" data-id="6UAA3.rem.006" data-type="remarque" data-tags="">
+<div id="remarque-4-2" class="theo theo-remarque" data-sorte="remarque" data-num="4.2" data-page="45" data-phys="47" data-id="6UAA3.rem.006" data-type="remarque" data-tags="">
 <div class="theo-head">
-<p><strong>Remarque 4.1</strong></p>
+<p><strong>Remarque 4.2</strong></p>
 </div>
 <div class="theo-body">
 <p>L’unité d’aire (u.a.) est l’aire du rectangle de côtés 1 et 1 dans le repère. Si une unité vaut 2 cm sur l’axe des abscisses et 1 cm sur l’axe des ordonnées, 1 u.a. <span class="math inline">\(= 2 \text{cm}^{2}\)</span>.</p>
 </div>
 </div>
-<div id="exercice-4-1" class="exo" data-sorte="exercice" data-num="4.1" data-page="34" data-phys="37" data-id="6UAA3.ex.035" data-type="exercice" data-tags="">
+<div id="exercice-4-1" class="exo" data-sorte="exercice" data-num="4.1" data-page="45" data-phys="47" data-id="6UAA3.ex.035" data-type="exercice" data-tags="">
 <div class="exo-tete">
 <p><span class="exo-titre">✎ Exercice 4.1</span> <span class="exo-meta"><span class="exo-comp" data-tip="A4 : Calculer l’aire d’une surface délimitée par une courbe si nécessaire, après avoir représenté la fonction et identifier l’unité d’aire." tabindex="0">A4</span> ★☆☆</span></p>
 </div>
@@ -459,7 +467,7 @@ Je veux plus de détails
 </div>
 </div>
 </div>
-<div id="exercice-4-2" class="exo" data-sorte="exercice" data-num="4.2" data-page="34" data-phys="37" data-id="6UAA3.ex.036" data-type="exercice" data-tags="">
+<div id="exercice-4-2" class="exo" data-sorte="exercice" data-num="4.2" data-page="45" data-phys="47" data-id="6UAA3.ex.036" data-type="exercice" data-tags="">
 <div class="exo-tete">
 <p><span class="exo-titre">✎ Exercice 4.2</span> <span class="exo-meta"><span class="exo-comp" data-tip="A4 : Calculer l’aire d’une surface délimitée par une courbe si nécessaire, après avoir représenté la fonction et identifier l’unité d’aire." tabindex="0">A4</span> ★★☆</span></p>
 </div>
@@ -475,7 +483,7 @@ Je veux plus de détails
 <ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-2-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-1" role="tab" aria-controls="tabset-2-1" aria-selected="true" href="">Indice 1</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-2-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-2" role="tab" aria-controls="tabset-2-2" aria-selected="false" href="">Indice 2</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-2-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-3" role="tab" aria-controls="tabset-2-3" aria-selected="false" href="">Indice 3</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-2-4-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-4" role="tab" aria-controls="tabset-2-4" aria-selected="false" href="">Solution</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-2-5-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-5" role="tab" aria-controls="tabset-2-5" aria-selected="false" href="">Pièges</a></li></ul>
 <div class="tab-content">
 <div id="tabset-2-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-2-1-tab">
-<p>Relis la <a href="#propriete-4-1">propriété 4.1</a> et la <a href="#remarque-4-1">remarque 4.1</a>.</p>
+<p>Relis la <a href="#propriete-4-1">propriété 4.1</a> et la <a href="#remarque-4-2">remarque 4.2</a>.</p>
 </div>
 <div id="tabset-2-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-2-2-tab">
 <p>Quels sont les zéros de <span class="math inline">\(x^{3} - x\)</span> dans <span class="math inline">\(]-1 ; 1[\)</span> ?</p>
