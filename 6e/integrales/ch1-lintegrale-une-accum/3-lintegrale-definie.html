@@ -46,7 +46,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-7c587969f93bd86c31ccf3a68e45a0b5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-373b88032ffeb2d8c9d3af5274f06ecf.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dd89e5c6f58c943b558cfc9f912a15af.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -431,6 +431,10 @@ S_{n} = f(d_{1}) \Delta x + f(d_{2}) \Delta x + \ldots + f(d_{n}) \Delta x.
 </div>
 <p>Les sommes se rapprochent de <span class="math inline">\(\int_{0}^{2} (x^{2} - 1) \,\mathrm{d} x = \frac{2}{3} \approx 0{,}667\)</span>.</p>
 </div>
+<div class="ajout-site">
+<p><strong>Rectangles de plus en plus étroits.</strong> Fais varier <span class="math inline">\(n\)</span> : la somme <span class="math inline">\(S_{n}\)</span> des aires signées des rectangles (valeur de <span class="math inline">\(f\)</span> au milieu de chaque morceau) se rapproche de l’intégrale.</p>
+<div class="ia" data-ia="riemann" data-cfg="{&quot;f&quot;: {&quot;js&quot;: &quot;((x * x) - 1.0)&quot;}, &quot;xmin&quot;: -0.4, &quot;xmax&quot;: 2.4, &quot;ymin&quot;: -1.3, &quot;ymax&quot;: 3.2, &quot;a&quot;: 0.0, &quot;b&quot;: 2.0, &quot;n&quot;: 4, &quot;methode&quot;: &quot;milieu&quot;, &quot;boutons&quot;: false}"></div>
+</div>
 <div id="cadre-lire-la-notation" class="cadre-info">
 <p><strong>Lire la notation.</strong> Le signe <span class="math inline">\(\int\)</span> est un S allongé : il rappelle une somme. <span class="math inline">\(f(x) \,\mathrm{d} x\)</span> rappelle les produits <span class="math inline">\(f(d_{i}) \Delta x\)</span> : <span class="math inline">\(\,\mathrm{d} x\)</span> rappelle la longueur <span class="math inline">\(\Delta x\)</span> d’un morceau. <span class="math inline">\(a\)</span> est la <em>borne inférieure</em>, <span class="math inline">\(b\)</span> la <em>borne supérieure</em>. La lettre <span class="math inline">\(x\)</span> peut être remplacée par une autre : <span class="math inline">\(\int_{0}^{2} (x^{2} - 1) \,\mathrm{d} x = \int_{0}^{2} (t^{2} - 1) \,\mathrm{d} t\)</span>.</p>
 </div>
@@ -466,6 +470,10 @@ S_{n} = f(d_{1}) \Delta x + f(d_{2}) \Delta x + \ldots + f(d_{n}) \Delta x.
 \]</span></p>
 <p>Chaque somme <span class="math inline">\(S_{n}\)</span> est une somme d’aires signées de rectangles : à la limite, elle donne l’aire signée entre le graphique et l’axe. L’unité de l’intégrale d’un débit est l’unité du débit multipliée par l’unité du temps.</p>
 </div>
+</div>
+<div class="ajout-site">
+<p><strong>Déplace les bornes.</strong> Déplace <span class="math inline">\(a\)</span> et <span class="math inline">\(x\)</span> : l’aire au-dessus de l’axe compte positivement, celle en dessous négativement. Cherche des bornes pour lesquelles l’intégrale est négative, puis nulle.</p>
+<div class="ia" data-ia="aire" data-cfg="{&quot;fs&quot;: [{&quot;js&quot;: &quot;((x * x) - 1.0)&quot;}], &quot;xmin&quot;: -2.0, &quot;xmax&quot;: 2.3, &quot;fen&quot;: [[-1.4, 3.4]], &quot;a&quot;: -1.5, &quot;xfin&quot;: 2.0, &quot;amobile&quot;: true, &quot;gauche&quot;: true, &quot;libre&quot;: false, &quot;conjecture&quot;: false, &quot;fixe&quot;: false, &quot;bas&quot;: false, &quot;xlabel&quot;: &quot;x&quot;, &quot;ylabel&quot;: &quot;y&quot;, &quot;aylabel&quot;: &quot;A(x)&quot;}"></div>
 </div>
 <div id="exemple-1-1" class="theo theo-exemple" data-sorte="exemple" data-num="1.1" data-page="13" data-phys="15" data-id="6UAA3.calculer-integrale-aires" data-type="exemple" data-tags="">
 <div class="theo-head">

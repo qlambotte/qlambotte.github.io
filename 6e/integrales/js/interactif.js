@@ -574,7 +574,7 @@
         el("rect", { x: R.X(x0), y: Math.min(R.Y(y), R.Y(0)), width: R.X(x1) - R.X(x0), height: Math.abs(R.Y(y) - R.Y(0)), "class": y >= 0 ? "ia-rect" : "ia-rect ia-neg" }, R.corps);
       }
       R.courbe(f, "ia-courbe");
-      txt.innerHTML = "n = " + n + " · somme des aires = <b>" + fmt(S, 5) + "</b> · intégrale ≈ " + fmt(I, 5) + " · écart = " + fmt(S - I, 5);
+      txt.innerHTML = "n = " + n + " · <i>S</i><sub>" + n + "</sub> (somme des aires signées) = <b>" + fmt(S, 5) + "</b> · intégrale ≈ " + fmt(I, 5) + " · écart = " + fmt(S - I, 5);
     }
     var txt = info(), cc = ctrl();
     var cn = curseur("n =", 1, c.nmax || 100, 1, n, function (v) { n = v; dessiner(); }, function (v) { return String(v); });
@@ -585,7 +585,7 @@
       if (m[0] === meth) b.classList.add("on");
       bs.appendChild(b);
     });
-    host.appendChild(cc); host.appendChild(bs); host.appendChild(txt);
+    host.appendChild(cc); if (c.boutons !== false) host.appendChild(bs); host.appendChild(txt);
     cn.maj();
   }
 
@@ -612,9 +612,18 @@
         if (meth !== "exces") rect(x0, x1, mm[0], "ia-rect");
       }
       R.courbe(f, "ia-courbe");
-      txt.innerHTML = "n = " + n + (meth !== "exces" ? " · somme par défaut s = <b>" + fmt(s, 4) + "</b>" : "") +
-        (meth !== "defaut" ? " · somme par excès S = <b>" + fmt(S, 4) + "</b>" : "") +
-        (meth === "deux" ? " · écart S − s = " + fmt(S - s, 4) : "");
+      dern = [n, s, S];
+      txt.innerHTML = "n = " + n + (meth !== "exces" ? " · somme par défaut <i>D</i><sub>" + n + "</sub> = <b>" + fmt(s, 4) + "</b>" : "") +
+        (meth !== "defaut" ? " · somme par excès <i>E</i><sub>" + n + "</sub> = <b>" + fmt(S, 4) + "</b>" : "") +
+        (meth === "deux" ? " · écart <i>E</i><sub>" + n + "</sub> − <i>D</i><sub>" + n + "</sub> = " + fmt(S - s, 4) : "");
+    }
+    // tableau des valeurs notées (n, Dₙ, Eₙ, Eₙ − Dₙ) : l'élève compare d'un n à l'autre
+    var dern = null, notes = [], tab = h("div", "ia-info");
+    function tableau() {
+      if (!notes.length) { tab.innerHTML = ""; return; }
+      var t = '<div class="ia-tab-boite"><table class="ia-table"><tr><th><i>n</i></th><th><i>D<sub>n</sub></i></th><th><i>E<sub>n</sub></i></th><th><i>E<sub>n</sub></i> − <i>D<sub>n</sub></i></th></tr>';
+      notes.forEach(function (r) { t += "<tr><td>" + r[0] + "</td><td>" + fmt(r[1], 4) + "</td><td>" + fmt(r[2], 4) + "</td><td>" + fmt(r[2] - r[1], 4) + "</td></tr>"; });
+      tab.innerHTML = t + "</table></div>";
     }
     var txt = info(), cc = ctrl();
     var cn = curseur("n =", 1, c.nmax || 100, 1, n, function (v) { n = v; dessiner(); }, function (v) { return String(v); });
@@ -625,7 +634,19 @@
       if (m[0] === meth) b.classList.add("on");
       bs.appendChild(b);
     });
-    host.appendChild(cc); host.appendChild(bs); host.appendChild(txt);
+    var bn = ctrl(), rg = cn.querySelector("input");
+    [4, 8, 16, 100].forEach(function (k) {
+      if (k > (c.nmax || 100)) return;
+      bn.appendChild(bouton("n = " + k, function () { rg.value = k; cn.maj(); }));
+    });
+    bn.appendChild(bouton("noter dans le tableau", function () {
+      if (!dern) return;
+      notes = notes.filter(function (r) { return r[0] !== dern[0]; }).concat([dern.slice()]);
+      notes.sort(function (p, q) { return p[0] - q[0]; });
+      tableau();
+    }));
+    bn.appendChild(bouton("effacer", function () { notes = []; tableau(); }));
+    host.appendChild(cc); host.appendChild(bs); host.appendChild(bn); host.appendChild(txt); host.appendChild(tab);
     cn.maj();
   }
 
@@ -940,10 +961,17 @@
 
     // primitive numérique G(x) = ∫ de xmin à x (Simpson sur chaque maille : exact jusqu'au degré 3)
     var M = 2000, hM = (c.xmax - c.xmin) / M, G = [];
-    function simpson(u, v) {
-      if (u === v) return 0;
+    function simpson1(u, v) {
       var fu = f(u), fm = f((u + v) / 2), fv = f(v);
       return (v - u) * (fu + 4 * fm + fv) / 6;
+    }
+    // adaptatif : une maille qui contient un saut (fonction en paliers) est subdivisée
+    function simpson(u, v, prof) {
+      if (u === v) return 0;
+      var S = simpson1(u, v), m = (u + v) / 2, S2 = simpson1(u, m) + simpson1(m, v);
+      prof = prof || 0;
+      if (prof >= 30 || Math.abs(S2 - S) < 1e-10 * Math.max(1, Math.abs(S2))) return S2;
+      return simpson(u, m, prof + 1) + simpson(m, v, prof + 1);
     }
     function tabuler() {
       G = [0];
@@ -1013,10 +1041,18 @@
     }
     function parts() {                  // aire au-dessus (P) et en dessous (N) de l'axe, entre a et x
       var lo = Math.min(a, x), hi = Math.max(a, x), n = 400, P = 0, N = 0, d = (hi - lo) / n;
+      // Simpson adaptatif sur max(f, 0) et max(-f, 0) : exact aussi pour une fonction en paliers
+      function ad(g, u, v, prof) {
+        var m = (u + v) / 2, S = (v - u) * (g(u) + 4 * g(m) + g(v)) / 6;
+        var S2 = (m - u) * (g(u) + 4 * g((u + m) / 2) + g(m)) / 6 + (v - m) * (g(m) + 4 * g((m + v) / 2) + g(v)) / 6;
+        if (prof >= 30 || Math.abs(S2 - S) < 1e-10 * Math.max(1, Math.abs(S2))) return S2;
+        return ad(g, u, m, prof + 1) + ad(g, m, v, prof + 1);
+      }
+      var gp = function (t) { var y = f(t); return isFinite(y) ? Math.max(y, 0) : 0; };
+      var gn = function (t) { var y = f(t); return isFinite(y) ? Math.max(-y, 0) : 0; };
       for (var i = 0; i < n; i++) {
-        var u = lo + i * d, ys = [f(u), f(u + d / 2), f(u + d)];
-        var pp = ys.map(function (y) { return Math.max(y, 0); }), nn = ys.map(function (y) { return Math.max(-y, 0); });
-        P += d * (pp[0] + 4 * pp[1] + pp[2]) / 6; N += d * (nn[0] + 4 * nn[1] + nn[2]) / 6;
+        var u = lo + i * d;
+        P += ad(gp, u, u + d, 0); N += ad(gn, u, u + d, 0);
       }
       return [P, N];
     }

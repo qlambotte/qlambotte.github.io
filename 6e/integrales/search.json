@@ -453,7 +453,7 @@
     "href": "nouveautes.html",
     "title": "Quoi de neuf ?",
     "section": "",
-    "text": "04/12/2026",
+    "text": "06/12/2026",
     "crumbs": [
       "<span class='chapter-number'>23</span>  <span class='chapter-title'>Quoi de neuf ?</span>"
     ]
@@ -463,7 +463,7 @@
     "href": "nouveautes.html#section",
     "title": "Quoi de neuf ?",
     "section": "",
-    "text": "Nouvelle section : Accumuler à débit constant par paliers\nDébit variable : approximations par défaut et par excès — ajouté : Propriété 1.2, Remarque 1.4, Exercice 1.4 ; modifié : Activité 1.2, Exercice 1.5, Exercice 1.6, Exercice 1.7\nL’intégrale définie — ajouté : Activité 1.3, Remarque 1.5, Remarque 1.6, Remarque 1.7, Exercice 1.11 ; modifié : Définition 1.3, Propriété 1.3, Exercice 1.8, Exercice 1.10 ; retiré : Définition 1.2, Propriété 1.2, Remarque 1.2\nNouvelle section : Enchaîner des intégrales\nLa fonction aire — ajouté : Remarque 2.1 ; modifié : Définition 2.1, Activité 2.1, Propriété 2.1\nLa pente de la fonction aire — modifié : Activité 2.2\nPrimitives — ajouté : Remarque 2.2, Remarque 2.3 ; modifié : Propriété 2.3 ; retiré : Remarque 2.1\nCalculer une intégrale avec une primitive — modifié : Propriété 2.4, Exemple 2.1, Exercice 2.10\nPrimitives immédiates — modifié : Propriété 3.1\nFonctions composées — ajouté : Remarque 3.3, Exercice 3.6 ; modifié : Propriété 3.2, Exercice 3.3, Exercice 3.4, Exercice 3.5\nIntégration par parties — ajouté : Remarque 3.4, Exercice 3.8, Exercice 3.9 ; modifié : Propriété 3.3, Exemple 3.1, Exercice 3.7 ; retiré : Remarque 3.3, Exercice 3.6\nNouvelle section : Choisir une méthode\nNouvelle section : Calculer des intégrales\nAire d’une surface plane — ajouté : Remarque 4.2 ; modifié : Propriété 4.1, Remarque 4.1\nAire entre deux courbes — ajouté : Remarque 4.3 ; modifié : Propriété 4.2, Exercice 4.6\nVolume d’un solide de révolution — ajouté : Remarque 4.4 ; modifié : Propriété 4.3, Exercice 4.9\nSection retirée : ch1-lintegrale-une-accum/1-accumuler-a-partir-dun-debit.qmd\nSection retirée : ch1-lintegrale-une-accum/4-proprietes-de-lintegrale.qmd\nSection retirée : ch3-calculer-des-primiti/4-calculer-des-integrales.qmd\nSection retirée : ch3-calculer-des-primiti/5-choisir-une-methode.qmd",
+    "text": "Accumuler à débit constant par paliers — modifié : Activité 1.1",
     "crumbs": [
       "<span class='chapter-number'>23</span>  <span class='chapter-title'>Quoi de neuf ?</span>"
     ]
@@ -472,8 +472,8 @@
     "objectID": "nouveautes.html#section-1",
     "href": "nouveautes.html#section-1",
     "title": "Quoi de neuf ?",
-    "section": "15/11/2026",
-    "text": "15/11/2026\n\nVolume d’un solide de révolution — modifié : Exemple 4.1",
+    "section": "04/12/2026",
+    "text": "04/12/2026\n\nNouvelle section : Accumuler à débit constant par paliers\nDébit variable : approximations par défaut et par excès — ajouté : Propriété 1.2, Remarque 1.4, Exercice 1.4 ; modifié : Activité 1.2, Exercice 1.5, Exercice 1.6, Exercice 1.7\nL’intégrale définie — ajouté : Activité 1.3, Remarque 1.5, Remarque 1.6, Remarque 1.7, Exercice 1.11 ; modifié : Définition 1.3, Propriété 1.3, Exercice 1.8, Exercice 1.10 ; retiré : Définition 1.2, Propriété 1.2, Remarque 1.2\nNouvelle section : Enchaîner des intégrales\nLa fonction aire — ajouté : Remarque 2.1 ; modifié : Définition 2.1, Activité 2.1, Propriété 2.1\nLa pente de la fonction aire — modifié : Activité 2.2\nPrimitives — ajouté : Remarque 2.2, Remarque 2.3 ; modifié : Propriété 2.3 ; retiré : Remarque 2.1\nCalculer une intégrale avec une primitive — modifié : Propriété 2.4, Exemple 2.1, Exercice 2.10\nPrimitives immédiates — modifié : Propriété 3.1\nFonctions composées — ajouté : Remarque 3.3, Exercice 3.6 ; modifié : Propriété 3.2, Exercice 3.3, Exercice 3.4, Exercice 3.5\nIntégration par parties — ajouté : Remarque 3.4, Exercice 3.8, Exercice 3.9 ; modifié : Propriété 3.3, Exemple 3.1, Exercice 3.7 ; retiré : Remarque 3.3, Exercice 3.6\nNouvelle section : Choisir une méthode\nNouvelle section : Calculer des intégrales\nAire d’une surface plane — ajouté : Remarque 4.2 ; modifié : Propriété 4.1, Remarque 4.1\nAire entre deux courbes — ajouté : Remarque 4.3 ; modifié : Propriété 4.2, Exercice 4.6\nVolume d’un solide de révolution — ajouté : Remarque 4.4 ; modifié : Propriété 4.3, Exercice 4.9\nSection retirée : ch1-lintegrale-une-accum/1-accumuler-a-partir-dun-debit.qmd\nSection retirée : ch1-lintegrale-une-accum/4-proprietes-de-lintegrale.qmd\nSection retirée : ch3-calculer-des-primiti/4-calculer-des-integrales.qmd\nSection retirée : ch3-calculer-des-primiti/5-choisir-une-methode.qmd",
     "crumbs": [
       "<span class='chapter-number'>23</span>  <span class='chapter-title'>Quoi de neuf ?</span>"
     ]
@@ -481,6 +481,16 @@
   {
     "objectID": "nouveautes.html#section-2",
     "href": "nouveautes.html#section-2",
+    "title": "Quoi de neuf ?",
+    "section": "15/11/2026",
+    "text": "15/11/2026\n\nVolume d’un solide de révolution — modifié : Exemple 4.1",
+    "crumbs": [
+      "<span class='chapter-number'>23</span>  <span class='chapter-title'>Quoi de neuf ?</span>"
+    ]
+  },
+  {
+    "objectID": "nouveautes.html#section-3",
+    "href": "nouveautes.html#section-3",
     "title": "Quoi de neuf ?",
     "section": "09/11/2026",
     "text": "09/11/2026\n\nPremière version en ligne du cours.",
