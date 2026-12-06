@@ -551,8 +551,9 @@
   // ------------------------------------------------------------ sommes de Riemann
   function riemann(host, c) {
     if (c.encadrement) return encadrement(host, c);
+    if (c.methode === "libre") return riemannLibre(host, c);
     var f = fonction(c.f), n = c.n || 4, meth = c.methode || "gauche";
-    var R = Repere(host, { xmin: c.xmin, xmax: c.xmax, ymin: c.ymin, ymax: c.ymax, xlabel: "x", ylabel: "y" });
+    var R = Repere(host, { xmin: c.xmin, xmax: c.xmax, ymin: c.ymin, ymax: c.ymax, xlabel: c.xlabel || "x", ylabel: c.ylabel || "y" });
     function integrale() {                    // Simpson, 2000 sous-intervalles
       var N = 2000, s = 0, dx = (c.b - c.a) / N;
       for (var i = 0; i <= N; i++) s += (i === 0 || i === N ? 1 : i % 2 ? 4 : 2) * f(c.a + i * dx);
@@ -593,7 +594,7 @@
   // sur chaque morceau, plus petite et plus grande valeur de f (24 points par morceau).
   function encadrement(host, c) {
     var f = fonction(c.f), n = c.n || 4, meth = { defaut: "defaut", exces: "exces" }[c.methode] || "deux";
-    var R = Repere(host, { xmin: c.xmin, xmax: c.xmax, ymin: c.ymin, ymax: c.ymax, xlabel: "x", ylabel: "y" });
+    var R = Repere(host, { xmin: c.xmin, xmax: c.xmax, ymin: c.ymin, ymax: c.ymax, xlabel: c.xlabel || "x", ylabel: c.ylabel || "y" });
     function bornes(x0, x1) {
       var lo = Infinity, hi = -Infinity;
       for (var k = 0; k <= 24; k++) { var y = f(x0 + (x1 - x0) * k / 24); if (isFinite(y)) { lo = Math.min(lo, y); hi = Math.max(hi, y); } }
@@ -647,6 +648,162 @@
     }));
     bn.appendChild(bouton("effacer", function () { notes = []; tableau(); }));
     host.appendChild(cc); host.appendChild(bs); host.appendChild(bn); host.appendChild(txt); host.appendChild(tab);
+    cn.maj();
+  }
+
+
+  // ------------------------------------------------------------ outils communs (lot 3, Intégrales)
+  function integraleNum(f, a, b) {          // Simpson adaptatif (sauts permis)
+    if (a === b) return 0;
+    var sg = 1; if (b < a) { var t = a; a = b; b = t; sg = -1; }
+    function s1(u, v) { return (v - u) * (f(u) + 4 * f((u + v) / 2) + f(v)) / 6; }
+    function ad(u, v, S, prof) {
+      var m = (u + v) / 2, L = s1(u, m), Rr = s1(m, v);
+      if (prof >= 25 || Math.abs(L + Rr - S) < 1e-11) return L + Rr;
+      return ad(u, m, L, prof + 1) + ad(m, v, Rr, prof + 1);
+    }
+    var N = 200, d = (b - a) / N, tot = 0;
+    for (var i = 0; i < N; i++) { var u = a + i * d; tot += ad(u, u + d, s1(u, u + d), 0); }
+    return sg * tot;
+  }
+  function bornesMorceau(f, x0, x1) {
+    var lo = Infinity, hi = -Infinity;
+    for (var k = 0; k <= 24; k++) { var y = f(x0 + (x1 - x0) * k / 24); if (isFinite(y)) { lo = Math.min(lo, y); hi = Math.max(hi, y); } }
+    return [lo, hi];
+  }
+  function rectangle(R, x0, x1, y0, y1, cls) {
+    el("rect", { x: R.X(x0), y: Math.min(R.Y(y0), R.Y(y1)), width: R.X(x1) - R.X(x0), height: Math.abs(R.Y(y1) - R.Y(y0)), "class": cls }, R.corps);
+  }
+  function zoneSous(R, f, lo, hi, cls) {     // zone entre le graphique et l'axe sur [lo ; hi]
+    if (Math.abs(hi - lo) < 1e-12) return;
+    if (hi < lo) { var t = lo; lo = hi; hi = t; }
+    var n = 200, d = "M" + R.X(lo).toFixed(1) + " " + R.Y(0).toFixed(1);
+    for (var i = 0; i <= n; i++) { var x = lo + (hi - lo) * i / n, y = f(x); d += "L" + R.X(x).toFixed(1) + " " + R.Y(isFinite(y) ? y : 0).toFixed(1); }
+    el("path", { d: d + "L" + R.X(hi).toFixed(1) + " " + R.Y(0).toFixed(1) + "Z", "class": cls }, R.corps);
+  }
+  function choix(host, liste, val, on) {     // boutons exclusifs
+    var bs = ctrl();
+    liste.forEach(function (m) {
+      var b = bouton(m[1], function () { [].forEach.call(bs.children, function (x) { x.classList.toggle("on", x === b); }); on(m[0]); });
+      if (m[0] === val) b.classList.add("on");
+      bs.appendChild(b);
+    });
+    host.appendChild(bs);
+    return bs;
+  }
+
+  // riemann(…, methode: "libre") : un nombre dᵢ choisi dans chaque morceau (position
+  // commune, ou au hasard) ; Sₙ reste toujours entre Dₙ et Eₙ (rectangles en tirets).
+  function riemannLibre(host, c) {
+    var f = fonction(c.f), n = c.n || 4, pos = 0.5, hasard = null;
+    var R = Repere(host, { xmin: c.xmin, xmax: c.xmax, ymin: c.ymin, ymax: c.ymax, xlabel: c.xlabel || "x", ylabel: c.ylabel || "y" });
+    var I = integraleNum(f, c.a, c.b);
+    function dessiner() {
+      R.vider();
+      var dx = (c.b - c.a) / n, S = 0, D = 0, E = 0;
+      if (!hasard || hasard.length !== n) hasard = null;
+      for (var i = 0; i < n; i++) {
+        var x0 = c.a + i * dx, x1 = x0 + dx, mm = bornesMorceau(f, x0, x1);
+        var d = x0 + dx * (hasard ? hasard[i] : pos), y = f(d);
+        S += y * dx; D += mm[0] * dx; E += mm[1] * dx;
+        rectangle(R, x0, x1, 0, mm[1], "ia-rect-cadre");
+        rectangle(R, x0, x1, 0, mm[0], "ia-rect-cadre");
+        rectangle(R, x0, x1, 0, y, "ia-rect" + (y < 0 ? " ia-neg" : ""));
+        R.segment(d, 0, d, y, "ia-borne ia-borne-x");
+        if (n <= 40) { R.point(d, y, "ia-pt ia-pt2", 3.5); R.point(d, 0, "ia-pt ia-pt2", 3); }
+      }
+      R.courbe(f, "ia-courbe");
+      txt.innerHTML = "n = " + n + " · <i>D</i><sub>" + n + "</sub> = " + fmt(D, 4) + " ≤ <i>S</i><sub>" + n +
+        "</sub> = <b>" + fmt(S, 4) + "</b> ≤ <i>E</i><sub>" + n + "</sub> = " + fmt(E, 4) +
+        " · intégrale ≈ " + fmt(I, 4);
+    }
+    var txt = info(), cc = ctrl();
+    var cn = curseur("n =", 1, c.nmax || 60, 1, n, function (v) { n = v; hasard = null; dessiner(); }, function (v) { return String(v); });
+    var cp = curseur("position des dᵢ", 0, 1, 0.01, pos, function (v) { pos = v; hasard = null; dessiner(); },
+      function (v) { return v === 0 ? "à gauche" : v === 1 ? "à droite" : fmt(v, 2); });
+    cc.appendChild(cn); cc.appendChild(cp);
+    var bs = ctrl();
+    bs.appendChild(bouton("dᵢ au hasard", function () { hasard = []; for (var i = 0; i < n; i++) hasard.push(Math.random()); dessiner(); }));
+    host.appendChild(cc); host.appendChild(bs); host.appendChild(txt);
+    cn.maj();
+  }
+
+  // #chasles(f, a:, b:, c:) : ∫ₐᵇ f + ∫ᵦᶜ f = ∫ₐᶜ f, avec a, b, c mobiles ; b peut sortir de [a ; c].
+  function chasles(host, c) {
+    var f = fonction(c.f), a = c.a, b = c.b, cc_ = c.c;
+    var R = Repere(host, { xmin: c.xmin, xmax: c.xmax, ymin: c.ymin, ymax: c.ymax, xlabel: c.xlabel || "x", ylabel: c.ylabel || "y" });
+    function dessiner() {
+      R.vider();
+      zoneSous(R, f, a, b, "ia-z1");
+      zoneSous(R, f, b, cc_, "ia-z2");
+      R.courbe(f, "ia-courbe");
+      [[a, "a"], [b, "b"], [cc_, "c"]].forEach(function (p) {
+        R.segment(p[0], R.ymin, p[0], R.ymax, "ia-borne");
+        var t = el("text", { x: R.X(p[0]) + 4, y: R.M.h + 12, "class": "ia-lab-axe" }, R.corps); t.textContent = p[1];
+      });
+      var Iab = integraleNum(f, a, b), Ibc = integraleNum(f, b, cc_), Iac = integraleNum(f, a, cc_);
+      txt.innerHTML = '<span class="ia-t1">∫<sub>a</sub><sup>b</sup> f = ' + fmt(Iab, 3) + '</span> + <span class="ia-t2">∫<sub>b</sub><sup>c</sup> f = ' +
+        fmt(Ibc, 3) + "</span> = <b>" + fmt(Iab + Ibc, 3) + "</b> · ∫<sub>a</sub><sup>c</sup> f = <b>" + fmt(Iac, 3) + "</b>" +
+        (b > Math.max(a, cc_) || b < Math.min(a, cc_) ? "<br>b est en dehors de [a ; c] : une des deux intégrales a ses bornes inversées (définition 1.4)." : "");
+    }
+    var txt = info(), k = ctrl(), pas = (c.xmax - c.xmin) / 400;
+    var cs = [curseur("a =", c.xmin, c.xmax, pas, a, function (v) { a = v; dessiner(); }),
+              curseur("b =", c.xmin, c.xmax, pas, b, function (v) { b = v; dessiner(); }),
+              curseur("c =", c.xmin, c.xmax, pas, cc_, function (v) { cc_ = v; dessiner(); })];
+    cs.forEach(function (x) { k.appendChild(x); });
+    host.appendChild(k); host.appendChild(txt);
+    cs.forEach(function (x) { x.maj(); });
+  }
+
+  // #constante(f, a:, b:, n:, k:) : rectangles de f (tirets) et de k·f ; Sₙ(k f) = k · Sₙ(f).
+  function constante(host, c) {
+    var f = fonction(c.f), n = c.n || 4, k = c.k != null ? c.k : 2;
+    var R = Repere(host, { xmin: c.xmin, xmax: c.xmax, ymin: c.ymin, ymax: c.ymax, xlabel: c.xlabel || "x", ylabel: c.ylabel || "y" });
+    function dessiner() {
+      R.vider();
+      var dx = (c.b - c.a) / n, S = 0;
+      for (var i = 0; i < n; i++) {
+        var x0 = c.a + i * dx, x1 = x0 + dx, y = f((x0 + x1) / 2);
+        S += y * dx;
+        rectangle(R, x0, x1, 0, k * y, "ia-rect" + (k * y < 0 ? " ia-neg" : ""));
+        rectangle(R, x0, x1, 0, y, "ia-rect-cadre");
+      }
+      R.courbe(f, "ia-courbe2");
+      R.courbe(function (x) { return k * f(x); }, "ia-courbe");
+      txt.innerHTML = "k = " + fmt(k, 2) + " · <i>S</i><sub>" + n + "</sub>(f) = " + fmt(S, 4) + " (tirets) · <i>S</i><sub>" + n +
+        "</sub>(k f) = <b>" + fmt(k * S, 4) + "</b> = " + fmt(k, 2) + " × " + fmt(S, 4) +
+        "<br>∫ f ≈ " + fmt(integraleNum(f, c.a, c.b), 4) + " · ∫ k f ≈ " + fmt(k * integraleNum(f, c.a, c.b), 4);
+    }
+    var txt = info(), cc = ctrl();
+    var ck = curseur("k =", c.kmin != null ? c.kmin : -2, c.kmax != null ? c.kmax : 3, 0.25, k, function (v) { k = v; dessiner(); });
+    var cn = curseur("n =", 1, 60, 1, n, function (v) { n = v; dessiner(); }, function (v) { return String(v); });
+    cc.appendChild(ck); cc.appendChild(cn);
+    host.appendChild(cc); host.appendChild(txt);
+    ck.maj(); cn.maj();
+  }
+
+  // #somme-fonctions(f, g:, a:, b:, n:) : rectangles de g (tirets), surmontés de ceux de f.
+  function sommeFonctions(host, c) {
+    var f = fonction(c.f), g = fonction(c.g), n = c.n || 4;
+    var R = Repere(host, { xmin: c.xmin, xmax: c.xmax, ymin: c.ymin, ymax: c.ymax, xlabel: c.xlabel || "x", ylabel: c.ylabel || "y" });
+    function dessiner() {
+      R.vider();
+      var dx = (c.b - c.a) / n, Sf = 0, Sg = 0;
+      for (var i = 0; i < n; i++) {
+        var x0 = c.a + i * dx, x1 = x0 + dx, m = (x0 + x1) / 2, yf = f(m), yg = g(m);
+        Sf += yf * dx; Sg += yg * dx;
+        rectangle(R, x0, x1, 0, yg, "ia-rect-cadre ia-rect-g");
+        rectangle(R, x0, x1, yg, yg + yf, "ia-rect" + (yf < 0 ? " ia-neg" : ""));
+      }
+      R.courbe(g, "ia-courbe2");
+      R.courbe(function (x) { return f(x) + g(x); }, "ia-courbe");
+      txt.innerHTML = "<i>S</i><sub>" + n + "</sub>(f) = " + fmt(Sf, 4) + " · <i>S</i><sub>" + n + "</sub>(g) = " + fmt(Sg, 4) +
+        " (tirets) · <i>S</i><sub>" + n + "</sub>(f + g) = <b>" + fmt(Sf + Sg, 4) + "</b>";
+    }
+    var txt = info(), cc = ctrl();
+    var cn = curseur("n =", 1, 60, 1, n, function (v) { n = v; dessiner(); }, function (v) { return String(v); });
+    cc.appendChild(cn);
+    host.appendChild(cc); host.appendChild(txt);
     cn.maj();
   }
 
@@ -951,6 +1108,8 @@
     var reps = (c.reponse || []).map(fonctionXA);
     var k = 0, f = fs[0], rep = reps[0] || null, libre = false;
     var a = c.a != null ? c.a : 0, x = a;
+    // nom de la variable (site : fonction-aire(…, variable: "t")) ; « x » par défaut
+    var V = c.variable || "x", AV = "A(" + V + ")";
     var pas = c.pas || pasRond(c.xmax - c.xmin, 12);
     var gauche = c.gauche !== false;
     var vus = {}, anim = null, relier = false, voirPente = false, voirTab = false, repVue = false, conj = null;
@@ -1064,7 +1223,7 @@
       R1.segment(a, R1.ymin, a, R1.ymax, "ia-borne");
       R1.segment(x, R1.ymin, x, R1.ymax, "ia-borne ia-borne-x");
       var ta = el("text", { x: R1.X(a) + 4, y: R1.M.h + 12, "class": "ia-lab-axe" }, R1.corps); ta.textContent = "a";
-      var tx = el("text", { x: R1.X(x) + 4, y: R1.M.h + 26, "class": "ia-lab-axe ia-lab-x" }, R1.corps); tx.textContent = "x";
+      var tx = el("text", { x: R1.X(x) + 4, y: R1.M.h + 26, "class": "ia-lab-axe ia-lab-x" }, R1.corps); tx.textContent = V;
       var fx = f(x), Ax = A(x);
       if (voirPente && isFinite(fx)) { R1.segment(x, 0, x, fx, "ia-seg-fx"); R1.point(x, fx, "ia-pt ia-pt2", 4.5); }
 
@@ -1093,12 +1252,12 @@
 
       // textes
       var pn = parts(), P = pn[0], N = pn[1];
-      var html = "x = " + fmt(x, 3) + " · <b>A(x) = " + fmt(Ax, 3) + "</b>";
+      var html = V + " = " + fmt(x, 3) + " · <b>" + AV + " = " + fmt(Ax, 3) + "</b>";
       if (Math.abs(x - a) > 1e-12) {
         html += "<br><span class=\"ia-pos-t\">aire au-dessus de l'axe : " + fmt(P, 3) + "</span> · " +
                 "<span class=\"ia-neg-t\">aire en dessous : " + fmt(N, 3) + "</span> · " +
-                (x > a ? "A(x) = " + fmt(P, 3) + " − " + fmt(N, 3)
-                       : "x &lt; a : on va de a vers la gauche, A(x) = −(" + fmt(P, 3) + " − " + fmt(N, 3) + ")");
+                (x > a ? AV + " = " + fmt(P, 3) + " − " + fmt(N, 3)
+                       : V + " &lt; a : on va de a vers la gauche, " + AV + " = −(" + fmt(P, 3) + " − " + fmt(N, 3) + ")");
       }
       if (voirPente && R2 && isFinite(Ax)) {
         var e2 = pas / 50;
@@ -1113,7 +1272,7 @@
     function tableau() {
       var L = listeVus();
       if (!L.length) { boiteTab.innerHTML = "<p class=\"ia-msg\">Aucun point tracé.</p>"; return; }
-      var s = "<table class=\"ia-table\"><thead><tr><th>x</th><th>A(x)</th></tr></thead><tbody>";
+      var s = "<table class=\"ia-table\"><thead><tr><th>" + V + "</th><th>" + AV + "</th></tr></thead><tbody>";
       L.forEach(function (j) { var t = xj(j); s += "<tr><td>" + fmt(t, 3) + "</td><td>" + fmt(A(t), 3) + "</td></tr>"; });
       boiteTab.innerHTML = s + "</tbody></table>";
     }
@@ -1191,7 +1350,7 @@
       lf.appendChild(mf);
       var cl = ctrl(); cl.appendChild(lf); host.insertBefore(cl, R1.svg);
     }
-    var cx = curseur("x =", xMin(), c.xmax, (c.xmax - c.xmin) / 600, x, function (v) {
+    var cx = curseur(V + " =", xMin(), c.xmax, (c.xmax - c.xmin) / 600, x, function (v) {
       if (v !== x) { deposer(x, v); x = v; }
       dessiner();
     });
@@ -1349,7 +1508,7 @@
     cn.maj();
   }
 
-  var WIDGETS = { graphique: graphique, cylindres: cylindres, zone: zone, aire: aire, curseurs: fcurseurs, graphe: graphe, suite: suite, droite: droite, rangs: rangs, tangente: tangente, trigo: trigo, log: replog, riemann: riemann, binomiale: binomiale, normale: normale };
+  var WIDGETS = { graphique: graphique, cylindres: cylindres, zone: zone, aire: aire, curseurs: fcurseurs, graphe: graphe, suite: suite, droite: droite, rangs: rangs, tangente: tangente, trigo: trigo, log: replog, riemann: riemann, chasles: chasles, constante: constante, somme: sommeFonctions, binomiale: binomiale, normale: normale };
   function construire(host) {
     if (host.dataset.wired) return;
     host.dataset.wired = "1";
