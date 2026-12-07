@@ -54,6 +54,8 @@
         if (typeof k.url === "string" && !/^https?:\/\/.+\/$/.test(k.url)) err.push(q + ".url : adresse complète terminée par « / » attendue (exemple : https://qlambotte.github.io/limites-cours/).");
         if (typeof k.uaa === "string") { if (uaas.indexOf(k.uaa) >= 0) err.push(q + ".uaa : « " + k.uaa + " » apparaît deux fois."); uaas.push(k.uaa); }
       });
+      if (c.coursFinis !== undefined && !(Array.isArray(c.coursFinis) && c.coursFinis.every(function (u) { return typeof u === "string" && u.trim(); })))
+        err.push(p + ".coursFinis : liste de codes d'UAA attendue (exemple : [\"6UAA4\"]) ou champ absent.");
       if (c.coursEnCours !== undefined && c.coursEnCours !== null && uaas.indexOf(c.coursEnCours) < 0)
         err.push(p + ".coursEnCours : « " + c.coursEnCours + " » n'est pas dans la liste des cours de la classe (" + (uaas.join(", ") || "aucun cours") + ").");
     });
@@ -234,37 +236,53 @@
     });
     return config;
   }
-  // Choix fait sur cet appareil quand il n'a pas pu être écrit dans le dépôt : { code de classe : uaa }.
+  // Cours qui restent à voir pour une classe : ni celui en cours, ni ceux marqués finis.
+  function restantsAVoir(c) {
+    var finis = (c && c.coursFinis) || [];
+    return ((c && c.cours) || []).filter(function (k) { return k.uaa !== c.coursEnCours && finis.indexOf(k.uaa) < 0; });
+  }
+  function marquerFini(c, uaa) {
+    if (!uaa) return;
+    c.coursFinis = c.coursFinis || [];
+    if (c.coursFinis.indexOf(uaa) < 0) c.coursFinis.push(uaa);
+  }
+  // Choix fait sur cet appareil quand il n'a pas pu être écrit dans le dépôt : { code de classe : { en, fini } }.
   var CLE_CHOIX = "pilotage.coursEnCours";
   function lireChoix() { try { return JSON.parse(localStorage.getItem(CLE_CHOIX) || "{}") || {}; } catch (e) { return {}; } }
-  function ecrireChoix(code, uaa) {
+  function ecrireChoix(code, choix) {                       // choix = { en: uaa | null, fini: uaa | null } ; null : oublier
     var d = lireChoix();
-    if (uaa) d[code] = uaa; else delete d[code];
+    if (choix) d[code] = choix; else delete d[code];
     try { if (Object.keys(d).length) localStorage.setItem(CLE_CHOIX, JSON.stringify(d)); else localStorage.removeItem(CLE_CHOIX); } catch (e) {}
   }
   function appliquerChoix(config) {
     var d = lireChoix();
     (config.classes || []).forEach(function (c) {
-      if (d[c.code] && (c.cours || []).some(function (k) { return k.uaa === d[c.code]; })) c.coursEnCours = d[c.code];
+      var x = d[c.code];
+      if (!x || typeof x !== "object") return;
+      marquerFini(c, x.fini);
+      if (x.en === null || (c.cours || []).some(function (k) { return k.uaa === x.en; })) c.coursEnCours = x.en;
     });
     return config;
   }
-  // Texte de configuration (JSON) → même texte avec coursEnCours changé pour la classe ; le cours est ajouté à la
-  // liste de la classe s'il n'y est pas (adresse prise dans cours.json). Lève une Error lisible sinon.
-  function changerCoursEnCours(texte, code, uaa, carte, base) {
+  // Texte de configuration (JSON) → même texte où le cours `fini` (facultatif) est ajouté à coursFinis et `uaa`
+  // devient le cours en cours de la classe (null : aucun) ; le cours est ajouté à la liste de la classe s'il n'y est
+  // pas (adresse prise dans cours.json). Lève une Error lisible sinon.
+  function changerCoursEnCours(texte, code, uaa, carte, base, fini) {
     var j = JSON.parse(texte), c = (j.classes || []).filter(function (x) { return x.code === code; })[0];
     if (!c) throw new Error("la classe " + code + " n'est pas dans la configuration du dépôt");
     c.cours = c.cours || [];
-    if (!c.cours.some(function (k) { return k.uaa === uaa; })) {
+    if (uaa && !c.cours.some(function (k) { return k.uaa === uaa; })) {
       var k = entreeCarte(carte, base, uaa);
       if (!k) throw new Error("adresse du cours " + uaa + " inconnue");
       c.cours.push(k);
     }
-    c.coursEnCours = uaa;
+    marquerFini(c, fini);
+    if (c.coursFinis && uaa) c.coursFinis = c.coursFinis.filter(function (u) { return u !== uaa; });   // on peut reprendre un cours fini
+    c.coursEnCours = uaa || null;
     var m = /\n( +)"/.exec(texte);
     return JSON.stringify(j, null, m ? m[1].length : 2) + "\n";
   }
   return { NIVEAUX: NIVEAUX, PERIODES: PERIODES, valider: valider, rappelsDuJour: rappelsDuJour, classe: classe, coursEnCours: coursEnCours, adresse: adresse, sourceFichier: sourceFichier,
            appliquerCarte: appliquerCarte, chargerCarte: chargerCarte, completerCours: completerCours, appliquerChoix: appliquerChoix,
-           ecrireChoix: ecrireChoix, changerCoursEnCours: changerCoursEnCours };
+           ecrireChoix: ecrireChoix, changerCoursEnCours: changerCoursEnCours, restantsAVoir: restantsAVoir };
 });

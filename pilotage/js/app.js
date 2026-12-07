@@ -184,12 +184,6 @@
       cfg.classes.forEach(function (c) { var o = el("option", "", c.code + " · " + c.niveau + (c.periodes ? " · math " + c.periodes : "")); o.value = c.code; sel.appendChild(o); });
     }
     sel.value = A.code;
-    var selC = $("#choix-cours"), cc = (classeCfg() || {}).cours || [];
-    vider(selC);
-    if (!A.cours) { var o0 = el("option", "", "Choisir le cours…"); o0.value = ""; selC.appendChild(o0); }
-    cc.forEach(function (k) { var o = el("option", "", k.uaa + " · " + k.titre); o.value = k.uaa; selC.appendChild(o); });
-    selC.value = A.cours ? A.cours.uaa : "";
-    selC.hidden = !cc.length;
     var prof = A.etat && A.etat.modeProf(), mp = $("#modeprof");
     mp.textContent = prof ? "mode prof : activé" : "mode prof : désactivé";
     mp.hidden = !!prof;                                   // ne se montre que s'il faut agir
@@ -314,6 +308,9 @@
   function rendreArret() {
     var zone = $("#arret"), lien = $("#reprendre"), der = $("#derniere");
     vider(zone); vider(der); lien.hidden = false;
+    var bf = $("#finir"), restants = C.restantsAVoir(classeCfg());
+    bf.hidden = !estAujourdhui() || (!A.cours && !restants.length);
+    bf.textContent = A.cours ? "Finir le cours" : "Choisir le cours";
     if (!A.cours) { zone.textContent = "Aucun cours configuré pour " + A.code + "."; lien.setAttribute("aria-disabled", "true"); lien.removeAttribute("href"); $("#ailleurs").disabled = true; return; }
     $("#ailleurs").disabled = !A.index || A.index.vide;
     lien.removeAttribute("aria-disabled");
@@ -341,6 +338,58 @@
       ab.addEventListener("click", function () { A.etat.activerModeProf(); rendreTout(); toast("Mode prof activé sur cet appareil"); });
       w.appendChild(ab); der.appendChild(w);
     }
+  }
+  /* ---- finir le cours : marquer le cours en cours comme fini et choisir le suivant parmi ceux qui restent à voir ---- */
+  function dialogueFinir(ouvrir) {
+    var d = $("#finir-dlg"); d.hidden = !ouvrir; $("#finir").setAttribute("aria-expanded", String(ouvrir));
+    if (!ouvrir) { $("#finir").focus(); return; }
+    var c = classeCfg(), liste = $("#finir-liste"), restants = C.restantsAVoir(c);
+    vider(liste);
+    $("#finir-titre").textContent = A.cours ? "Finir « " + A.cours.titre + " »" : "Choisir le cours";
+    $("#finir-sub").textContent = (A.cours ? A.cours.uaa + " sera marqué comme vu avec " + A.code + ". " : "") +
+      (restants.length ? "Quel cours commence ?" : "Il ne reste aucun cours à voir pour " + A.code + ".");
+    restants.forEach(function (k) {
+      var b = el("button", "btn t", k.uaa + " · " + k.titre); b.type = "button";
+      b.addEventListener("click", function () { changerCours(k.uaa); });
+      liste.appendChild(b);
+    });
+    if (A.cours) {
+      var aucun = el("button", "btn", restants.length ? "Aucun pour l'instant" : "Marquer comme fini"); aucun.type = "button";
+      aucun.addEventListener("click", function () { changerCours(null); });
+      liste.appendChild(aucun);
+    }
+    var ann = el("button", "btn discret", "Annuler"); ann.type = "button";
+    ann.addEventListener("click", function () { dialogueFinir(false); });
+    liste.appendChild(ann);
+    var premier = liste.querySelector("button"); if (premier) premier.focus();
+  }
+  // nouveau : UAA du cours qui commence (null : aucun) ; le cours en cours (s'il y en a un) est marqué comme fini.
+  function changerCours(nouveau) {
+    var c = classeCfg(), S = window.typwebSync, fini = A.cours ? A.cours.uaa : null;
+    if (!c) return;
+    $("#finir-liste").querySelectorAll("button").forEach(function (b) { b.disabled = true; });
+    var recharger = function (ms) { setTimeout(function () { location.reload(); }, ms); };
+    var nom = nouveau ? nouveau : "aucun cours";
+    C.ecrireChoix(c.code, { en: nouveau, fini: fini });   // d'abord sur cet appareil : le choix tient même hors ligne
+    if (!S || !S.pret || !S.pret() || !navigator.onLine) {
+      toast(c.code + " : " + nom + " (sur cet appareil seulement : synchronisation indisponible).");
+      recharger(1400); return;
+    }
+    toast("Enregistrement dans le dépôt…");
+    S.configDepot().then(function (r) {
+      if (!r || !r.texte) throw new Error("pas de configuration dans le dépôt");
+      var t = C.changerCoursEnCours(r.texte, c.code, nouveau, A.carte && A.carte.carte, A.carte && A.carte.base, fini);
+      var v = C.valider(t);
+      if (!v.ok) throw new Error(v.erreurs[0]);
+      return S.publierConfig(t);
+    }).then(function () {
+      C.ecrireChoix(c.code, null);                         // le dépôt fait foi : plus besoin du choix local
+      toast(c.code + " : " + nom + " (enregistré dans le dépôt)");
+      recharger(900);
+    }, function (err) {
+      toast(c.code + " : " + nom + " sur cet appareil seulement (" + (err && err.message ? err.message : "dépôt inaccessible") + ").");
+      recharger(1800);
+    });
   }
   function rendreApercu() {
     var zone = $("#apercu-liste"); vider(zone);
@@ -550,32 +599,10 @@
       A.tir = { n: 0, rempl: {}, res: null, retire: false };
       chargerBanquesVues().then(rendreTout);
     });
-    $("#choix-cours").addEventListener("change", function (e) {
-      var u = e.target.value, c = classeCfg(), S = window.typwebSync;
-      if (!u || !c || (A.cours && A.cours.uaa === u)) return;
-      e.target.disabled = true;
-      var recharger = function (ms) { setTimeout(function () { location.reload(); }, ms); };
-      C.ecrireChoix(c.code, u);                            // d'abord sur cet appareil : le choix tient même hors ligne
-      if (!S || !S.pret || !S.pret() || !navigator.onLine) {
-        toast("Cours changé sur cet appareil seulement (synchronisation indisponible).");
-        recharger(1200); return;
-      }
-      toast("Changement du cours de " + c.code + "…");
-      S.configDepot().then(function (r) {
-        if (!r || !r.texte) throw new Error("pas de configuration dans le dépôt");
-        var t = C.changerCoursEnCours(r.texte, c.code, u, A.carte && A.carte.carte, A.carte && A.carte.base);
-        var v = C.valider(t);
-        if (!v.ok) throw new Error(v.erreurs[0]);
-        return S.publierConfig(t);
-      }).then(function () {
-        C.ecrireChoix(c.code, null);                       // le dépôt fait foi : plus besoin du choix local
-        toast("Cours de " + c.code + " : " + u + " (enregistré dans le dépôt)");
-        recharger(900);
-      }, function (err) {
-        toast("Cours changé sur cet appareil seulement : " + (err && err.message ? err.message : "dépôt inaccessible"));
-        recharger(1800);
-      });
-    });
+    $("#finir").addEventListener("click", function () { dialogueFinir(true); });
+    $("#finir-fermer").addEventListener("click", function () { dialogueFinir(false); });
+    $("#finir-dlg").addEventListener("click", function (e) { if (e.target.id === "finir-dlg") dialogueFinir(false); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !$("#finir-dlg").hidden) dialogueFinir(false); });
     $("#exporter").addEventListener("click", function () {
       var charge = JSON.stringify(A.etat.exporter(), null, 1), a = document.createElement("a");
       a.href = URL.createObjectURL(new Blob([charge], { type: "application/json" }));
