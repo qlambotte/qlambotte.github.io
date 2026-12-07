@@ -97,7 +97,12 @@
   /* ============================================================ */
   function creer(opt) {
     opt = opt || {};
-    var stock = opt.stockage || (function () { try { return localStorage; } catch (e) { return memoire(); } })();
+    var stockTemporaire = false;                                  // stockage du navigateur interdit : rien ne survit au rechargement
+    var stock = opt.stockage || (function () {
+      try { var ls = localStorage; ls.getItem("typweb.sync.v1"); return ls; } catch (e) { stockTemporaire = true; return memoire(); }
+    })();
+    var MSG_TEMPORAIRE = "Le navigateur interdit à ce site d'enregistrer des données : la configuration serait perdue en quittant la page. " +
+      "Dans Brave : touche le lion dans la barre d'adresse, désactive les boucliers pour ce site (et vérifie que les cookies ne sont pas « tous bloqués »), puis recharge.";
     var fetchF = opt.fetch || (typeof fetch === "function" ? fetch.bind(racine) : null);
     var API = (opt.api || "https://api.github.com").replace(/\/$/, "");
     var maintenant = opt.maintenant || function () { return Date.now(); };
@@ -542,6 +547,7 @@
       /* --- configuration de l'appareil --- */
       // { jeton, depot, appareil, branche?, intervalle?, phrase? } ; la phrase (facultative) chiffre le jeton.
       configurer: async function (c) {
+        if (stockTemporaire) throw Erreur("stockage", MSG_TEMPORAIRE);
         var depot = String(c.depot || "").trim().replace(/^https?:\/\/github\.com\//, "").replace(/\.git$/, "").replace(/\/$/, "");
         if (!RE_DEPOT.test(depot)) throw Erreur("config", "Nom de dépôt invalide : écris « compte/suivi-classes ».");
         var appareil = slug(c.appareil);
@@ -674,6 +680,7 @@
       /* --- opérations --- */
       enAttente: function () { return enAttenteListe().length; },
       occupation: occupation,
+      stockageTemporaire: function () { return stockTemporaire; },
       // Vide le stockage local du site (annotations, journal local, copies…) en ne gardant que le jeton, la
       // configuration de l'appareil (dépôt, nom, branche) et quelques réglages légers. Les lots connus sont
       // oubliés : la prochaine synchronisation retélécharge tout le journal depuis le dépôt.
@@ -739,7 +746,8 @@
 
       /* --- état affiché --- */
       statut: function () {
-        if (!configure()) return { etat: "inactif", texte: "Synchronisation non configurée", n: 0, detail: ["Aucun jeton sur cet appareil : rien n'est envoyé."] };
+        if (!configure()) return { etat: "inactif", texte: "Synchronisation non configurée", n: 0,
+          detail: stockTemporaire ? [MSG_TEMPORAIRE] : ["Aucun jeton sur cet appareil : rien n'est envoyé."] };
         var e = chargerEtat(), n = enAttenteListe(e).length, etat, texte;
         var hors = !enLigne() || (erreur && erreur.code === "reseau");
         if (jetonChiffre() && !jetonMem && !(erreur && !erreur.transitoire)) { etat = "verrouille"; texte = n ? "À synchroniser (" + n + ") · jeton verrouillé" : "Jeton verrouillé"; }
