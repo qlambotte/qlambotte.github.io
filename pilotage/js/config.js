@@ -215,6 +215,56 @@
       });
     })();
   }
+  // Cours proposés pour une classe : ceux de sa configuration, plus les cours publiés du même niveau (cours.json),
+  // pour qu'un nouveau cours (ex. Intégrales) se choisisse sans modifier la configuration à la main.
+  function entreeCarte(carte, base, uaa) {
+    var e = carte && carte.cours && carte.cours[uaa];
+    if (!e || typeof e.chemin !== "string") return null;
+    try { return { uaa: uaa, titre: e.titre || uaa, url: new URL(e.chemin, base).href, index: "index.json" }; } catch (err) { return null; }
+  }
+  function completerCours(config, carte, base) {
+    if (!carte || !carte.cours || !config || !config.classes) return config;
+    config.classes.forEach(function (c) {
+      c.cours = c.cours || [];
+      Object.keys(carte.cours).sort().forEach(function (u) {
+        if (carte.cours[u].annee !== c.niveau || c.cours.some(function (k) { return k.uaa === u; })) return;
+        var k = entreeCarte(carte, base, u);
+        if (k) c.cours.push(k);
+      });
+    });
+    return config;
+  }
+  // Choix fait sur cet appareil quand il n'a pas pu être écrit dans le dépôt : { code de classe : uaa }.
+  var CLE_CHOIX = "pilotage.coursEnCours";
+  function lireChoix() { try { return JSON.parse(localStorage.getItem(CLE_CHOIX) || "{}") || {}; } catch (e) { return {}; } }
+  function ecrireChoix(code, uaa) {
+    var d = lireChoix();
+    if (uaa) d[code] = uaa; else delete d[code];
+    try { if (Object.keys(d).length) localStorage.setItem(CLE_CHOIX, JSON.stringify(d)); else localStorage.removeItem(CLE_CHOIX); } catch (e) {}
+  }
+  function appliquerChoix(config) {
+    var d = lireChoix();
+    (config.classes || []).forEach(function (c) {
+      if (d[c.code] && (c.cours || []).some(function (k) { return k.uaa === d[c.code]; })) c.coursEnCours = d[c.code];
+    });
+    return config;
+  }
+  // Texte de configuration (JSON) → même texte avec coursEnCours changé pour la classe ; le cours est ajouté à la
+  // liste de la classe s'il n'y est pas (adresse prise dans cours.json). Lève une Error lisible sinon.
+  function changerCoursEnCours(texte, code, uaa, carte, base) {
+    var j = JSON.parse(texte), c = (j.classes || []).filter(function (x) { return x.code === code; })[0];
+    if (!c) throw new Error("la classe " + code + " n'est pas dans la configuration du dépôt");
+    c.cours = c.cours || [];
+    if (!c.cours.some(function (k) { return k.uaa === uaa; })) {
+      var k = entreeCarte(carte, base, uaa);
+      if (!k) throw new Error("adresse du cours " + uaa + " inconnue");
+      c.cours.push(k);
+    }
+    c.coursEnCours = uaa;
+    var m = /\n( +)"/.exec(texte);
+    return JSON.stringify(j, null, m ? m[1].length : 2) + "\n";
+  }
   return { NIVEAUX: NIVEAUX, PERIODES: PERIODES, valider: valider, rappelsDuJour: rappelsDuJour, classe: classe, coursEnCours: coursEnCours, adresse: adresse, sourceFichier: sourceFichier,
-           appliquerCarte: appliquerCarte, chargerCarte: chargerCarte };
+           appliquerCarte: appliquerCarte, chargerCarte: chargerCarte, completerCours: completerCours, appliquerChoix: appliquerChoix,
+           ecrireChoix: ecrireChoix, changerCoursEnCours: changerCoursEnCours };
 });

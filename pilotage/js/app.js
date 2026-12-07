@@ -184,6 +184,12 @@
       cfg.classes.forEach(function (c) { var o = el("option", "", c.code + " · " + c.niveau + (c.periodes ? " · math " + c.periodes : "")); o.value = c.code; sel.appendChild(o); });
     }
     sel.value = A.code;
+    var selC = $("#choix-cours"), cc = (classeCfg() || {}).cours || [];
+    vider(selC);
+    if (!A.cours) { var o0 = el("option", "", "Choisir le cours…"); o0.value = ""; selC.appendChild(o0); }
+    cc.forEach(function (k) { var o = el("option", "", k.uaa + " · " + k.titre); o.value = k.uaa; selC.appendChild(o); });
+    selC.value = A.cours ? A.cours.uaa : "";
+    selC.hidden = !cc.length;
     var prof = A.etat && A.etat.modeProf(), mp = $("#modeprof");
     mp.textContent = prof ? "mode prof : activé" : "mode prof : désactivé";
     mp.hidden = !!prof;                                   // ne se montre que s'il faut agir
@@ -544,6 +550,32 @@
       A.tir = { n: 0, rempl: {}, res: null, retire: false };
       chargerBanquesVues().then(rendreTout);
     });
+    $("#choix-cours").addEventListener("change", function (e) {
+      var u = e.target.value, c = classeCfg(), S = window.typwebSync;
+      if (!u || !c || (A.cours && A.cours.uaa === u)) return;
+      e.target.disabled = true;
+      var recharger = function (ms) { setTimeout(function () { location.reload(); }, ms); };
+      C.ecrireChoix(c.code, u);                            // d'abord sur cet appareil : le choix tient même hors ligne
+      if (!S || !S.pret || !S.pret() || !navigator.onLine) {
+        toast("Cours changé sur cet appareil seulement (synchronisation indisponible).");
+        recharger(1200); return;
+      }
+      toast("Changement du cours de " + c.code + "…");
+      S.configDepot().then(function (r) {
+        if (!r || !r.texte) throw new Error("pas de configuration dans le dépôt");
+        var t = C.changerCoursEnCours(r.texte, c.code, u, A.carte && A.carte.carte, A.carte && A.carte.base);
+        var v = C.valider(t);
+        if (!v.ok) throw new Error(v.erreurs[0]);
+        return S.publierConfig(t);
+      }).then(function () {
+        C.ecrireChoix(c.code, null);                       // le dépôt fait foi : plus besoin du choix local
+        toast("Cours de " + c.code + " : " + u + " (enregistré dans le dépôt)");
+        recharger(900);
+      }, function (err) {
+        toast("Cours changé sur cet appareil seulement : " + (err && err.message ? err.message : "dépôt inaccessible"));
+        recharger(1800);
+      });
+    });
     $("#exporter").addEventListener("click", function () {
       var charge = JSON.stringify(A.etat.exporter(), null, 1), a = document.createElement("a");
       a.href = URL.createObjectURL(new Blob([charge], { type: "application/json" }));
@@ -616,6 +648,9 @@
         return;
       }
       A.config = rr[1] ? C.appliquerCarte(v.config, rr[1].carte, rr[1].base) : v.config;    // adresses du site unique
+      A.carte = rr[1] || null;
+      if (A.carte) C.completerCours(A.config, A.carte.carte, A.carte.base);              // cours publiés du même niveau
+      C.appliquerChoix(A.config);                                                         // choix gardé sur cet appareil
       A.jour = Jr.dansUrl(location.search); if (A.jour === aujourdhui()) A.jour = null;
       if (!A.jour && /[?&]jour=/.test(location.search)) majUrl();            // ?jour= invalide ou égal à aujourd'hui : retiré de l'adresse
       choisirClasse();
