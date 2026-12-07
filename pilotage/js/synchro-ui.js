@@ -35,6 +35,17 @@
     var bRest = bouton("Restaurer depuis le dépôt", "", restaurer);
     var bPub = bouton("Envoyer la configuration du site vers le dépôt", "petit", publier);
     lAction.appendChild(bSync); lAction.appendChild(bRest); lAction.appendChild(bPub);
+    var bVider = bouton("Vider le stockage du site (garde le jeton)", "petit", function () {
+      if (!S.liberer) return;
+      var oc = S.occupation && S.occupation(), mo = oc ? " (" + (oc.total / 1048576).toFixed(1).replace(".", ",") + " Mo utilisés)" : "";
+      if (!window.confirm("Effacer de cette tablette les annotations, le journal local et les copies du site" + mo +
+          " ? Le jeton et le nom du dépôt sont gardés ; le journal revient du dépôt à la synchronisation suivante. " +
+          "Ce qui n'a pas encore été envoyé est perdu.")) return;
+      var r = S.liberer();
+      toast("Stockage vidé : " + Math.round(r.avant / 1024) + " Ko → " + Math.round(r.apres / 1024) + " Ko. Rechargement…");
+      setTimeout(function () { location.reload(); }, 900);
+    });
+    lAction.appendChild(bVider);
     var compte = el("div", "rapport"); compte.hidden = true; compte.setAttribute("role", "status");
 
     var blocVerrou = el("div", "bloc-sync"); blocVerrou.hidden = true;

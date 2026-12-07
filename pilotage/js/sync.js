@@ -674,6 +674,21 @@
       /* --- opérations --- */
       enAttente: function () { return enAttenteListe().length; },
       occupation: occupation,
+      // Vide le stockage local du site (annotations, journal local, copies…) en ne gardant que le jeton, la
+      // configuration de l'appareil (dépôt, nom, branche) et quelques réglages légers. Les lots connus sont
+      // oubliés : la prochaine synchronisation retélécharge tout le journal depuis le dépôt.
+      // Les événements pas encore envoyés sont perdus. → { avant, apres } en octets.
+      liberer: function () {
+        var avant = (occupation() || { total: 0 }).total, e = chargerEtat();
+        var garder = {}; [CLE_JETON, "typweb.prof", "typweb.classe", "pilotage.theme"].forEach(function (k) { garder[k] = 1; });
+        var cles = [];
+        try { for (var i = 0; i < stock.length; i++) cles.push(stock.key(i)); } catch (err) {}
+        cles.forEach(function (k) { if (k && !garder[k]) suppr(k); });
+        e.lots = {}; e.ids = {}; e.etag = ""; e.configSha = "";
+        if (e.depot) sauverEtat(e);
+        erreur = null; prochainEssai = 0; echecs = 0; notifier();
+        return { avant: avant, apres: (occupation() || { total: 0 }).total };
+      },
       envoyer: function () { return operation(envoyerInterne); },
       recevoir: function (o) { return operation(function () { return recevoirInterne(o); }); },
       // Envoi puis réception ; ne rejette jamais (l'erreur est dans statut()).
