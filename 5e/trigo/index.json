@@ -4,8 +4,8 @@
  "uaa": "5UAA5",
  "annee": "5e",
  "cle": "trigo",
- "empreinte": "2384da7b95b2",
- "genere": "2026-11-15",
+ "empreinte": "e3e9a575a381",
+ "genere": "2026-12-07",
  "elements": [
   {
    "id": "5UAA5.tourner-angles-arcs-radians",
@@ -428,7 +428,7 @@
   {
    "id": "5UAA5.rappel-3-e",
    "type": "remarque",
-   "titre": "Remarque 2.1",
+   "titre": "Remarque 2.1 — rappel de 3e",
    "parent": "5UAA5.enrouler-droite-reelle-cercle",
    "etiquettes": [],
    "ancre": "ch2-le-cercle-trigonomet/1-enrouler-la-droite-reelle-sur.html#5UAA5.rappel-3-e",
@@ -438,7 +438,7 @@
   {
    "id": "5UAA5.rayon-est-unite",
    "type": "remarque",
-   "titre": "Remarque 2.2",
+   "titre": "Remarque 2.2 — le rayon est l’unité",
    "parent": "5UAA5.enrouler-droite-reelle-cercle",
    "etiquettes": [],
    "ancre": "ch2-le-cercle-trigonomet/1-enrouler-la-droite-reelle-sur.html#5UAA5.rayon-est-unite",
@@ -1000,7 +1000,7 @@
   {
    "id": "5UAA5.quel-outil-quelle-question",
    "type": "remarque",
-   "titre": "Remarque 3.1",
+   "titre": "Remarque 3.1 — quel outil pour quelle question ?",
    "parent": "5UAA5.resoudre-graphiquement-choisir-son-outil",
    "etiquettes": [],
    "ancre": "ch3-les-fonctions-trigon/3-resoudre-graphiquement-choisir-son-outil.html#5UAA5.quel-outil-quelle-question",
@@ -1120,7 +1120,7 @@
   {
    "id": "5UAA5.notation-physique",
    "type": "remarque",
-   "titre": "Remarque 4.1",
+   "titre": "Remarque 4.1 — notation physique",
    "parent": "5UAA5.role-phase-dephasage",
    "etiquettes": [],
    "ancre": "ch4-la-fonction-x-a-sin/2-role-de-c-phase-et.html#5UAA5.notation-physique",
@@ -1416,7 +1416,7 @@
   {
    "id": "5UAA5.limites-modele",
    "type": "remarque",
-   "titre": "Remarque 5.2",
+   "titre": "Remarque 5.2 — les limites du modèle",
    "parent": "5UAA5.retour-london-eye-limites-modele",
    "etiquettes": [],
    "ancre": "ch5-modeliser-des-phenom/2-retour-au-london-eye-les.html#5UAA5.limites-modele",
@@ -1454,148 +1454,6 @@
    "ancre": "ch5-modeliser-des-phenom/2-retour-au-london-eye-les.html#5UAA5.ex.058",
    "num": "5.3",
    "page": 52
-  },
-  {
-   "id": "5UAA5.module-derivees-trigonometriques",
-   "type": "chapitre",
-   "titre": "Chapitre 6 — Module : dérivées trigonométriques",
-   "parent": null,
-   "etiquettes": [],
-   "ancre": "ch6-module-derivees-trig/index.html",
-   "num": "6",
-   "page": null
-  },
-  {
-   "id": "5UAA5.derivees-sinus-cosinus-tangente",
-   "type": "section",
-   "titre": "Dérivées de sinus, cosinus et tangente",
-   "parent": "5UAA5.module-derivees-trigonometriques",
-   "etiquettes": [],
-   "ancre": "ch6-module-derivees-trig/1-derivees-de-sinus-cosinus-et.html",
-   "num": "6.1",
-   "page": null
-  },
-  {
-   "id": "5UAA5.pente-sinusoide",
-   "type": "activite",
-   "titre": "Activité 6.1 — la pente de la sinusoïde",
-   "parent": "5UAA5.derivees-sinus-cosinus-tangente",
-   "etiquettes": [],
-   "ancre": "ch6-module-derivees-trig/1-derivees-de-sinus-cosinus-et.html#5UAA5.pente-sinusoide",
-   "num": "6.1",
-   "page": 53
-  },
-  {
-   "id": "5UAA5.pourquoi-radians",
-   "type": "activite",
-   "titre": "Activité 6.2 — pourquoi les radians ?",
-   "parent": "5UAA5.derivees-sinus-cosinus-tangente",
-   "etiquettes": [],
-   "ancre": "ch6-module-derivees-trig/1-derivees-de-sinus-cosinus-et.html#5UAA5.pourquoi-radians",
-   "num": "6.2",
-   "page": 54
-  },
-  {
-   "id": "5UAA5.derivees",
-   "type": "propriete",
-   "titre": "Propriété 6.1 — dérivées de sin, cos, tan",
-   "parent": "5UAA5.derivees-sinus-cosinus-tangente",
-   "etiquettes": [],
-   "ancre": "ch6-module-derivees-trig/1-derivees-de-sinus-cosinus-et.html#5UAA5.derivees",
-   "num": "6.1",
-   "page": 54
-  },
-  {
-   "id": "5UAA5.ex.059",
-   "type": "exercice",
-   "titre": "Exercice 6.1",
-   "parent": "5UAA5.derivees-sinus-cosinus-tangente",
-   "etiquettes": [],
-   "ancre": "ch6-module-derivees-trig/1-derivees-de-sinus-cosinus-et.html#5UAA5.ex.059",
-   "num": "6.1",
-   "page": 55
-  },
-  {
-   "id": "5UAA5.ex.060",
-   "type": "exercice",
-   "titre": "Exercice 6.2",
-   "parent": "5UAA5.derivees-sinus-cosinus-tangente",
-   "etiquettes": [],
-   "ancre": "ch6-module-derivees-trig/1-derivees-de-sinus-cosinus-et.html#5UAA5.ex.060",
-   "num": "6.2",
-   "page": 55
-  },
-  {
-   "id": "5UAA5.ex.061",
-   "type": "exercice",
-   "titre": "Exercice 6.3",
-   "parent": "5UAA5.derivees-sinus-cosinus-tangente",
-   "etiquettes": [],
-   "ancre": "ch6-module-derivees-trig/1-derivees-de-sinus-cosinus-et.html#5UAA5.ex.061",
-   "num": "6.3",
-   "page": 55
-  },
-  {
-   "id": "5UAA5.ex.062",
-   "type": "exercice",
-   "titre": "Exercice 6.4",
-   "parent": "5UAA5.derivees-sinus-cosinus-tangente",
-   "etiquettes": [
-    "maison"
-   ],
-   "ancre": "ch6-module-derivees-trig/1-derivees-de-sinus-cosinus-et.html#5UAA5.ex.062",
-   "num": "6.4",
-   "page": 55
-  },
-  {
-   "id": "5UAA5.derivees-composees-vitesse-mouvement-circulaire",
-   "type": "section",
-   "titre": "Dérivées de composées ; vitesse d’un mouvement circulaire",
-   "parent": "5UAA5.module-derivees-trigonometriques",
-   "etiquettes": [],
-   "ancre": "ch6-module-derivees-trig/2-derivees-de-composees-vitesse-dun.html",
-   "num": "6.2",
-   "page": null
-  },
-  {
-   "id": "5UAA5.derivees-composees",
-   "type": "propriete",
-   "titre": "Propriété 6.2 — dérivées de composées",
-   "parent": "5UAA5.derivees-composees-vitesse-mouvement-circulaire",
-   "etiquettes": [],
-   "ancre": "ch6-module-derivees-trig/2-derivees-de-composees-vitesse-dun.html#5UAA5.derivees-composees",
-   "num": "6.2",
-   "page": 55
-  },
-  {
-   "id": "5UAA5.ex.063",
-   "type": "exercice",
-   "titre": "Exercice 6.5",
-   "parent": "5UAA5.derivees-composees-vitesse-mouvement-circulaire",
-   "etiquettes": [],
-   "ancre": "ch6-module-derivees-trig/2-derivees-de-composees-vitesse-dun.html#5UAA5.ex.063",
-   "num": "6.5",
-   "page": 56
-  },
-  {
-   "id": "5UAA5.ex.064",
-   "type": "exercice",
-   "titre": "Exercice 6.6",
-   "parent": "5UAA5.derivees-composees-vitesse-mouvement-circulaire",
-   "etiquettes": [],
-   "ancre": "ch6-module-derivees-trig/2-derivees-de-composees-vitesse-dun.html#5UAA5.ex.064",
-   "num": "6.6",
-   "page": 56
-  },
-  {
-   "id": "5UAA5.quelle-vitesse-monte-cabine",
-   "type": "activite",
-   "titre": "Activité 6.3 — à quelle vitesse monte la cabine ?",
-   "parent": "5UAA5.derivees-composees-vitesse-mouvement-circulaire",
-   "etiquettes": [],
-   "ancre": "ch6-module-derivees-trig/2-derivees-de-composees-vitesse-dun.html#5UAA5.quelle-vitesse-monte-cabine",
-   "num": "6.3",
-   "page": 56
   },
   {
    "id": "5UAA5.q.tg-cabine-premier-quart",
@@ -2102,46 +1960,6 @@
    "type": "qcm",
    "titre": "(Situation imaginée.) Le niveau de l’eau dans un port varie entre 1 m et 5 m, avec une période de 12…",
    "parent": "5UAA5.sinusoides-partout",
-   "etiquettes": [],
-   "ancre": "autoeval.html",
-   "num": null,
-   "page": null
-  },
-  {
-   "id": "5UAA5.q.tg-pente-sinus",
-   "type": "qcm",
-   "titre": "Quelle est la pente de la courbe y = sin x au point d’abscisse π/3 ?",
-   "parent": "5UAA5.derivees-sinus-cosinus-tangente",
-   "etiquettes": [],
-   "ancre": "autoeval.html",
-   "num": null,
-   "page": null
-  },
-  {
-   "id": "5UAA5.q.tg-derivee-produit",
-   "type": "qcm",
-   "titre": "Quelle est la dérivée de f(x) = x² sin x ?",
-   "parent": "5UAA5.derivees-sinus-cosinus-tangente",
-   "etiquettes": [],
-   "ancre": "autoeval.html",
-   "num": null,
-   "page": null
-  },
-  {
-   "id": "5UAA5.q.tg-derivee-composee",
-   "type": "qcm",
-   "titre": "Quelle est la dérivée de f(x) = sin(3 x²) ?",
-   "parent": "5UAA5.derivees-composees-vitesse-mouvement-circulaire",
-   "etiquettes": [],
-   "ancre": "autoeval.html",
-   "num": null,
-   "page": null
-  },
-  {
-   "id": "5UAA5.q.tg-vitesse-max",
-   "type": "ouverte",
-   "titre": "La hauteur au-dessus de l’axe d’une cabine vaut h(t) = 50 sin(π/12 t) (h en m, t en min). Calcule h'…",
-   "parent": "5UAA5.derivees-composees-vitesse-mouvement-circulaire",
    "etiquettes": [],
    "ancre": "autoeval.html",
    "num": null,

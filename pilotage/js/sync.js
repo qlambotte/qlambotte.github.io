@@ -111,7 +111,11 @@
 
     /* ---------- stockage local ---------- */
     function lire(cle) { try { return stock.getItem(cle); } catch (e) { return null; } }
-    function ecrire(cle, v) { try { stock.setItem(cle, v); return true; } catch (e) { return false; } }
+    var derniereErreurEcriture = null;                          // { nom, message } du dernier refus d'écriture du navigateur
+    function ecrire(cle, v) {
+      try { stock.setItem(cle, v); return true; }
+      catch (e) { derniereErreurEcriture = { nom: String((e && e.name) || "Erreur"), message: String((e && e.message) || "") }; return false; }
+    }
     function suppr(cle) { try { stock.removeItem(cle); } catch (e) {} }
     function lireJson(cle) { var b = lire(cle); if (!b) return null; try { return JSON.parse(b); } catch (e) { return null; } }
     function ecrireJson(cle, v) { return ecrire(cle, JSON.stringify(v)); }
@@ -126,9 +130,59 @@
         derniere: j.derniere || 0, intervalle: j.intervalle > 0 ? j.intervalle : 5
       };
     }
+    // Les identifiants retenus ne servent qu'à exclure de la file d'attente les événements déjà dans le dépôt :
+    // seuls ceux encore présents dans le journal local sont gardés (sinon la liste grossit sans fin, même après
+    // l'effacement du journal). Journal vide ou illisible : on garde tout, par prudence.
+    function idsUtiles(e) {
+      var ev = evenements(), garde = [];
+      if (!ev.length) return Object.keys(e.ids);
+      ev.forEach(function (x) { if (x && e.ids[x.id]) garde.push(x.id); });
+      return garde;
+    }
     function sauverEtat(e) {
       return ecrireJson(CLE_ETAT, { v: 1, appareil: e.appareil, depot: e.depot, branche: e.branche, lots: e.lots,
-        ids: Object.keys(e.ids), etag: e.etag, configSha: e.configSha, derniere: e.derniere, intervalle: e.intervalle });
+        ids: idsUtiles(e), etag: e.etag, configSha: e.configSha, derniere: e.derniere, intervalle: e.intervalle });
+    }
+
+    /* ---------- occupation du stockage local (diagnostic) ---------- */
+    function famille(cle) {
+      if (/annot/.test(cle)) return "annotations";
+      if (cle.indexOf(CLE_JOURNAL) === 0) return "journal du mode prof";
+      if (cle.indexOf("typweb.sync") === 0) return "synchronisation";
+      if (/^autoeval/.test(cle)) return "auto-évaluation";
+      return "autres";
+    }
+    function occupation() {                                      // → { total, parFamille: [[nom, octets]…] } ou null
+      try {
+        if (typeof stock.length !== "number" || typeof stock.key !== "function") return null;
+        var f = {}, total = 0;
+        for (var i = 0; i < stock.length; i++) {
+          var k = stock.key(i), v = stock.getItem(k) || "", o = (k.length + v.length) * 2;   // UTF-16 : 2 octets par caractère
+          total += o; f[famille(k)] = (f[famille(k)] || 0) + o;
+        }
+        return { total: total, parFamille: Object.keys(f).map(function (n) { return [n, f[n]]; }).sort(function (a, b) { return b[1] - a[1]; }) };
+      } catch (err) { return null; }
+    }
+    function taille(o) { return o >= 1048576 ? (o / 1048576).toFixed(1).replace(".", ",") + " Mo" : Math.ceil(o / 1024) + " Ko"; }
+    function texteOccupation() {
+      var oc = occupation();
+      if (!oc) return "";
+      return taille(oc.total) + " utilisés" + (oc.parFamille.length ? " (" + oc.parFamille.map(function (x) { return x[0] + " " + taille(x[1]); }).join(", ") + ")" : "");
+    }
+    // Échec d'écriture de l'état : message qui dit ce que le navigateur a vraiment répondu.
+    function erreurStockage() {
+      var er = derniereErreurEcriture || { nom: "?", message: "" };
+      var sonde = ecrire("typweb.sync.sonde", "1"); suppr("typweb.sync.sonde");
+      var plein = /quota/i.test(er.nom + " " + er.message) || er.nom === "NS_ERROR_DOM_QUOTA_REACHED";
+      var occ = texteOccupation();
+      var msg;
+      if (plein) msg = "Stockage du site plein dans ce navigateur (" + (occ || "occupation inconnue") + ") : la synchronisation est suspendue. " +
+        "Exporte les annotations dont tu as besoin, puis efface les données du site.";
+      else if (!sonde) msg = "Le navigateur refuse tout enregistrement pour ce site (" + er.nom + (er.message ? " : " + er.message : "") + "). " +
+        "Dans Brave : désactive les boucliers ou autorise les cookies pour ce site, puis recharge la page.";
+      else msg = "Le navigateur a refusé d'enregistrer l'état de synchronisation (" + er.nom + (er.message ? " : " + er.message : "") + ")" +
+        (occ ? " ; stockage : " + occ : "") + ". La synchronisation est suspendue.";
+      return Erreur("stockage", cacher(msg), { navigateur: er, occupation: occupation() });
     }
 
     /* ---------- jeton ---------- */
@@ -197,6 +251,7 @@
         throw Erreur("reseau", "Pas de connexion à GitHub (hors ligne ou réseau de l'école bloqué) : la file d'attente est conservée.", { transitoire: true });
       } finally { if (minut) clearTimeout(minut); }
       reseau = true;
+      prolongerVerrou();                                            // longue opération (restauration) : l'autre onglet attend au lieu de doubler
       var texte = "";
       try { texte = await rep.text(); } catch (e) {}
       var res = { status: rep.status, texte: texte, headers: function (n) { try { return rep.headers.get(n); } catch (e) { return null; } } };
@@ -227,6 +282,10 @@
       }).then(function (r) { fin(); return r; }, function (err) { fin(); throw err; });
       chaine = suite.catch(function () {});
       return suite;
+    }
+    function prolongerVerrou() {
+      var v = lireJson(CLE_VERROU);
+      if (v && v.id === ID_VERROU) ecrireJson(CLE_VERROU, { id: ID_VERROU, t: maintenant() });
     }
     function fin() {
       enCours = false;
@@ -293,7 +352,10 @@
         idsDe(lot).forEach(function (id) { e.ids[id] = 1; });
         e.lots[lot.chemin] = 1; e.derniere = maintenant();
         // Si l'état ne peut pas être enregistré (stockage plein), on s'arrête : sinon le même contenu repartirait à chaque passage.
-        if (!sauverEtat(e)) throw Erreur("stockage", "Stockage de l'appareil plein : la synchronisation est suspendue (exporte l'état, puis libère de la place).");
+        if (!sauverEtat(e)) {
+          suppr(CLE_LOT);                                           // le lot est déjà dans le dépôt : libérer sa copie, puis réessayer
+          if (!sauverEtat(e)) { ecrireJson(CLE_LOT, lot); throw erreurStockage(); }
+        }
         suppr(CLE_LOT);
         nbLots++; nbEv += lot.corps.ev.length;
       }
@@ -368,7 +430,7 @@
       e = chargerEtat();
       pris.forEach(function (p) { e.lots[p.chemin] = 1; p.ids.forEach(function (i) { e.ids[i] = 1; }); });
       if (!echec) e.etag = etagNouveau;                              // l'ETag n'est retenu que si tout a été lu
-      sauverEtat(e);
+      if (!sauverEtat(e)) throw erreurStockage();                    // sinon tout serait retéléchargé à chaque passage
       derniereReception = maintenant();
       if (echec) throw echec;
       return bilan;
@@ -493,8 +555,10 @@
         e.depot = depot; e.appareil = appareil; e.branche = c.branche || e.branche || "main";
         if (c.intervalle > 0) e.intervalle = c.intervalle;
         if (c.phrase) await api.chiffrerJeton(tok, c.phrase);            // aussi pour chiffrer un jeton déjà enregistré
-        else if (c.jeton) { ecrire(CLE_JETON, tok); jetonMem = null; }
-        sauverEtat(e); reussi(); notifier();
+        else if (c.jeton && !ecrire(CLE_JETON, tok)) throw erreurStockage();
+        else if (c.jeton) jetonMem = null;
+        if (!sauverEtat(e)) throw erreurStockage();
+        reussi(); notifier();
         return { depot: depot, appareil: appareil };
       },
       // Vérifie : dépôt accessible et privé, droit d'écriture, jeton fine-grained limité à ce seul dépôt.
@@ -609,6 +673,7 @@
 
       /* --- opérations --- */
       enAttente: function () { return enAttenteListe().length; },
+      occupation: occupation,
       envoyer: function () { return operation(envoyerInterne); },
       recevoir: function (o) { return operation(function () { return recevoirInterne(o); }); },
       // Envoi puis réception ; ne rejette jamais (l'erreur est dans statut()).
@@ -671,6 +736,8 @@
         var detail = ["Dépôt : " + e.depot + " (branche " + e.branche + ")", "Appareil : " + e.appareil,
           "File d'attente : " + n + " événement(s)", "Lots connus : " + Object.keys(e.lots).length,
           "Dernier envoi : " + (e.derniere ? new Date(e.derniere).toLocaleString("fr-BE") : "jamais")];
+        var occ = texteOccupation();
+        if (occ) detail.push("Stockage local du site : " + occ);
         if (erreur) detail.push("Dernière erreur : " + erreur.message + (erreur.transitoire && isFinite(prochainEssai) ? " — nouvel essai vers " + new Date(prochainEssai).toLocaleTimeString("fr-BE") : ""));
         return { etat: etat, texte: texte, n: n, detail: detail };
       },

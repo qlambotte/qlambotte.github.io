@@ -31,7 +31,7 @@
     var detail = el("ul", "detail");
     var configInfo = el("div", "sub");
     var lAction = el("div", "ligne");
-    var bSync = bouton("Synchroniser maintenant", "primaire", function () { agir(bSync, S.synchroniser().then(function (r) { toast(r.ok ? "Synchronisé" : "Synchronisation impossible : " + r.erreur); })); });
+    var bSync = bouton("Synchroniser maintenant", "primaire", function () { agir(bSync, S.synchroniser().then(function (r) { toast(r.ok ? "Synchronisé" : r.code === "occupe" ? "Synchronisation déjà en cours dans un autre onglet : elle se termine seule, réessaie dans une minute." : "Synchronisation impossible : " + r.erreur); })); });
     var bRest = bouton("Restaurer depuis le dépôt", "", restaurer);
     var bPub = bouton("Envoyer la configuration du site vers le dépôt", "petit", publier);
     lAction.appendChild(bSync); lAction.appendChild(bRest); lAction.appendChild(bPub);
