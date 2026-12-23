@@ -46,7 +46,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-7c587969f93bd86c31ccf3a68e45a0b5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-dd89e5c6f58c943b558cfc9f912a15af.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-c7ea9b1e635176b15d5125ff95d7d576.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -384,7 +384,10 @@ A_{a} : x \mapsto \int_{a}^{x} f(t) \,\mathrm{d} t, \quad x \in I.
 </div>
 <div class="theo-body">
 <p>Sur le site du cours, le traceur dépose les points <span class="math inline">\((x ; A_{a} (x))\)</span> pas à pas, pour plusieurs fonctions <span class="math inline">\(f\)</span>. Dans le PDF, la figure montre <span class="math inline">\(f(x) = x\)</span> et <span class="math inline">\(a = -1\)</span>. On commence par les valeurs de <span class="math inline">\(x\)</span> situées à droite de <span class="math inline">\(a\)</span>.</p>
+<div id="anim-conjecturer-aire" class="tw-anim">
+<p><span class="tw-pastille">▶ 2.1</span></p>
 <div class="ia" data-ia="aire" data-cfg="{&quot;fs&quot;: [{&quot;js&quot;: &quot;x&quot;}, {&quot;js&quot;: &quot;(-2.0)&quot;}, {&quot;js&quot;: &quot;(x * x)&quot;}, {&quot;js&quot;: &quot;((x * x) * x)&quot;}], &quot;noms&quot;: [&quot;x&quot;, &quot;−2&quot;, &quot;x²&quot;, &quot;x³&quot;], &quot;xmin&quot;: -3.0, &quot;xmax&quot;: 3.0, &quot;fen&quot;: [[-3.24, 3.24], [-3.0, 0.30000000000000004], [-0.7875000000000001, 8.932500000000001], [-23.619600000000005, 23.619600000000005]], &quot;a&quot;: -1.0, &quot;xfin&quot;: 2.0, &quot;amobile&quot;: true, &quot;gauche&quot;: true, &quot;libre&quot;: false, &quot;conjecture&quot;: true, &quot;fixe&quot;: false, &quot;bas&quot;: true, &quot;xlabel&quot;: &quot;x&quot;, &quot;ylabel&quot;: &quot;y&quot;, &quot;aylabel&quot;: &quot;A(x)&quot;, &quot;reponse&quot;: [{&quot;js&quot;: &quot;(((x * x) / 2.0) - ((a * a) / 2.0))&quot;}, {&quot;js&quot;: &quot;((-2.0) * (x - a))&quot;}, {&quot;js&quot;: &quot;((((x * x) * x) / 3.0) - (((a * a) * a) / 3.0))&quot;}, {&quot;js&quot;: &quot;(((((x * x) * x) * x) / 4.0) - ((((a * a) * a) * a) / 4.0))&quot;}]}"></div>
+</div>
 <ol type="a">
 <li>Pour <span class="math inline">\(f(x) = x\)</span> et <span class="math inline">\(a = -1\)</span>, calcule à l’aide de triangles <span class="math inline">\(A_{-1}(0)\)</span>, <span class="math inline">\(A_{-1}(1)\)</span>, <span class="math inline">\(A_{-1}(2)\)</span> et <span class="math inline">\(A_{-1}(3)\)</span>. Place les points dans le second repère.</li>
 </ol>
@@ -713,6 +716,10 @@ Je veux plus de détails
       home.setAttribute('href', portail);
       host.appendChild(home);
     }
+    // Mode autonomie (autonomie.html) : l'animation de chaque pastille ▶ des notes
+    var auto = makeTool('a', 'imsv-autonomie', '<b aria-hidden="true">▶</b>', 'Mode autonomie : ouvrir l’animation d’une pastille des notes');
+    auto.setAttribute('href', off + 'autonomie.html');
+    host.appendChild(auto);
     if (dlWrap) host.appendChild(dlWrap);
     host.appendChild(themeBtn);
     // 4) Mode d'emploi du site (page générée par typweb)
@@ -856,7 +863,7 @@ window.TYPWEB = {"cle": "integrales", "uaa": "6UAA3", "pdf": "integrales.pdf", "
     c.rel = "stylesheet"; c.href = off + s;
     document.head.appendChild(c);
   });
-  ["js/interactif.js", "js/reponses.js", "js/annot.js", "js/bulle-pdf.js", "js/autoeval.js", "js/suivi.js", "js/projection.js"].forEach(function (s) {
+  ["js/interactif.js", "js/reponses.js", "js/annot.js", "js/bulle-pdf.js", "js/autoeval.js", "js/suivi.js", "js/projection.js", "js/retour-autonomie.js"].forEach(function (s) {
     var e = document.createElement("script");
     e.src = off + s; e.async = false;
     document.body.appendChild(e);

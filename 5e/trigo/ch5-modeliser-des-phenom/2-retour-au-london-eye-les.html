@@ -46,7 +46,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-7c587969f93bd86c31ccf3a68e45a0b5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-dd89e5c6f58c943b558cfc9f912a15af.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-c7ea9b1e635176b15d5125ff95d7d576.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -378,7 +378,7 @@ window.Quarto = {
 <p>Retour à la question du cours. <strong>Q9.</strong> Quand la cabine dépasse-t-elle une hauteur donnée ? <strong>Q11.</strong> Jusqu’où peut-on faire confiance à la réponse ?</p>
 </div>
 </div>
-<div id="activite-5-3" class="theo theo-activite" data-sorte="activite" data-num="5.3" data-page="51" data-phys="54" data-id="5UAA5.plus-100-m-dessus-sol" data-type="activite" data-tags="">
+<div id="activite-5-3" class="theo theo-activite" data-sorte="activite" data-num="5.3" data-page="49" data-phys="51" data-id="5UAA5.plus-100-m-dessus-sol" data-type="activite" data-tags="">
 <div class="theo-head">
 <p><strong>Activité 5.3</strong> — plus de 100 m au-dessus du sol</p>
 </div>
@@ -407,7 +407,7 @@ window.Quarto = {
 </ol>
 </div>
 </div>
-<div id="remarque-5-2" class="theo theo-remarque" data-sorte="remarque" data-num="5.2" data-page="52" data-phys="55" data-id="5UAA5.limites-modele" data-type="remarque" data-tags="">
+<div id="remarque-5-2" class="theo theo-remarque" data-sorte="remarque" data-num="5.2" data-page="50" data-phys="52" data-id="5UAA5.limites-modele" data-type="remarque" data-tags="">
 <div class="theo-head">
 <p><strong>Remarque 5.2</strong> — les limites du modèle</p>
 </div>
@@ -420,7 +420,7 @@ window.Quarto = {
 </ul>
 </div>
 </div>
-<div id="exercice-5-1" class="exo" data-sorte="exercice" data-num="5.1" data-page="52" data-phys="55" data-id="5UAA5.ex.056" data-type="exercice" data-tags="">
+<div id="exercice-5-1" class="exo" data-sorte="exercice" data-num="5.1" data-page="50" data-phys="52" data-id="5UAA5.ex.056" data-type="exercice" data-tags="">
 <div class="exo-tete">
 <p><span class="exo-titre">✎ Exercice 5.1</span> <span class="exo-meta"><span class="exo-comp" data-tip="T1 : Résoudre un problème qui requiert l’utilisation d’une fonction du type x ↦ a sin(b x + c)." tabindex="0">T1</span> ★★☆</span></p>
 </div>
@@ -464,7 +464,7 @@ window.Quarto = {
 </div>
 </div>
 </div>
-<div id="exercice-5-2" class="exo" data-sorte="exercice" data-num="5.2" data-page="52" data-phys="55" data-id="5UAA5.ex.057" data-type="exercice" data-tags="">
+<div id="exercice-5-2" class="exo" data-sorte="exercice" data-num="5.2" data-page="50" data-phys="52" data-id="5UAA5.ex.057" data-type="exercice" data-tags="">
 <div class="exo-tete">
 <p><span class="exo-titre">✎ Exercice 5.2</span> <span class="exo-meta"><span class="exo-comp" data-tip="T1 : Résoudre un problème qui requiert l’utilisation d’une fonction du type x ↦ a sin(b x + c)." tabindex="0">T1</span> ★★☆</span></p>
 </div>
@@ -510,7 +510,7 @@ window.Quarto = {
 </div>
 </div>
 </div>
-<div id="exercice-5-3" class="exo" data-sorte="exercice" data-num="5.3" data-page="52" data-phys="55" data-id="5UAA5.ex.058" data-type="exercice" data-tags="maison">
+<div id="exercice-5-3" class="exo" data-sorte="exercice" data-num="5.3" data-page="50" data-phys="52" data-id="5UAA5.ex.058" data-type="exercice" data-tags="maison">
 <div class="exo-tete">
 <p><span class="exo-titre">✎ Exercice 5.3</span> <span class="exo-maison">⟵ à faire à la maison</span> <span class="exo-meta"><span class="exo-comp" data-tip="T1 : Résoudre un problème qui requiert l’utilisation d’une fonction du type x ↦ a sin(b x + c)." tabindex="0">T1</span> ★★★</span></p>
 </div>
@@ -818,6 +818,10 @@ window.Quarto = {
       home.setAttribute('href', portail);
       host.appendChild(home);
     }
+    // Mode autonomie (autonomie.html) : l'animation de chaque pastille ▶ des notes
+    var auto = makeTool('a', 'imsv-autonomie', '<b aria-hidden="true">▶</b>', 'Mode autonomie : ouvrir l’animation d’une pastille des notes');
+    auto.setAttribute('href', off + 'autonomie.html');
+    host.appendChild(auto);
     if (dlWrap) host.appendChild(dlWrap);
     host.appendChild(themeBtn);
     // 4) Mode d'emploi du site (page générée par typweb)
@@ -961,7 +965,7 @@ window.TYPWEB = {"cle": "trigo", "uaa": "5UAA5", "pdf": "trigo.pdf", "pdfs": [{"
     c.rel = "stylesheet"; c.href = off + s;
     document.head.appendChild(c);
   });
-  ["js/interactif.js", "js/trigo.js", "js/reponses.js", "js/annot.js", "js/bulle-pdf.js", "js/autoeval.js", "js/suivi.js", "js/projection.js"].forEach(function (s) {
+  ["js/interactif.js", "js/trigo.js", "js/reponses.js", "js/annot.js", "js/bulle-pdf.js", "js/autoeval.js", "js/suivi.js", "js/projection.js", "js/retour-autonomie.js"].forEach(function (s) {
     var e = document.createElement("script");
     e.src = off + s; e.async = false;
     document.body.appendChild(e);

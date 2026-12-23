@@ -46,7 +46,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-7c587969f93bd86c31ccf3a68e45a0b5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-dd89e5c6f58c943b558cfc9f912a15af.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-c7ea9b1e635176b15d5125ff95d7d576.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -364,7 +364,7 @@ window.Quarto = {
 
 
 <!-- GÉNÉRÉ par typweb à partir des notes Typst : NE PAS ÉDITER (les modifications seraient écrasées). -->
-<div id="definition-3-1" class="theo theo-definition" data-sorte="definition" data-num="3.1" data-page="15" data-phys="18" data-id="5UAA1.coefficient-correlation-lineaire" data-type="definition" data-tags="">
+<div id="definition-3-1" class="theo theo-definition" data-sorte="definition" data-num="3.1" data-page="15" data-phys="17" data-id="5UAA1.coefficient-correlation-lineaire" data-type="definition" data-tags="">
 <div class="theo-head">
 <p><strong>Définition 3.1</strong> — coefficient de corrélation linéaire</p>
 </div>
@@ -382,7 +382,7 @@ window.Quarto = {
 <div id="cadre-tres-fort" class="cadre-info">
 <p>Pour interpréter <span class="math inline">\(|r|\)</span>, un ordre de grandeur utile (à ne pas prendre au pied de la lettre) : au-delà de <span class="math inline">\(0{,}9\)</span>, lien <strong>très fort</strong> ; entre <span class="math inline">\(0{,}7\)</span> et <span class="math inline">\(0{,}9\)</span>, <strong>fort</strong> ; entre <span class="math inline">\(0{,}5\)</span> et <span class="math inline">\(0{,}7\)</span>, <strong>moyen</strong> ; en dessous de <span class="math inline">\(0{,}5\)</span>, <strong>faible</strong>.</p>
 </div>
-<div id="remarque-3-1" class="theo theo-remarque" data-sorte="remarque" data-num="3.1" data-page="16" data-phys="19" data-id="5UAA1.rem.005" data-type="remarque" data-tags="">
+<div id="remarque-3-1" class="theo theo-remarque" data-sorte="remarque" data-num="3.1" data-page="16" data-phys="18" data-id="5UAA1.rem.005" data-type="remarque" data-tags="">
 <div class="theo-head">
 <p><strong>Remarque 3.1</strong></p>
 </div>
@@ -524,6 +524,10 @@ window.Quarto = {
       home.setAttribute('href', portail);
       host.appendChild(home);
     }
+    // Mode autonomie (autonomie.html) : l'animation de chaque pastille ▶ des notes
+    var auto = makeTool('a', 'imsv-autonomie', '<b aria-hidden="true">▶</b>', 'Mode autonomie : ouvrir l’animation d’une pastille des notes');
+    auto.setAttribute('href', off + 'autonomie.html');
+    host.appendChild(auto);
     if (dlWrap) host.appendChild(dlWrap);
     host.appendChild(themeBtn);
     // 4) Mode d'emploi du site (page générée par typweb)
@@ -667,7 +671,7 @@ window.TYPWEB = {"cle": "stats", "uaa": "5UAA1", "pdf": "stats.pdf", "pdfs": [{"
     c.rel = "stylesheet"; c.href = off + s;
     document.head.appendChild(c);
   });
-  ["js/lim-plot.js", "js/reponses.js", "js/annot.js", "js/bulle-pdf.js", "js/autoeval.js", "js/suivi.js", "js/projection.js"].forEach(function (s) {
+  ["js/lim-plot.js", "js/reponses.js", "js/annot.js", "js/bulle-pdf.js", "js/autoeval.js", "js/suivi.js", "js/projection.js", "js/retour-autonomie.js"].forEach(function (s) {
     var e = document.createElement("script");
     e.src = off + s; e.async = false;
     document.body.appendChild(e);

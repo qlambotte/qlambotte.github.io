@@ -1,0 +1,199 @@
+{
+ "format": "typweb-anims/1",
+ "_note": "GÉNÉRÉ par typweb : animations numérotées du cours (mode autonomie).",
+ "uaa": "5UAA5",
+ "titre": "Fonctions trigonométriques",
+ "annee": "5e",
+ "chapitres": [
+  {
+   "n": 1,
+   "titre": "Tourner : angles, arcs et radians",
+   "url": "ch1-tourner-angles-arcs/index.html",
+   "sections": [
+    {
+     "n": "1.1",
+     "titre": "La cabine du London Eye",
+     "url": "ch1-tourner-angles-arcs/1-la-cabine-du-london-eye.html"
+    },
+    {
+     "n": "1.2",
+     "titre": "Longueur d’un arc, aire d’un secteur",
+     "url": "ch1-tourner-angles-arcs/2-longueur-dun-arc-aire-dun.html"
+    },
+    {
+     "n": "1.3",
+     "titre": "Le radian : mesurer un arc en rayons",
+     "url": "ch1-tourner-angles-arcs/3-le-radian-mesurer-un-arc.html"
+    },
+    {
+     "n": "1.4",
+     "titre": "Angles orientés, plusieurs tours",
+     "url": "ch1-tourner-angles-arcs/4-angles-orientes-plusieurs-tours.html"
+    }
+   ],
+   "anims": [
+    {
+     "n": "1.1",
+     "id": "roue",
+     "titre": "La cabine de la grande roue",
+     "page": 4,
+     "url": "ch1-tourner-angles-arcs/1-la-cabine-du-london-eye.html#anim-roue",
+     "section": "La cabine du London Eye"
+    },
+    {
+     "n": "1.2",
+     "id": "anneaux",
+     "titre": "L'aire du disque en anneaux",
+     "page": 6,
+     "url": "ch1-tourner-angles-arcs/2-longueur-dun-arc-aire-dun.html#anim-anneaux",
+     "section": "Longueur d’un arc, aire d’un secteur"
+    },
+    {
+     "n": "1.3",
+     "id": "axe-tours",
+     "titre": "Des réels qui font plusieurs tours",
+     "page": 12,
+     "url": "ch1-tourner-angles-arcs/4-angles-orientes-plusieurs-tours.html#anim-axe-tours",
+     "section": "Angles orientés, plusieurs tours"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "titre": "Le cercle trigonométrique",
+   "url": "ch2-le-cercle-trigonomet/index.html",
+   "sections": [
+    {
+     "n": "2.1",
+     "titre": "Enrouler la droite réelle sur le cercle",
+     "url": "ch2-le-cercle-trigonomet/1-enrouler-la-droite-reelle-sur.html"
+    },
+    {
+     "n": "2.2",
+     "titre": "Valeurs remarquables et symétries",
+     "url": "ch2-le-cercle-trigonomet/2-valeurs-remarquables-et-symetries.html"
+    },
+    {
+     "n": "2.3",
+     "titre": "Équations sin x = a et cos x = a",
+     "url": "ch2-le-cercle-trigonomet/3-equations-sin-x-a-et.html"
+    },
+    {
+     "n": "2.4",
+     "titre": "La tangente",
+     "url": "ch2-le-cercle-trigonomet/4-la-tangente.html"
+    },
+    {
+     "n": "2.5",
+     "titre": "Équations tan x = a",
+     "url": "ch2-le-cercle-trigonomet/5-equations-tan-x-a.html"
+    }
+   ],
+   "anims": [
+    {
+     "n": "2.1",
+     "id": "cercle-equation",
+     "titre": "Résoudre sin x = a sur le cercle",
+     "page": 26,
+     "url": "ch2-le-cercle-trigonomet/5-equations-tan-x-a.html#anim-cercle-equation",
+     "section": "Équations tan x = a"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "titre": "Les fonctions trigonométriques",
+   "url": "ch3-les-fonctions-trigon/index.html",
+   "sections": [
+    {
+     "n": "3.1",
+     "titre": "Du cercle au graphique : sinus et cosinus",
+     "url": "ch3-les-fonctions-trigon/1-du-cercle-au-graphique-sinus.html"
+    },
+    {
+     "n": "3.2",
+     "titre": "La fonction tangente",
+     "url": "ch3-les-fonctions-trigon/2-la-fonction-tangente.html"
+    },
+    {
+     "n": "3.3",
+     "titre": "Résoudre graphiquement ; choisir son outil",
+     "url": "ch3-les-fonctions-trigon/3-resoudre-graphiquement-choisir-son-outil.html"
+    }
+   ],
+   "anims": [
+    {
+     "n": "3.1",
+     "id": "enroulement",
+     "titre": "Du cercle au graphique du sinus",
+     "page": 29,
+     "url": "ch3-les-fonctions-trigon/1-du-cercle-au-graphique-sinus.html#anim-enroulement",
+     "section": "Du cercle au graphique : sinus et cosinus"
+    },
+    {
+     "n": "3.2",
+     "id": "enroulement-tan",
+     "titre": "Du cercle au graphique de la tangente",
+     "page": 33,
+     "url": "ch3-les-fonctions-trigon/2-la-fonction-tangente.html#anim-enroulement-tan",
+     "section": "La fonction tangente"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "titre": "La fonction x ↦ a sin(bx + c)",
+   "url": "ch4-la-fonction-x-a-sin/index.html",
+   "sections": [
+    {
+     "n": "4.1",
+     "titre": "Rôle de a et de b",
+     "url": "ch4-la-fonction-x-a-sin/1-role-de-a-et-de.html"
+    },
+    {
+     "n": "4.2",
+     "titre": "Rôle de c : phase et déphasage",
+     "url": "ch4-la-fonction-x-a-sin/2-role-de-c-phase-et.html"
+    },
+    {
+     "n": "4.3",
+     "titre": "Tracer, apparier, retrouver l’expression",
+     "url": "ch4-la-fonction-x-a-sin/3-tracer-apparier-retrouver-lexpression.html"
+    },
+    {
+     "n": "4.4",
+     "titre": "Équations a sin(b x + c) = k",
+     "url": "ch4-la-fonction-x-a-sin/4-equations-a-sin-b-x.html"
+    }
+   ],
+   "anims": [
+    {
+     "n": "4.1",
+     "id": "parametres",
+     "titre": "Les rôles de a, b et c",
+     "page": 38,
+     "url": "ch4-la-fonction-x-a-sin/1-role-de-a-et-de.html#anim-parametres",
+     "section": "Rôle de a et de b"
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "titre": "Modéliser des phénomènes périodiques",
+   "url": "ch5-modeliser-des-phenom/index.html",
+   "sections": [
+    {
+     "n": "5.1",
+     "titre": "Des sinusoïdes partout",
+     "url": "ch5-modeliser-des-phenom/1-des-sinusoides-partout.html"
+    },
+    {
+     "n": "5.2",
+     "titre": "Retour au London Eye ; les limites d’un modèle",
+     "url": "ch5-modeliser-des-phenom/2-retour-au-london-eye-les.html"
+    }
+   ],
+   "anims": []
+  }
+ ]
+}

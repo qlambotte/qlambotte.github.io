@@ -1,0 +1,250 @@
+{
+ "format": "typweb-anims/1",
+ "_note": "GÉNÉRÉ par typweb : animations numérotées du cours (mode autonomie).",
+ "uaa": "5UAA3",
+ "titre": "Limites et asymptotes",
+ "annee": "5e",
+ "chapitres": [
+  {
+   "n": 1,
+   "titre": "Fonctions",
+   "url": "ch1-fonctions/index.html",
+   "sections": [
+    {
+     "n": "1.1",
+     "titre": "Rappels",
+     "url": "ch1-fonctions/1-rappels.html"
+    },
+    {
+     "n": "1.2",
+     "titre": "Opérations sur les fonctions",
+     "url": "ch1-fonctions/2-operations-sur-les-fonctions.html"
+    },
+    {
+     "n": "1.3",
+     "titre": "Composer deux fonctions",
+     "url": "ch1-fonctions/3-composer-deux-fonctions.html"
+    },
+    {
+     "n": "1.4",
+     "titre": "Recherche algébrique du domaine d’une fonction",
+     "url": "ch1-fonctions/4-recherche-algebrique-du-domaine-dune.html"
+    },
+    {
+     "n": "1.5",
+     "titre": "Asymptotes : premier contact",
+     "url": "ch1-fonctions/5-asymptotes-premier-contact.html"
+    }
+   ],
+   "anims": []
+  },
+  {
+   "n": 2,
+   "titre": "Limites : définition et lecture graphique",
+   "url": "ch2-limites-definition-e/index.html",
+   "sections": [
+    {
+     "n": "2.1",
+     "titre": "Décrire un graphique sans le montrer",
+     "url": "ch2-limites-definition-e/1-decrire-un-graphique-sans-le.html"
+    },
+    {
+     "n": "2.2",
+     "titre": "Un point qui se déplace sur un graphique",
+     "url": "ch2-limites-definition-e/2-un-point-qui-se-deplace.html"
+    },
+    {
+     "n": "2.3",
+     "titre": "Un trou dans le graphique",
+     "url": "ch2-limites-definition-e/3-un-trou-dans-le-graphique.html"
+    },
+    {
+     "n": "2.4",
+     "titre": "Définition",
+     "url": "ch2-limites-definition-e/4-definition.html"
+    },
+    {
+     "n": "2.5",
+     "titre": "Quand une limite a-t-elle un sens ?",
+     "url": "ch2-limites-definition-e/5-quand-une-limite-a-t.html"
+    },
+    {
+     "n": "2.6",
+     "titre": "Limites à gauche et à droite",
+     "url": "ch2-limites-definition-e/6-limites-a-gauche-et-a.html"
+    },
+    {
+     "n": "2.7",
+     "titre": "Les limites des fonctions de référence",
+     "url": "ch2-limites-definition-e/7-les-limites-des-fonctions-de.html"
+    },
+    {
+     "n": "2.8",
+     "titre": "Exercices",
+     "url": "ch2-limites-definition-e/8-exercices.html"
+    }
+   ],
+   "anims": []
+  },
+  {
+   "n": 3,
+   "titre": "Chercher les points creux et les asymptotes verticales",
+   "url": "ch3-chercher-les-points/index.html",
+   "sections": [
+    {
+     "n": "3.1",
+     "titre": "Pourquoi calculer ?",
+     "url": "ch3-chercher-les-points/1-pourquoi-calculer.html"
+    },
+    {
+     "n": "3.2",
+     "titre": "Les fonctions rationnelles",
+     "url": "ch3-chercher-les-points/2-les-fonctions-rationnelles.html"
+    },
+    {
+     "n": "3.3",
+     "titre": "Calcul de limites en un point du domaine",
+     "url": "ch3-chercher-les-points/3-calcul-de-limites-en-un.html"
+    },
+    {
+     "n": "3.4",
+     "titre": "Calcul de limites en une valeur interdite : point creux ou asymptote verticale ?",
+     "url": "ch3-chercher-les-points/4-calcul-de-limites-en-une.html"
+    },
+    {
+     "n": "3.5",
+     "titre": "Exercices",
+     "url": "ch3-chercher-les-points/5-exercices.html"
+    }
+   ],
+   "anims": []
+  },
+  {
+   "n": 4,
+   "titre": "Chercher les asymptotes horizontales et obliques",
+   "url": "ch4-chercher-les-asympto/index.html",
+   "sections": [
+    {
+     "n": "4.1",
+     "titre": "Les polynômes en ±∞ : le terme qui l’emporte",
+     "url": "ch4-chercher-les-asympto/1-les-polynomes-en-pm-infty.html"
+    },
+    {
+     "n": "4.2",
+     "titre": "Les fonctions rationnelles en ±∞ : asymptote horizontale ?",
+     "url": "ch4-chercher-les-asympto/2-les-fonctions-rationnelles-en-pm.html"
+    },
+    {
+     "n": "4.3",
+     "titre": "Asymptote oblique",
+     "url": "ch4-chercher-les-asympto/3-asymptote-oblique.html"
+    },
+    {
+     "n": "4.4",
+     "titre": "On ne calcule pas avec l’infini",
+     "url": "ch4-chercher-les-asympto/4-on-ne-calcule-pas-avec.html"
+    },
+    {
+     "n": "4.5",
+     "titre": "Synthèse",
+     "url": "ch4-chercher-les-asympto/5-synthese.html"
+    },
+    {
+     "n": "4.6",
+     "titre": "Exercices",
+     "url": "ch4-chercher-les-asympto/6-exercices.html"
+    }
+   ],
+   "anims": [
+    {
+     "n": "4.1",
+     "id": "terme-emporte",
+     "titre": "Le terme qui l'emporte",
+     "page": 51,
+     "url": "ch4-chercher-les-asympto/1-les-polynomes-en-pm-infty.html#anim-terme-emporte",
+     "section": "Les polynômes en ±∞ : le terme qui l’emporte"
+    },
+    {
+     "n": "4.2",
+     "id": "quotient-dominants",
+     "titre": "Un quotient de deux termes dominants",
+     "page": 54,
+     "url": "ch4-chercher-les-asympto/2-les-fonctions-rationnelles-en-pm.html#anim-quotient-dominants",
+     "section": "Les fonctions rationnelles en ±∞ : asymptote horizontale ?"
+    },
+    {
+     "n": "4.3",
+     "id": "degres-egaux",
+     "titre": "Même degré en haut et en bas",
+     "page": 55,
+     "url": "ch4-chercher-les-asympto/2-les-fonctions-rationnelles-en-pm.html#anim-degres-egaux",
+     "section": "Les fonctions rationnelles en ±∞ : asymptote horizontale ?"
+    },
+    {
+     "n": "4.4",
+     "id": "degre-bas",
+     "titre": "Degré plus grand en bas",
+     "page": 55,
+     "url": "ch4-chercher-les-asympto/2-les-fonctions-rationnelles-en-pm.html#anim-degre-bas",
+     "section": "Les fonctions rationnelles en ±∞ : asymptote horizontale ?"
+    },
+    {
+     "n": "4.5",
+     "id": "degre-haut",
+     "titre": "Degré plus grand en haut",
+     "page": 55,
+     "url": "ch4-chercher-les-asympto/2-les-fonctions-rationnelles-en-pm.html#anim-degre-haut",
+     "section": "Les fonctions rationnelles en ±∞ : asymptote horizontale ?"
+    },
+    {
+     "n": "4.6",
+     "id": "traverser-ah",
+     "titre": "Un graphique qui traverse son asymptote horizontale",
+     "page": 56,
+     "url": "ch4-chercher-les-asympto/2-les-fonctions-rationnelles-en-pm.html#anim-traverser-ah",
+     "section": "Les fonctions rationnelles en ±∞ : asymptote horizontale ?"
+    },
+    {
+     "n": "4.7",
+     "id": "ecart-droite",
+     "titre": "L'écart entre un graphique et une droite",
+     "page": 57,
+     "url": "ch4-chercher-les-asympto/3-asymptote-oblique.html#anim-ecart-droite",
+     "section": "Asymptote oblique"
+    },
+    {
+     "n": "4.8",
+     "id": "ao-division",
+     "titre": "La division qui donne la droite",
+     "page": 58,
+     "url": "ch4-chercher-les-asympto/3-asymptote-oblique.html#anim-ao-division",
+     "section": "Asymptote oblique"
+    },
+    {
+     "n": "4.9",
+     "id": "traverser-ao",
+     "titre": "Un graphique qui traverse son asymptote oblique",
+     "page": 59,
+     "url": "ch4-chercher-les-asympto/3-asymptote-oblique.html#anim-traverser-ao",
+     "section": "Asymptote oblique"
+    },
+    {
+     "n": "4.10",
+     "id": "trois-soustractions",
+     "titre": "Trois soustractions de très grands nombres",
+     "page": 61,
+     "url": "ch4-chercher-les-asympto/4-on-ne-calcule-pas-avec.html#anim-trois-soustractions",
+     "section": "On ne calcule pas avec l’infini"
+    },
+    {
+     "n": "4.11",
+     "id": "etude-complete",
+     "titre": "Une étude complète",
+     "page": 63,
+     "url": "ch4-chercher-les-asympto/5-synthese.html#anim-etude-complete",
+     "section": "Synthèse"
+    }
+   ]
+  }
+ ]
+}

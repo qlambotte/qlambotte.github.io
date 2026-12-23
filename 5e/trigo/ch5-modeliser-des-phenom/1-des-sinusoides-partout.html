@@ -46,7 +46,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-7c587969f93bd86c31ccf3a68e45a0b5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-dd89e5c6f58c943b558cfc9f912a15af.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-c7ea9b1e635176b15d5125ff95d7d576.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -387,7 +387,7 @@ window.Quarto = {
 </div>
 <section id="le-cylindre-tronqué" class="level2">
 <h2 class="anchored" data-anchor-id="le-cylindre-tronqué">Le cylindre tronqué</h2>
-<div id="activite-5-1" class="theo theo-activite" data-sorte="activite" data-num="5.1" data-page="49" data-phys="52" data-id="5UAA5.enrouler-couper-derouler" data-type="activite" data-tags="">
+<div id="activite-5-1" class="theo theo-activite" data-sorte="activite" data-num="5.1" data-page="47" data-phys="49" data-id="5UAA5.enrouler-couper-derouler" data-type="activite" data-tags="">
 <div class="theo-head">
 <p><strong>Activité 5.1</strong> — enrouler, couper, dérouler</p>
 </div>
@@ -408,7 +408,7 @@ window.Quarto = {
 </ol>
 </div>
 </div>
-<div id="remarque-5-1" class="theo theo-remarque" data-sorte="remarque" data-num="5.1" data-page="50" data-phys="53" data-id="5UAA5.rem.005" data-type="remarque" data-tags="">
+<div id="remarque-5-1" class="theo theo-remarque" data-sorte="remarque" data-num="5.1" data-page="48" data-phys="50" data-id="5UAA5.rem.005" data-type="remarque" data-tags="">
 <div class="theo-head">
 <p><strong>Remarque 5.1</strong></p>
 </div>
@@ -423,7 +423,7 @@ window.Quarto = {
 <div class="typst-fig">
 <p><img src="../_figures/9ea7a1274b0674.svg" class="img-fluid" alt="Figure du cours"></p>
 </div>
-<div id="activite-5-2" class="theo theo-activite" data-sorte="activite" data-num="5.2" data-page="50" data-phys="53" data-id="5UAA5.modeliser-duree-jour" data-type="activite" data-tags="">
+<div id="activite-5-2" class="theo theo-activite" data-sorte="activite" data-num="5.2" data-page="48" data-phys="50" data-id="5UAA5.modeliser-duree-jour" data-type="activite" data-tags="">
 <div class="theo-head">
 <p><strong>Activité 5.2</strong> — modéliser la durée du jour</p>
 </div>
@@ -594,6 +594,10 @@ window.Quarto = {
       home.setAttribute('href', portail);
       host.appendChild(home);
     }
+    // Mode autonomie (autonomie.html) : l'animation de chaque pastille ▶ des notes
+    var auto = makeTool('a', 'imsv-autonomie', '<b aria-hidden="true">▶</b>', 'Mode autonomie : ouvrir l’animation d’une pastille des notes');
+    auto.setAttribute('href', off + 'autonomie.html');
+    host.appendChild(auto);
     if (dlWrap) host.appendChild(dlWrap);
     host.appendChild(themeBtn);
     // 4) Mode d'emploi du site (page générée par typweb)
@@ -737,7 +741,7 @@ window.TYPWEB = {"cle": "trigo", "uaa": "5UAA5", "pdf": "trigo.pdf", "pdfs": [{"
     c.rel = "stylesheet"; c.href = off + s;
     document.head.appendChild(c);
   });
-  ["js/interactif.js", "js/trigo.js", "js/reponses.js", "js/annot.js", "js/bulle-pdf.js", "js/autoeval.js", "js/suivi.js", "js/projection.js"].forEach(function (s) {
+  ["js/interactif.js", "js/trigo.js", "js/reponses.js", "js/annot.js", "js/bulle-pdf.js", "js/autoeval.js", "js/suivi.js", "js/projection.js", "js/retour-autonomie.js"].forEach(function (s) {
     var e = document.createElement("script");
     e.src = off + s; e.async = false;
     document.body.appendChild(e);

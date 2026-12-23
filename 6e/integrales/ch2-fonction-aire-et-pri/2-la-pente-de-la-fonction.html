@@ -46,7 +46,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-7c587969f93bd86c31ccf3a68e45a0b5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-dd89e5c6f58c943b558cfc9f912a15af.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-c7ea9b1e635176b15d5125ff95d7d576.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -360,7 +360,10 @@ window.Quarto = {
 </div>
 <div class="theo-body">
 <p>On prend <span class="math inline">\(f(x) = \frac{x}{2}\)</span> et <span class="math inline">\(a = 0\)</span>.</p>
+<div id="anim-pente-aire" class="tw-anim">
+<p><span class="tw-pastille">▶ 2.2</span></p>
 <div class="ia" data-ia="aire" data-cfg="{&quot;fs&quot;: [{&quot;js&quot;: &quot;(x / 2.0)&quot;}], &quot;xmin&quot;: -3.0, &quot;xmax&quot;: 3.0, &quot;fen&quot;: [[-1.8, 1.8]], &quot;a&quot;: 0.0, &quot;xfin&quot;: 2.0, &quot;amobile&quot;: true, &quot;gauche&quot;: true, &quot;libre&quot;: false, &quot;conjecture&quot;: true, &quot;fixe&quot;: false, &quot;bas&quot;: true, &quot;xlabel&quot;: &quot;x&quot;, &quot;ylabel&quot;: &quot;y&quot;, &quot;aylabel&quot;: &quot;A(x)&quot;}"></div>
+</div>
 <ol type="a">
 <li>Soit <span class="math inline">\(x &gt; 0\)</span>. Quelle figure la zone comprise entre le graphique de <span class="math inline">\(f\)</span> et l’axe des abscisses, sur <span class="math inline">\([0 ; x]\)</span>, forme-t-elle ? Donne sa base et sa hauteur, puis exprime <span class="math inline">\(A_{0}(x)\)</span> en fonction de <span class="math inline">\(x\)</span>.</li>
 </ol>
@@ -825,6 +828,10 @@ Je veux plus de détails
       home.setAttribute('href', portail);
       host.appendChild(home);
     }
+    // Mode autonomie (autonomie.html) : l'animation de chaque pastille ▶ des notes
+    var auto = makeTool('a', 'imsv-autonomie', '<b aria-hidden="true">▶</b>', 'Mode autonomie : ouvrir l’animation d’une pastille des notes');
+    auto.setAttribute('href', off + 'autonomie.html');
+    host.appendChild(auto);
     if (dlWrap) host.appendChild(dlWrap);
     host.appendChild(themeBtn);
     // 4) Mode d'emploi du site (page générée par typweb)
@@ -968,7 +975,7 @@ window.TYPWEB = {"cle": "integrales", "uaa": "6UAA3", "pdf": "integrales.pdf", "
     c.rel = "stylesheet"; c.href = off + s;
     document.head.appendChild(c);
   });
-  ["js/interactif.js", "js/reponses.js", "js/annot.js", "js/bulle-pdf.js", "js/autoeval.js", "js/suivi.js", "js/projection.js"].forEach(function (s) {
+  ["js/interactif.js", "js/reponses.js", "js/annot.js", "js/bulle-pdf.js", "js/autoeval.js", "js/suivi.js", "js/projection.js", "js/retour-autonomie.js"].forEach(function (s) {
     var e = document.createElement("script");
     e.src = off + s; e.async = false;
     document.body.appendChild(e);

@@ -36,6 +36,7 @@
   .pl-sep { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; font-size: 14px; }
   .pl-sep li { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
   .pl-sep button { min-height: 36px; min-width: 36px; border: 0; border-radius: 99px; background: var(--q); color: var(--texte); cursor: pointer; }
+  .pl-ligne { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
   .pl-msg { font-size: 14px; color: var(--cuf); margin: 10px 0 0; min-height: 1.2em; }
   textarea.pl-liste { width: 100%; min-height: 180px; box-sizing: border-box; font: 14px/1.5 var(--sans); border-radius: 12px;
     border: 1.5px solid var(--ligne); background: var(--carte); color: var(--texte); padding: 10px; }
@@ -76,8 +77,9 @@
       <textarea class="pl-liste" id="liste" spellcheck="false" aria-label="Liste des élèves"></textarea>
       <button class="btn p" id="garder-liste" type="button" style="margin-top: 10px">Enregistrer la liste</button>
       <button class="btn t" id="reprendre-coffre" type="button" style="margin-top: 10px">Reprendre la liste des élèves (chiffrée)</button>
+      <div id="ouverture"></div>
       <p class="pl-aide">Les noms restent sur cet appareil : ils ne sont ni synchronisés ni envoyés. « Reprendre » lit la liste
-        de la page <a href="eleves.html">Élèves</a> (déverrouillée sur cet appareil).</p>
+        de la page <a href="eleves.html">Élèves</a> (phrase ou empreinte demandée si elle est verrouillée).</p>
     </details>
   </section>
 
@@ -99,6 +101,7 @@
 
 <script src="js/coffre.js"></script>
 <script src="js/eleves.js"></script>
+<script src="js/ouverture.js"></script>
 <script src="js/plan-logique.js"></script>
 <script src="js/plan.js"></script>
 </body>

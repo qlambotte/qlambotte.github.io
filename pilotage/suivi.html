@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="color-scheme" content="light dark">
+<title>Suivi · Pilotage</title>
+<script src="js/theme.js"></script>
+<link rel="stylesheet" href="pilotage.css">
+<style>
+  /* Suivi en classe, pensé pour le smartphone tenu d'une main : deux tuiles par ligne, cibles de 44 px de haut au moins.
+     Gris : pas relevé ; olive : fait ; cuivre : partiel, retard ; rouge : non fait, absent. Le mot double la couleur. */
+  :root, :root[data-theme="jour"] { --rot: #f9dedc; --rof: #8c1d18; }
+  :root[data-theme="soir"] { --rot: #f2b8b530; --rof: #f6c9c6; }
+  @media (prefers-color-scheme: dark) { :root[data-theme="auto"] { --rot: #f2b8b530; --rof: #f6c9c6; } }
+  .su-band { grid-template-columns: auto minmax(0, 1fr) auto; gap: 8px 12px; margin: 10px 10px 0; padding: 10px 14px; border-radius: 22px; }
+  .su-band .btn { min-height: 44px; padding: 0 12px; }
+  .su-band h1 { font: 600 19px var(--serif); }
+  .su-etat { border: 0; min-height: 44px; padding: 0 12px; border-radius: 99px; font: 600 13px var(--sans); background: var(--band-voile); color: var(--sur-band); cursor: pointer; }
+  .su-etat.att { background: #f6e4d9; color: #8c4a22; }
+  .su-seance { grid-column: 1 / -1; display: flex; gap: 6px; align-items: center; }
+  .su-seance[hidden] { display: none; }
+  .su-seance select, .su-seance input { font: 600 15px var(--sans); min-height: 44px; border: 0; border-radius: 12px; padding: 0 8px; background: var(--carte); color: var(--texte); min-width: 0; }
+  .su-seance input { flex: 1; width: auto; }
+  .su-seance button { flex: none; width: 44px; height: 44px; border: 0; border-radius: 50%; background: var(--band-voile); color: var(--sur-band); font: 600 20px var(--sans); cursor: pointer; }
+  .su-page { max-width: 1100px; margin: 0 auto; padding: 10px 10px 110px; display: grid; gap: 10px; }
+  .su-page > .carte { padding: 18px; }
+  .su-page > .carte > * + * { margin-top: 10px; }
+  .su-ligne { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .su-ligne input { flex: 1; min-width: 180px; }
+  .su-msg { min-height: 1.3em; font-size: 14px; color: var(--doux); }
+  .su-msg.err { color: var(--rof); font-weight: 600; }
+  .su-bilan { font-size: 14px; color: var(--doux); padding: 0 4px; }
+  .su-bilan b { color: var(--texte); }
+  .su-avis { font-size: 14px; border-radius: 14px; background: var(--cut); color: var(--cuf); padding: 8px 12px; }
+  .su-reste { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .su-reste .btn { padding: 0 6px; font-size: 13px; white-space: normal; line-height: 1.15; min-height: 46px; }
+  .su-grille { display: grid; grid-template-columns: repeat(auto-fill, minmax(166px, 1fr)); gap: 8px; }
+  .su-tuile { background: var(--carte); border-radius: 16px; padding: 4px 6px 6px; box-shadow: 0 1px 2px var(--ombre), 0 6px 16px var(--ombre); }
+  .su-tuile.absent .su-nom { color: var(--doux); text-decoration: line-through; }
+  .su-tete { display: flex; align-items: center; gap: 4px; }
+  .su-nom { flex: 1; min-width: 0; min-height: 40px; border: 0; background: none; padding: 0 4px; text-align: left; font: 600 15.5px var(--sans); color: var(--texte);
+            line-height: 1.15; overflow-wrap: anywhere; cursor: pointer; }
+  .su-qcm { flex: none; font: 600 12.5px var(--sans); padding: 2px 7px; border-radius: 99px; background: var(--q); color: var(--doux); font-variant-numeric: tabular-nums; }
+  .su-cases { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; }
+  .su-case { min-height: 48px; padding: 4px 0 3px; border: 0; border-radius: 11px; background: var(--q); color: var(--doux); cursor: pointer;
+             display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font: 600 10.5px/1.1 var(--sans); touch-action: manipulation; }
+  .su-case svg { width: 20px; height: 20px; }
+  .ok { background: var(--olt); color: var(--olf); } .mi { background: var(--cut); color: var(--cuf); } .ko { background: var(--rot); color: var(--rof); }
+  .su-toast { position: fixed; left: 10px; right: 10px; bottom: calc(10px + env(safe-area-inset-bottom)); z-index: 30; max-width: 620px; margin: 0 auto; background: #242c36; color: #fbfaf7;
+              border-radius: 18px; padding: 8px 8px 8px 16px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; box-shadow: 0 10px 30px #00000055; }
+  .su-toast span { flex: 1; min-width: 130px; font-size: 14.5px; }
+  .su-toast button { min-height: 44px; border: 0; border-radius: 99px; padding: 0 14px; font: 600 14px var(--sans); background: #ffffff26; color: #fbfaf7; cursor: pointer; }
+  .su-toast button[aria-pressed=true] { background: #e8b593; color: #242c36; }
+  dialog.su-feuille { border: 0; border-radius: 24px; padding: 18px; width: min(560px, calc(100vw - 20px)); max-height: calc(100dvh - 20px); overflow-y: auto; background: var(--carte); color: var(--texte); }
+  dialog.su-feuille::backdrop { background: #1e242c99; }
+  .su-feuille h2 { font: 600 21px var(--serif); }
+  .su-feuille h3 { font: 600 14px var(--sans); color: var(--doux); margin: 14px 0 6px; }
+  .su-choix { display: flex; flex-wrap: wrap; gap: 6px; }
+  .su-choix button { min-height: 44px; border: 0; border-radius: 99px; padding: 0 14px; font: 600 14px var(--sans); background: var(--q); color: var(--texte); cursor: pointer; }
+  .su-choix button[aria-pressed=true] { background: var(--acc); color: var(--sur-acc); }
+  .su-feuille textarea { width: 100%; min-height: 92px; margin-top: 10px; font: 16px/1.4 var(--sans); padding: 10px 12px; border: 1.5px solid var(--ligne); border-radius: 14px; background: var(--q); color: var(--texte); }
+  .su-feuille ul { list-style: none; margin: 0; padding: 0; font-size: 14.5px; }
+  .su-feuille li { display: flex; gap: 8px; align-items: center; padding: 6px 0; border-top: 1px solid var(--ligne); }
+  .su-feuille li > span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+  .su-feuille li.note { flex-wrap: wrap; justify-content: flex-end; }
+  .su-feuille li.note > span { flex: 1 1 100%; }
+  .su-pied { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
+</style>
+</head>
+<body>
+<header class="band su-band">
+  <a class="btn t" href="index.html" aria-label="Retour au pilotage">←</a>
+  <h1>Suivi en classe</h1>
+  <button class="su-etat" id="etat" type="button" title="Envoyer maintenant">Verrouillé</button>
+  <div class="su-seance" id="seance" hidden>
+    <select id="classe" aria-label="Classe"></select>
+    <button type="button" id="avant" aria-label="Cours précédent">‹</button>
+    <input type="date" id="jour" aria-label="Date du cours">
+    <button type="button" id="apres" aria-label="Cours suivant">›</button>
+  </div>
+</header>
+<main class="su-page" id="page"></main>
+<div class="su-toast" id="toast" role="status" hidden></div>
+<dialog class="su-feuille" id="feuille"></dialog>
+<script>window.typwebSync = window.typwebSync || {};   /* pas de synchronisation automatique du journal sur cette page */</script>
+<script src="js/sync.js"></script>
+<script src="js/coffre.js"></script>
+<script src="js/eleves.js"></script>
+<script src="js/ouverture.js"></script>
+<script src="js/outils.js"></script>
+<script src="js/config.js"></script>
+<script src="js/horaire.js"></script>
+<script src="js/suivi.js"></script>
+<script src="js/suivi-ui.js"></script>
+</body>
+</html>

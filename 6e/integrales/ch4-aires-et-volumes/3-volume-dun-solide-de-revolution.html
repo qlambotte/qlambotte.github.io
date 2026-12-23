@@ -46,7 +46,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-7c587969f93bd86c31ccf3a68e45a0b5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-dd89e5c6f58c943b558cfc9f912a15af.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-c7ea9b1e635176b15d5125ff95d7d576.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -360,7 +360,10 @@ window.Quarto = {
 </div>
 <div class="theo-body">
 <p>Le segment d’équation <span class="math inline">\(y = \frac{3}{4} x\)</span>, pour <span class="math inline">\(0 \leq x \leq 4\)</span>, tourne autour de l’axe des abscisses. Il engendre un cône de hauteur 4 et de rayon de base 3.</p>
+<div id="anim-cone-cylindres" class="tw-anim">
+<p><span class="tw-pastille">▶ 4.1</span></p>
 <div class="ia" data-ia="cylindres" data-cfg="{&quot;f&quot;: {&quot;js&quot;: &quot;(0.75 * x)&quot;}, &quot;a&quot;: 0.0, &quot;b&quot;: 4.0, &quot;n&quot;: 4, &quot;methode&quot;: &quot;defaut&quot;, &quot;xmin&quot;: -0.32, &quot;xmax&quot;: 4.6}"></div>
+</div>
 <ol type="a">
 <li>On découpe <span class="math inline">\([0 ; 4]\)</span> en 4 morceaux de longueur 1. Sur chaque morceau, on remplace le cône par un cylindre de hauteur 1, de rayon la plus petite valeur de <span class="math inline">\(\frac{3}{4} x\)</span> sur le morceau. Calcule la somme <span class="math inline">\(D_{4}\)</span> des volumes de ces cylindres.</li>
 </ol>
@@ -404,7 +407,10 @@ V = \pi \int_{a}^{b} f(x)^{2} \,\mathrm{d} x.
 </div>
 <div class="theo-body">
 <p>Chaque produit <span class="math inline">\(\pi f(d_{i})^{2} \Delta x\)</span> est le volume d’un cylindre de rayon <span class="math inline">\(f(d_{i})\)</span> et de hauteur <span class="math inline">\(\Delta x\)</span> ; l’intégrale est la limite de la somme de ces volumes.</p>
+<div id="anim-solide-cylindres" class="tw-anim">
+<p><span class="tw-pastille">▶ 4.2</span></p>
 <div class="ia" data-ia="cylindres" data-cfg="{&quot;f&quot;: {&quot;js&quot;: &quot;(Math.sqrt(x) + 0.3)&quot;}, &quot;a&quot;: 0.0, &quot;b&quot;: 4.0, &quot;n&quot;: 6, &quot;methode&quot;: &quot;milieu&quot;, &quot;xmin&quot;: -0.32, &quot;xmax&quot;: 4.6}"></div>
+</div>
 </div>
 </div>
 <div id="exemple-4-1" class="theo theo-exemple" data-sorte="exemple" data-num="4.1" data-page="51" data-phys="53" data-id="6UAA3.volume-boule" data-type="exemple" data-tags="">
@@ -413,7 +419,10 @@ V = \pi \int_{a}^{b} f(x)^{2} \,\mathrm{d} x.
 </div>
 <div class="theo-body">
 <p>La boule de rayon <span class="math inline">\(r\)</span> est engendrée par la rotation du demi-disque situé sous le graphique de <span class="math inline">\(f(x) = \sqrt{r^{2} - x^{2}}\)</span>, <span class="math inline">\(-r \leq x \leq r\)</span>.</p>
+<div id="anim-boule-cylindres" class="tw-anim">
+<p><span class="tw-pastille">▶ 4.3</span></p>
 <div class="ia" data-ia="cylindres" data-cfg="{&quot;f&quot;: {&quot;js&quot;: &quot;Math.sqrt(Math.max(0.0, (4.0 - (x * x))))&quot;}, &quot;a&quot;: -2.0, &quot;b&quot;: 2.0, &quot;n&quot;: 8, &quot;methode&quot;: &quot;milieu&quot;, &quot;xmin&quot;: -2.32, &quot;xmax&quot;: 2.6}"></div>
+</div>
 <p><span class="math display">\[
 V = \pi \int_{-r}^{r} (r^{2} - x^{2}) \,\mathrm{d} x = \pi [r^{2} x - \frac{x^{3}}{3}]_{-r}^{r} = \pi (2 r^{3} - \frac{2 r^{3}}{3}) = \frac{4}{3} \pi r^{3}.
 \]</span></p>
@@ -706,6 +715,10 @@ Je veux plus de détails
       home.setAttribute('href', portail);
       host.appendChild(home);
     }
+    // Mode autonomie (autonomie.html) : l'animation de chaque pastille ▶ des notes
+    var auto = makeTool('a', 'imsv-autonomie', '<b aria-hidden="true">▶</b>', 'Mode autonomie : ouvrir l’animation d’une pastille des notes');
+    auto.setAttribute('href', off + 'autonomie.html');
+    host.appendChild(auto);
     if (dlWrap) host.appendChild(dlWrap);
     host.appendChild(themeBtn);
     // 4) Mode d'emploi du site (page générée par typweb)
@@ -849,7 +862,7 @@ window.TYPWEB = {"cle": "integrales", "uaa": "6UAA3", "pdf": "integrales.pdf", "
     c.rel = "stylesheet"; c.href = off + s;
     document.head.appendChild(c);
   });
-  ["js/interactif.js", "js/reponses.js", "js/annot.js", "js/bulle-pdf.js", "js/autoeval.js", "js/suivi.js", "js/projection.js"].forEach(function (s) {
+  ["js/interactif.js", "js/reponses.js", "js/annot.js", "js/bulle-pdf.js", "js/autoeval.js", "js/suivi.js", "js/projection.js", "js/retour-autonomie.js"].forEach(function (s) {
     var e = document.createElement("script");
     e.src = off + s; e.async = false;
     document.body.appendChild(e);

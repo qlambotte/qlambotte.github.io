@@ -1,0 +1,173 @@
+{
+ "format": "typweb-anims/1",
+ "_note": "GÉNÉRÉ par typweb : animations numérotées du cours (mode autonomie).",
+ "uaa": "6UAA3",
+ "titre": "Intégrales",
+ "annee": "6e",
+ "chapitres": [
+  {
+   "n": 1,
+   "titre": "L’intégrale, une accumulation",
+   "url": "ch1-lintegrale-une-accum/index.html",
+   "sections": [
+    {
+     "n": "1.1",
+     "titre": "Accumuler à débit constant par paliers",
+     "url": "ch1-lintegrale-une-accum/1-accumuler-a-debit-constant-par.html"
+    },
+    {
+     "n": "1.2",
+     "titre": "Débit variable : approximations par défaut et par excès",
+     "url": "ch1-lintegrale-une-accum/2-debit-variable-approximations-par-defaut.html"
+    },
+    {
+     "n": "1.3",
+     "titre": "L’intégrale définie",
+     "url": "ch1-lintegrale-une-accum/3-lintegrale-definie.html"
+    },
+    {
+     "n": "1.4",
+     "titre": "Enchaîner des intégrales",
+     "url": "ch1-lintegrale-une-accum/4-enchainer-des-integrales.html"
+    },
+    {
+     "n": "1.5",
+     "titre": "Références",
+     "url": "ch1-lintegrale-une-accum/5-references.html"
+    }
+   ],
+   "anims": []
+  },
+  {
+   "n": 2,
+   "titre": "Fonction aire et primitive",
+   "url": "ch2-fonction-aire-et-pri/index.html",
+   "sections": [
+    {
+     "n": "2.1",
+     "titre": "La fonction aire",
+     "url": "ch2-fonction-aire-et-pri/1-la-fonction-aire.html"
+    },
+    {
+     "n": "2.2",
+     "titre": "La pente de la fonction aire",
+     "url": "ch2-fonction-aire-et-pri/2-la-pente-de-la-fonction.html"
+    },
+    {
+     "n": "2.3",
+     "titre": "Primitives",
+     "url": "ch2-fonction-aire-et-pri/3-primitives.html"
+    },
+    {
+     "n": "2.4",
+     "titre": "Calculer une intégrale avec une primitive",
+     "url": "ch2-fonction-aire-et-pri/4-calculer-une-integrale-avec-une.html"
+    }
+   ],
+   "anims": [
+    {
+     "n": "2.1",
+     "id": "conjecturer-aire",
+     "titre": "La fonction aire, point par point",
+     "page": 22,
+     "url": "ch2-fonction-aire-et-pri/1-la-fonction-aire.html#anim-conjecturer-aire",
+     "section": "La fonction aire"
+    },
+    {
+     "n": "2.2",
+     "id": "pente-aire",
+     "titre": "La pente de A et la valeur de f",
+     "page": 25,
+     "url": "ch2-fonction-aire-et-pri/2-la-pente-de-la-fonction.html#anim-pente-aire",
+     "section": "La pente de la fonction aire"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "titre": "Calculer des primitives",
+   "url": "ch3-calculer-des-primiti/index.html",
+   "sections": [
+    {
+     "n": "3.1",
+     "titre": "Primitives immédiates",
+     "url": "ch3-calculer-des-primiti/1-primitives-immediates.html"
+    },
+    {
+     "n": "3.2",
+     "titre": "Fonctions composées",
+     "url": "ch3-calculer-des-primiti/2-fonctions-composees.html"
+    },
+    {
+     "n": "3.3",
+     "titre": "Intégration par parties",
+     "url": "ch3-calculer-des-primiti/3-integration-par-parties.html"
+    },
+    {
+     "n": "3.4",
+     "titre": "Choisir une méthode",
+     "url": "ch3-calculer-des-primiti/4-choisir-une-methode.html"
+    },
+    {
+     "n": "3.5",
+     "titre": "Calculer des intégrales",
+     "url": "ch3-calculer-des-primiti/5-calculer-des-integrales.html"
+    }
+   ],
+   "anims": []
+  },
+  {
+   "n": 4,
+   "titre": "Aires et volumes",
+   "url": "ch4-aires-et-volumes/index.html",
+   "sections": [
+    {
+     "n": "4.1",
+     "titre": "Aire d’une surface plane",
+     "url": "ch4-aires-et-volumes/1-aire-dune-surface-plane.html"
+    },
+    {
+     "n": "4.2",
+     "titre": "Aire entre deux courbes",
+     "url": "ch4-aires-et-volumes/2-aire-entre-deux-courbes.html"
+    },
+    {
+     "n": "4.3",
+     "titre": "Volume d’un solide de révolution",
+     "url": "ch4-aires-et-volumes/3-volume-dun-solide-de-revolution.html"
+    },
+    {
+     "n": "4.4",
+     "titre": "Problèmes",
+     "url": "ch4-aires-et-volumes/4-problemes.html"
+    }
+   ],
+   "anims": [
+    {
+     "n": "4.1",
+     "id": "cone-cylindres",
+     "titre": "Un cône découpé en cylindres",
+     "page": 50,
+     "url": "ch4-aires-et-volumes/3-volume-dun-solide-de-revolution.html#anim-cone-cylindres",
+     "section": "Volume d’un solide de révolution"
+    },
+    {
+     "n": "4.2",
+     "id": "solide-cylindres",
+     "titre": "Un solide de révolution découpé en cylindres",
+     "page": 51,
+     "url": "ch4-aires-et-volumes/3-volume-dun-solide-de-revolution.html#anim-solide-cylindres",
+     "section": "Volume d’un solide de révolution"
+    },
+    {
+     "n": "4.3",
+     "id": "boule-cylindres",
+     "titre": "Une boule découpée en cylindres",
+     "page": 51,
+     "url": "ch4-aires-et-volumes/3-volume-dun-solide-de-revolution.html#anim-boule-cylindres",
+     "section": "Volume d’un solide de révolution"
+    }
+   ]
+  }
+ ]
+}

@@ -56,7 +56,7 @@ h1, h2, h3, p { margin: 0; }
                background: radial-gradient(circle, #ffffff1c, transparent 70%); pointer-events: none; }
 .band > * { position: relative; z-index: 1; min-width: 0; }
 .marque { font: 600 21px var(--serif); margin-left: 4px; }
-.outils { display: flex; gap: 10px; margin-top: 10px; }
+.outils { display: grid; grid-template-columns: repeat(5, 62px); gap: 8px 6px; margin-top: 8px; }   /* deux rangées de cinq */
 .ico { display: flex; flex-direction: column; align-items: center; gap: 5px; width: 62px; padding: 0; border: 0; background: none;
        font: 500 11.5px var(--sans); color: var(--sur-band-doux); text-decoration: none; cursor: pointer; }
 .ico:hover .rond { background: #ffffff33; }
@@ -277,8 +277,8 @@ input[type=checkbox] { width: 22px; height: 22px; accent-color: var(--acc); }
   .band { margin: 12px 12px 0; padding: 16px 16px 14px; border-radius: 24px; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; }
   .b-outils { grid-column: 1 / -1; grid-row: 3; }
   .marque { display: none; }
-  .outils { justify-content: space-between; margin-top: 4px; padding-top: 12px; border-top: 1px solid #ffffff22; gap: 4px; }
-  .ico { width: auto; flex: 1; }
+  .outils { grid-template-columns: repeat(5, minmax(0, 1fr)); margin-top: 4px; padding-top: 12px; border-top: 1px solid #ffffff22; gap: 4px; }
+  .ico { width: auto; }
   .b-classe { grid-column: 1; grid-row: 1; }
   .b-droite { display: contents; }
   .temps { grid-column: 2; grid-row: 1; align-self: start; flex-direction: column; gap: 4px; text-align: center; }

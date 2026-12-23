@@ -191,25 +191,33 @@
   $("local").addEventListener("change", function (e) { choisirLocal(e.target.value); });
 
   /* ---------- liste chiffrée (page Élèves) ---------- */
-  // Lit la copie locale chiffrée d'eleves/classes.json avec la session gardée par la page Élèves (« rester déverrouillé ») :
-  // ni phrase ni empreinte ici. Rend { classes } ou null.
-  function coffreOuvert() {
-    var K = window.TypwebCoffre, E = window.TypwebEleves, c;
-    if (!K || !E) return Promise.resolve(null);
-    try { c = JSON.parse(localStorage.getItem("pilotage.eleves.cache") || "null"); } catch (e) { c = null; }
-    if (!c || !c.coffre || !c.classes) return Promise.resolve(null);
-    var id;
-    try { id = K.lire(c.coffre).id; } catch (e) { return Promise.resolve(null); }
-    return K.reprendre(id).then(function (s) { return s ? K.dechiffrer(s, E.CHEMIN, c.classes) : null; }).catch(function () { return null; });
+  // Lit la copie locale chiffrée d'eleves/classes.json (écrite par la page Élèves ou Suivi) avec la clé gardée en temps
+  // scolaire, ou avec « session » (déverrouillage sur cette page). Rend { classes } ou null.
+  function copieChiffree() {
+    try { var c = JSON.parse(localStorage.getItem("pilotage.eleves.cache") || "null"); return c && c.coffre && c.classes ? { coffre: window.TypwebCoffre.lire(c.coffre), classes: c.classes } : null; }
+    catch (e) { return null; }
+  }
+  function coffreOuvert(session) {
+    var K = window.TypwebCoffre, E = window.TypwebEleves, c = K && E ? copieChiffree() : null;
+    if (!c) return Promise.resolve(null);
+    return Promise.resolve(session || K.reprendre(c.coffre.id)).then(function (s) { return s ? K.dechiffrer(s, E.CHEMIN, c.classes) : null; }).catch(function () { return null; });
+  }
+  function reprendre(d) {
+    var E = window.TypwebEleves, el = E.presents(d, classe);
+    if (!el.length) return dire("Aucun élève de " + classe + " dans la liste chiffrée.");
+    $("liste").value = el.map(function (e) { return e.prenom + " " + e.nom; }).join("\n");
+    $("garder-liste").click();
+    dire(el.length + " élèves repris de la liste chiffrée pour " + classe + ".");
   }
   $("reprendre-coffre").addEventListener("click", function () {
+    var z = $("ouverture"); z.textContent = "";
     coffreOuvert().then(function (d) {
-      if (!d) return dire("Liste chiffrée verrouillée : ouvre la page Élèves, déverrouille avec « rester déverrouillé », puis reviens.");
-      var E = window.TypwebEleves, el = E.presents(d, classe);
-      if (!el.length) return dire("Aucun élève de " + classe + " dans la liste chiffrée.");
-      $("liste").value = el.map(function (e) { return e.prenom + " " + e.nom; }).join("\n");
-      $("garder-liste").click();
-      dire(el.length + " élèves repris de la liste chiffrée pour " + classe + ".");
+      if (d) return reprendre(d);
+      var c = copieChiffree();
+      if (!c) return dire("Aucune liste chiffrée sur cet appareil : ouvre une fois la page Élèves, puis reviens.");
+      window.TypwebOuverture.coffre({ zone: z, coffre: c.coffre, prefixe: "pl", ouvert: function (s) {
+        return coffreOuvert(s).then(function (d2) { if (!d2) throw new Error("La liste ne se déchiffre pas : ouvre la page Élèves."); z.textContent = ""; reprendre(d2); });
+      } });
     });
   });
 

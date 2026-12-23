@@ -1,0 +1,176 @@
+{
+ "format": "typweb-anims/1",
+ "_note": "GÉNÉRÉ par typweb : animations numérotées du cours (mode autonomie).",
+ "uaa": "6UAA4",
+ "titre": "Exponentielles et logarithmes",
+ "annee": "6e",
+ "chapitres": [
+  {
+   "n": 1,
+   "titre": "Fonctions exponentielles",
+   "url": "ch1-fonctions-exponentie/index.html",
+   "sections": [
+    {
+     "n": "1.1",
+     "titre": "Croissance exponentielle",
+     "url": "ch1-fonctions-exponentie/1-croissance-exponentielle.html"
+    },
+    {
+     "n": "1.2",
+     "titre": "Construire une fonction exponentielle",
+     "url": "ch1-fonctions-exponentie/2-construire-une-fonction-exponentielle.html"
+    },
+    {
+     "n": "1.3",
+     "titre": "Définition de la fonction exponentielle",
+     "url": "ch1-fonctions-exponentie/3-definition-de-la-fonction-exponentielle.html"
+    },
+    {
+     "n": "1.4",
+     "titre": "Propriétés et caractéristiques graphiques",
+     "url": "ch1-fonctions-exponentie/4-proprietes-et-caracteristiques-graphique.html"
+    },
+    {
+     "n": "1.5",
+     "titre": "Multiples d’une fonction exponentielle",
+     "url": "ch1-fonctions-exponentie/5-multiples-dune-fonction-exponentielle.html"
+    },
+    {
+     "n": "1.6",
+     "titre": "Des graphes tous semblables : vers un représentant privilégié",
+     "url": "ch1-fonctions-exponentie/6-des-graphes-tous-semblables-vers.html"
+    },
+    {
+     "n": "1.7",
+     "titre": "Le nombre e et l’exponentielle népérienne",
+     "url": "ch1-fonctions-exponentie/7-le-nombre-e-et-lexponentielle.html"
+    },
+    {
+     "n": "1.8",
+     "titre": "Résoudre des équations exponentielles simples",
+     "url": "ch1-fonctions-exponentie/8-resoudre-des-equations-exponentielles-si.html"
+    },
+    {
+     "n": "1.9",
+     "titre": "Exercices supplémentaires",
+     "url": "ch1-fonctions-exponentie/9-exercices-supplementaires.html"
+    }
+   ],
+   "anims": []
+  },
+  {
+   "n": 2,
+   "titre": "Fonctions logarithmiques",
+   "url": "ch2-fonctions-logarithmi/index.html",
+   "sections": [
+    {
+     "n": "2.1",
+     "titre": "Du problème eˣ = 3 au logarithme",
+     "url": "ch2-fonctions-logarithmi/1-du-probleme-e-x-3.html"
+    },
+    {
+     "n": "2.2",
+     "titre": "Définition du logarithme de base a",
+     "url": "ch2-fonctions-logarithmi/2-definition-du-logarithme-de-base.html"
+    },
+    {
+     "n": "2.3",
+     "titre": "Propriétés graphiques, par déduction",
+     "url": "ch2-fonctions-logarithmi/3-proprietes-graphiques-par-deduction.html"
+    },
+    {
+     "n": "2.4",
+     "titre": "Propriétés algébriques, à découvrir",
+     "url": "ch2-fonctions-logarithmi/4-proprietes-algebriques-a-decouvrir.html"
+    },
+    {
+     "n": "2.5",
+     "titre": "Utiliser les propriétés",
+     "url": "ch2-fonctions-logarithmi/5-utiliser-les-proprietes.html"
+    },
+    {
+     "n": "2.6",
+     "titre": "Équations logarithmiques",
+     "url": "ch2-fonctions-logarithmi/6-equations-logarithmiques.html"
+    },
+    {
+     "n": "2.7",
+     "titre": "Résoudre les équations exponentielles aᶠ⁽ˣ⁾ = b",
+     "url": "ch2-fonctions-logarithmi/7-resoudre-les-equations-exponentielles-a.html"
+    },
+    {
+     "n": "2.8",
+     "titre": "Modéliser avec les logarithmes",
+     "url": "ch2-fonctions-logarithmi/8-modeliser-avec-les-logarithmes.html"
+    }
+   ],
+   "anims": []
+  },
+  {
+   "n": 3,
+   "titre": "Dérivées",
+   "url": "ch3-derivees/index.html",
+   "sections": [
+    {
+     "n": "3.1",
+     "titre": "Rappel : les formules de dérivation",
+     "url": "ch3-derivees/1-rappel-les-formules-de-derivation.html"
+    },
+    {
+     "n": "3.2",
+     "titre": "Dériver l’exponentielle",
+     "url": "ch3-derivees/2-deriver-lexponentielle.html"
+    },
+    {
+     "n": "3.3",
+     "titre": "Dériver le logarithme",
+     "url": "ch3-derivees/3-deriver-le-logarithme.html"
+    },
+    {
+     "n": "3.4",
+     "titre": "Les autres bases",
+     "url": "ch3-derivees/4-les-autres-bases.html"
+    },
+    {
+     "n": "3.5",
+     "titre": "Exercices",
+     "url": "ch3-derivees/5-exercices.html"
+    }
+   ],
+   "anims": []
+  },
+  {
+   "n": 4,
+   "titre": "Échelles logarithmiques",
+   "url": "ch4-echelles-logarithmiq/index.html",
+   "sections": [
+    {
+     "n": "4.1",
+     "titre": "Construire une échelle logarithmique",
+     "url": "ch4-echelles-logarithmiq/1-construire-une-echelle-logarithmique.html"
+    },
+    {
+     "n": "4.2",
+     "titre": "Repère semi-logarithmique : la signature de l’exponentielle",
+     "url": "ch4-echelles-logarithmiq/2-repere-semi-logarithmique-la-signature.html"
+    },
+    {
+     "n": "4.3",
+     "titre": "Repère log-log : la signature d’une puissance",
+     "url": "ch4-echelles-logarithmiq/3-repere-log-log-la-signature.html"
+    },
+    {
+     "n": "4.4",
+     "titre": "Choisir le bon repère et extraire l’information",
+     "url": "ch4-echelles-logarithmiq/4-choisir-le-bon-repere-et.html"
+    },
+    {
+     "n": "4.5",
+     "titre": "Pour aller plus loin : les échelles logarithmiques en sciences",
+     "url": "ch4-echelles-logarithmiq/5-pour-aller-plus-loin-les.html"
+    }
+   ],
+   "anims": []
+  }
+ ]
+}

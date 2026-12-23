@@ -46,7 +46,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-7c587969f93bd86c31ccf3a68e45a0b5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-dd89e5c6f58c943b558cfc9f912a15af.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-c7ea9b1e635176b15d5125ff95d7d576.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -379,7 +379,7 @@ window.Quarto = {
 </div>
 </div>
 <p>Pour résoudre <span class="math inline">\(a \sin(b x + c) = k\)</span>, on isole le sinus, on résout l’équation <span class="math inline">\(\sin u = \frac{k}{a}\)</span> par rapport à l’argument <span class="math inline">\(u = b x + c\)</span> (chapitre 2), puis on revient à <span class="math inline">\(x\)</span>.</p>
-<div id="exemple-4-4" class="theo theo-exemple" data-sorte="exemple" data-num="4.4" data-page="47" data-phys="50" data-id="5UAA5.exm.011" data-type="exemple" data-tags="">
+<div id="exemple-4-4" class="theo theo-exemple" data-sorte="exemple" data-num="4.4" data-page="45" data-phys="47" data-id="5UAA5.exm.011" data-type="exemple" data-tags="">
 <div class="theo-head">
 <p><strong>Exemple 4.4</strong></p>
 </div>
@@ -410,7 +410,7 @@ window.Quarto = {
 <p>Diviser par <span class="math inline">\(b\)</span> <strong>seulement</strong> le <span class="math inline">\(2 k \pi\)</span> oublié : <span class="math inline">\(3 x = … + 2 k \pi\)</span> donne <span class="math inline">\(x = … + \frac{2 k \pi}{3}\)</span>, pas <span class="math inline">\(… + 2 k \pi\)</span>. Les solutions sont plus serrées parce que la période est plus courte.</p>
 </div>
 </div>
-<div id="exercice-4-14" class="exo" data-sorte="exercice" data-num="4.14" data-page="47" data-phys="50" data-id="5UAA5.ex.053" data-type="exercice" data-tags="">
+<div id="exercice-4-14" class="exo" data-sorte="exercice" data-num="4.14" data-page="45" data-phys="47" data-id="5UAA5.ex.053" data-type="exercice" data-tags="">
 <div class="exo-tete">
 <p><span class="exo-titre">✎ Exercice 4.14</span> <span class="exo-meta"><span class="exo-comp" data-tip="A6 : Résoudre graphiquement et/ou algébriquement une équation trigonométrique du type a sin(b x + c) = k." tabindex="0">A6</span> ★☆☆</span></p>
 </div>
@@ -456,7 +456,7 @@ window.Quarto = {
 </div>
 </div>
 </div>
-<div id="exercice-4-15" class="exo" data-sorte="exercice" data-num="4.15" data-page="48" data-phys="51" data-id="5UAA5.ex.054" data-type="exercice" data-tags="">
+<div id="exercice-4-15" class="exo" data-sorte="exercice" data-num="4.15" data-page="46" data-phys="48" data-id="5UAA5.ex.054" data-type="exercice" data-tags="">
 <div class="exo-tete">
 <p><span class="exo-titre">✎ Exercice 4.15</span> <span class="exo-meta"><span class="exo-comp" data-tip="A6 : Résoudre graphiquement et/ou algébriquement une équation trigonométrique du type a sin(b x + c) = k." tabindex="0">A6</span> ★★☆</span></p>
 </div>
@@ -491,7 +491,7 @@ window.Quarto = {
 </div>
 </div>
 </div>
-<div id="exercice-4-16" class="exo" data-sorte="exercice" data-num="4.16" data-page="48" data-phys="51" data-id="5UAA5.ex.055" data-type="exercice" data-tags="">
+<div id="exercice-4-16" class="exo" data-sorte="exercice" data-num="4.16" data-page="46" data-phys="48" data-id="5UAA5.ex.055" data-type="exercice" data-tags="">
 <div class="exo-tete">
 <p><span class="exo-titre">✎ Exercice 4.16</span> <span class="exo-meta"><span class="exo-comp" data-tip="A6 : Résoudre graphiquement et/ou algébriquement une équation trigonométrique du type a sin(b x + c) = k." tabindex="0">A6</span> ★★★</span></p>
 </div>
@@ -661,6 +661,10 @@ window.Quarto = {
       home.setAttribute('href', portail);
       host.appendChild(home);
     }
+    // Mode autonomie (autonomie.html) : l'animation de chaque pastille ▶ des notes
+    var auto = makeTool('a', 'imsv-autonomie', '<b aria-hidden="true">▶</b>', 'Mode autonomie : ouvrir l’animation d’une pastille des notes');
+    auto.setAttribute('href', off + 'autonomie.html');
+    host.appendChild(auto);
     if (dlWrap) host.appendChild(dlWrap);
     host.appendChild(themeBtn);
     // 4) Mode d'emploi du site (page générée par typweb)
@@ -804,7 +808,7 @@ window.TYPWEB = {"cle": "trigo", "uaa": "5UAA5", "pdf": "trigo.pdf", "pdfs": [{"
     c.rel = "stylesheet"; c.href = off + s;
     document.head.appendChild(c);
   });
-  ["js/interactif.js", "js/trigo.js", "js/reponses.js", "js/annot.js", "js/bulle-pdf.js", "js/autoeval.js", "js/suivi.js", "js/projection.js"].forEach(function (s) {
+  ["js/interactif.js", "js/trigo.js", "js/reponses.js", "js/annot.js", "js/bulle-pdf.js", "js/autoeval.js", "js/suivi.js", "js/projection.js", "js/retour-autonomie.js"].forEach(function (s) {
     var e = document.createElement("script");
     e.src = off + s; e.async = false;
     document.body.appendChild(e);

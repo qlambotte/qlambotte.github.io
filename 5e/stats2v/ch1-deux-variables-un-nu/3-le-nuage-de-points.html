@@ -46,7 +46,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-7c587969f93bd86c31ccf3a68e45a0b5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-dd89e5c6f58c943b558cfc9f912a15af.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-c7ea9b1e635176b15d5125ff95d7d576.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -365,7 +365,7 @@ window.Quarto = {
 
 <!-- GÉNÉRÉ par typweb à partir des notes Typst : NE PAS ÉDITER (les modifications seraient écrasées). -->
 <p>Un tableau de <span class="math inline">\(14\)</span> couples est difficile à lire d’un coup d’œil. Pour <em>voir</em> la relation, on dessine.</p>
-<div id="definition-1-3" class="theo theo-definition" data-sorte="definition" data-num="1.3" data-page="3" data-phys="6" data-id="5UAA1.nuage-points-2" data-type="definition" data-tags="">
+<div id="definition-1-3" class="theo theo-definition" data-sorte="definition" data-num="1.3" data-page="3" data-phys="5" data-id="5UAA1.nuage-points-2" data-type="definition" data-tags="">
 <div class="theo-head">
 <p><strong>Définition 1.3</strong> — nuage de points</p>
 </div>
@@ -373,7 +373,7 @@ window.Quarto = {
 <p>Le <strong>nuage de points</strong> d’une série <span class="math inline">\((x_{i} ; y_{i})\)</span> est l’ensemble des points de coordonnées <span class="math inline">\((x_{i} ; y_{i})\)</span> placés dans un repère. Chaque point représente un individu. On ne relie <strong>pas</strong> les points : ils ne forment pas une courbe, mais un semis que l’on interprète globalement.</p>
 </div>
 </div>
-<div id="activite-1-2" class="theo theo-activite" data-sorte="activite" data-num="1.2" data-page="3" data-phys="6" data-id="5UAA1.lire-nuage-revenu-esperance-vie" data-type="activite" data-tags="">
+<div id="activite-1-2" class="theo theo-activite" data-sorte="activite" data-num="1.2" data-page="3" data-phys="5" data-id="5UAA1.lire-nuage-revenu-esperance-vie" data-type="activite" data-tags="">
 <div class="theo-head">
 <p><strong>Activité 1.2</strong> — lire le nuage revenu – espérance de vie</p>
 </div>
@@ -534,6 +534,10 @@ window.Quarto = {
       home.setAttribute('href', portail);
       host.appendChild(home);
     }
+    // Mode autonomie (autonomie.html) : l'animation de chaque pastille ▶ des notes
+    var auto = makeTool('a', 'imsv-autonomie', '<b aria-hidden="true">▶</b>', 'Mode autonomie : ouvrir l’animation d’une pastille des notes');
+    auto.setAttribute('href', off + 'autonomie.html');
+    host.appendChild(auto);
     if (dlWrap) host.appendChild(dlWrap);
     host.appendChild(themeBtn);
     // 4) Mode d'emploi du site (page générée par typweb)
@@ -677,7 +681,7 @@ window.TYPWEB = {"cle": "stats", "uaa": "5UAA1", "pdf": "stats.pdf", "pdfs": [{"
     c.rel = "stylesheet"; c.href = off + s;
     document.head.appendChild(c);
   });
-  ["js/lim-plot.js", "js/reponses.js", "js/annot.js", "js/bulle-pdf.js", "js/autoeval.js", "js/suivi.js", "js/projection.js"].forEach(function (s) {
+  ["js/lim-plot.js", "js/reponses.js", "js/annot.js", "js/bulle-pdf.js", "js/autoeval.js", "js/suivi.js", "js/projection.js", "js/retour-autonomie.js"].forEach(function (s) {
     var e = document.createElement("script");
     e.src = off + s; e.async = false;
     document.body.appendChild(e);

@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="color-scheme" content="light dark">
+<title>Page élève · Pilotage</title>
+<script src="js/theme.js"></script>
+<link rel="stylesheet" href="pilotage.css">
+<style>
+  /* Page élève, face prof (maquettes 4a et 4c). in-… : classes attendues par js/vue-interro.js. */
+  :root, :root[data-theme="jour"] { --rot: #f9dedc; --rof: #8c1d18; }
+  :root[data-theme="soir"] { --rot: #f2b8b530; --rof: #f6c9c6; }
+  @media (prefers-color-scheme: dark) { :root[data-theme="auto"] { --rot: #f2b8b530; --rof: #f6c9c6; } }
+  .pe-band { grid-template-columns: auto minmax(0, 1fr) auto; gap: 12px 18px; padding: 14px 20px; }
+  .pe-band h1 { font: 600 24px var(--serif); overflow-wrap: anywhere; }
+  .pe-choix { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 14px; }
+  .pe-choix select, .pe-choix input { font: 600 15px var(--sans); min-height: 44px; border: 0; border-radius: 12px; padding: 0 10px; background: var(--carte); color: var(--texte); min-width: 0; max-width: 100%; }
+  .pe-choix button { min-height: 44px; min-width: 44px; border: 0; border-radius: 99px; padding: 0 12px; background: var(--band-voile); color: var(--sur-band); font: 600 15px var(--sans); cursor: pointer; }
+  .pe-choix button:disabled { opacity: .4; cursor: default; }
+  .pe-choix label { display: flex; gap: 6px; align-items: center; margin-left: auto; color: var(--sur-band); }
+  .pe-page { max-width: 1280px; margin: 0 auto; padding: 16px 22px 40px; display: grid; gap: 16px; }
+  .pe-page .carte { padding: 16px 18px; min-width: 0; }
+  .pe-page .carte > * + * { margin-top: 10px; }
+  .pe-titre { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 12px; }
+  .pe-page h2 { font: 600 17px var(--sans); } .pe-page h3 { font: 600 14px var(--sans); color: var(--doux); }
+  .pe-droite { font-size: 13px; color: var(--doux); }
+  .pe-msg, .in-msg { font-size: 14px; color: var(--doux); } .pe-msg.err, .in-msg.err { color: var(--rof); font-weight: 600; }
+  #message { max-width: 1280px; margin: 12px auto 0; padding: 0 26px; }
+  .pe-ligne, .in-ligne { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .pe-ligne input { flex: 1; min-width: 180px; min-height: 44px; font: 16px var(--sans); padding: 0 12px; border-radius: 12px; border: 1.5px solid var(--ligne); background: var(--carte); color: var(--texte); }
+  .pe-kpis { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+  .pe-kpi { background: var(--carte); border-radius: 18px; padding: 12px 16px; display: flex; flex-direction: column; gap: 2px; box-shadow: 0 1px 2px var(--ombre), 0 6px 16px var(--ombre); }
+  .pe-kpi .lab, .pe-kpi .sub { font-size: 13px; color: var(--doux); } .pe-kpi .lab { font-weight: 600; }
+  .pe-kpi .val { font: 700 25px var(--sans); font-variant-numeric: tabular-nums; } .pe-kpi .mi { color: var(--cuf); } .pe-kpi .ko { color: var(--rof); }
+  .pe-colonnes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; }
+  .pe-col { display: grid; gap: 16px; min-width: 0; }
+  .pe-note, .pe-manque { display: flex; gap: 12px; align-items: center; border-top: 1px solid var(--ligne); padding-top: 10px; font-size: 14.5px; }
+  .pe-manque { align-items: flex-start; }
+  .pe-date { flex: none; width: 74px; font-size: 13px; color: var(--doux); }
+  .pe-texte { flex: 1; min-width: 0; overflow-wrap: anywhere; display: grid; gap: 2px; }
+  .pe-actions { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; justify-content: flex-end; }
+  .pe-fait { font: 600 13px var(--sans); color: var(--olf); white-space: nowrap; }
+  .pe-ok { background: var(--olt); color: var(--olf); }
+  .pe-defile { overflow-x: auto; }
+  .pe-tab { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .pe-tab th { text-align: left; color: var(--doux); font: 600 13px var(--sans); padding: 6px; } .pe-tab td { padding: 7px 6px; border-top: 1px solid var(--ligne); }
+  .pe-tab .n { text-align: right; font-variant-numeric: tabular-nums; }
+  .pe-tab td a { display: inline-block; padding: 5px 0; font-weight: 600; text-decoration-color: var(--ligne); text-underline-offset: 3px; }
+  .pe-cours td { padding: 3px 4px; } .pe-cours td:first-child { white-space: nowrap; }
+  .pe-etat { display: block; text-align: center; border-radius: 8px; padding: 3px 6px; background: var(--q); color: var(--doux); font: 600 12.5px var(--sans); }
+  .pe-puces { display: flex; flex-wrap: wrap; gap: 6px; } .pe-puce { border-radius: 8px; padding: 3px 9px; background: var(--q); color: var(--doux); font: 600 13px var(--sans); }
+  .pe-etat.ok, .pe-puce.ok { background: var(--olt); color: var(--olf); } .pe-etat.mi { background: var(--cut); color: var(--cuf); } .pe-etat.ko, .pe-puce.ko { background: var(--rot); color: var(--rof); }
+  .pe-interro { display: grid; gap: 8px; padding: 12px; border-radius: 14px; background: var(--q); text-decoration: none; }
+  .pe-interro .haut { display: flex; gap: 10px; align-items: baseline; } .pe-interro .haut b:first-of-type { flex: 1; min-width: 0; } .pe-interro .pe-date { width: 44px; } .pe-interro .n { white-space: nowrap; }
+  .pe-remed { font-size: 14px; font-weight: 600; color: var(--cuf); }
+  .pe-total { font: 700 30px var(--sans); }
+  .pe-comp { display: flex; gap: 12px; align-items: center; } .pe-comp > b { width: 18px; } .pe-comp .n { width: 74px; text-align: right; font-variant-numeric: tabular-nums; }
+  .pe-comp .barre { flex: 1; height: 12px; border-radius: 6px; background: var(--ligne); overflow: hidden; } .pe-comp .barre span { display: block; height: 100%; background: var(--acc); }
+  .pe-question { display: flex; gap: 10px; align-items: center; width: 100%; min-height: 44px; border: 0; border-radius: 10px; padding: 6px 12px; background: var(--q); color: var(--texte); font: 14.5px var(--sans); text-align: left; cursor: pointer; }
+  .pe-question[aria-expanded=true] { background: var(--teinte); color: var(--teinte-texte); }
+  .pe-page .carte > .pe-question + .pe-question, .pe-page .carte > .pe-vue + .pe-question { margin-top: 4px; }
+  .pe-question b:first-child { min-width: 92px; } .pe-question span { flex: 1; } .pe-question .n { white-space: nowrap; }
+  .pe-vue > * + * { margin-top: 8px; } .pe-vue img, .pe-vue canvas { display: block; max-width: 100%; background: #fff; border-radius: 8px; }
+  #fiche { display: none; }
+  @media (max-width: 900px) {
+    .pe-band { margin: 10px 10px 0; grid-template-columns: auto minmax(0, 1fr); } #fiche-pdf { grid-column: 1 / -1; justify-content: center; }
+    .pe-page { padding: 12px 10px 40px; } .pe-colonnes { grid-template-columns: minmax(0, 1fr); } .pe-kpis { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+    .pe-choix label { margin-left: 0; order: 1; } #classe { order: 1; } #annee { order: 2; } #avant, #eleve, #apres { order: 3; } #eleve { flex: 1; }
+    .pe-note { flex-wrap: wrap; } .pe-note .pe-date { width: 100%; } .pe-note .pe-texte { flex: 1 1 100%; } .pe-actions { margin-left: auto; }
+    .pe-manque { flex-wrap: wrap; } .pe-manque .btn { margin-left: auto; } .pe-manque .pe-texte { flex: 1 1 60%; }
+  }
+  @page { size: A4; margin: 16mm 15mm; }
+  @media print {
+    body { background: #fff !important; } .pe-band, #message, .pe-page { display: none !important; } #fiche { display: block; color: #111; font: 10.5pt/1.4 var(--sans); }
+    .fi-page { break-after: page; } .fi-page:last-child { break-after: auto; }
+    .fi-page h1 { font: 600 20pt var(--serif); } .fi-sous { color: #444; margin-bottom: 6mm; } .fi-page h2 { font: 600 12.5pt var(--sans); margin: 6mm 0 2mm; break-after: avoid; }
+    .fi-page p { margin: 2mm 0; } .fi-page .fi-note { font-size: 9pt; color: #444; }
+    .fi-page table { width: 100%; border-collapse: collapse; } .fi-page th, .fi-page td { text-align: left; vertical-align: top; padding: 1.4mm 2mm 1.4mm 0; border-bottom: .3pt solid #999; } .fi-page th { font-weight: 600; } .fi-page th:empty { padding: 0; }
+    .fi-page tr, .fi-page li { break-inside: avoid; } .fi-page ul { margin: 0; padding-left: 5mm; }
+  }
+</style>
+</head>
+<body>
+<header class="band pe-band">
+  <a class="btn t" href="index.html" aria-label="Retour au pilotage">←</a>
+  <div><h1 id="nom">Page élève</h1><p class="clair" id="sous">Face prof · ne pas projeter</p></div>
+  <button class="btn cu" id="fiche-pdf" type="button" hidden>Fiche conseil de classe (PDF)</button>
+  <div class="pe-choix" id="choix" hidden>
+    <select id="classe" aria-label="Classe"></select>
+    <button type="button" id="avant" aria-label="Élève précédent">‹</button>
+    <select id="eleve" aria-label="Élève"></select>
+    <button type="button" id="apres" aria-label="Élève suivant">›</button>
+    <label>Depuis le <input type="date" id="depuis"></label>
+    <button type="button" id="annee">Toute l'année</button>
+  </div>
+</header>
+<p id="message" class="pe-msg" role="status" hidden></p>
+<main class="pe-page" id="page"></main>
+<div id="fiche"></div>
+<script>window.typwebSync = window.typwebSync || {};   /* pas de synchronisation automatique du journal sur cette page */</script>
+<script src="js/sync.js"></script>
+<script src="js/coffre.js"></script>
+<script src="js/eleves.js"></script>
+<script src="js/ouverture.js"></script>
+<script src="js/outils.js"></script>
+<script src="js/config.js"></script>
+<script src="js/ev.js"></script>
+<script src="js/indexcours.js"></script>
+<script src="js/journal.js"></script>
+<script src="js/donnees.js"></script>
+<script src="js/suivi.js"></script>
+<script src="js/report.js"></script>
+<script src="js/vue-interro.js"></script>
+<script src="js/eleve.js"></script>
+<script src="js/eleve-ui.js"></script>
+</body>
+</html>

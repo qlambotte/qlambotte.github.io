@@ -7,6 +7,8 @@
    - Local d'abord : rien n'attend le réseau ; la file d'attente se déduit du journal
      (événements dont l'identifiant n'est pas encore dans le dépôt).
    - Aucune donnée d'élève : seulement les événements de typweb.prof.v1.
+     Exception : le dossier eleves/ (lireFichierSha, ecrireFichier), dont le contenu arrive déjà
+     chiffré par le coffre du pilotage (portail/pilotage/js/coffre.js) : jamais un nom en clair.
    - Pas de serveur : API REST de GitHub appelée depuis le navigateur, jeton « fine-grained »
      limité à un seul dépôt (Contents : lecture et écriture).
    - Lots immuables : journal/AAAA-MM/<appareil>_<horodatage>.json ; un lot ne se modifie jamais.
@@ -97,7 +99,12 @@
   /* ============================================================ */
   function creer(opt) {
     opt = opt || {};
-    var stock = opt.stockage || (function () { try { return localStorage; } catch (e) { return memoire(); } })();
+    var stockTemporaire = false;                                  // stockage du navigateur interdit : rien ne survit au rechargement
+    var stock = opt.stockage || (function () {
+      try { var ls = localStorage; ls.getItem("typweb.sync.v1"); return ls; } catch (e) { stockTemporaire = true; return memoire(); }
+    })();
+    var MSG_TEMPORAIRE = "Le navigateur interdit à ce site d'enregistrer des données : la configuration serait perdue en quittant la page. " +
+      "Dans Brave : touche le lion dans la barre d'adresse, désactive les boucliers pour ce site (et vérifie que les cookies ne sont pas « tous bloqués »), puis recharge.";
     var fetchF = opt.fetch || (typeof fetch === "function" ? fetch.bind(racine) : null);
     var API = (opt.api || "https://api.github.com").replace(/\/$/, "");
     var maintenant = opt.maintenant || function () { return Date.now(); };
@@ -476,6 +483,35 @@
       return r.texte;
     }
 
+    /* ---------- fichiers des élèves (eleves/…) : lecture avec sha, écriture conditionnelle ---------- */
+    // Seul le dossier eleves/ s'écrit ici, et son contenu arrive déjà chiffré (js/coffre.js du pilotage) :
+    // sync.js ne voit jamais un nom. Hors file d'attente du journal.
+    var RE_ELEVES = /^eleves\/[A-Za-z0-9_.-]+(\/[A-Za-z0-9_.-]+)*$/;
+    function cheminEleves(chemin) {
+      if (!RE_ELEVES.test(String(chemin)) || String(chemin).indexOf("..") >= 0) throw Erreur("config", "Chemin refusé : « " + chemin + " » (seul le dossier eleves/ s'écrit ici).");
+    }
+    // → { texte, sha } ou null si le fichier n'existe pas.
+    async function lireFichierShaInterne(chemin) {
+      var e = chargerEtat(), base = "/repos/" + e.depot + "/contents/" + encChemin(chemin), ref = "?ref=" + encodeURIComponent(e.branche);
+      var r = await appel("GET", base + ref, { tolere: [404] });
+      if (r.status === 404) return null;
+      var j = json(r, chemin);
+      if (j.encoding === "base64") return { texte: deB64(j.content || ""), sha: j.sha };
+      var brut = await appel("GET", base + ref, { accept: "application/vnd.github.raw+json" });   // plus de 1 Mo : contenu à part
+      return { texte: brut.texte, sha: j.sha };
+    }
+    // sha : version lue (remplacement seulement si elle n'a pas changé) ; null : création seulement.
+    // Le fichier a changé (ou existe déjà) → SyncErreur « conflit » non transitoire : relire, fusionner, recommencer.
+    async function ecrireFichierInterne(chemin, texte, message, sha) {
+      var e = chargerEtat();
+      var corps = { message: message || ("Données des élèves : " + chemin), content: versB64(texte), branch: e.branche };
+      if (sha) corps.sha = sha;
+      var r = await appel("PUT", "/repos/" + e.depot + "/contents/" + encChemin(chemin), { corps: corps, tolere: [409, 422] });
+      if (r.status === 409 || r.status === 422)
+        throw Erreur("conflit", "« " + chemin + " » a changé dans le dépôt depuis sa lecture (autre appareil ?) : relis-le puis recommence.", { status: r.status });
+      return { sha: json(r, chemin).content.sha };
+    }
+
     /* ---------- envoi direct des votes par carte (page de scan du smartphone → écran de vote de la tablette) ---------- */
     // Un seul fichier, votes/envoi.json, réécrit à chaque envoi : { format, id, t, appareil, presents, cartes }.
     // Seulement des numéros de carte, des lettres et un nombre de présents : aucun nom. Hors file d'attente du journal.
@@ -542,6 +578,7 @@
       /* --- configuration de l'appareil --- */
       // { jeton, depot, appareil, branche?, intervalle?, phrase? } ; la phrase (facultative) chiffre le jeton.
       configurer: async function (c) {
+        if (stockTemporaire) throw Erreur("stockage", MSG_TEMPORAIRE);
         var depot = String(c.depot || "").trim().replace(/^https?:\/\/github\.com\//, "").replace(/\.git$/, "").replace(/\/$/, "");
         if (!RE_DEPOT.test(depot)) throw Erreur("config", "Nom de dépôt invalide : écris « compte/suivi-classes ».");
         var appareil = slug(c.appareil);
@@ -674,6 +711,22 @@
       /* --- opérations --- */
       enAttente: function () { return enAttenteListe().length; },
       occupation: occupation,
+      stockageTemporaire: function () { return stockTemporaire; },
+      // Vide le stockage local du site (annotations, journal local, copies…) en ne gardant que le jeton, la
+      // configuration de l'appareil (dépôt, nom, branche) et quelques réglages légers. Les lots connus sont
+      // oubliés : la prochaine synchronisation retélécharge tout le journal depuis le dépôt.
+      // Les événements pas encore envoyés sont perdus. → { avant, apres } en octets.
+      liberer: function () {
+        var avant = (occupation() || { total: 0 }).total, e = chargerEtat();
+        var garder = {}; [CLE_JETON, "typweb.prof", "typweb.classe", "pilotage.theme"].forEach(function (k) { garder[k] = 1; });
+        var cles = [];
+        try { for (var i = 0; i < stock.length; i++) cles.push(stock.key(i)); } catch (err) {}
+        cles.forEach(function (k) { if (k && !garder[k]) suppr(k); });
+        e.lots = {}; e.ids = {}; e.etag = ""; e.configSha = "";
+        if (e.depot) sauverEtat(e);
+        erreur = null; prochainEssai = 0; echecs = 0; notifier();
+        return { avant: avant, apres: (occupation() || { total: 0 }).total };
+      },
       envoyer: function () { return operation(envoyerInterne); },
       recevoir: function (o) { return operation(function () { return recevoirInterne(o); }); },
       // Envoi puis réception ; ne rejette jamais (l'erreur est dans statut()).
@@ -704,6 +757,23 @@
         if (!enLigne()) return Promise.reject(Erreur("reseau", "Hors ligne.", { transitoire: true }));
         return lireFichierInterne(chemin);
       },
+      // Fichiers chiffrés des élèves (dossier eleves/ seulement) : lecture → { texte, sha } | null ;
+      // écriture conditionnelle (o.sha : version lue ; o.sha === null : création) → { sha }.
+      lireFichierSha: function (chemin) {
+        if (!configure()) return Promise.reject(Erreur("config", "Synchronisation non configurée sur cet appareil."));
+        if (!enLigne()) return Promise.reject(Erreur("reseau", "Hors ligne.", { transitoire: true }));
+        try { cheminEleves(chemin); } catch (err) { return Promise.reject(err); }
+        return lireFichierShaInterne(chemin);
+      },
+      ecrireFichier: function (chemin, texte, o) {
+        o = o || {};
+        if (!configure()) return Promise.reject(Erreur("config", "Synchronisation non configurée sur cet appareil."));
+        if (!enLigne()) return Promise.reject(Erreur("reseau", "Hors ligne.", { transitoire: true }));
+        try { cheminEleves(chemin); } catch (err) { return Promise.reject(err); }
+        return ecrireFichierInterne(chemin, String(texte), o.message, o.sha).catch(function (err) {
+          throw Erreur(err.code || "inconnue", cacher(err.message), { transitoire: !!err.transitoire, status: err.status });
+        });
+      },
       // Envoi direct des votes (page de scan) et lecture du dernier envoi (écran de vote). Hors file d'attente :
       // ne touche ni au journal ni à l'état affiché de la synchronisation.
       pret: function () { return configure() && !!jeton(); },
@@ -724,7 +794,8 @@
 
       /* --- état affiché --- */
       statut: function () {
-        if (!configure()) return { etat: "inactif", texte: "Synchronisation non configurée", n: 0, detail: ["Aucun jeton sur cet appareil : rien n'est envoyé."] };
+        if (!configure()) return { etat: "inactif", texte: "Synchronisation non configurée", n: 0,
+          detail: stockTemporaire ? [MSG_TEMPORAIRE] : ["Aucun jeton sur cet appareil : rien n'est envoyé."] };
         var e = chargerEtat(), n = enAttenteListe(e).length, etat, texte;
         var hors = !enLigne() || (erreur && erreur.code === "reseau");
         if (jetonChiffre() && !jetonMem && !(erreur && !erreur.transitoire)) { etat = "verrouille"; texte = n ? "À synchroniser (" + n + ") · jeton verrouillé" : "Jeton verrouillé"; }

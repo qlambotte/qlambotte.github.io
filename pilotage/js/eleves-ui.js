@@ -293,9 +293,15 @@
     t.appendChild(h);
     el_.forEach(function (e) {
       var tr = el("tr", e.parti ? "parti" : "");
-      [e.numero, e.prenom, e.nom, e.parti ? "parti le " + dateFr(e.parti) : courts[e.id]].forEach(function (x) { tr.appendChild(el("td", "", x)); });
+      [e.numero, e.prenom, e.nom, e.parti ? "parti le " + dateFr(e.parti) : courts[e.id]].forEach(function (x, i) {
+        var td = el("td", "", i === 3 ? undefined : x);
+        if (i === 3) { var a = el("a", "", x); a.href = "eleve.html#" + [c, e.id].map(encodeURIComponent).join("/"); td.appendChild(a); }
+        tr.appendChild(td);
+      });
       t.appendChild(tr);
     });
+    var pages = el("a", "btn cu", "Pages des élèves de " + c); pages.id = "pages-eleves"; pages.href = "eleve.html#" + encodeURIComponent(c);
+    var lp = el("p"); lp.appendChild(pages); zt.appendChild(lp);
     zt.appendChild(t);
   }
 

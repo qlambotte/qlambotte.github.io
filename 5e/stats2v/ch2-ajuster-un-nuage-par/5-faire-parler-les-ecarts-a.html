@@ -46,7 +46,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-7c587969f93bd86c31ccf3a68e45a0b5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-dd89e5c6f58c943b558cfc9f912a15af.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-c7ea9b1e635176b15d5125ff95d7d576.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -365,7 +365,7 @@ window.Quarto = {
 
 <!-- GÉNÉRÉ par typweb à partir des notes Typst : NE PAS ÉDITER (les modifications seraient écrasées). -->
 <p>Avant de chercher « la meilleure droite », posons une question plus simple : comment <em>un seul nombre</em> pourrait-il dire si <span class="math inline">\(x\)</span> et <span class="math inline">\(y\)</span> varient ensemble ? L’idée est de regarder chaque point par rapport au <strong>point moyen <span class="math inline">\(G\)</span></strong>.</p>
-<div id="activite-2-2" class="theo theo-activite" data-sorte="activite" data-num="2.2" data-page="9" data-phys="12" data-id="5UAA1.signe-revele-sens" data-type="activite" data-tags="">
+<div id="activite-2-2" class="theo theo-activite" data-sorte="activite" data-num="2.2" data-page="9" data-phys="11" data-id="5UAA1.signe-revele-sens" data-type="activite" data-tags="">
 <div class="theo-head">
 <p><strong>Activité 2.2</strong> — le signe qui révèle le sens</p>
 </div>
@@ -429,7 +429,7 @@ window.Quarto = {
 </div>
 </div>
 <p>Ce que tu viens d’examiner point par point porte un nom : en faisant la <strong>moyenne</strong> de tous ces produits, on obtient la <strong>covariance</strong>.</p>
-<div id="definition-2-2" class="theo theo-definition" data-sorte="definition" data-num="2.2" data-page="10" data-phys="13" data-id="5UAA1.covariance" data-type="definition" data-tags="">
+<div id="definition-2-2" class="theo theo-definition" data-sorte="definition" data-num="2.2" data-page="10" data-phys="12" data-id="5UAA1.covariance" data-type="definition" data-tags="">
 <div class="theo-head">
 <p><strong>Définition 2.2</strong> — covariance</p>
 </div>
@@ -575,6 +575,10 @@ window.Quarto = {
       home.setAttribute('href', portail);
       host.appendChild(home);
     }
+    // Mode autonomie (autonomie.html) : l'animation de chaque pastille ▶ des notes
+    var auto = makeTool('a', 'imsv-autonomie', '<b aria-hidden="true">▶</b>', 'Mode autonomie : ouvrir l’animation d’une pastille des notes');
+    auto.setAttribute('href', off + 'autonomie.html');
+    host.appendChild(auto);
     if (dlWrap) host.appendChild(dlWrap);
     host.appendChild(themeBtn);
     // 4) Mode d'emploi du site (page générée par typweb)
@@ -718,7 +722,7 @@ window.TYPWEB = {"cle": "stats", "uaa": "5UAA1", "pdf": "stats.pdf", "pdfs": [{"
     c.rel = "stylesheet"; c.href = off + s;
     document.head.appendChild(c);
   });
-  ["js/lim-plot.js", "js/reponses.js", "js/annot.js", "js/bulle-pdf.js", "js/autoeval.js", "js/suivi.js", "js/projection.js"].forEach(function (s) {
+  ["js/lim-plot.js", "js/reponses.js", "js/annot.js", "js/bulle-pdf.js", "js/autoeval.js", "js/suivi.js", "js/projection.js", "js/retour-autonomie.js"].forEach(function (s) {
     var e = document.createElement("script");
     e.src = off + s; e.async = false;
     document.body.appendChild(e);

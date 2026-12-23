@@ -46,7 +46,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-7c587969f93bd86c31ccf3a68e45a0b5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-dd89e5c6f58c943b558cfc9f912a15af.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-c7ea9b1e635176b15d5125ff95d7d576.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -397,9 +397,12 @@ window.Quarto = {
 <li><p>Sur le graphique, les segments verticaux mesurent l’<strong>écart</strong> entre le graphique de <span class="math inline">\(f\)</span> et la droite <span class="math inline">\(d\)</span>, c’est-à-dire la différence <span class="math inline">\(f(x) - x\)</span> entre les deux ordonnées. Complète le tableau.</p>
 <div class="grille" style="--n:2">
 <div class="cellule">
+<div id="anim-ecart-droite" class="tw-anim">
+<p><span class="tw-pastille">▶ 4.7</span></p>
 <div class="lim-plot" data-fig="c4-f122"></div>
 <div class="lp-legende">
 <p><span class="math inline">\(f(x) = x + \frac{1}{x}\)</span> et la droite <span class="math inline">\(d : y = x\)</span></p>
+</div>
 </div>
 </div>
 <div class="cellule">
@@ -517,9 +520,12 @@ window.Quarto = {
 <li><p>Déduis-en que <span class="math inline">\(f(x) = 2x + 2 + \frac{1}{x-1}\)</span> pour <span class="math inline">\(x \neq 1\)</span>.</p></li>
 <li><p>Calcule <span class="math inline">\(\lim\limits_{x \to \pm \infty} (f(x) - (2x+2)) = \lim\limits_{x \to \pm \infty} \frac{1}{x-1} = \class{rep}{0}\)</span>. Conclusion : <span class="rep">la droite <span class="math inline">\(y = 2x + 2\)</span> est une A.O. de chaque côté</span></p></li>
 </ol>
+<div id="anim-ao-division" class="tw-anim">
+<p><span class="tw-pastille">▶ 4.8</span></p>
 <div class="lim-plot" data-fig="c4-f123"></div>
 <div class="lp-legende">
 <p><span class="math inline">\(f(x) = \frac{2x^{2}-1}{x-1}\)</span></p>
+</div>
 </div>
 </div>
 </div>
@@ -549,9 +555,12 @@ f(x) = x + 1 + \frac{3x-3}{x^{2}+1}.
 </ol>
 </div>
 <div class="cellule">
+<div id="anim-traverser-ao" class="tw-anim">
+<p><span class="tw-pastille">▶ 4.9</span></p>
 <div class="lim-plot" data-fig="c4-f124"></div>
 <div class="lp-legende">
 <p><span class="math inline">\(f(x) = \frac{x^{3}+x^{2}+4x-2}{x^{2}+1}\)</span></p>
+</div>
 </div>
 </div>
 </div>
@@ -756,6 +765,10 @@ Points : <span class="math inline">\(g(5) = \class{rep}{8}\)</span> (l’A.O. pa
       home.setAttribute('href', portail);
       host.appendChild(home);
     }
+    // Mode autonomie (autonomie.html) : l'animation de chaque pastille ▶ des notes
+    var auto = makeTool('a', 'imsv-autonomie', '<b aria-hidden="true">▶</b>', 'Mode autonomie : ouvrir l’animation d’une pastille des notes');
+    auto.setAttribute('href', off + 'autonomie.html');
+    host.appendChild(auto);
     if (dlWrap) host.appendChild(dlWrap);
     host.appendChild(themeBtn);
     // 4) Mode d'emploi du site (page générée par typweb)
@@ -899,7 +912,7 @@ window.TYPWEB = {"cle": "limites", "uaa": "5UAA3", "pdf": "limites.pdf", "pdfs":
     c.rel = "stylesheet"; c.href = off + s;
     document.head.appendChild(c);
   });
-  ["js/lim-plot.js", "js/reponses.js", "js/annot.js", "js/bulle-pdf.js", "js/autoeval.js", "js/suivi.js", "js/projection.js"].forEach(function (s) {
+  ["js/lim-plot.js", "js/reponses.js", "js/annot.js", "js/bulle-pdf.js", "js/autoeval.js", "js/suivi.js", "js/projection.js", "js/retour-autonomie.js"].forEach(function (s) {
     var e = document.createElement("script");
     e.src = off + s; e.async = false;
     document.body.appendChild(e);

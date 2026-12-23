@@ -46,7 +46,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-7c587969f93bd86c31ccf3a68e45a0b5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-dd89e5c6f58c943b558cfc9f912a15af.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-c7ea9b1e635176b15d5125ff95d7d576.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -433,9 +433,12 @@ window.Quarto = {
 <p>Lorsque <span class="math inline">\(x\)</span> est proche de <span class="math inline">\(+\infty\)</span>, <span class="math inline">\(f(x)\)</span> semble proche de <span class="rep"><span class="math inline">\(2\)</span></span>.</p></li>
 <li><p>Lorsque <span class="math inline">\(x\)</span> est très grand, le numérateur <span class="math inline">\(2x + 1\)</span> se comporte comme son terme dominant <span class="rep"><span class="math inline">\(2x\)</span></span> et le dénominateur <span class="math inline">\(x - 3\)</span> comme <span class="rep"><span class="math inline">\(x\)</span></span>. Le quotient se comporte donc comme <span class="rep"><span class="math inline">\(\frac{2x}{x} = 2\)</span></span>.</p></li>
 </ol>
+<div id="anim-quotient-dominants" class="tw-anim">
+<p><span class="tw-pastille">▶ 4.2</span></p>
 <div class="lim-plot" data-fig="c4-f116"></div>
 <div class="lp-legende">
 <p><span class="math inline">\(f(x) = \frac{2x+1}{x-3}\)</span></p>
+</div>
 </div>
 <ol start="3" type="1">
 <li>Que fait le graphique de <span class="math inline">\(f\)</span> loin à droite et loin à gauche ? <span class="rep">il se rapproche de la droite horizontale <span class="math inline">\(y = 2\)</span></span></li>
@@ -472,9 +475,12 @@ window.Quarto = {
 <p>Pour chaque fonction, calcule les limites en <span class="math inline">\(\pm \infty\)</span> puis décris ce que l’on observe sur le graphique.</p>
 <div class="grille" style="--n:2">
 <div class="cellule">
+<div id="anim-degres-egaux" class="tw-anim">
+<p><span class="tw-pastille">▶ 4.3</span></p>
 <div class="lim-plot" data-fig="c4-f117"></div>
 <div class="lp-legende">
 <p><span class="math inline">\(f_{1}(x) = \frac{x^{2}+1}{4x^{2}+1}\)</span></p>
+</div>
 </div>
 </div>
 <div class="cellule">
@@ -482,9 +488,12 @@ window.Quarto = {
 Sur le graphique : <span class="rep">A.H. d’équation <span class="math inline">\(y = 1/4\)</span> des deux côtés</span></p>
 </div>
 <div class="cellule">
+<div id="anim-degre-bas" class="tw-anim">
+<p><span class="tw-pastille">▶ 4.4</span></p>
 <div class="lim-plot" data-fig="c4-f118"></div>
 <div class="lp-legende">
 <p><span class="math inline">\(f_{2}(x) = \frac{2x^{2}+1}{x^{3}+x^{2}+4}\)</span></p>
+</div>
 </div>
 </div>
 <div class="cellule">
@@ -492,9 +501,12 @@ Sur le graphique : <span class="rep">A.H. d’équation <span class="math inline
 Sur le graphique : <span class="rep">A.H. d’équation <span class="math inline">\(y = 0\)</span> des deux côtés</span></p>
 </div>
 <div class="cellule">
+<div id="anim-degre-haut" class="tw-anim">
+<p><span class="tw-pastille">▶ 4.5</span></p>
 <div class="lim-plot" data-fig="c4-f119"></div>
 <div class="lp-legende">
 <p><span class="math inline">\(f_{3}(x) = \frac{5x^{2}+1}{7x+1}\)</span></p>
+</div>
 </div>
 </div>
 <div class="cellule">
@@ -539,9 +551,12 @@ Le graphique <strong>touche</strong> son A.H. au point <span class="math inline"
 </ol>
 </div>
 <div class="cellule">
+<div id="anim-traverser-ah" class="tw-anim">
+<p><span class="tw-pastille">▶ 4.6</span></p>
 <div class="lim-plot" data-fig="c4-f120"></div>
 <div class="lp-legende">
 <p><span class="math inline">\(f(x) = \frac{x^{2}+3x-2}{x^{2}+1}\)</span></p>
+</div>
 </div>
 </div>
 <div class="cellule">
@@ -690,6 +705,10 @@ Le graphique <strong>touche</strong> son A.H. au point <span class="math inline"
       home.setAttribute('href', portail);
       host.appendChild(home);
     }
+    // Mode autonomie (autonomie.html) : l'animation de chaque pastille ▶ des notes
+    var auto = makeTool('a', 'imsv-autonomie', '<b aria-hidden="true">▶</b>', 'Mode autonomie : ouvrir l’animation d’une pastille des notes');
+    auto.setAttribute('href', off + 'autonomie.html');
+    host.appendChild(auto);
     if (dlWrap) host.appendChild(dlWrap);
     host.appendChild(themeBtn);
     // 4) Mode d'emploi du site (page générée par typweb)
@@ -833,7 +852,7 @@ window.TYPWEB = {"cle": "limites", "uaa": "5UAA3", "pdf": "limites.pdf", "pdfs":
     c.rel = "stylesheet"; c.href = off + s;
     document.head.appendChild(c);
   });
-  ["js/lim-plot.js", "js/reponses.js", "js/annot.js", "js/bulle-pdf.js", "js/autoeval.js", "js/suivi.js", "js/projection.js"].forEach(function (s) {
+  ["js/lim-plot.js", "js/reponses.js", "js/annot.js", "js/bulle-pdf.js", "js/autoeval.js", "js/suivi.js", "js/projection.js", "js/retour-autonomie.js"].forEach(function (s) {
     var e = document.createElement("script");
     e.src = off + s; e.async = false;
     document.body.appendChild(e);

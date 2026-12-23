@@ -1,0 +1,138 @@
+{
+ "format": "typweb-anims/1",
+ "_note": "GÉNÉRÉ par typweb : animations numérotées du cours (mode autonomie).",
+ "uaa": "5UAA2",
+ "titre": "Les suites",
+ "annee": "5e",
+ "chapitres": [
+  {
+   "n": 1,
+   "titre": "Généralités sur les suites",
+   "url": "ch1-generalites-sur-les/index.html",
+   "sections": [
+    {
+     "n": "1.1",
+     "titre": "Deux situations pour commencer",
+     "url": "ch1-generalites-sur-les/1-deux-situations-pour-commencer.html"
+    },
+    {
+     "n": "1.2",
+     "titre": "Qu’est-ce qu’une suite numérique ?",
+     "url": "ch1-generalites-sur-les/2-quest-ce-quune-suite-numerique.html"
+    },
+    {
+     "n": "1.3",
+     "titre": "Représenter une suite",
+     "url": "ch1-generalites-sur-les/3-representer-une-suite.html"
+    },
+    {
+     "n": "1.4",
+     "titre": "Générer une suite",
+     "url": "ch1-generalites-sur-les/4-generer-une-suite.html"
+    },
+    {
+     "n": "1.5",
+     "titre": "Variations d’une suite",
+     "url": "ch1-generalites-sur-les/5-variations-dune-suite.html"
+    },
+    {
+     "n": "1.6",
+     "titre": "Limite d’une suite",
+     "url": "ch1-generalites-sur-les/6-limite-dune-suite.html"
+    },
+    {
+     "n": "1.7",
+     "titre": "Exercices",
+     "url": "ch1-generalites-sur-les/7-exercices.html"
+    }
+   ],
+   "anims": []
+  },
+  {
+   "n": 2,
+   "titre": "Suites arithmétiques",
+   "url": "ch2-suites-arithmetiques/index.html",
+   "sections": [
+    {
+     "n": "2.1",
+     "titre": "Une pyramide de verre",
+     "url": "ch2-suites-arithmetiques/1-une-pyramide-de-verre.html"
+    },
+    {
+     "n": "2.2",
+     "titre": "Définition",
+     "url": "ch2-suites-arithmetiques/2-definition.html"
+    },
+    {
+     "n": "2.3",
+     "titre": "Représentation et variation",
+     "url": "ch2-suites-arithmetiques/3-representation-et-variation.html"
+    },
+    {
+     "n": "2.4",
+     "titre": "Générer une suite arithmétique",
+     "url": "ch2-suites-arithmetiques/4-generer-une-suite-arithmetique.html"
+    },
+    {
+     "n": "2.5",
+     "titre": "Caractéristiques : variation, limite",
+     "url": "ch2-suites-arithmetiques/5-caracteristiques-variation-limite.html"
+    },
+    {
+     "n": "2.6",
+     "titre": "Somme des n premiers termes",
+     "url": "ch2-suites-arithmetiques/6-somme-des-n-premiers-termes.html"
+    },
+    {
+     "n": "2.7",
+     "titre": "Exercices",
+     "url": "ch2-suites-arithmetiques/7-exercices.html"
+    }
+   ],
+   "anims": []
+  },
+  {
+   "n": 3,
+   "titre": "Suites géométriques",
+   "url": "ch3-suites-geometriques/index.html",
+   "sections": [
+    {
+     "n": "3.1",
+     "titre": "Le pliage d’une feuille",
+     "url": "ch3-suites-geometriques/1-le-pliage-dune-feuille.html"
+    },
+    {
+     "n": "3.2",
+     "titre": "Définition",
+     "url": "ch3-suites-geometriques/2-definition.html"
+    },
+    {
+     "n": "3.3",
+     "titre": "Représentation et variation",
+     "url": "ch3-suites-geometriques/3-representation-et-variation.html"
+    },
+    {
+     "n": "3.4",
+     "titre": "Générer une suite géométrique",
+     "url": "ch3-suites-geometriques/4-generer-une-suite-geometrique.html"
+    },
+    {
+     "n": "3.5",
+     "titre": "Caractéristiques : variation, limite",
+     "url": "ch3-suites-geometriques/5-caracteristiques-variation-limite.html"
+    },
+    {
+     "n": "3.6",
+     "titre": "Somme des n premiers termes",
+     "url": "ch3-suites-geometriques/6-somme-des-n-premiers-termes.html"
+    },
+    {
+     "n": "3.7",
+     "titre": "Exercices",
+     "url": "ch3-suites-geometriques/7-exercices.html"
+    }
+   ],
+   "anims": []
+  }
+ ]
+}
