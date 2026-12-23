@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="color-scheme" content="light dark">
+<title>Élèves · Pilotage</title>
+<script src="js/theme.js"></script>
+<link rel="stylesheet" href="pilotage.css">
+<style>
+  /* Données des élèves : tout est chiffré dans le dépôt privé ; les noms ne s'affichent qu'une fois le coffre ouvert. */
+  .el-band { grid-template-columns: auto minmax(0, 1fr) auto; gap: 18px; }
+  .el-band h1 { font: 600 22px var(--serif); }
+  .el-page { max-width: 1080px; margin: 0 auto; padding: 18px 22px 40px; display: grid; gap: 18px; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); align-items: start; }
+  .el-page > .carte { padding: 18px 20px; }
+  .el-page h2 { font: 600 19px var(--serif); margin-bottom: 6px; }
+  .el-page h3 { font: 600 15px var(--sans); margin: 16px 0 6px; }
+  .el-page p { margin: 6px 0; }
+  .el-page label { display: block; margin: 8px 0; }
+  .el-page label > span { display: block; font-size: 13.5px; color: var(--doux); margin-bottom: 3px; }
+  .el-page input[type=password], .el-page input[type=text], .el-page select, .el-page textarea {
+    width: 100%; box-sizing: border-box; font: 15px var(--sans); padding: 9px 11px; border-radius: 12px;
+    border: 1.5px solid var(--ligne); background: var(--carte); color: var(--texte); }
+  .el-page textarea { min-height: 110px; font-size: 13.5px; }
+  .el-page label.case { display: flex; gap: 8px; align-items: flex-start; }
+  .el-page label.case > span { color: var(--texte); font-size: 14px; }
+  .el-ligne { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 10px; }
+  .el-msg { min-height: 1.3em; font-size: 14px; color: var(--doux); margin-top: 8px; }
+  .el-msg.err { color: var(--cuf); font-weight: 600; }
+  .el-msg.ok { color: var(--olf); font-weight: 600; }
+  .el-env { list-style: none; padding: 0; margin: 6px 0; }
+  .el-env li { display: flex; gap: 10px; align-items: center; justify-content: space-between; padding: 8px 0; border-top: 1px solid var(--ligne); }
+  .el-pastille { display: inline-block; padding: 3px 10px; border-radius: 999px; font: 600 13px var(--sans); background: var(--band-voile); color: var(--sur-band); }
+  .el-pastille.ouvert { background: var(--olt); color: var(--olf); }
+  table.el-tab { width: 100%; border-collapse: collapse; font-size: 14px; margin-top: 8px; }
+  table.el-tab th, table.el-tab td { text-align: left; padding: 6px 6px; border-top: 1px solid var(--ligne); }
+  table.el-tab th { color: var(--doux); font-weight: 600; font-size: 13px; }
+  table.el-tab tr.parti td { color: var(--doux); text-decoration: line-through; }
+  .el-bilan { list-style: none; padding: 0; margin: 6px 0; font-size: 14px; }
+  .el-bilan li { padding: 3px 0; }
+  .el-cache { color: var(--doux); font-style: italic; }
+  @media (max-width: 820px) { .el-page { grid-template-columns: 1fr; padding: 14px; } .el-band { margin: 10px 10px 0; } }
+</style>
+</head>
+<body>
+<header class="band el-band">
+  <a class="btn t" href="index.html">← Pilotage</a>
+  <div><p class="clair">Pilotage · chiffré dans le dépôt privé</p><h1>Élèves</h1></div>
+  <div class="el-ligne" style="margin: 0">
+    <span class="el-pastille" id="etat-coffre" role="status">Verrouillé</span>
+    <button class="btn t" type="button" id="verrouiller" hidden>Verrouiller</button>
+  </div>
+</header>
+
+<main class="el-page">
+  <section class="carte" aria-labelledby="t-cle">
+    <h2 id="t-cle">Clé des données</h2>
+    <p class="doux">Toutes les données des élèves sont chiffrées avant de quitter l'appareil. Une clé les ouvre ; ta phrase secrète
+      et, sur chaque appareil qui le permet, ton empreinte ouvrent cette clé.</p>
+    <div id="zone-cle"></div>
+  </section>
+
+  <section class="carte" aria-labelledby="t-classes">
+    <h2 id="t-classes">Classes</h2>
+    <div id="zone-classes"><p class="el-cache">Déverrouille la clé des données pour voir les élèves.</p></div>
+  </section>
+</main>
+
+<script>window.typwebSync = window.typwebSync || {};   /* pas de synchronisation automatique du journal sur cette page */</script>
+<script src="js/sync.js"></script>
+<script src="js/coffre.js"></script>
+<script src="js/eleves.js"></script>
+<script src="js/eleves-ui.js"></script>
+</body>
+</html>

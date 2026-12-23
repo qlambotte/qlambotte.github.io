@@ -190,8 +190,37 @@
   $("classe").addEventListener("change", function (e) { choisirClasse(e.target.value); });
   $("local").addEventListener("change", function (e) { choisirLocal(e.target.value); });
 
+  /* ---------- liste chiffrée (page Élèves) ---------- */
+  // Lit la copie locale chiffrée d'eleves/classes.json avec la session gardée par la page Élèves (« rester déverrouillé ») :
+  // ni phrase ni empreinte ici. Rend { classes } ou null.
+  function coffreOuvert() {
+    var K = window.TypwebCoffre, E = window.TypwebEleves, c;
+    if (!K || !E) return Promise.resolve(null);
+    try { c = JSON.parse(localStorage.getItem("pilotage.eleves.cache") || "null"); } catch (e) { c = null; }
+    if (!c || !c.coffre || !c.classes) return Promise.resolve(null);
+    var id;
+    try { id = K.lire(c.coffre).id; } catch (e) { return Promise.resolve(null); }
+    return K.reprendre(id).then(function (s) { return s ? K.dechiffrer(s, E.CHEMIN, c.classes) : null; }).catch(function () { return null; });
+  }
+  $("reprendre-coffre").addEventListener("click", function () {
+    coffreOuvert().then(function (d) {
+      if (!d) return dire("Liste chiffrée verrouillée : ouvre la page Élèves, déverrouille avec « rester déverrouillé », puis reviens.");
+      var E = window.TypwebEleves, el = E.presents(d, classe);
+      if (!el.length) return dire("Aucun élève de " + classe + " dans la liste chiffrée.");
+      $("liste").value = el.map(function (e) { return e.prenom + " " + e.nom; }).join("\n");
+      $("garder-liste").click();
+      dire(el.length + " élèves repris de la liste chiffrée pour " + classe + ".");
+    });
+  });
+
   /* ---------- démarrage ---------- */
   function demarrer(codes) {
+    coffreOuvert().then(function (d) {
+      var plus = d ? Object.keys(d.classes).filter(function (k) { return codes.indexOf(k) < 0; }) : [];
+      demarrer2(codes.concat(plus.sort()));
+    });
+  }
+  function demarrer2(codes) {
     if (D.choix.tourne) { $("vue-prof").checked = true; document.body.classList.add("pl-tourne"); }
     var c = options($("classe"), codes, D.choix.classe || localStorage.getItem("typweb.classe"));
     choisirClasse(c);

@@ -75,7 +75,9 @@
       <summary><b>Liste des élèves</b> (une ligne par élève : Prénom Nom)</summary>
       <textarea class="pl-liste" id="liste" spellcheck="false" aria-label="Liste des élèves"></textarea>
       <button class="btn p" id="garder-liste" type="button" style="margin-top: 10px">Enregistrer la liste</button>
-      <p class="pl-aide">Les noms restent sur cet appareil : ils ne sont ni synchronisés ni envoyés.</p>
+      <button class="btn t" id="reprendre-coffre" type="button" style="margin-top: 10px">Reprendre la liste des élèves (chiffrée)</button>
+      <p class="pl-aide">Les noms restent sur cet appareil : ils ne sont ni synchronisés ni envoyés. « Reprendre » lit la liste
+        de la page <a href="eleves.html">Élèves</a> (déverrouillée sur cet appareil).</p>
     </details>
   </section>
 
@@ -95,6 +97,8 @@
   </section>
 </main>
 
+<script src="js/coffre.js"></script>
+<script src="js/eleves.js"></script>
 <script src="js/plan-logique.js"></script>
 <script src="js/plan.js"></script>
 </body>
