@@ -1,0 +1,3184 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr" xml:lang="fr"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>S’autoévaluer – Lois de probabilité</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./nouveautes.html" rel="next">
+<link href="./essentiel.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-7c587969f93bd86c31ccf3a68e45a0b5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-dd89e5c6f58c943b558cfc9f912a15af.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Pas de résultats",
+    "search-matching-documents-text": "documents trouvés",
+    "search-copy-link-title": "Copier le lien vers la recherche",
+    "search-hide-matches-text": "Cacher les correspondances additionnelles",
+    "search-more-match-text": "correspondance de plus dans ce document",
+    "search-more-matches-text": "correspondances de plus dans ce document",
+    "search-clear-button-title": "Effacer",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Annuler",
+    "search-submit-button-title": "Envoyer",
+    "search-label": "Recherche"
+  }
+}</script>
+<script>
+// Applique le thème mémorisé AVANT le rendu (évite le clignotement clair→sombre).
+(function () {
+  try {
+    var t = localStorage.getItem('imsv-theme');
+    if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t);
+    var st = localStorage.getItem('typweb-style');
+    if (st) document.documentElement.setAttribute('data-style', st);   // styles à l'essai (menu « Aa »)
+    var tx = parseFloat(localStorage.getItem('typweb-taille'));          // taille du texte (menu « Aa »)
+    if (tx && tx !== 1) document.documentElement.style.fontSize = (100 * tx) + '%';
+  } catch (e) {}
+})();
+</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-sidebar docked quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Basculer la barre latérale" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./autoeval.html"><span class="chapter-title">S’autoévaluer</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Basculer la barre latérale" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Recherche" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Lois de probabilité</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Recherche"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Lois de probabilité — cours &amp; exercices</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./objectifs.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Objectifs</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./ch1-variables-aleatoires/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapitre 1 — Variables aléatoires et lois finies</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false" aria-label="Basculer la section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch1-variables-aleatoires/1-variable-aleatoire-et-loi-finie.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Variable aléatoire et loi finie</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch1-variables-aleatoires/2-fonction-de-repartition.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Fonction de répartition</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch1-variables-aleatoires/3-esperance-mathematique.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Espérance mathématique</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch1-variables-aleatoires/4-variance-et-ecart-type.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Variance et écart-type</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch1-variables-aleatoires/5-loi-uniforme-le-de.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Loi uniforme : le dé</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./ch2-loi-binomiale/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapitre 2 — Loi binomiale</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false" aria-label="Basculer la section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch2-loi-binomiale/1-epreuve-et-schema-de-bernoulli.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Épreuve et schéma de Bernoulli</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch2-loi-binomiale/2-la-loi-binomiale.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">La loi binomiale</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch2-loi-binomiale/3-calculer-au-moins-un-table.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Calculer : « au moins un », table, fonction de répartition</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch2-loi-binomiale/4-esperance-et-ecart-type-dune.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Espérance et écart-type d’une loi binomiale</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch2-loi-binomiale/5-reconnaitre-une-loi-binomiale-problemes.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Reconnaître une loi binomiale ; problèmes</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch2-loi-binomiale/6-pour-aller-plus-loin-depassement.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Pour aller plus loin — dépassement : ni vu en classe, ni évalué</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./ch3-lois-continues-a-den/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapitre 3 — Lois continues à densité ; loi normale</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false" aria-label="Basculer la section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch3-lois-continues-a-den/1-des-batonnets-a-la-courbe.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Des bâtonnets à la courbe</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch3-lois-continues-a-den/2-fonction-de-repartition-puis-loi.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Fonction de répartition, puis loi à densité</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch3-lois-continues-a-den/3-la-loi-normale-n-mu.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">La loi normale N(μ ; σ)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch3-lois-continues-a-den/4-la-loi-normale-centree-reduite.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">La loi normale centrée réduite et sa table</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch3-lois-continues-a-den/5-standardiser.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Standardiser</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch3-lois-continues-a-den/6-probleme-inverse.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Problème inverse</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch3-lois-continues-a-den/7-problemes.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Problèmes</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./sources.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Sources</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./essentiel.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">L’essentiel</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./autoeval.html" class="sidebar-item-text sidebar-link active"><span class="chapter-title">S’autoévaluer</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./nouveautes.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Quoi de neuf ?</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./mode-emploi.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Mode d’emploi</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
+        
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-title">S’autoévaluer</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<!-- GÉNÉRÉ par outils/typ2site.py (autoeval.py) : NE PAS ÉDITER. -->
+<div id="ae-app" data-cle="lois">
+<div class="ae-attente">
+<p>Chargement…</p>
+</div>
+</div>
+<div id="ae-banque" class="ae-cache">
+<div class="ae-sec" data-ae-id="sec-c1-variables" data-chap="1" data-url="ch1-variables-aleatoires/1-variable-aleatoire-et-loi-finie.html" data-n="3">
+<p>Variable aléatoire et loi finie</p>
+</div>
+<div class="ae-sec" data-ae-id="sec-c1-repartition" data-chap="1" data-url="ch1-variables-aleatoires/2-fonction-de-repartition.html" data-n="4">
+<p>Fonction de répartition</p>
+</div>
+<div class="ae-sec" data-ae-id="sec-c1-esperance" data-chap="1" data-url="ch1-variables-aleatoires/3-esperance-mathematique.html" data-n="4">
+<p>Espérance mathématique</p>
+</div>
+<div class="ae-sec" data-ae-id="sec-c1-variance" data-chap="1" data-url="ch1-variables-aleatoires/4-variance-et-ecart-type.html" data-n="3">
+<p>Variance et écart-type</p>
+</div>
+<div class="ae-sec" data-ae-id="sec-c1-uniforme" data-chap="1" data-url="ch1-variables-aleatoires/5-loi-uniforme-le-de.html" data-n="2">
+<p>Loi uniforme : le dé</p>
+</div>
+<div class="ae-sec" data-ae-id="sec-c2-bernoulli" data-chap="2" data-url="ch2-loi-binomiale/1-epreuve-et-schema-de-bernoulli.html" data-n="2">
+<p>Épreuve et schéma de Bernoulli</p>
+</div>
+<div class="ae-sec" data-ae-id="sec-c2-binomiale" data-chap="2" data-url="ch2-loi-binomiale/2-la-loi-binomiale.html" data-n="4">
+<p>La loi binomiale</p>
+</div>
+<div class="ae-sec" data-ae-id="sec-c2-calculer" data-chap="2" data-url="ch2-loi-binomiale/3-calculer-au-moins-un-table.html" data-n="5">
+<p>Calculer : « au moins un », table, fonction de répartition</p>
+</div>
+<div class="ae-sec" data-ae-id="sec-c2-esperance" data-chap="2" data-url="ch2-loi-binomiale/4-esperance-et-ecart-type-dune.html" data-n="4">
+<p>Espérance et écart-type d’une loi binomiale</p>
+</div>
+<div class="ae-sec" data-ae-id="sec-c2-reconnaitre" data-chap="2" data-url="ch2-loi-binomiale/5-reconnaitre-une-loi-binomiale-problemes.html" data-n="4">
+<p>Reconnaître une loi binomiale ; problèmes</p>
+</div>
+<div class="ae-sec" data-ae-id="sec-c2-plus-loin" data-chap="2" data-url="ch2-loi-binomiale/6-pour-aller-plus-loin-depassement.html" data-n="0">
+<p>Pour aller plus loin — dépassement : ni vu en classe, ni évalué</p>
+</div>
+<div class="ae-sec" data-ae-id="sec-c3-batons-courbe" data-chap="3" data-url="ch3-lois-continues-a-den/1-des-batonnets-a-la-courbe.html" data-n="2">
+<p>Des bâtonnets à la courbe</p>
+</div>
+<div class="ae-sec" data-ae-id="sec-c3-densite" data-chap="3" data-url="ch3-lois-continues-a-den/2-fonction-de-repartition-puis-loi.html" data-n="4">
+<p>Fonction de répartition, puis loi à densité</p>
+</div>
+<div class="ae-sec" data-ae-id="sec-c3-normale" data-chap="3" data-url="ch3-lois-continues-a-den/3-la-loi-normale-n-mu.html" data-n="3">
+<p>La loi normale <span class="math inline">\(N(\mu ; \sigma)\)</span></p>
+</div>
+<div class="ae-sec" data-ae-id="sec-c3-centree-reduite" data-chap="3" data-url="ch3-lois-continues-a-den/4-la-loi-normale-centree-reduite.html" data-n="5">
+<p>La loi normale centrée réduite et sa table</p>
+</div>
+<div class="ae-sec" data-ae-id="sec-c3-standardiser" data-chap="3" data-url="ch3-lois-continues-a-den/5-standardiser.html" data-n="2">
+<p>Standardiser</p>
+</div>
+<div class="ae-sec" data-ae-id="sec-c3-inverse" data-chap="3" data-url="ch3-lois-continues-a-den/6-probleme-inverse.html" data-n="3">
+<p>Problème inverse</p>
+</div>
+<div class="ae-sec" data-ae-id="sec-c3-problemes" data-chap="3" data-url="ch3-lois-continues-a-den/7-problemes.html" data-n="1">
+<p>Problèmes</p>
+</div>
+<div class="ae-obj" data-code="A1" data-cat="Appliquer">
+<p>…</p>
+</div>
+<div class="ae-obj" data-code="C1" data-cat="Connaître">
+<p>Associer une loi de probabilité à un contexte donné et identifier ses paramètres.</p>
+</div>
+<div class="ae-obj" data-code="C2" data-cat="Connaître">
+<p>Interpréter graphiquement une probabilité dans le cas de la loi normale.</p>
+</div>
+<div class="ae-obj" data-code="C3" data-cat="Connaître">
+<p>Associer les concepts de statistique à ceux de probabilité.</p>
+</div>
+<div class="ae-obj" data-code="C4" data-cat="Connaître">
+<p>Distinguer une loi finie d’une loi continue à densité, et expliquer comment les bâtonnets d’une loi finie s’approchent d’une courbe de densité. <sup>†</sup></p>
+</div>
+<div class="ae-obj" data-code="C5" data-cat="Connaître">
+<p>Interpréter l’espérance mathématique et l’écart-type d’une variable aléatoire dans un contexte. <sup>†</sup></p>
+</div>
+<div class="ae-obj" data-code="A1" data-cat="Appliquer">
+<p>Établir la distribution de probabilité d’une variable aléatoire finie (tableau, diagramme en bâtonnets) et sa fonction de répartition. <sup>†</sup></p>
+</div>
+<div class="ae-obj" data-code="A2" data-cat="Appliquer">
+<p>Calculer l’espérance mathématique, la variance et l’écart-type d’une variable aléatoire finie, d’une loi uniforme et d’une loi binomiale. <sup>†</sup></p>
+</div>
+<div class="ae-obj" data-code="A3" data-cat="Appliquer">
+<p>Calculer une probabilité dans un contexte qui requiert l’utilisation d’une loi de probabilité binomiale ou normale.</p>
+</div>
+<div class="ae-obj" data-code="A4" data-cat="Appliquer">
+<p>Déterminer l’ensemble des valeurs de la variable correspondant à une probabilité donnée.</p>
+</div>
+<div class="ae-obj" data-code="T1" data-cat="Transférer">
+<p>Modéliser une situation concrète par une loi de probabilité.</p>
+</div>
+<div class="ae-obj" data-code="T2" data-cat="Transférer">
+<p>Résoudre un problème qui requiert l’utilisation d’une loi de probabilité binomiale ou normale, et juger de la plausibilité du résultat. <sup>†</sup></p>
+</div>
+<div class="ae-qa" data-ae-id="mini-1" data-spec="{&quot;questions&quot;: [&quot;c1-deux-pieces&quot;, &quot;c1-f-lecture&quot;, &quot;c1-e-calcul&quot;, &quot;c1-sigma-calcul&quot;, &quot;c1-e-interpreter&quot;, &quot;c1-dico-moyenne&quot;], &quot;tirage&quot;: null}">
+<div class="ae-qa-titre">
+<p>Mini-évaluation 1 — Variables aléatoires et lois finies</p>
+</div>
+<div class="ae-qa-desc">
+<p>En classe, 10 minutes : loi et fonction de répartition (A1), espérance et écart-type (A2), interpréter (C5), statistique et probabilités (C3).</p>
+</div>
+</div>
+<div class="ae-qa" data-ae-id="mini-2" data-spec="{&quot;questions&quot;: [&quot;c2-me-reconnaitre&quot;, &quot;c2-me-non-binomiale&quot;, &quot;c2-me-formule&quot;, &quot;c2-me-table&quot;, &quot;c2-me-echecs&quot;, &quot;c2-me-esperance&quot;], &quot;tirage&quot;: null}">
+<div class="ae-qa-titre">
+<p>Mini-évaluation 2 — Loi binomiale</p>
+</div>
+<div class="ae-qa-desc">
+<p>En classe, 10 minutes : reconnaître une binomiale et ses paramètres (C1), calculer une probabilité avec la formule ou la table (A3), espérance et écart-type (A2).</p>
+</div>
+</div>
+<div class="ae-qa" data-ae-id="mini-3" data-spec="{&quot;questions&quot;: [&quot;c3-me-aire&quot;, &quot;c3-me-table&quot;, &quot;c3-me-negatif&quot;, &quot;c3-me-standardiser&quot;, &quot;c3-me-inverse&quot;, &quot;c3-me-inverse-bas&quot;], &quot;tirage&quot;: null}">
+<div class="ae-qa-titre">
+<p>Mini-évaluation 3 — Loi normale</p>
+</div>
+<div class="ae-qa-desc">
+<p>En classe, 10 minutes : aire, table, standardiser, problème inverse (C2, A3, A4).</p>
+</div>
+</div>
+<div class="ae-qa" data-ae-id="qa-c1" data-spec="{&quot;questions&quot;: null, &quot;tirage&quot;: {&quot;nombre&quot;: 8, &quot;sections&quot;: [&quot;sec-c1-variables&quot;, &quot;sec-c1-repartition&quot;, &quot;sec-c1-esperance&quot;, &quot;sec-c1-variance&quot;, &quot;sec-c1-uniforme&quot;], &quot;obj&quot;: [], &quot;types&quot;: [], &quot;niveaux&quot;: []}}">
+<div class="ae-qa-titre">
+<p>Chapitre 1 : Variables aléatoires et lois finies</p>
+</div>
+<div class="ae-qa-desc">
+<p>Huit questions tirées au hasard dans tout le chapitre.</p>
+</div>
+</div>
+<div class="ae-qa" data-ae-id="qa-c2" data-spec="{&quot;questions&quot;: null, &quot;tirage&quot;: {&quot;nombre&quot;: 8, &quot;sections&quot;: [&quot;sec-c2-bernoulli&quot;, &quot;sec-c2-binomiale&quot;, &quot;sec-c2-calculer&quot;, &quot;sec-c2-esperance&quot;, &quot;sec-c2-reconnaitre&quot;], &quot;obj&quot;: [], &quot;types&quot;: [], &quot;niveaux&quot;: []}}">
+<div class="ae-qa-titre">
+<p>Chapitre 2 : Loi binomiale</p>
+</div>
+<div class="ae-qa-desc">
+<p>Huit questions tirées au hasard dans tout le chapitre.</p>
+</div>
+</div>
+<div class="ae-qa" data-ae-id="qa-c3" data-spec="{&quot;questions&quot;: null, &quot;tirage&quot;: {&quot;nombre&quot;: 8, &quot;sections&quot;: [&quot;sec-c3-batons-courbe&quot;, &quot;sec-c3-densite&quot;, &quot;sec-c3-normale&quot;, &quot;sec-c3-centree-reduite&quot;, &quot;sec-c3-standardiser&quot;, &quot;sec-c3-inverse&quot;], &quot;obj&quot;: [], &quot;types&quot;: [], &quot;niveaux&quot;: []}}">
+<div class="ae-qa-titre">
+<p>Chapitre 3 : Lois continues à densité ; loi normale</p>
+</div>
+<div class="ae-qa-desc">
+<p>Huit questions tirées au hasard dans tout le chapitre.</p>
+</div>
+</div>
+<div class="ae-q" data-ae-id="c1-loi-conditions" data-type="qcm" data-section="sec-c1-variables" data-obj="A1" data-niveau="1" data-id="6UAA2.q.c1-loi-conditions" data-tags="" data-ordre="melange">
+<div class="ae-enonce">
+<p>Lequel de ces tableaux (valeurs <span class="math inline">\(0\)</span>, <span class="math inline">\(1\)</span>, <span class="math inline">\(2\)</span> ; probabilités dans l’ordre) est une loi de probabilité ?</p>
+</div>
+<div class="ae-prop ae-bonne">
+<div class="ae-r">
+<p><span class="math inline">\(0{,}25\)</span> ; <span class="math inline">\(0{,}5\)</span> ; <span class="math inline">\(0{,}25\)</span></p>
+</div>
+<div class="ae-fb">
+<p>Oui : trois nombres positifs, de somme 1 (<a href="./ch1-variables-aleatoires/1-variable-aleatoire-et-loi-finie.html#definition-1-2">définition 1.2</a>).</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p><span class="math inline">\(0{,}2\)</span> ; <span class="math inline">\(0{,}5\)</span> ; <span class="math inline">\(0{,}2\)</span></p>
+</div>
+<div class="ae-fb">
+<p>La somme vaut <span class="math inline">\(0{,}9\)</span>, pas 1 : une valeur possible a été oubliée ou une probabilité est fausse.</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p><span class="math inline">\(0{,}6\)</span> ; <span class="math inline">\(0{,}6\)</span> ; <span class="math inline">\(-0{,}2\)</span></p>
+</div>
+<div class="ae-fb">
+<p>La somme vaut bien 1, mais une probabilité ne peut pas être négative (<a href="./ch1-variables-aleatoires/1-variable-aleatoire-et-loi-finie.html#definition-1-2">définition 1.2</a>).</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p><span class="math inline">\(0{,}5\)</span> ; <span class="math inline">\(0{,}5\)</span> ; <span class="math inline">\(0{,}5\)</span></p>
+</div>
+<div class="ae-fb">
+<p>Chaque nombre est entre 0 et 1, mais cela ne suffit pas : la somme doit valoir 1, ici elle vaut <span class="math inline">\(1{,}5\)</span>.</p>
+</div>
+</div>
+</div>
+<div class="ae-q" data-ae-id="c1-deux-pieces" data-type="qcm" data-section="sec-c1-variables" data-obj="A1" data-niveau="1" data-id="6UAA2.q.c1-deux-pieces" data-tags="" data-ordre="melange">
+<div class="ae-enonce">
+<p>On lance deux pièces équilibrées ; <span class="math inline">\(X\)</span> est le nombre de « pile ». Que vaut <span class="math inline">\(P(X = 1)\)</span> ?</p>
+</div>
+<div class="ae-prop ae-bonne">
+<div class="ae-r">
+<p><span class="math inline">\(\frac{1}{2}\)</span></p>
+</div>
+<div class="ae-fb">
+<p>Oui : 4 suites équiprobables (PP, PF, FP, FF), dont 2 donnent un seul « pile ».</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p><span class="math inline">\(\frac{1}{3}\)</span></p>
+</div>
+<div class="ae-fb">
+<p>Les trois valeurs 0, 1, 2 ne sont pas équiprobables : ce sont les 4 suites qui le sont (biais d’équiprobabilité, <a href="./ch1-variables-aleatoires/1-variable-aleatoire-et-loi-finie.html#exemple-1-1">exemple 1.1</a>).</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p><span class="math inline">\(\frac{1}{4}\)</span></p>
+</div>
+<div class="ae-fb">
+<p>Tu n’as compté que la suite PF. FP donne aussi un seul « pile » : l’ordre des lancers distingue deux issues.</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p><span class="math inline">\(\frac{3}{4}\)</span></p>
+</div>
+<div class="ae-fb">
+<p>C’est <span class="math inline">\(P(X \geq 1)\)</span>, « au moins un pile ». La question porte sur « exactement un ».</p>
+</div>
+</div>
+</div>
+<div class="ae-q" data-ae-id="c1-type-loi" data-type="qcm" data-section="sec-c1-variables" data-obj="C4" data-niveau="2" data-id="6UAA2.q.c1-type-loi" data-tags="" data-ordre="melange">
+<div class="ae-enonce">
+<p>Laquelle de ces variables aléatoires a une loi <em>dénombrable</em> (infinie, mais dont on peut numéroter les valeurs) ?</p>
+</div>
+<div class="ae-prop ae-bonne">
+<div class="ae-r">
+<p>Le nombre de lancers d’une pièce jusqu’au premier « pile ».</p>
+</div>
+<div class="ae-fb">
+<p>Oui : les valeurs sont <span class="math inline">\(1, 2, 3, …\)</span> sans fin, comme le rang du premier 6 (<a href="./ch1-variables-aleatoires/1-variable-aleatoire-et-loi-finie.html#exemple-1-2">exemple 1.2</a>).</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p>La somme de deux dés.</p>
+</div>
+<div class="ae-fb">
+<p>Elle ne prend que 11 valeurs (de 2 à 12) : sa loi est finie (<a href="./ch1-variables-aleatoires/1-variable-aleatoire-et-loi-finie.html#exemple-1-1">exemple 1.1</a>).</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p>Le nombre de 6 obtenus en 10 lancers d’un dé.</p>
+</div>
+<div class="ae-fb">
+<p>Il ne prend que les valeurs 0 à 10 : sa loi est finie.</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p>Le temps d’attente d’un bus, en minutes.</p>
+</div>
+<div class="ae-fb">
+<p>Une durée peut prendre toutes les valeurs d’un intervalle, qu’on ne peut pas numéroter : ce sera une loi continue à densité (<a href="./ch1-variables-aleatoires/1-variable-aleatoire-et-loi-finie.html#remarque-1-3">remarque 1.3</a>).</p>
+</div>
+</div>
+</div>
+<div class="ae-q" data-ae-id="c1-f-lecture" data-type="qcm" data-section="sec-c1-repartition" data-obj="A1" data-niveau="1" data-id="6UAA2.q.c1-f-lecture" data-tags="" data-ordre="melange">
+<div class="ae-enonce">
+<p><span class="math inline">\(X\)</span> vaut 1, 2 ou 4 avec les probabilités <span class="math inline">\(0{,}2\)</span>, <span class="math inline">\(0{,}5\)</span> et <span class="math inline">\(0{,}3\)</span>. Que vaut <span class="math inline">\(F(3)\)</span>, où <span class="math inline">\(F\)</span> est la fonction de répartition de <span class="math inline">\(X\)</span> ?</p>
+</div>
+<div class="ae-prop ae-bonne">
+<div class="ae-r">
+<p><span class="math inline">\(0{,}7\)</span></p>
+</div>
+<div class="ae-fb">
+<p>Oui : <span class="math inline">\(F(3) = P(X \leq 3) = P(X = 1) + P(X = 2) = 0{,}7\)</span> (<a href="./ch1-variables-aleatoires/2-fonction-de-repartition.html#definition-1-4">définition 1.4</a>).</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p><span class="math inline">\(0\)</span></p>
+</div>
+<div class="ae-fb">
+<p>3 n’est pas une valeur de <span class="math inline">\(X\)</span>, mais <span class="math inline">\(F\)</span> est définie pour tout réel : <span class="math inline">\(F(3) = P(X \leq 3)\)</span> cumule les valeurs 1 et 2.</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p><span class="math inline">\(0{,}5\)</span></p>
+</div>
+<div class="ae-fb">
+<p>C’est <span class="math inline">\(P(X = 2)\)</span>. La fonction de répartition <em>cumule</em> : elle additionne les probabilités de toutes les valeurs inférieures ou égales à 3.</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p><span class="math inline">\(1\)</span></p>
+</div>
+<div class="ae-fb">
+<p>C’est <span class="math inline">\(F(4)\)</span>. La valeur 4 est plus grande que 3 : elle n’est pas comptée dans <span class="math inline">\(P(X \leq 3)\)</span>.</p>
+</div>
+</div>
+</div>
+<div class="ae-q" data-ae-id="c1-f-intervalle" data-type="qcm" data-section="sec-c1-repartition" data-obj="A1" data-niveau="1" data-id="6UAA2.q.c1-f-intervalle" data-tags="" data-ordre="melange">
+<div class="ae-enonce">
+<p>La fonction de répartition de <span class="math inline">\(X\)</span> vérifie <span class="math inline">\(F(2) = 0{,}3\)</span> et <span class="math inline">\(F(5) = 0{,}8\)</span>. Que vaut <span class="math inline">\(P(2 &lt; X \leq 5)\)</span> ?</p>
+</div>
+<div class="ae-prop ae-bonne">
+<div class="ae-r">
+<p><span class="math inline">\(0{,}5\)</span></p>
+</div>
+<div class="ae-fb">
+<p>Oui : <span class="math inline">\(F(5) - F(2) = 0{,}8 - 0{,}3\)</span> (<a href="./ch1-variables-aleatoires/2-fonction-de-repartition.html#propriete-1-1">propriété 1.1</a>).</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p><span class="math inline">\(1{,}1\)</span></p>
+</div>
+<div class="ae-fb">
+<p>On n’additionne pas <span class="math inline">\(F(5)\)</span> et <span class="math inline">\(F(2)\)</span> : une probabilité ne dépasse jamais 1. On retire <span class="math inline">\(F(2)\)</span>, la partie « <span class="math inline">\(X \leq 2\)</span> ».</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p><span class="math inline">\(0{,}8\)</span></p>
+</div>
+<div class="ae-fb">
+<p>C’est <span class="math inline">\(P(X \leq 5)\)</span> : il faut retirer la probabilité que <span class="math inline">\(X \leq 2\)</span>.</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p><span class="math inline">\(0{,}2\)</span></p>
+</div>
+<div class="ae-fb">
+<p>C’est <span class="math inline">\(P(X &gt; 5) = 1 - F(5)\)</span>, pas la probabilité de l’intervalle.</p>
+</div>
+</div>
+</div>
+<div class="ae-q" data-ae-id="c1-f-strict" data-type="qcm" data-section="sec-c1-repartition" data-obj="A1" data-niveau="2" data-id="6UAA2.q.c1-f-strict" data-tags="" data-ordre="melange">
+<div class="ae-enonce">
+<p>On lance un dé équilibré ; <span class="math inline">\(X\)</span> est le nombre obtenu. Que vaut <span class="math inline">\(P(X &lt; 4)\)</span> ?</p>
+</div>
+<div class="ae-prop ae-bonne">
+<div class="ae-r">
+<p><span class="math inline">\(\frac{1}{2}\)</span></p>
+</div>
+<div class="ae-fb">
+<p>Oui : <span class="math inline">\(X &lt; 4\)</span> signifie <span class="math inline">\(X = 1\)</span>, 2 ou 3. C’est <span class="math inline">\(F(3)\)</span>, pas <span class="math inline">\(F(4)\)</span> (<a href="./ch1-variables-aleatoires/2-fonction-de-repartition.html#remarque-1-5">remarque 1.5</a>).</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p><span class="math inline">\(\frac{2}{3}\)</span></p>
+</div>
+<div class="ae-fb">
+<p>C’est <span class="math inline">\(P(X \leq 4) = F(4)\)</span>. L’inégalité est stricte : 4 n’est pas compris.</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p><span class="math inline">\(\frac{1}{6}\)</span></p>
+</div>
+<div class="ae-fb">
+<p>C’est <span class="math inline">\(P(X = 4)\)</span>, la hauteur du saut en 4.</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p><span class="math inline">\(\frac{1}{3}\)</span></p>
+</div>
+<div class="ae-fb">
+<p>C’est <span class="math inline">\(P(X &gt; 4)\)</span> : les faces 5 et 6.</p>
+</div>
+</div>
+</div>
+<div class="ae-q" data-ae-id="c1-dico-escalier" data-type="qcm" data-section="sec-c1-repartition" data-obj="C3" data-niveau="1" data-id="6UAA2.q.c1-dico-escalier" data-tags="" data-ordre="melange">
+<div class="ae-enonce">
+<p>En statistique, on dessine le diagramme en escalier des fréquences cumulées. Quel objet lui correspond pour une variable aléatoire ?</p>
+</div>
+<div class="ae-prop ae-bonne">
+<div class="ae-r">
+<p>Le graphique de la fonction de répartition <span class="math inline">\(F\)</span>.</p>
+</div>
+<div class="ae-fb">
+<p>Oui : <span class="math inline">\(F(x_{i}) = P(X \leq x_{i})\)</span> cumule les probabilités comme <span class="math inline">\(f c_{i}\)</span> cumule les fréquences (<a href="./ch1-variables-aleatoires/2-fonction-de-repartition.html#remarque-1-4">remarque 1.4</a>).</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p>Le diagramme en bâtonnets de la loi.</p>
+</div>
+<div class="ae-fb">
+<p>Les bâtonnets correspondent aux fréquences <span class="math inline">\(f_{i}\)</span>, pas aux fréquences <em>cumulées</em>.</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p>L’espérance <span class="math inline">\(E(X)\)</span>.</p>
+</div>
+<div class="ae-fb">
+<p>L’espérance correspond à la moyenne <span class="math inline">\(\overline{x}\)</span>, un seul nombre, pas un graphique.</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p>La variance <span class="math inline">\(V(X)\)</span>.</p>
+</div>
+<div class="ae-fb">
+<p>La variance correspond à la variance de la série : elle mesure la dispersion, elle ne cumule rien.</p>
+</div>
+</div>
+</div>
+<div class="ae-q" data-ae-id="c1-e-calcul" data-type="qcm" data-section="sec-c1-esperance" data-obj="A2" data-niveau="1" data-id="6UAA2.q.c1-e-calcul" data-tags="" data-ordre="melange">
+<div class="ae-enonce">
+<p><span class="math inline">\(X\)</span> vaut <span class="math inline">\(-1\)</span>, <span class="math inline">\(0\)</span> ou <span class="math inline">\(3\)</span> avec les probabilités <span class="math inline">\(0{,}5\)</span>, <span class="math inline">\(0{,}3\)</span> et <span class="math inline">\(0{,}2\)</span>. Que vaut <span class="math inline">\(E(X)\)</span> ?</p>
+</div>
+<div class="ae-prop ae-bonne">
+<div class="ae-r">
+<p><span class="math inline">\(0{,}1\)</span></p>
+</div>
+<div class="ae-fb">
+<p>Oui : <span class="math inline">\(-1 \cdot 0{,}5 + 0 \cdot 0{,}3 + 3 \cdot 0{,}2 = -0{,}5 + 0{,}6\)</span> (<a href="./ch1-variables-aleatoires/3-esperance-mathematique.html#definition-1-5">définition 1.5</a>).</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p><span class="math inline">\(\frac{2}{3}\)</span></p>
+</div>
+<div class="ae-fb">
+<p>C’est la moyenne des trois valeurs, comme si elles étaient équiprobables. Chaque valeur doit être pondérée par sa probabilité.</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p><span class="math inline">\(1{,}1\)</span></p>
+</div>
+<div class="ae-fb">
+<p>Le signe de <span class="math inline">\(-1\)</span> a été perdu : <span class="math inline">\(-1 \cdot 0{,}5 = -0{,}5\)</span>.</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p><span class="math inline">\(1\)</span></p>
+</div>
+<div class="ae-fb">
+<p>C’est la somme des probabilités, qui vaut toujours 1. L’espérance additionne les produits <span class="math inline">\(x_{i} p_{i}\)</span>.</p>
+</div>
+</div>
+</div>
+<div class="ae-q" data-ae-id="c1-e-interpreter" data-type="qcm" data-section="sec-c1-esperance" data-obj="C5" data-niveau="1" data-id="6UAA2.q.c1-e-interpreter" data-tags="" data-ordre="melange">
+<div class="ae-enonce">
+<p>Au jeu du dé de l’activité 1.1, le gain net <span class="math inline">\(X\)</span> a pour espérance <span class="math inline">\(E(X) = -0{,}5\)</span> €. Que signifie ce nombre ?</p>
+</div>
+<div class="ae-prop ae-bonne">
+<div class="ae-r">
+<p>Sur un très grand nombre de parties, le joueur perd en moyenne environ 0,50 € par partie.</p>
+</div>
+<div class="ae-fb">
+<p>Oui : l’espérance est une moyenne à long terme (<a href="./ch1-variables-aleatoires/3-esperance-mathematique.html#remarque-1-6">remarque 1.6</a>).</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p>À chaque partie, le joueur perd 0,50 €.</p>
+</div>
+<div class="ae-fb">
+<p>À chaque partie, il perd 1 € ou gagne 2 € ; <span class="math inline">\(-0{,}5\)</span> n’est pas un gain possible. C’est une moyenne sur beaucoup de parties.</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p>Le joueur perd une partie sur deux.</p>
+</div>
+<div class="ae-fb">
+<p>Il perd 5 parties sur 6 en moyenne. <span class="math inline">\(-0{,}5\)</span> est un montant moyen, pas une probabilité.</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p>Le jeu est presque équitable, car l’espérance est proche de 0.</p>
+</div>
+<div class="ae-fb">
+<p>Un jeu est équitable si <span class="math inline">\(E(X) = 0\)</span> exactement (<a href="./ch1-variables-aleatoires/3-esperance-mathematique.html#definition-1-6">définition 1.6</a>). Ici le joueur perd la moitié de sa mise en moyenne : c’est très défavorable.</p>
+</div>
+</div>
+</div>
+<div class="ae-q" data-ae-id="c1-mise-equitable" data-type="qcm" data-section="sec-c1-esperance" data-obj="A2" data-niveau="2" data-id="6UAA2.q.c1-mise-equitable" data-tags="" data-ordre="melange">
+<div class="ae-enonce">
+<p>On tire une carte d’un jeu de 52 cartes (4 as). On mise <span class="math inline">\(m\)</span> € (jamais rendus) et on reçoit 10 € si la carte est un as. Pour quelle mise le jeu est-il équitable ?</p>
+</div>
+<div class="ae-prop ae-bonne">
+<div class="ae-r">
+<p><span class="math inline">\(m = \frac{10}{13} \approx 0{,}77\)</span> €</p>
+</div>
+<div class="ae-fb">
+<p>Oui : le gain net a pour espérance <span class="math inline">\(10 \cdot \frac{4}{52} - m = \frac{10}{13} - m\)</span>, nul pour <span class="math inline">\(m = \frac{10}{13}\)</span> (<a href="./ch1-variables-aleatoires/3-esperance-mathematique.html#definition-1-6">définition 1.6</a>).</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p><span class="math inline">\(m = 10\)</span> €</p>
+</div>
+<div class="ae-fb">
+<p>Avec cette mise, on ne peut jamais gagner : le gain net vaut 0 ou <span class="math inline">\(-10\)</span> €. L’espérance est négative.</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p><span class="math inline">\(m = 2{,}5\)</span> €</p>
+</div>
+<div class="ae-fb">
+<p>Tu as divisé 10 € par les 4 as. La probabilité de tirer un as est <span class="math inline">\(\frac{4}{52}\)</span>.</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p><span class="math inline">\(m = \frac{10}{52} \approx 0{,}19\)</span> €</p>
+</div>
+<div class="ae-fb">
+<p>Il y a 4 as, pas un seul : la probabilité est <span class="math inline">\(\frac{4}{52}\)</span>.</p>
+</div>
+</div>
+</div>
+<div class="ae-q" data-ae-id="c1-dico-moyenne" data-type="qcm" data-section="sec-c1-esperance" data-obj="C3" data-niveau="1" data-id="6UAA2.q.c1-dico-moyenne" data-tags="" data-ordre="melange">
+<div class="ae-enonce">
+<p>À quelle notion de statistique correspond l’espérance <span class="math inline">\(E(X) = \sum x_{i} p_{i}\)</span> ?</p>
+</div>
+<div class="ae-prop ae-bonne">
+<div class="ae-r">
+<p>La moyenne <span class="math inline">\(\overline{x} = \sum f_{i} x_{i}\)</span>.</p>
+</div>
+<div class="ae-fb">
+<p>Oui : même formule, avec les probabilités <span class="math inline">\(p_{i}\)</span> au lieu des fréquences <span class="math inline">\(f_{i}\)</span> (<a href="./ch1-variables-aleatoires/3-esperance-mathematique.html#remarque-1-6">remarque 1.6</a>).</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p>La médiane.</p>
+</div>
+<div class="ae-fb">
+<p>La médiane partage les données en deux moitiés ; elle ne pondère pas les valeurs par leurs fréquences.</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p>La fréquence cumulée.</p>
+</div>
+<div class="ae-fb">
+<p>La fréquence cumulée correspond à la fonction de répartition <span class="math inline">\(F\)</span> (<a href="./ch1-variables-aleatoires/2-fonction-de-repartition.html#remarque-1-4">remarque 1.4</a>).</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p>L’écart-type.</p>
+</div>
+<div class="ae-fb">
+<p>L’écart-type mesure la dispersion autour de la moyenne ; il correspond à <span class="math inline">\(\sigma(X)\)</span>.</p>
+</div>
+</div>
+</div>
+<div class="ae-q" data-ae-id="c1-sigma-calcul" data-type="qcm" data-section="sec-c1-variance" data-obj="A2" data-niveau="2" data-id="6UAA2.q.c1-sigma-calcul" data-tags="" data-ordre="melange">
+<div class="ae-enonce">
+<p><span class="math inline">\(X\)</span> vaut 0 ou 4, chacune avec la probabilité <span class="math inline">\(\frac{1}{2}\)</span>. Que vaut <span class="math inline">\(\sigma(X)\)</span> ?</p>
+</div>
+<div class="ae-prop ae-bonne">
+<div class="ae-r">
+<p><span class="math inline">\(2\)</span></p>
+</div>
+<div class="ae-fb">
+<p>Oui : <span class="math inline">\(E(X) = 2\)</span>, <span class="math inline">\(\sum p_{i} x_{i}^{2} = 8\)</span>, <span class="math inline">\(V(X) = 8 - 4 = 4\)</span>, <span class="math inline">\(\sigma(X) = 2\)</span> (<a href="./ch1-variables-aleatoires/4-variance-et-ecart-type.html#propriete-1-2">propriété 1.2</a>).</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p><span class="math inline">\(4\)</span></p>
+</div>
+<div class="ae-fb">
+<p>C’est la variance. L’écart-type est sa racine carrée.</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p><span class="math inline">\(\sqrt{8} \approx 2{,}83\)</span></p>
+</div>
+<div class="ae-fb">
+<p>Tu as oublié de retirer <span class="math inline">\(E(X)^{2}\)</span> : <span class="math inline">\(V(X) = \sum p_{i} x_{i}^{2} - E(X)^{2}\)</span>.</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p><span class="math inline">\(\sqrt{6} \approx 2{,}45\)</span></p>
+</div>
+<div class="ae-fb">
+<p>Tu as retiré <span class="math inline">\(E(X) = 2\)</span> au lieu de <span class="math inline">\(E(X)^{2} = 4\)</span>.</p>
+</div>
+</div>
+</div>
+<div class="ae-q" data-ae-id="c1-sigma-interpreter" data-type="qcm" data-section="sec-c1-variance" data-obj="C5" data-niveau="2" data-id="6UAA2.q.c1-sigma-interpreter" data-tags="" data-ordre="melange">
+<div class="ae-enonce">
+<p>Deux jeux A et B ont le même gain net espéré ; <span class="math inline">\(\sigma_{A} = 1\)</span> € et <span class="math inline">\(\sigma_{B} = 20\)</span> €. Quelle affirmation est correcte ?</p>
+</div>
+<div class="ae-prop ae-bonne">
+<div class="ae-r">
+<p>Le jeu B est plus risqué : ses gains s’écartent beaucoup plus de la moyenne.</p>
+</div>
+<div class="ae-fb">
+<p>Oui : l’écart-type mesure la dispersion autour de l’espérance, donc le risque (<a href="./ch1-variables-aleatoires/4-variance-et-ecart-type.html#remarque-1-7">remarque 1.7</a>).</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p>Le jeu B rapporte plus en moyenne.</p>
+</div>
+<div class="ae-fb">
+<p>Les espérances sont égales. L’écart-type ne dit rien de la moyenne.</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p>Le jeu A est équitable.</p>
+</div>
+<div class="ae-fb">
+<p>Rien ne le dit : un jeu est équitable si <span class="math inline">\(E(X) = 0\)</span>. L’écart-type mesure seulement la dispersion.</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p>Au jeu A, le gain net est toujours à moins de 1 € de l’espérance.</p>
+</div>
+<div class="ae-fb">
+<p>L’écart-type n’est pas une borne. Sans autre information, on sait seulement que la probabilité d’être à moins de <span class="math inline">\(2 \sigma\)</span> de l’espérance vaut au moins 75 % (Tchebychev, <a href="./ch1-variables-aleatoires/4-variance-et-ecart-type.html#remarque-1-9">remarque 1.9</a>).</p>
+</div>
+</div>
+</div>
+<div class="ae-q" data-ae-id="c1-grand-nombre" data-type="ouverte" data-section="sec-c1-variance" data-obj="C5" data-niveau="3" data-id="6UAA2.q.c1-grand-nombre" data-tags="" data-forme="courte">
+<div class="ae-enonce">
+<p>Pour un dé, <span class="math inline">\(E(X) = 3{,}5\)</span> et <span class="math inline">\(\sigma(X) \approx 1{,}71\)</span>. Entre quelles valeurs se trouve, dans la grande majorité des cas, la moyenne de 400 lancers ?</p>
+</div>
+<div class="ae-rep">
+<p><span class="math inline">\(2 \sigma / \sqrt{n} \approx 2 \cdot 1{,}71 / 20 \approx 0{,}17\)</span> : la moyenne est, dans environ 95 % des cas, entre <span class="math inline">\(3{,}33\)</span> et <span class="math inline">\(3{,}67\)</span> (remarque 1.9).</p>
+</div>
+<div class="ae-crit">
+<p>J’ai utilisé l’écart <span class="math inline">\(2 \sigma / \sqrt{n}\)</span> avec <span class="math inline">\(\sqrt{400} = 20\)</span>.</p>
+</div>
+<div class="ae-crit">
+<p>J’ai donné un intervalle centré sur <span class="math inline">\(3{,}5\)</span>, d’environ <span class="math inline">\(3{,}33\)</span> à <span class="math inline">\(3{,}67\)</span>.</p>
+</div>
+</div>
+<div class="ae-q" data-ae-id="c1-uniforme-de4" data-type="qcm" data-section="sec-c1-uniforme" data-obj="A2" data-niveau="2" data-id="6UAA2.q.c1-uniforme-de4" data-tags="" data-ordre="melange">
+<div class="ae-enonce">
+<p>Un dé équilibré à 4 faces porte les nombres 1, 2, 3, 4 ; <span class="math inline">\(X\)</span> est le nombre obtenu. Que valent <span class="math inline">\(E(X)\)</span> et <span class="math inline">\(V(X)\)</span> ?</p>
+</div>
+<div class="ae-prop ae-bonne">
+<div class="ae-r">
+<p><span class="math inline">\(E(X) = 2{,}5\)</span> et <span class="math inline">\(V(X) = 1{,}25\)</span></p>
+</div>
+<div class="ae-fb">
+<p>Oui : <span class="math inline">\(E(X) = \frac{10}{4}\)</span>, <span class="math inline">\(\sum p_{i} x_{i}^{2} = \frac{30}{4} = 7{,}5\)</span>, <span class="math inline">\(V(X) = 7{,}5 - 6{,}25\)</span> (<a href="./ch1-variables-aleatoires/5-loi-uniforme-le-de.html#exemple-1-6">exemple 1.6</a>).</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p><span class="math inline">\(E(X) = 2{,}5\)</span> et <span class="math inline">\(V(X) = 7{,}5\)</span></p>
+</div>
+<div class="ae-fb">
+<p><span class="math inline">\(7{,}5\)</span> est <span class="math inline">\(\sum p_{i} x_{i}^{2}\)</span> : il faut encore retirer <span class="math inline">\(E(X)^{2} = 6{,}25\)</span>.</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p><span class="math inline">\(E(X) = 2{,}5\)</span> et <span class="math inline">\(V(X) \approx 1{,}12\)</span></p>
+</div>
+<div class="ae-fb">
+<p><span class="math inline">\(1{,}12\)</span> est l’écart-type <span class="math inline">\(\sqrt{1{,}25}\)</span>, pas la variance.</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p><span class="math inline">\(E(X) = 2\)</span> et <span class="math inline">\(V(X) = 1{,}25\)</span></p>
+</div>
+<div class="ae-fb">
+<p>L’espérance n’est pas forcément une valeur possible : <span class="math inline">\(\frac{1 + 2 + 3 + 4}{4} = 2{,}5\)</span>.</p>
+</div>
+</div>
+</div>
+<div class="ae-q" data-ae-id="c1-uniforme-reconnaitre" data-type="qcm" data-section="sec-c1-uniforme" data-obj="C1" data-niveau="1" data-id="6UAA2.q.c1-uniforme-reconnaitre" data-tags="" data-ordre="melange">
+<div class="ae-enonce">
+<p>Laquelle de ces variables aléatoires suit une loi uniforme ?</p>
+</div>
+<div class="ae-prop ae-bonne">
+<div class="ae-r">
+<p>Le numéro d’une boule tirée au hasard parmi 10 boules numérotées de 1 à 10.</p>
+</div>
+<div class="ae-fb">
+<p>Oui : 10 valeurs, chacune de probabilité <span class="math inline">\(\frac{1}{10}\)</span> (<a href="./ch1-variables-aleatoires/5-loi-uniforme-le-de.html#definition-1-8">définition 1.8</a>).</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p>La somme de deux dés.</p>
+</div>
+<div class="ae-fb">
+<p>Les sommes ne sont pas équiprobables : 7 sort six fois plus souvent que 2 (<a href="./ch1-variables-aleatoires/1-variable-aleatoire-et-loi-finie.html#exemple-1-1">exemple 1.1</a>).</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p>Le nombre de « pile » en deux lancers d’une pièce.</p>
+</div>
+<div class="ae-fb">
+<p><span class="math inline">\(P(X = 1) = \frac{1}{2}\)</span>, mais <span class="math inline">\(P(X = 0) = P(X = 2) = \frac{1}{4}\)</span> : les valeurs ne sont pas équiprobables.</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p>Le rang du premier 6 quand on lance un dé.</p>
+</div>
+<div class="ae-fb">
+<p>Ses probabilités diminuent (<span class="math inline">\(\frac{1}{6}\)</span>, <span class="math inline">\(\frac{5}{36}\)</span>…), et il a une infinité de valeurs (<a href="./ch1-variables-aleatoires/1-variable-aleatoire-et-loi-finie.html#exemple-1-2">exemple 1.2</a>).</p>
+</div>
+</div>
+</div>
+<div class="ae-q" data-ae-id="c2-schema-sans-remise" data-type="qcm" data-section="sec-c2-bernoulli" data-obj="C1" data-niveau="1" data-id="6UAA2.q.c2-schema-sans-remise" data-tags="" data-ordre="melange">
+<div class="ae-enonce">
+<p>Une urne contient 3 boules rouges et 2 bleues. On tire 3 boules <em>sans remise</em> et on note à chaque tirage si la boule est rouge. Est-ce un schéma de Bernoulli ?</p>
+</div>
+<div class="ae-prop ae-bonne">
+<div class="ae-r">
+<p>Non : les tirages ne sont pas indépendants.</p>
+</div>
+<div class="ae-fb">
+<p>Exact : sans remise, la probabilité de « rouge » au 2<sup>e</sup> tirage dépend du 1<sup>er</sup> (<span class="math inline">\(\frac{2}{4}\)</span> ou <span class="math inline">\(\frac{3}{4}\)</span>) ; voir la <a href="./ch2-loi-binomiale/1-epreuve-et-schema-de-bernoulli.html#definition-2-2">définition 2.2</a> et l’exercice 3.3 de proba.</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p>Oui : chaque tirage a deux issues, rouge ou bleue.</p>
+</div>
+<div class="ae-fb">
+<p>Deux issues ne suffisent pas : il faut aussi des épreuves identiques et indépendantes (<a href="./ch2-loi-binomiale/1-epreuve-et-schema-de-bernoulli.html#definition-2-2">définition 2.2</a>).</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p>Oui, avec <span class="math inline">\(p = \frac{3}{5}\)</span> à chaque tirage.</p>
+</div>
+<div class="ae-fb">
+<p><span class="math inline">\(\frac{3}{5}\)</span> n’est la probabilité de « rouge » qu’au premier tirage ; ensuite, elle dépend des boules déjà tirées.</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p>Non, car il y a plus de rouges que de bleues.</p>
+</div>
+<div class="ae-fb">
+<p>La composition de l’urne n’empêche rien (<span class="math inline">\(p\)</span> peut valoir <span class="math inline">\(\frac{3}{5}\)</span>) : c’est l’absence de remise qui rend les tirages dépendants.</p>
+</div>
+</div>
+</div>
+<div class="ae-q" data-ae-id="c2-bernoulli-de" data-type="qcm" data-section="sec-c2-bernoulli" data-obj="C1" data-niveau="1" data-id="6UAA2.q.c2-bernoulli-de" data-tags="" data-ordre="melange">
+<div class="ae-enonce">
+<p>On lance un dé équilibré et on appelle « succès » l’événement « obtenir 5 ou 6 ». Quelle est la probabilité <span class="math inline">\(q\)</span> de l’échec ?</p>
+</div>
+<div class="ae-prop ae-bonne">
+<div class="ae-r">
+<p><span class="math inline">\(\frac{2}{3}\)</span></p>
+</div>
+<div class="ae-fb">
+<p>Oui : <span class="math inline">\(p = \frac{2}{6} = \frac{1}{3}\)</span>, donc <span class="math inline">\(q = 1 - p = \frac{2}{3}\)</span> (<a href="./ch2-loi-binomiale/1-epreuve-et-schema-de-bernoulli.html#definition-2-1">définition 2.1</a>).</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p><span class="math inline">\(\frac{1}{3}\)</span></p>
+</div>
+<div class="ae-fb">
+<p>C’est <span class="math inline">\(p\)</span>, la probabilité du succès. L’échec a la probabilité <span class="math inline">\(q = 1 - p\)</span>.</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p><span class="math inline">\(\frac{1}{2}\)</span></p>
+</div>
+<div class="ae-fb">
+<p>Deux issues (succès, échec) ne veulent pas dire deux issues équiprobables : « 5 ou 6 » ne compte que 2 faces sur 6.</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p><span class="math inline">\(\frac{5}{6}\)</span></p>
+</div>
+<div class="ae-fb">
+<p>C’est la probabilité de « ne pas obtenir 6 ». Ici, le succès compte deux faces : 5 et 6.</p>
+</div>
+</div>
+</div>
+<div class="ae-q" data-ae-id="c2-formule-exposants" data-type="qcm" data-section="sec-c2-binomiale" data-obj="A3" data-niveau="1" data-id="6UAA2.q.c2-formule-exposants" data-tags="" data-ordre="melange">
+<div class="ae-enonce">
+<p><span class="math inline">\(X\)</span> suit la loi <span class="math inline">\(B(6 ; 0{,}3)\)</span>. Quelle expression donne <span class="math inline">\(P(X = 2)\)</span> ?</p>
+</div>
+<div class="ae-prop ae-bonne">
+<div class="ae-r">
+<p><span class="math inline">\(C_{6}^{2} \cdot 0{,}3^{2} \cdot 0{,}7^{4}\)</span></p>
+</div>
+<div class="ae-fb">
+<p>Oui : <span class="math inline">\(C_{n}^{k} p^{k} q^{n-k}\)</span> avec <span class="math inline">\(n = 6\)</span>, <span class="math inline">\(k = 2\)</span> (<a href="./ch2-loi-binomiale/2-la-loi-binomiale.html#propriete-2-1">propriété 2.1</a>).</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p><span class="math inline">\(0{,}3^{2} \cdot 0{,}7^{4}\)</span></p>
+</div>
+<div class="ae-fb">
+<p>C’est la probabilité d’<em>un</em> chemin. Il y a <span class="math inline">\(C_{6}^{2} = 15\)</span> chemins à 2 succès (<a href="./ch2-loi-binomiale/2-la-loi-binomiale.html#remarque-2-3">remarque 2.3</a>).</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p><span class="math inline">\(C_{6}^{2} \cdot 0{,}3^{4} \cdot 0{,}7^{2}\)</span></p>
+</div>
+<div class="ae-fb">
+<p>Les exposants sont inversés : <span class="math inline">\(p\)</span> est élevé au nombre de succès, <span class="math inline">\(k = 2\)</span>.</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p><span class="math inline">\(C_{6}^{2} \cdot 0{,}3^{2}\)</span></p>
+</div>
+<div class="ae-fb">
+<p>Il manque les 4 échecs, de probabilité <span class="math inline">\(0{,}7\)</span> chacun.</p>
+</div>
+</div>
+</div>
+<div class="ae-q" data-ae-id="c2-galton-chemins" data-type="qcm" data-section="sec-c2-binomiale" data-obj="A3" data-niveau="2" data-id="6UAA2.q.c2-galton-chemins" data-tags="" data-ordre="melange">
+<div class="ae-enonce">
+<p>Sur une planche de Galton à 4 rangées de clous (<span class="math inline">\(p = \frac{1}{2}\)</span>), combien de chemins mènent à la case <span class="math inline">\(k = 2\)</span>, et quelle est la probabilité d’y arriver ?</p>
+</div>
+<div class="ae-prop ae-bonne">
+<div class="ae-r">
+<p>6 chemins ; <span class="math inline">\(\frac{6}{16} = 0{,}375\)</span></p>
+</div>
+<div class="ae-fb">
+<p>Oui : <span class="math inline">\(C_{4}^{2} = 6\)</span> (triangle de Pascal : 1, 4, 6, 4, 1) et chaque chemin a la probabilité <span class="math inline">\((\frac{1}{2})^{4} = \frac{1}{16}\)</span> (<a href="./ch2-loi-binomiale/2-la-loi-binomiale.html#exemple-2-1">exemple 2.1</a>).</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p>2 chemins ; <span class="math inline">\(\frac{2}{16}\)</span></p>
+</div>
+<div class="ae-fb">
+<p>Il y a plus de deux façons de dévier 2 fois à droite en 4 clous : DDGG, DGDG, DGGD, GDDG, GDGD, GGDD.</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p>6 chemins ; <span class="math inline">\(\frac{1}{5}\)</span></p>
+</div>
+<div class="ae-fb">
+<p>Les 5 cases ne sont pas équiprobables : on divise par les <span class="math inline">\(2^{4} = 16\)</span> chemins équiprobables.</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p>4 chemins ; <span class="math inline">\(\frac{4}{16}\)</span></p>
+</div>
+<div class="ae-fb">
+<p>4 est <span class="math inline">\(C_{4}^{1}\)</span> (une seule déviation à droite). Pour la case 2, c’est <span class="math inline">\(C_{4}^{2}\)</span>.</p>
+</div>
+</div>
+</div>
+<div class="ae-q" data-ae-id="c2-trois-enfants" data-type="ouverte" data-section="sec-c2-binomiale" data-obj="A3 T1" data-niveau="2" data-id="6UAA2.q.c2-trois-enfants" data-tags="" data-forme="longue">
+<div class="ae-enonce">
+<p>Dans un pays, la probabilité qu’un nouveau-né soit une fille vaut <span class="math inline">\(0{,}49\)</span>. On suppose les naissances indépendantes. Une famille a 4 enfants. Calcule la probabilité qu’elle ait exactement 2 filles.</p>
+</div>
+<div class="ae-rep">
+<p><span class="math inline">\(X\)</span> = nombre de filles suit <span class="math inline">\(B(4 ; 0{,}49)\)</span>. <span class="math inline">\(P(X = 2) = C_{4}^{2} \cdot 0{,}49^{2} \cdot 0{,}51^{2} = 6 \cdot 0{,}2401 \cdot 0{,}2601 \approx 0{,}375\)</span>.</p>
+</div>
+<div class="ae-crit">
+<p>J’ai défini <span class="math inline">\(X\)</span> et donné sa loi, avec <span class="math inline">\(n = 4\)</span> et <span class="math inline">\(p = 0{,}49\)</span>.</p>
+</div>
+<div class="ae-crit">
+<p>J’ai utilisé <span class="math inline">\(C_{4}^{2} = 6\)</span> (le nombre de chemins).</p>
+</div>
+<div class="ae-crit">
+<p>J’ai trouvé <span class="math inline">\(P(X = 2) \approx 0{,}375\)</span>.</p>
+</div>
+</div>
+<div class="ae-q" data-ae-id="c2-au-moins-un" data-type="qcm" data-section="sec-c2-calculer" data-obj="A3" data-niveau="1" data-id="6UAA2.q.c2-au-moins-un" data-tags="" data-ordre="melange">
+<div class="ae-enonce">
+<p><span class="math inline">\(X\)</span> suit la loi <span class="math inline">\(B(5 ; 0{,}1)\)</span>. Que vaut <span class="math inline">\(P(X \geq 1)\)</span> ?</p>
+</div>
+<div class="ae-prop ae-bonne">
+<div class="ae-r">
+<p><span class="math inline">\(1 - 0{,}9^{5} \approx 0{,}4095\)</span></p>
+</div>
+<div class="ae-fb">
+<p>Oui : le contraire de « au moins un » est « aucun », <span class="math inline">\(P(X = 0) = q^{n}\)</span> (<a href="./ch2-loi-binomiale/3-calculer-au-moins-un-table.html#remarque-2-4">remarque 2.4</a>).</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p><span class="math inline">\(5 \cdot 0{,}1 = 0{,}5\)</span></p>
+</div>
+<div class="ae-fb">
+<p>Additionner <span class="math inline">\(p\)</span> cinq fois compte plusieurs fois les cas à plusieurs succès (et donnerait plus de 1 avec 11 épreuves). Passe par « aucun ».</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p><span class="math inline">\(1 - 0{,}1^{5}\)</span></p>
+</div>
+<div class="ae-fb">
+<p><span class="math inline">\(0{,}1^{5}\)</span> est la probabilité de 5 succès. « Aucun succès », c’est 5 échecs : <span class="math inline">\(0{,}9^{5}\)</span>.</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p><span class="math inline">\(0{,}9^{5} \approx 0{,}5905\)</span></p>
+</div>
+<div class="ae-fb">
+<p>C’est <span class="math inline">\(P(X = 0)\)</span>, « aucun succès » : il faut encore prendre le contraire.</p>
+</div>
+</div>
+</div>
+<div class="ae-q" data-ae-id="c2-table-au-moins" data-type="qcm" data-section="sec-c2-calculer" data-obj="A3 A1" data-niveau="2" data-id="6UAA2.q.c2-table-au-moins" data-tags="" data-ordre="melange">
+<div class="ae-enonce">
+<p><span class="math inline">\(X\)</span> suit <span class="math inline">\(B(10 ; 0{,}3)\)</span> et la table A2 donne <span class="math inline">\(P(X \leq 3) \approx 0{,}6496\)</span> et <span class="math inline">\(P(X \leq 4) \approx 0{,}8497\)</span>. Que vaut <span class="math inline">\(P(X \geq 4)\)</span> ?</p>
+</div>
+<div class="ae-prop ae-bonne">
+<div class="ae-r">
+<p><span class="math inline">\(0{,}3504\)</span></p>
+</div>
+<div class="ae-fb">
+<p>Oui : <span class="math inline">\(P(X \geq 4) = 1 - P(X \leq 3)\)</span> (cadre « Lire la table »).</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p><span class="math inline">\(0{,}1503\)</span></p>
+</div>
+<div class="ae-fb">
+<p>C’est <span class="math inline">\(1 - P(X \leq 4) = P(X \geq 5)\)</span> : la valeur 4 doit rester dans « au moins 4 ».</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p><span class="math inline">\(0{,}8497\)</span></p>
+</div>
+<div class="ae-fb">
+<p>C’est <span class="math inline">\(P(X \leq 4)\)</span>, « au plus 4 », pas « au moins 4 ».</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p><span class="math inline">\(0{,}6496\)</span></p>
+</div>
+<div class="ae-fb">
+<p>C’est <span class="math inline">\(P(X \leq 3)\)</span>, le contraire de l’événement demandé.</p>
+</div>
+</div>
+</div>
+<div class="ae-q" data-ae-id="c2-echecs" data-type="qcm" data-section="sec-c2-calculer" data-obj="A3" data-niveau="2" data-id="6UAA2.q.c2-echecs" data-tags="" data-ordre="melange">
+<div class="ae-enonce">
+<p><span class="math inline">\(X\)</span> suit <span class="math inline">\(B(8 ; 0{,}75)\)</span>. Pour lire <span class="math inline">\(P(X = 6)\)</span> dans la table, on utilise :</p>
+</div>
+<div class="ae-prop ae-bonne">
+<div class="ae-r">
+<p><span class="math inline">\(Y = 8 - X\)</span>, de loi <span class="math inline">\(B(8 ; 0{,}25)\)</span>, et <span class="math inline">\(P(Y = 2)\)</span></p>
+</div>
+<div class="ae-fb">
+<p>Oui : 6 succès, c’est 2 échecs (<a href="./ch2-loi-binomiale/3-calculer-au-moins-un-table.html#propriete-2-2">propriété 2.2</a>).</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p><span class="math inline">\(B(8 ; 0{,}25)\)</span> et la ligne <span class="math inline">\(k = 6\)</span></p>
+</div>
+<div class="ae-fb">
+<p>Pour <span class="math inline">\(Y\)</span>, la ligne est le nombre d’échecs : <span class="math inline">\(8 - 6 = 2\)</span>.</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p><span class="math inline">\(B(6 ; 0{,}25)\)</span> et la ligne <span class="math inline">\(k = 2\)</span></p>
+</div>
+<div class="ae-fb">
+<p>Le nombre d’épreuves ne change pas : <span class="math inline">\(n = 8\)</span>.</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p><span class="math inline">\(1 - P(X = 6)\)</span> avec <span class="math inline">\(p = 0{,}25\)</span></p>
+</div>
+<div class="ae-fb">
+<p>Passer aux échecs n’est pas prendre le contraire : <span class="math inline">\(P(X = 6) = P(Y = 2)\)</span>, sans « <span class="math inline">\(1 -\)</span> ».</p>
+</div>
+</div>
+</div>
+<div class="ae-q" data-ae-id="c2-esperance" data-type="qcm" data-section="sec-c2-esperance" data-obj="A2 C5" data-niveau="1" data-id="6UAA2.q.c2-esperance" data-tags="" data-ordre="melange">
+<div class="ae-enonce">
+<p>Un tireur atteint la cible avec la probabilité <span class="math inline">\(0{,}8\)</span> ; il tire 15 fois, ses tirs étant indépendants. Combien de tirs réussis peut-il espérer en moyenne ?</p>
+</div>
+<div class="ae-prop ae-bonne">
+<div class="ae-r">
+<p>12</p>
+</div>
+<div class="ae-fb">
+<p>Oui : <span class="math inline">\(E(X) = n p = 15 \cdot 0{,}8 = 12\)</span> (<a href="./ch2-loi-binomiale/4-esperance-et-ecart-type-dune.html#propriete-2-3">propriété 2.3</a>).</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p><span class="math inline">\(2{,}4\)</span></p>
+</div>
+<div class="ae-fb">
+<p>C’est <span class="math inline">\(n p q\)</span>, la variance. L’espérance est <span class="math inline">\(n p\)</span>.</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p><span class="math inline">\(1{,}55\)</span></p>
+</div>
+<div class="ae-fb">
+<p>C’est l’écart-type <span class="math inline">\(\sqrt{n p q}\)</span> : il mesure la dispersion autour de la moyenne.</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p>3</p>
+</div>
+<div class="ae-fb">
+<p>C’est le nombre moyen de tirs <em>ratés</em>, <span class="math inline">\(n q\)</span>.</p>
+</div>
+</div>
+</div>
+<div class="ae-q" data-ae-id="c2-ecart-type" data-type="qcm" data-section="sec-c2-esperance" data-obj="A2" data-niveau="1" data-id="6UAA2.q.c2-ecart-type" data-tags="" data-ordre="melange">
+<div class="ae-enonce">
+<p><span class="math inline">\(X\)</span> suit <span class="math inline">\(B(100 ; 0{,}2)\)</span>. Que vaut <span class="math inline">\(\sigma(X)\)</span> ?</p>
+</div>
+<div class="ae-prop ae-bonne">
+<div class="ae-r">
+<p>4</p>
+</div>
+<div class="ae-fb">
+<p>Oui : <span class="math inline">\(\sigma(X) = \sqrt{100 \cdot 0{,}2 \cdot 0{,}8} = \sqrt{16} = 4\)</span> (<a href="./ch2-loi-binomiale/4-esperance-et-ecart-type-dune.html#propriete-2-4">propriété 2.4</a>).</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p>16</p>
+</div>
+<div class="ae-fb">
+<p>C’est la variance <span class="math inline">\(n p q\)</span> ; l’écart-type en est la racine carrée.</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p>20</p>
+</div>
+<div class="ae-fb">
+<p>C’est l’espérance <span class="math inline">\(n p\)</span>.</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p><span class="math inline">\(\sqrt{20} \approx 4{,}47\)</span></p>
+</div>
+<div class="ae-fb">
+<p>Tu as oublié le facteur <span class="math inline">\(q = 0{,}8\)</span> : <span class="math inline">\(\sigma = \sqrt{n p q}\)</span>.</p>
+</div>
+</div>
+</div>
+<div class="ae-q" data-ae-id="c2-grand-nombre" data-type="qcm" data-section="sec-c2-esperance" data-obj="C5 C3" data-niveau="3" data-id="6UAA2.q.c2-grand-nombre" data-tags="" data-ordre="melange">
+<div class="ae-enonce">
+<p>On estime une proportion <span class="math inline">\(p\)</span> par la fréquence <span class="math inline">\(X / n\)</span> observée sur <span class="math inline">\(n\)</span> essais indépendants. Combien d’essais faut-il pour diviser l’écart-type de la fréquence par 10 ?</p>
+</div>
+<div class="ae-prop ae-bonne">
+<div class="ae-r">
+<p>100 fois plus d’essais</p>
+</div>
+<div class="ae-fb">
+<p>Oui : <span class="math inline">\(\sigma(X / n) = \sqrt{p q / n}\)</span> ; diviser par 10 demande de multiplier <span class="math inline">\(n\)</span> par <span class="math inline">\(10^{2}\)</span> (<a href="./ch2-loi-binomiale/4-esperance-et-ecart-type-dune.html#remarque-2-7">remarque 2.7</a>).</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p>10 fois plus d’essais</p>
+</div>
+<div class="ae-fb">
+<p>L’écart-type ne diminue qu’en <span class="math inline">\(1 / \sqrt{n}\)</span> : 10 fois plus d’essais le divisent par <span class="math inline">\(\sqrt{10} \approx 3{,}2\)</span> seulement.</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p>10 essais de plus</p>
+</div>
+<div class="ae-fb">
+<p>Ajouter un nombre fixe d’essais ne suffit pas : c’est le <em>facteur</em> sur <span class="math inline">\(n\)</span> qui compte.</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p>C’est impossible : la fréquence reste toujours aussi dispersée.</p>
+</div>
+<div class="ae-fb">
+<p>La fréquence se concentre autour de <span class="math inline">\(p\)</span> quand <span class="math inline">\(n\)</span> grandit (loi des grands nombres), en <span class="math inline">\(1 / \sqrt{n}\)</span>.</p>
+</div>
+</div>
+</div>
+<div class="ae-q" data-ae-id="c2-reconnaitre" data-type="qcm" data-section="sec-c2-reconnaitre" data-obj="C1 T1" data-niveau="2" data-id="6UAA2.q.c2-reconnaitre" data-tags="" data-ordre="melange">
+<div class="ae-enonce">
+<p>Dans laquelle de ces situations <span class="math inline">\(X\)</span> suit-elle une loi binomiale ?</p>
+</div>
+<div class="ae-prop ae-bonne">
+<div class="ae-r">
+<p>On lance 12 fois une pièce équilibrée ; <span class="math inline">\(X\)</span> = nombre de « face ».</p>
+</div>
+<div class="ae-fb">
+<p>Oui : <span class="math inline">\(n = 12\)</span> épreuves identiques et indépendantes, <span class="math inline">\(p = \frac{1}{2}\)</span> : <span class="math inline">\(B(12 ; 0{,}5)\)</span> (<a href="./ch2-loi-binomiale/5-reconnaitre-une-loi-binomiale-problemes.html#remarque-2-8">remarque 2.8</a>).</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p>On tire 4 cartes sans remise dans un jeu de 32 ; <span class="math inline">\(X\)</span> = nombre d’as.</p>
+</div>
+<div class="ae-fb">
+<p>Sans remise, la probabilité de tirer un as change d’un tirage à l’autre : les tirages ne sont pas indépendants.</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p>On lance un dé jusqu’à obtenir 6 ; <span class="math inline">\(X\)</span> = nombre de lancers.</p>
+</div>
+<div class="ae-fb">
+<p>Le nombre d’épreuves n’est pas fixé à l’avance, et <span class="math inline">\(X\)</span> ne compte pas des succès (exemple 1.2 : loi dénombrable).</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p>On lance 10 fois un dé ; <span class="math inline">\(X\)</span> = somme des points.</p>
+</div>
+<div class="ae-fb">
+<p><span class="math inline">\(X\)</span> ne compte pas des succès : chaque lancer a six issues et on additionne les points.</p>
+</div>
+</div>
+</div>
+<div class="ae-q" data-ae-id="c2-parametres" data-type="ouverte" data-section="sec-c2-reconnaitre" data-obj="C1 A3" data-niveau="2" data-id="6UAA2.q.c2-parametres" data-tags="" data-forme="longue">
+<div class="ae-enonce">
+<p>Une usine produit des ampoules dont 5 % sont défectueuses. On prélève au hasard 10 ampoules dans un très grand stock. Justifie que le nombre <span class="math inline">\(X\)</span> d’ampoules défectueuses suit (approximativement) une loi binomiale, donne ses paramètres et calcule <span class="math inline">\(P(X = 0)\)</span> avec la table.</p>
+</div>
+<div class="ae-rep">
+<p>Chaque ampoule est défectueuse ou non (deux issues), avec la même probabilité <span class="math inline">\(0{,}05\)</span> ; 10 ampoules prélevées dans un très grand stock : les prélèvements sont presque indépendants. <span class="math inline">\(X\)</span> suit <span class="math inline">\(B(10 ; 0{,}05)\)</span>. Table A1 : <span class="math inline">\(P(X = 0) \approx 0{,}5987\)</span>.</p>
+</div>
+<div class="ae-crit">
+<p>J’ai vérifié les conditions : deux issues, même <span class="math inline">\(p\)</span>, <span class="math inline">\(n\)</span> fixé, indépendance (approchée : très grand stock).</p>
+</div>
+<div class="ae-crit">
+<p>J’ai donné <span class="math inline">\(n = 10\)</span> et <span class="math inline">\(p = 0{,}05\)</span>.</p>
+</div>
+<div class="ae-crit">
+<p>J’ai lu <span class="math inline">\(P(X = 0) \approx 0{,}5987\)</span>.</p>
+</div>
+</div>
+<div class="ae-q" data-ae-id="c2-me-reconnaitre" data-type="qcm" data-section="sec-c2-reconnaitre" data-obj="C1" data-niveau="1" data-id="6UAA2.q.c2-me-reconnaitre" data-tags="" data-ordre="melange">
+<div class="ae-enonce">
+<p>Un élève répond au hasard aux 8 questions d’un QCM ; chaque question propose 5 réponses, dont une seule est correcte. Le nombre <span class="math inline">\(X\)</span> de bonnes réponses suit :</p>
+</div>
+<div class="ae-prop ae-bonne">
+<div class="ae-r">
+<p><span class="math inline">\(B(8 ; 0{,}2)\)</span></p>
+</div>
+<div class="ae-fb">
+<p>Oui : 8 questions indépendantes, probabilité <span class="math inline">\(\frac{1}{5}\)</span> de répondre juste à chacune.</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p><span class="math inline">\(B(5 ; 0{,}2)\)</span></p>
+</div>
+<div class="ae-fb">
+<p><span class="math inline">\(n\)</span> est le nombre d’épreuves (les 8 questions), pas le nombre de réponses proposées.</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p><span class="math inline">\(B(8 ; 0{,}8)\)</span></p>
+</div>
+<div class="ae-fb">
+<p><span class="math inline">\(0{,}8\)</span> est la probabilité de se tromper. <span class="math inline">\(X\)</span> compte les bonnes réponses : <span class="math inline">\(p = 0{,}2\)</span>.</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p><span class="math inline">\(B(8 ; 0{,}5)\)</span></p>
+</div>
+<div class="ae-fb">
+<p>« Juste ou faux » a deux issues, mais elles ne sont pas équiprobables : une seule réponse juste sur 5.</p>
+</div>
+</div>
+</div>
+<div class="ae-q" data-ae-id="c2-me-non-binomiale" data-type="qcm" data-section="sec-c2-reconnaitre" data-obj="C1" data-niveau="2" data-id="6UAA2.q.c2-me-non-binomiale" data-tags="" data-ordre="melange">
+<div class="ae-enonce">
+<p>Un comité de 4 personnes est tiré au sort parmi 6 filles et 5 garçons ; <span class="math inline">\(X\)</span> = nombre de filles du comité. Pourquoi <span class="math inline">\(X\)</span> ne suit-elle pas une loi binomiale ?</p>
+</div>
+<div class="ae-prop ae-bonne">
+<div class="ae-r">
+<p>Le tirage se fait sans remise : les épreuves ne sont pas indépendantes.</p>
+</div>
+<div class="ae-fb">
+<p>Oui : après une fille tirée, il reste 5 filles sur 10 personnes ; <span class="math inline">\(p\)</span> change (exercice 2.16 de proba, <a href="./ch2-loi-binomiale/5-reconnaitre-une-loi-binomiale-problemes.html#remarque-2-8">remarque 2.8</a>).</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p>Il y a plus de deux issues.</p>
+</div>
+<div class="ae-fb">
+<p>Chaque tirage a deux issues : fille ou garçon. Ce n’est pas la condition qui manque.</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p>Le nombre de tirages n’est pas fixé.</p>
+</div>
+<div class="ae-fb">
+<p>Il est fixé : 4 personnes.</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p>Elle suit bien la loi <span class="math inline">\(B(4 ; \frac{6}{11})\)</span>.</p>
+</div>
+<div class="ae-fb">
+<p><span class="math inline">\(\frac{6}{11}\)</span> n’est la probabilité de « fille » qu’au premier tirage : sans remise, elle change ensuite.</p>
+</div>
+</div>
+</div>
+<div class="ae-q" data-ae-id="c2-me-formule" data-type="qcm" data-section="sec-c2-binomiale" data-obj="A3" data-niveau="1" data-id="6UAA2.q.c2-me-formule" data-tags="" data-ordre="melange">
+<div class="ae-enonce">
+<p><span class="math inline">\(X\)</span> suit <span class="math inline">\(B(5 ; 0{,}4)\)</span>. Que vaut <span class="math inline">\(P(X = 2)\)</span>, arrondi à <span class="math inline">\(10^{-4}\)</span> ?</p>
+</div>
+<div class="ae-prop ae-bonne">
+<div class="ae-r">
+<p><span class="math inline">\(0{,}3456\)</span></p>
+</div>
+<div class="ae-fb">
+<p>Oui : <span class="math inline">\(C_{5}^{2} \cdot 0{,}4^{2} \cdot 0{,}6^{3} = 10 \cdot 0{,}16 \cdot 0{,}216 = 0{,}3456\)</span> (<a href="./ch2-loi-binomiale/2-la-loi-binomiale.html#propriete-2-1">propriété 2.1</a> ou table A1).</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p><span class="math inline">\(0{,}0346\)</span></p>
+</div>
+<div class="ae-fb">
+<p>Tu as oublié le facteur <span class="math inline">\(C_{5}^{2} = 10\)</span> (le nombre de chemins).</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p><span class="math inline">\(0{,}2304\)</span></p>
+</div>
+<div class="ae-fb">
+<p>Exposants inversés : <span class="math inline">\(C_{5}^{2} \cdot 0{,}4^{3} \cdot 0{,}6^{2}\)</span>. L’exposant de <span class="math inline">\(p\)</span> est le nombre de succès, 2.</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p><span class="math inline">\(0{,}6826\)</span></p>
+</div>
+<div class="ae-fb">
+<p>C’est <span class="math inline">\(P(X \leq 2)\)</span> (table A2), pas <span class="math inline">\(P(X = 2)\)</span>.</p>
+</div>
+</div>
+</div>
+<div class="ae-q" data-ae-id="c2-me-table" data-type="qcm" data-section="sec-c2-calculer" data-obj="A3" data-niveau="2" data-id="6UAA2.q.c2-me-table" data-tags="" data-ordre="melange">
+<div class="ae-enonce">
+<p><span class="math inline">\(X\)</span> suit <span class="math inline">\(B(12 ; 0{,}25)\)</span>. La table A2 donne <span class="math inline">\(P(X \leq 2) \approx 0{,}3907\)</span>. Que vaut <span class="math inline">\(P(X \geq 3)\)</span> ?</p>
+</div>
+<div class="ae-prop ae-bonne">
+<div class="ae-r">
+<p><span class="math inline">\(0{,}6093\)</span></p>
+</div>
+<div class="ae-fb">
+<p>Oui : « au moins 3 » est le contraire de « au plus 2 » : <span class="math inline">\(1 - 0{,}3907\)</span>.</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p><span class="math inline">\(0{,}3907\)</span></p>
+</div>
+<div class="ae-fb">
+<p>C’est <span class="math inline">\(P(X \leq 2)\)</span>, l’événement contraire.</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p><span class="math inline">\(0{,}2581\)</span></p>
+</div>
+<div class="ae-fb">
+<p>C’est <span class="math inline">\(P(X = 3)\)</span> (table A1) : « au moins 3 » compte aussi 4, 5, …, 12 succès.</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p><span class="math inline">\(1 - P(X \leq 3)\)</span></p>
+</div>
+<div class="ae-fb">
+<p>Ce serait <span class="math inline">\(P(X \geq 4)\)</span> : la valeur 3 doit rester dans « au moins 3 ».</p>
+</div>
+</div>
+</div>
+<div class="ae-q" data-ae-id="c2-me-echecs" data-type="qcm" data-section="sec-c2-calculer" data-obj="A3" data-niveau="2" data-id="6UAA2.q.c2-me-echecs" data-tags="" data-ordre="melange">
+<div class="ae-enonce">
+<p><span class="math inline">\(X\)</span> suit <span class="math inline">\(B(10 ; 0{,}9)\)</span>. Avec quelle loi et quelle valeur lit-on <span class="math inline">\(P(X \geq 9)\)</span> dans la table A2 ?</p>
+</div>
+<div class="ae-prop ae-bonne">
+<div class="ae-r">
+<p><span class="math inline">\(Y\)</span> de loi <span class="math inline">\(B(10 ; 0{,}1)\)</span> et <span class="math inline">\(P(Y \leq 1)\)</span></p>
+</div>
+<div class="ae-fb">
+<p>Oui : au moins 9 succès, c’est au plus 1 échec (<a href="./ch2-loi-binomiale/3-calculer-au-moins-un-table.html#propriete-2-2">propriété 2.2</a>).</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p><span class="math inline">\(Y\)</span> de loi <span class="math inline">\(B(10 ; 0{,}1)\)</span> et <span class="math inline">\(P(Y \leq 9)\)</span></p>
+</div>
+<div class="ae-fb">
+<p>Pour <span class="math inline">\(Y\)</span>, on compte les échecs : <span class="math inline">\(10 - 9 = 1\)</span>.</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p><span class="math inline">\(Y\)</span> de loi <span class="math inline">\(B(10 ; 0{,}1)\)</span> et <span class="math inline">\(P(Y \geq 1)\)</span></p>
+</div>
+<div class="ae-fb">
+<p>L’inégalité se retourne : <span class="math inline">\(X \geq 9\)</span> équivaut à <span class="math inline">\(Y \leq 1\)</span>.</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p><span class="math inline">\(1 - P(X \leq 8)\)</span> lu dans la colonne <span class="math inline">\(0{,}90\)</span></p>
+</div>
+<div class="ae-fb">
+<p>La table s’arrête à <span class="math inline">\(p = 0{,}50\)</span> : il faut passer aux échecs.</p>
+</div>
+</div>
+</div>
+<div class="ae-q" data-ae-id="c2-me-esperance" data-type="qcm" data-section="sec-c2-esperance" data-obj="A2" data-niveau="1" data-id="6UAA2.q.c2-me-esperance" data-tags="" data-ordre="melange">
+<div class="ae-enonce">
+<p>Une machine produit 4 % de pièces défectueuses. Dans un lot de 50 pièces (choix indépendants), quel est le nombre moyen de pièces défectueuses, et l’écart-type ?</p>
+</div>
+<div class="ae-prop ae-bonne">
+<div class="ae-r">
+<p><span class="math inline">\(E(X) = 2\)</span> ; <span class="math inline">\(\sigma(X) \approx 1{,}39\)</span></p>
+</div>
+<div class="ae-fb">
+<p>Oui : <span class="math inline">\(E = 50 \cdot 0{,}04 = 2\)</span> et <span class="math inline">\(\sigma = \sqrt{50 \cdot 0{,}04 \cdot 0{,}96} = \sqrt{1{,}92} \approx 1{,}39\)</span> (<a href="./ch2-loi-binomiale/4-esperance-et-ecart-type-dune.html#propriete-2-3">propriétés 2.3 et 2.4</a>).</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p><span class="math inline">\(E(X) = 2\)</span> ; <span class="math inline">\(\sigma(X) = 1{,}92\)</span></p>
+</div>
+<div class="ae-fb">
+<p><span class="math inline">\(1{,}92\)</span> est la variance <span class="math inline">\(n p q\)</span> : prends sa racine carrée.</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p><span class="math inline">\(E(X) = 48\)</span> ; <span class="math inline">\(\sigma(X) \approx 1{,}39\)</span></p>
+</div>
+<div class="ae-fb">
+<p>48 est le nombre moyen de pièces <em>bonnes</em>, <span class="math inline">\(n q\)</span>.</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p><span class="math inline">\(E(X) = 2\)</span> ; <span class="math inline">\(\sigma(X) \approx 1{,}41\)</span></p>
+</div>
+<div class="ae-fb">
+<p><span class="math inline">\(\sqrt{2} \approx 1{,}41\)</span> oublie le facteur <span class="math inline">\(q = 0{,}96\)</span> : <span class="math inline">\(\sigma = \sqrt{n p q}\)</span>.</p>
+</div>
+</div>
+</div>
+<div class="ae-q" data-ae-id="c3-hauteur-rectangle" data-type="qcm" data-section="sec-c3-batons-courbe" data-obj="C4" data-niveau="1" data-id="6UAA2.q.c3-hauteur-rectangle" data-tags="" data-ordre="melange">
+<div class="ae-enonce">
+<p>Dans un histogramme des probabilités, un rectangle a pour largeur <span class="math inline">\(h = 0{,}5\)</span> et représente une probabilité de <span class="math inline">\(0{,}2\)</span>. Quelle est sa hauteur ?</p>
+</div>
+<div class="ae-prop ae-bonne">
+<div class="ae-r">
+<p><span class="math inline">\(0{,}4\)</span></p>
+</div>
+<div class="ae-fb">
+<p>Oui : l’<em>aire</em> du rectangle est la probabilité, donc hauteur <span class="math inline">\(= \frac{0{,}2}{0{,}5} = 0{,}4\)</span> (<a href="./ch3-lois-continues-a-den/1-des-batonnets-a-la-courbe.html#activite-3-1">activité 3.1</a>).</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p><span class="math inline">\(0{,}1\)</span></p>
+</div>
+<div class="ae-fb">
+<p>Tu as multiplié <span class="math inline">\(0{,}2 \cdot 0{,}5\)</span> : c’est l’aire qui vaut <span class="math inline">\(0{,}2\)</span>, pas la hauteur. Hauteur <span class="math inline">\(=\)</span> aire <span class="math inline">\(/\)</span> largeur.</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p><span class="math inline">\(0{,}2\)</span></p>
+</div>
+<div class="ae-fb">
+<p>La hauteur n’est égale à la probabilité que si la largeur vaut 1 (comme pour les bâtonnets).</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p><span class="math inline">\(0{,}7\)</span></p>
+</div>
+<div class="ae-fb">
+<p>On n’additionne pas largeur et probabilité. Aire <span class="math inline">\(=\)</span> largeur <span class="math inline">\(\times\)</span> hauteur.</p>
+</div>
+</div>
+</div>
+<div class="ae-q" data-ae-id="c3-valeur-exacte-mesure" data-type="qcm" data-section="sec-c3-batons-courbe" data-obj="C4" data-niveau="2" data-id="6UAA2.q.c3-valeur-exacte-mesure" data-tags="" data-ordre="melange">
+<div class="ae-enonce">
+<p>Un tour de poitrine noté « 40 pouces » dans le tableau de Quetelet signifie :</p>
+</div>
+<div class="ae-prop ae-bonne">
+<div class="ae-r">
+<p>un tour compris entre 39,5 et 40,5 pouces (valeur arrondie)</p>
+</div>
+<div class="ae-fb">
+<p>Oui : une mesure est arrondie ; la valeur exacte 40,000… a une probabilité nulle (<a href="./ch3-lois-continues-a-den/1-des-batonnets-a-la-courbe.html#activite-3-1">activité 3.1 e</a>).</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p>un tour d’exactement 40,000… pouces</p>
+</div>
+<div class="ae-fb">
+<p>Aucune mesure n’est exacte : « 40 » est une classe de largeur 1.</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p>un tour compris entre 40 et 41 pouces</p>
+</div>
+<div class="ae-fb">
+<p>La classe est centrée sur 40 : de 39,5 à 40,5.</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p>la moyenne des tours de poitrine</p>
+</div>
+<div class="ae-fb">
+<p>La moyenne vaut environ 39,83 pouces ; « 40 » est une valeur (une classe) du tableau.</p>
+</div>
+</div>
+</div>
+<div class="ae-q" data-ae-id="c3-aire-totale" data-type="qcm" data-section="sec-c3-densite" data-obj="C4" data-niveau="1" data-id="6UAA2.q.c3-aire-totale" data-tags="" data-ordre="melange">
+<div class="ae-enonce">
+<p>Laquelle de ces fonctions peut être une densité ? (Chacune vaut 0 en dehors de l’intervalle indiqué.)</p>
+</div>
+<div class="ae-prop ae-bonne">
+<div class="ae-r">
+<p><span class="math inline">\(f(x) = \frac{1}{4}\)</span> sur <span class="math inline">\([0 ; 4]\)</span></p>
+</div>
+<div class="ae-fb">
+<p>Oui : <span class="math inline">\(f \geq 0\)</span> et l’aire sous la courbe vaut <span class="math inline">\(4 \cdot \frac{1}{4} = 1\)</span> (<a href="./ch3-lois-continues-a-den/2-fonction-de-repartition-puis-loi.html#definition-3-1">définition 3.1</a>).</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p><span class="math inline">\(f(x) = \frac{1}{2}\)</span> sur <span class="math inline">\([0 ; 4]\)</span></p>
+</div>
+<div class="ae-fb">
+<p>L’aire vaut <span class="math inline">\(4 \cdot \frac{1}{2} = 2\)</span> : une densité a une aire totale égale à 1.</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p><span class="math inline">\(f(x) = x\)</span> sur <span class="math inline">\([0 ; 2]\)</span></p>
+</div>
+<div class="ae-fb">
+<p>Triangle de base 2 et de hauteur 2 : aire 2, pas 1.</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p><span class="math inline">\(f(x) = x - 1\)</span> sur <span class="math inline">\([0 ; 2]\)</span></p>
+</div>
+<div class="ae-fb">
+<p>Elle prend des valeurs négatives (entre 0 et 1) : une densité est toujours <span class="math inline">\(\geq 0\)</span>.</p>
+</div>
+</div>
+</div>
+<div class="ae-q" data-ae-id="c3-valeur-isolee" data-type="qcm" data-section="sec-c3-densite" data-obj="C4" data-niveau="1" data-id="6UAA2.q.c3-valeur-isolee" data-tags="" data-ordre="melange">
+<div class="ae-enonce">
+<p>Le temps d’attente <span class="math inline">\(X\)</span> d’un bus a pour densité <span class="math inline">\(f(x) = \frac{1}{10}\)</span> sur <span class="math inline">\([0 ; 10]\)</span> (0 ailleurs). Que vaut <span class="math inline">\(P(X = 5)\)</span> ?</p>
+</div>
+<div class="ae-prop ae-bonne">
+<div class="ae-r">
+<p><span class="math inline">\(0\)</span></p>
+</div>
+<div class="ae-fb">
+<p>Oui : pour une loi continue à densité, une valeur isolée a une probabilité nulle (<a href="./ch3-lois-continues-a-den/2-fonction-de-repartition-puis-loi.html#propriete-3-1">propriété 3.1</a>).</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p><span class="math inline">\(\frac{1}{10}\)</span></p>
+</div>
+<div class="ae-fb">
+<p>C’est <span class="math inline">\(f(5)\)</span>, une hauteur de densité, pas une probabilité. Une probabilité est une aire.</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p><span class="math inline">\(0{,}5\)</span></p>
+</div>
+<div class="ae-fb">
+<p>C’est <span class="math inline">\(F(5) = P(X \leq 5)\)</span>, pas <span class="math inline">\(P(X = 5)\)</span>.</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p>On ne peut pas le savoir</p>
+</div>
+<div class="ae-fb">
+<p>On le sait : un segment n’a pas d’aire, donc <span class="math inline">\(P(X = 5) = 0\)</span>.</p>
+</div>
+</div>
+</div>
+<div class="ae-q" data-ae-id="c3-intervalle-f" data-type="qcm" data-section="sec-c3-densite" data-obj="A3" data-niveau="2" data-id="6UAA2.q.c3-intervalle-f" data-tags="" data-ordre="melange">
+<div class="ae-enonce">
+<p>La fonction de répartition de <span class="math inline">\(X\)</span> vaut <span class="math inline">\(F(x) = \frac{x^{2}}{4}\)</span> sur <span class="math inline">\([0 ; 2]\)</span> (0 avant, 1 après). Que vaut <span class="math inline">\(P(1 \leq X \leq 2)\)</span> ?</p>
+</div>
+<div class="ae-prop ae-bonne">
+<div class="ae-r">
+<p><span class="math inline">\(\frac{3}{4}\)</span></p>
+</div>
+<div class="ae-fb">
+<p>Oui : <span class="math inline">\(F(2) - F(1) = 1 - \frac{1}{4} = \frac{3}{4}\)</span> (<a href="./ch3-lois-continues-a-den/2-fonction-de-repartition-puis-loi.html#propriete-3-2">propriété 3.2</a>).</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p><span class="math inline">\(\frac{1}{4}\)</span></p>
+</div>
+<div class="ae-fb">
+<p>C’est <span class="math inline">\(F(1) = P(X \leq 1)\)</span> : il faut <span class="math inline">\(F(2) - F(1)\)</span>.</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p><span class="math inline">\(\frac{1}{2}\)</span></p>
+</div>
+<div class="ae-fb">
+<p>La moitié de l’intervalle <span class="math inline">\([0 ; 2]\)</span> ne donne pas la moitié de la probabilité : la densité n’est pas constante.</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p><span class="math inline">\(1\)</span></p>
+</div>
+<div class="ae-fb">
+<p><span class="math inline">\(F(2) = 1\)</span> est <span class="math inline">\(P(X \leq 2)\)</span> ; il faut retirer <span class="math inline">\(F(1)\)</span>.</p>
+</div>
+</div>
+</div>
+<div class="ae-q" data-ae-id="c3-feu-mixte" data-type="ouverte" data-section="sec-c3-densite" data-obj="C4" data-niveau="3" data-id="6UAA2.q.c3-feu-mixte" data-tags="" data-forme="longue">
+<div class="ae-enonce">
+<p>Un feu reste vert 40 s puis rouge 60 s ; on arrive au hasard ; <span class="math inline">\(X\)</span> est le temps d’attente (en secondes). Explique pourquoi <span class="math inline">\(X\)</span> ne suit pas une loi continue à densité.</p>
+</div>
+<div class="ae-rep">
+<p>Avec la probabilité <span class="math inline">\(0{,}4\)</span> (feu vert), on attend exactement 0 s : <span class="math inline">\(P(X = 0) = 0{,}4 \neq 0\)</span>. Or, pour une loi continue à densité, <span class="math inline">\(P(X = a) = 0\)</span> pour tout réel <span class="math inline">\(a\)</span> (propriété 3.1). Sur le graphique de <span class="math inline">\(F\)</span>, on voit un saut de <span class="math inline">\(0{,}4\)</span> en 0 : une aire sous une courbe ne fait jamais de saut. C’est une loi mixte (hors programme).</p>
+</div>
+<div class="ae-crit">
+<p>J’ai calculé <span class="math inline">\(P(X = 0) = 0{,}4\)</span>.</p>
+</div>
+<div class="ae-crit">
+<p>J’ai cité la propriété <span class="math inline">\(P(X = a) = 0\)</span> des lois à densité (ou le saut de <span class="math inline">\(F\)</span> en 0).</p>
+</div>
+</div>
+<div class="ae-q" data-ae-id="c3-68" data-type="qcm" data-section="sec-c3-normale" data-obj="C2" data-niveau="1" data-id="6UAA2.q.c3-68" data-tags="" data-ordre="melange">
+<div class="ae-enonce">
+<p><span class="math inline">\(X\)</span> suit la loi <span class="math inline">\(N(50 ; 10)\)</span>. Que vaut environ <span class="math inline">\(P(40 \leq X \leq 60)\)</span> ?</p>
+</div>
+<div class="ae-prop ae-bonne">
+<div class="ae-r">
+<p><span class="math inline">\(0{,}683\)</span></p>
+</div>
+<div class="ae-fb">
+<p>Oui : <span class="math inline">\([40 ; 60] = [\mu - \sigma ; \mu + \sigma]\)</span> (<a href="./ch3-lois-continues-a-den/3-la-loi-normale-n-mu.html#propriete-3-3">règle 68-95-99,7</a>).</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p><span class="math inline">\(0{,}954\)</span></p>
+</div>
+<div class="ae-fb">
+<p>C’est la probabilité de <span class="math inline">\([\mu - 2 \sigma ; \mu + 2 \sigma] = [30 ; 70]\)</span>.</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p><span class="math inline">\(0{,}342\)</span></p>
+</div>
+<div class="ae-fb">
+<p>C’est la moitié : <span class="math inline">\([50 ; 60]\)</span> seulement. L’intervalle va de <span class="math inline">\(\mu - \sigma\)</span> à <span class="math inline">\(\mu + \sigma\)</span>.</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p><span class="math inline">\(0{,}5\)</span></p>
+</div>
+<div class="ae-fb">
+<p><span class="math inline">\(0{,}5\)</span> est la probabilité d’être sous la moyenne, pas dans <span class="math inline">\([\mu - \sigma ; \mu + \sigma]\)</span>.</p>
+</div>
+</div>
+</div>
+<div class="ae-q" data-ae-id="c3-sigma-courbe" data-type="qcm" data-section="sec-c3-normale" data-obj="C1" data-niveau="1" data-id="6UAA2.q.c3-sigma-courbe" data-tags="" data-ordre="melange">
+<div class="ae-enonce">
+<p>Deux courbes de Gauss ont le même sommet en <span class="math inline">\(x = 5\)</span> ; la courbe A est plus haute et plus étroite que la courbe B. Que peut-on dire ?</p>
+</div>
+<div class="ae-prop ae-bonne">
+<div class="ae-r">
+<p>Même <span class="math inline">\(\mu = 5\)</span> ; <span class="math inline">\(\sigma\)</span> plus petit pour A</p>
+</div>
+<div class="ae-fb">
+<p>Oui : le sommet est en <span class="math inline">\(\mu\)</span>, et plus <span class="math inline">\(\sigma\)</span> est petit, plus la courbe est étroite et haute (l’aire reste 1).</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p>Même <span class="math inline">\(\mu = 5\)</span> ; <span class="math inline">\(\sigma\)</span> plus grand pour A</p>
+</div>
+<div class="ae-fb">
+<p>C’est l’inverse : un grand <span class="math inline">\(\sigma\)</span> étale la courbe, qui devient plus basse.</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p><span class="math inline">\(\mu\)</span> plus grand pour A</p>
+</div>
+<div class="ae-fb">
+<p><span class="math inline">\(\mu\)</span> est l’abscisse du sommet : les deux sommets sont en 5.</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p>A a une aire plus grande que B</p>
+</div>
+<div class="ae-fb">
+<p>L’aire sous une densité vaut toujours 1.</p>
+</div>
+</div>
+</div>
+<div class="ae-q" data-ae-id="c3-tchebychev" data-type="qcm" data-section="sec-c3-normale" data-obj="C3" data-niveau="2" data-id="6UAA2.q.c3-tchebychev" data-tags="" data-ordre="melange">
+<div class="ae-enonce">
+<p>Pour une série statistique quelconque, que peut-on garantir sur la proportion des données dans <span class="math inline">\([\overline{x} - 2 \sigma ; \overline{x} + 2 \sigma]\)</span> ?</p>
+</div>
+<div class="ae-prop ae-bonne">
+<div class="ae-r">
+<p>Au moins 75 %</p>
+</div>
+<div class="ae-fb">
+<p>Oui : c’est l’inégalité de Tchebychev (4<sup>e</sup>) ; pour une loi normale, c’est environ 95 % (remarque après la <a href="./ch3-lois-continues-a-den/3-la-loi-normale-n-mu.html#propriete-3-3">propriété 3.3</a>).</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p>Environ 95 %</p>
+</div>
+<div class="ae-fb">
+<p>C’est vrai pour une loi normale, pas pour n’importe quelle série.</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p>Exactement 95 %</p>
+</div>
+<div class="ae-fb">
+<p>Même pour une loi normale, c’est « environ » ; et une série quelconque n’est pas normale.</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p>Rien du tout</p>
+</div>
+<div class="ae-fb">
+<p>Tchebychev garantit au moins 75 %, pour toute série.</p>
+</div>
+</div>
+</div>
+<div class="ae-q" data-ae-id="c3-symetrie" data-type="qcm" data-section="sec-c3-centree-reduite" data-obj="A3" data-niveau="1" data-id="6UAA2.q.c3-symetrie" data-tags="" data-ordre="melange">
+<div class="ae-enonce">
+<p><span class="math inline">\(Z\)</span> suit la loi <span class="math inline">\(N(0 ; 1)\)</span>. Que vaut <span class="math inline">\(\Phi(-1{,}2)\)</span> ?</p>
+</div>
+<div class="ae-prop ae-bonne">
+<div class="ae-r">
+<p><span class="math inline">\(0{,}1151\)</span></p>
+</div>
+<div class="ae-fb">
+<p>Oui : <span class="math inline">\(\Phi(-1{,}2) = 1 - \Phi(1{,}2) = 1 - 0{,}8849\)</span> (<a href="./ch3-lois-continues-a-den/4-la-loi-normale-centree-reduite.html#propriete-3-4">propriété 3.4</a>).</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p><span class="math inline">\(0{,}8849\)</span></p>
+</div>
+<div class="ae-fb">
+<p>C’est <span class="math inline">\(\Phi(1{,}2)\)</span>. Ton croquis : l’aire à gauche de <span class="math inline">\(-1{,}2\)</span> est plus petite que <span class="math inline">\(0{,}5\)</span>.</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p><span class="math inline">\(-0{,}8849\)</span></p>
+</div>
+<div class="ae-fb">
+<p>Une probabilité n’est jamais négative : utilise <span class="math inline">\(\Phi(-z) = 1 - \Phi(z)\)</span>.</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p><span class="math inline">\(0{,}3849\)</span></p>
+</div>
+<div class="ae-fb">
+<p>Tu as calculé <span class="math inline">\(\Phi(1{,}2) - 0{,}5\)</span> : c’est l’aire entre 0 et <span class="math inline">\(1{,}2\)</span>.</p>
+</div>
+</div>
+</div>
+<div class="ae-q" data-ae-id="c3-entre-moins-un-un" data-type="qcm" data-section="sec-c3-centree-reduite" data-obj="A3" data-niveau="2" data-id="6UAA2.q.c3-entre-moins-un-un" data-tags="" data-ordre="melange">
+<div class="ae-enonce">
+<p><span class="math inline">\(Z\)</span> suit la loi <span class="math inline">\(N(0 ; 1)\)</span>. Que vaut <span class="math inline">\(P(-1 \leq Z \leq 1)\)</span> avec la table ?</p>
+</div>
+<div class="ae-prop ae-bonne">
+<div class="ae-r">
+<p><span class="math inline">\(0{,}6826\)</span></p>
+</div>
+<div class="ae-fb">
+<p>Oui : <span class="math inline">\(\Phi(1) - \Phi(-1) = 0{,}8413 - 0{,}1587\)</span>, ce qui redonne le « 68 % » de la règle.</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p><span class="math inline">\(0{,}8413\)</span></p>
+</div>
+<div class="ae-fb">
+<p>C’est <span class="math inline">\(\Phi(1) = P(Z \leq 1)\)</span> : il faut retirer l’aire à gauche de <span class="math inline">\(-1\)</span>.</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p><span class="math inline">\(0\)</span></p>
+</div>
+<div class="ae-fb">
+<p><span class="math inline">\(\Phi(-1)\)</span> n’est pas <span class="math inline">\(-\Phi(1)\)</span> : <span class="math inline">\(\Phi(-1) = 1 - \Phi(1) = 0{,}1587\)</span>.</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p><span class="math inline">\(0{,}3413\)</span></p>
+</div>
+<div class="ae-fb">
+<p>C’est la moitié : l’aire entre 0 et 1 seulement.</p>
+</div>
+</div>
+</div>
+<div class="ae-q" data-ae-id="c3-standardiser-temperature" data-type="ouverte" data-section="sec-c3-standardiser" data-obj="A3" data-niveau="2" data-id="6UAA2.q.c3-standardiser-temperature" data-tags="" data-forme="longue">
+<div class="ae-enonce">
+<p>Situation fictive : la température à midi en juin (en °C) suit la loi <span class="math inline">\(N(20 ; 3)\)</span>. Calcule la probabilité qu’elle dépasse 25 °C, avec un croquis.</p>
+</div>
+<div class="ae-rep">
+<p><span class="math inline">\(z = \frac{25 - 20}{3} \approx 1{,}67\)</span> (propriété 3.5). <span class="math inline">\(P(X &gt; 25) = 1 - \Phi(1{,}67) = 1 - 0{,}9525 = 0{,}0475\)</span>, soit environ 5 % des jours.</p>
+</div>
+<div class="ae-crit">
+<p>J’ai dessiné la cloche et hachuré l’aire à droite de 25.</p>
+</div>
+<div class="ae-crit">
+<p>J’ai standardisé : <span class="math inline">\(z = \frac{25 - 20}{3} \approx 1{,}67\)</span>.</p>
+</div>
+<div class="ae-crit">
+<p>J’ai pris le contraire : <span class="math inline">\(1 - 0{,}9525 = 0{,}0475\)</span>.</p>
+</div>
+</div>
+<div class="ae-q" data-ae-id="c3-inverse-quartile" data-type="qcm" data-section="sec-c3-inverse" data-obj="A4" data-niveau="1" data-id="6UAA2.q.c3-inverse-quartile" data-tags="" data-ordre="melange">
+<div class="ae-enonce">
+<p><span class="math inline">\(Z\)</span> suit la loi <span class="math inline">\(N(0 ; 1)\)</span>. Pour quelle valeur de <span class="math inline">\(z\)</span> a-t-on <span class="math inline">\(\Phi(z) \approx 0{,}75\)</span> (le 3<sup>e</sup> quartile) ?</p>
+</div>
+<div class="ae-prop ae-bonne">
+<div class="ae-r">
+<p><span class="math inline">\(0{,}67\)</span></p>
+</div>
+<div class="ae-fb">
+<p>Oui : la valeur la plus proche de <span class="math inline">\(0{,}75\)</span> dans la table est <span class="math inline">\(0{,}7486\)</span>, ligne 0,6, colonne 0,07.</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p><span class="math inline">\(-0{,}67\)</span></p>
+</div>
+<div class="ae-fb">
+<p><span class="math inline">\(\Phi(z) &gt; 0{,}5\)</span> : <span class="math inline">\(z\)</span> est positif. <span class="math inline">\(-0{,}67\)</span> est le 1<sup>er</sup> quartile.</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p><span class="math inline">\(0{,}75\)</span></p>
+</div>
+<div class="ae-fb">
+<p><span class="math inline">\(0{,}75\)</span> est la probabilité, pas <span class="math inline">\(z\)</span> : on la cherche <em>dans</em> la table, et on lit <span class="math inline">\(z\)</span> en marge.</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p><span class="math inline">\(0{,}7734\)</span></p>
+</div>
+<div class="ae-fb">
+<p>C’est <span class="math inline">\(\Phi(0{,}75)\)</span> : tu as lu la table dans le mauvais sens.</p>
+</div>
+</div>
+</div>
+<div class="ae-q" data-ae-id="c3-inverse-moyenne" data-type="ouverte" data-section="sec-c3-problemes" data-obj="A4 T2" data-niveau="3" data-id="6UAA2.q.c3-inverse-moyenne" data-tags="" data-forme="longue">
+<div class="ae-enonce">
+<p>Situation fictive. Une machine remplit des bouteilles dont le volume (en mL) suit la loi <span class="math inline">\(N(\mu ; 5)\)</span>. On veut que 10 % seulement des bouteilles contiennent moins de 500 mL. Quelle valeur de <span class="math inline">\(\mu\)</span> faut-il régler ?</p>
+</div>
+<div class="ae-rep">
+<p><span class="math inline">\(P(X &lt; 500) = 0{,}10 &lt; 0{,}5\)</span> : <span class="math inline">\(z &lt; 0\)</span>. On cherche <span class="math inline">\(0{,}90\)</span> : <span class="math inline">\(0{,}8997\)</span>, d’où <span class="math inline">\(z = -1{,}28\)</span>. <span class="math inline">\(500 = \mu + (-1{,}28) \cdot 5\)</span>, donc <span class="math inline">\(\mu = 500 + 6{,}4 = 506{,}4\)</span> mL.</p>
+</div>
+<div class="ae-crit">
+<p>J’ai fait un croquis avec 10 % à gauche de 500, donc <span class="math inline">\(z &lt; 0\)</span>.</p>
+</div>
+<div class="ae-crit">
+<p>J’ai lu <span class="math inline">\(z = -1{,}28\)</span> dans la table.</p>
+</div>
+<div class="ae-crit">
+<p>J’ai résolu <span class="math inline">\(500 = \mu - 1{,}28 \cdot 5\)</span> et trouvé <span class="math inline">\(\mu = 506{,}4\)</span> mL.</p>
+</div>
+</div>
+<div class="ae-q" data-ae-id="c3-me-aire" data-type="qcm" data-section="sec-c3-centree-reduite" data-obj="C2" data-niveau="1" data-id="6UAA2.q.c3-me-aire" data-tags="" data-ordre="melange">
+<div class="ae-enonce">
+<p><span class="math inline">\(X\)</span> suit la loi <span class="math inline">\(N(60 ; 10)\)</span>. Sur le graphique de la densité, quelle aire représente <span class="math inline">\(P(X &gt; 70)\)</span> ?</p>
+</div>
+<div class="ae-prop ae-bonne">
+<div class="ae-r">
+<p>L’aire sous la courbe, à droite de 70</p>
+</div>
+<div class="ae-fb">
+<p>Oui : une probabilité est une aire sous la densité (<a href="./ch3-lois-continues-a-den/2-fonction-de-repartition-puis-loi.html#propriete-3-2">propriété 3.2</a>) ; « <span class="math inline">\(X &gt; 70\)</span> » : à droite.</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p>L’aire sous la courbe, à gauche de 70</p>
+</div>
+<div class="ae-fb">
+<p>C’est <span class="math inline">\(P(X \leq 70)\)</span>, le contraire.</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p>L’aire sous la courbe, entre 60 et 70</p>
+</div>
+<div class="ae-fb">
+<p>C’est <span class="math inline">\(P(60 \leq X \leq 70)\)</span> : « plus que 70 » commence à 70.</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p>La hauteur de la courbe en 70</p>
+</div>
+<div class="ae-fb">
+<p>Une hauteur de densité n’est pas une probabilité : seule une aire en est une.</p>
+</div>
+</div>
+</div>
+<div class="ae-q" data-ae-id="c3-me-table" data-type="qcm" data-section="sec-c3-centree-reduite" data-obj="A3" data-niveau="1" data-id="6UAA2.q.c3-me-table" data-tags="" data-ordre="melange">
+<div class="ae-enonce">
+<p><span class="math inline">\(Z\)</span> suit la loi <span class="math inline">\(N(0 ; 1)\)</span>. Que vaut <span class="math inline">\(P(Z &gt; 1{,}25)\)</span> ?</p>
+</div>
+<div class="ae-prop ae-bonne">
+<div class="ae-r">
+<p><span class="math inline">\(0{,}1056\)</span></p>
+</div>
+<div class="ae-fb">
+<p>Oui : <span class="math inline">\(1 - \Phi(1{,}25) = 1 - 0{,}8944\)</span>.</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p><span class="math inline">\(0{,}8944\)</span></p>
+</div>
+<div class="ae-fb">
+<p>C’est <span class="math inline">\(P(Z \leq 1{,}25)\)</span> : l’aire à droite est le contraire.</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p><span class="math inline">\(0{,}3944\)</span></p>
+</div>
+<div class="ae-fb">
+<p>C’est l’aire entre 0 et <span class="math inline">\(1{,}25\)</span> : <span class="math inline">\(\Phi(1{,}25) - 0{,}5\)</span>.</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p><span class="math inline">\(0{,}1151\)</span></p>
+</div>
+<div class="ae-fb">
+<p>Tu as lu <span class="math inline">\(\Phi(1{,}20)\)</span> : <span class="math inline">\(1{,}25\)</span> se lit à la ligne 1,2 et à la colonne 0,05.</p>
+</div>
+</div>
+</div>
+<div class="ae-q" data-ae-id="c3-me-negatif" data-type="qcm" data-section="sec-c3-centree-reduite" data-obj="A3" data-niveau="1" data-id="6UAA2.q.c3-me-negatif" data-tags="" data-ordre="melange">
+<div class="ae-enonce">
+<p><span class="math inline">\(Z\)</span> suit la loi <span class="math inline">\(N(0 ; 1)\)</span>. Que vaut <span class="math inline">\(P(Z \leq -0{,}5)\)</span> ?</p>
+</div>
+<div class="ae-prop ae-bonne">
+<div class="ae-r">
+<p><span class="math inline">\(0{,}3085\)</span></p>
+</div>
+<div class="ae-fb">
+<p>Oui : <span class="math inline">\(\Phi(-0{,}5) = 1 - \Phi(0{,}5) = 1 - 0{,}6915\)</span>.</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p><span class="math inline">\(0{,}6915\)</span></p>
+</div>
+<div class="ae-fb">
+<p>C’est <span class="math inline">\(\Phi(0{,}5)\)</span> : à gauche d’un <span class="math inline">\(z\)</span> négatif, l’aire est inférieure à <span class="math inline">\(0{,}5\)</span>.</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p><span class="math inline">\(-0{,}6915\)</span></p>
+</div>
+<div class="ae-fb">
+<p>Une probabilité n’est jamais négative : <span class="math inline">\(\Phi(-z) = 1 - \Phi(z)\)</span>.</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p><span class="math inline">\(0{,}1915\)</span></p>
+</div>
+<div class="ae-fb">
+<p>C’est l’aire entre <span class="math inline">\(-0{,}5\)</span> et 0, pas l’aire à gauche de <span class="math inline">\(-0{,}5\)</span>.</p>
+</div>
+</div>
+</div>
+<div class="ae-q" data-ae-id="c3-me-standardiser" data-type="qcm" data-section="sec-c3-standardiser" data-obj="A3" data-niveau="2" data-id="6UAA2.q.c3-me-standardiser" data-tags="" data-ordre="melange">
+<div class="ae-enonce">
+<p><span class="math inline">\(X\)</span> suit la loi <span class="math inline">\(N(20 ; 4)\)</span>. Que vaut <span class="math inline">\(P(X \leq 26)\)</span> ?</p>
+</div>
+<div class="ae-prop ae-bonne">
+<div class="ae-r">
+<p><span class="math inline">\(0{,}9332\)</span></p>
+</div>
+<div class="ae-fb">
+<p>Oui : <span class="math inline">\(z = \frac{26 - 20}{4} = 1{,}5\)</span> et <span class="math inline">\(\Phi(1{,}5) = 0{,}9332\)</span> (<a href="./ch3-lois-continues-a-den/5-standardiser.html#propriete-3-5">propriété 3.5</a>).</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p>presque 1</p>
+</div>
+<div class="ae-fb">
+<p>Tu as pris <span class="math inline">\(z = 26 - 20 = 6\)</span> sans diviser par <span class="math inline">\(\sigma = 4\)</span>.</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p><span class="math inline">\(0{,}6480\)</span></p>
+</div>
+<div class="ae-fb">
+<p>Tu as divisé par <span class="math inline">\(16 = \sigma^{2}\)</span> : dans <span class="math inline">\(N(20 ; 4)\)</span>, 4 est l’écart-type.</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p><span class="math inline">\(0{,}0668\)</span></p>
+</div>
+<div class="ae-fb">
+<p>C’est <span class="math inline">\(P(X &gt; 26)\)</span> : « <span class="math inline">\(X \leq 26\)</span> » est l’aire à gauche.</p>
+</div>
+</div>
+</div>
+<div class="ae-q" data-ae-id="c3-me-inverse" data-type="qcm" data-section="sec-c3-inverse" data-obj="A4" data-niveau="2" data-id="6UAA2.q.c3-me-inverse" data-tags="" data-ordre="melange">
+<div class="ae-enonce">
+<p>Le QI suit la loi <span class="math inline">\(N(100 ; 15)\)</span>. À partir de quel score fait-on partie des 20 % les plus élevés ?</p>
+</div>
+<div class="ae-prop ae-bonne">
+<div class="ae-r">
+<p>Environ <span class="math inline">\(112{,}6\)</span></p>
+</div>
+<div class="ae-fb">
+<p>Oui : <span class="math inline">\(\Phi(z) = 0{,}80\)</span> donne <span class="math inline">\(z = 0{,}84\)</span> ; <span class="math inline">\(100 + 0{,}84 \cdot 15 = 112{,}6\)</span> (<a href="./ch3-lois-continues-a-den/6-probleme-inverse.html#exemple-3-3">exemple 3.3</a>).</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p>Environ <span class="math inline">\(87{,}4\)</span></p>
+</div>
+<div class="ae-fb">
+<p>Mauvais signe : les 20 % les plus élevés sont au-dessus de la moyenne, <span class="math inline">\(z &gt; 0\)</span>.</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p>Environ <span class="math inline">\(100{,}84\)</span></p>
+</div>
+<div class="ae-fb">
+<p>Tu as oublié de multiplier <span class="math inline">\(z\)</span> par <span class="math inline">\(\sigma\)</span> : <span class="math inline">\(x = \mu + z \sigma\)</span>.</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p><span class="math inline">\(103\)</span></p>
+</div>
+<div class="ae-fb">
+<p>Tu as calculé <span class="math inline">\(100 + 0{,}20 \cdot 15\)</span> : <span class="math inline">\(0{,}20\)</span> est une probabilité, pas un <span class="math inline">\(z\)</span>. Cherche <span class="math inline">\(0{,}80\)</span> dans la table.</p>
+</div>
+</div>
+</div>
+<div class="ae-q" data-ae-id="c3-me-inverse-bas" data-type="qcm" data-section="sec-c3-inverse" data-obj="A4" data-niveau="2" data-id="6UAA2.q.c3-me-inverse-bas" data-tags="" data-ordre="melange">
+<div class="ae-enonce">
+<p><span class="math inline">\(X\)</span> suit la loi <span class="math inline">\(N(50 ; 8)\)</span>. Sous quelle valeur se trouvent les 10 % les plus faibles ?</p>
+</div>
+<div class="ae-prop ae-bonne">
+<div class="ae-r">
+<p>Environ <span class="math inline">\(39{,}8\)</span></p>
+</div>
+<div class="ae-fb">
+<p>Oui : <span class="math inline">\(\Phi(-z) = 0{,}90\)</span> donne <span class="math inline">\(-z = 1{,}28\)</span> ; <span class="math inline">\(50 - 1{,}28 \cdot 8 = 39{,}76\)</span>.</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p>Environ <span class="math inline">\(60{,}2\)</span></p>
+</div>
+<div class="ae-fb">
+<p>Mauvais signe : 10 % les plus faibles, donc sous la moyenne, <span class="math inline">\(z &lt; 0\)</span>.</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p>Environ <span class="math inline">\(48{,}7\)</span></p>
+</div>
+<div class="ae-fb">
+<p>Tu as oublié de multiplier par <span class="math inline">\(\sigma = 8\)</span> : <span class="math inline">\(50 - 1{,}28 = 48{,}72\)</span>.</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p>Environ <span class="math inline">\(49{,}2\)</span></p>
+</div>
+<div class="ae-fb">
+<p>Tu as calculé <span class="math inline">\(50 - 0{,}1 \cdot 8\)</span> : <span class="math inline">\(0{,}1\)</span> est une probabilité, pas un <span class="math inline">\(z\)</span>.</p>
+</div>
+</div>
+</div>
+</div>
+<script type="application/json" id="ae-exos">[{"num": "1.1", "url": "ch1-variables-aleatoires/1-variable-aleatoire-et-loi-finie.html#exercice-1-1", "obj": ["A1"], "page": "5", "niveau": 1, "section": "Variable aléatoire et loi finie"}, {"num": "1.2", "url": "ch1-variables-aleatoires/1-variable-aleatoire-et-loi-finie.html#exercice-1-2", "obj": ["A1"], "page": "5", "niveau": 1, "section": "Variable aléatoire et loi finie"}, {"num": "1.3", "url": "ch1-variables-aleatoires/1-variable-aleatoire-et-loi-finie.html#exercice-1-3", "obj": ["A1"], "page": "6", "niveau": 2, "section": "Variable aléatoire et loi finie"}, {"num": "1.4", "url": "ch1-variables-aleatoires/2-fonction-de-repartition.html#exercice-1-4", "obj": ["A1"], "page": "7", "niveau": 1, "section": "Fonction de répartition"}, {"num": "1.5", "url": "ch1-variables-aleatoires/2-fonction-de-repartition.html#exercice-1-5", "obj": ["A1"], "page": "8", "niveau": 2, "section": "Fonction de répartition"}, {"num": "1.6", "url": "ch1-variables-aleatoires/2-fonction-de-repartition.html#exercice-1-6", "obj": ["A1"], "page": "8", "niveau": 2, "section": "Fonction de répartition"}, {"num": "1.7", "url": "ch1-variables-aleatoires/3-esperance-mathematique.html#exercice-1-7", "obj": ["A2", "C5"], "page": "10", "niveau": 2, "section": "Espérance mathématique"}, {"num": "1.8", "url": "ch1-variables-aleatoires/3-esperance-mathematique.html#exercice-1-8", "obj": ["T2"], "page": "10", "niveau": 2, "section": "Espérance mathématique"}, {"num": "1.9", "url": "ch1-variables-aleatoires/4-variance-et-ecart-type.html#exercice-1-9", "obj": ["A2"], "page": "13", "niveau": 2, "section": "Variance et écart-type"}, {"num": "1.10", "url": "ch1-variables-aleatoires/4-variance-et-ecart-type.html#exercice-1-10", "obj": ["A2", "C5"], "page": "13", "niveau": 2, "section": "Variance et écart-type"}, {"num": "1.11", "url": "ch1-variables-aleatoires/5-loi-uniforme-le-de.html#exercice-1-11", "obj": ["A2"], "page": "14", "niveau": 1, "section": "Loi uniforme : le dé"}, {"num": "1.12", "url": "ch1-variables-aleatoires/5-loi-uniforme-le-de.html#exercice-1-12", "obj": ["T2"], "page": "15", "niveau": 3, "section": "Loi uniforme : le dé"}, {"num": "1.13", "url": "ch1-variables-aleatoires/5-loi-uniforme-le-de.html#exercice-1-13", "obj": ["T1"], "page": "15", "niveau": 3, "section": "Loi uniforme : le dé"}, {"num": "2.1", "url": "ch2-loi-binomiale/2-la-loi-binomiale.html#exercice-2-1", "obj": ["A3"], "page": "21", "niveau": 1, "section": "La loi binomiale"}, {"num": "2.2", "url": "ch2-loi-binomiale/2-la-loi-binomiale.html#exercice-2-2", "obj": ["A3"], "page": "21", "niveau": 1, "section": "La loi binomiale"}, {"num": "2.3", "url": "ch2-loi-binomiale/3-calculer-au-moins-un-table.html#exercice-2-3", "obj": ["A3"], "page": "22", "niveau": 2, "section": "Calculer : « au moins un », table, fonction de répartition"}, {"num": "2.4", "url": "ch2-loi-binomiale/3-calculer-au-moins-un-table.html#exercice-2-4", "obj": ["A3"], "page": "22", "niveau": 1, "section": "Calculer : « au moins un », table, fonction de répartition"}, {"num": "2.5", "url": "ch2-loi-binomiale/3-calculer-au-moins-un-table.html#exercice-2-5", "obj": ["A3"], "page": "22", "niveau": 2, "section": "Calculer : « au moins un », table, fonction de répartition"}, {"num": "2.6", "url": "ch2-loi-binomiale/3-calculer-au-moins-un-table.html#exercice-2-6", "obj": ["A3"], "page": "23", "niveau": 2, "section": "Calculer : « au moins un », table, fonction de répartition"}, {"num": "2.7", "url": "ch2-loi-binomiale/4-esperance-et-ecart-type-dune.html#exercice-2-7", "obj": ["A2", "C5"], "page": "24", "niveau": 1, "section": "Espérance et écart-type d’une loi binomiale"}, {"num": "2.8", "url": "ch2-loi-binomiale/5-reconnaitre-une-loi-binomiale-problemes.html#exercice-2-8", "obj": ["C1", "T1"], "page": "25", "niveau": 2, "section": "Reconnaître une loi binomiale ; problèmes"}, {"num": "2.9", "url": "ch2-loi-binomiale/5-reconnaitre-une-loi-binomiale-problemes.html#exercice-2-9", "obj": ["T2"], "page": "25", "niveau": 3, "section": "Reconnaître une loi binomiale ; problèmes"}, {"num": "2.10", "url": "ch2-loi-binomiale/5-reconnaitre-une-loi-binomiale-problemes.html#exercice-2-10", "obj": ["A3"], "page": "26", "niveau": 2, "section": "Reconnaître une loi binomiale ; problèmes"}, {"num": "2.11", "url": "ch2-loi-binomiale/5-reconnaitre-une-loi-binomiale-problemes.html#exercice-2-11", "obj": ["T2"], "page": "26", "niveau": 3, "section": "Reconnaître une loi binomiale ; problèmes"}, {"num": "2.12", "url": "ch2-loi-binomiale/6-pour-aller-plus-loin-depassement.html#exercice-2-12", "obj": ["T2"], "page": "27", "niveau": 3, "section": "Pour aller plus loin — dépassement : ni vu en classe, ni évalué"}, {"num": "3.1", "url": "ch3-lois-continues-a-den/2-fonction-de-repartition-puis-loi.html#exercice-3-1", "obj": ["C4"], "page": "34", "niveau": 1, "section": "Fonction de répartition, puis loi à densité"}, {"num": "3.2", "url": "ch3-lois-continues-a-den/2-fonction-de-repartition-puis-loi.html#exercice-3-2", "obj": ["A3"], "page": "34", "niveau": 2, "section": "Fonction de répartition, puis loi à densité"}, {"num": "3.3", "url": "ch3-lois-continues-a-den/2-fonction-de-repartition-puis-loi.html#exercice-3-3", "obj": ["A3"], "page": "35", "niveau": 2, "section": "Fonction de répartition, puis loi à densité"}, {"num": "3.4", "url": "ch3-lois-continues-a-den/3-la-loi-normale-n-mu.html#exercice-3-4", "obj": ["C1"], "page": "37", "niveau": 1, "section": "La loi normale $N(\\mu ; \\sigma)$"}, {"num": "3.5", "url": "ch3-lois-continues-a-den/3-la-loi-normale-n-mu.html#exercice-3-5", "obj": ["A3"], "page": "37", "niveau": 1, "section": "La loi normale $N(\\mu ; \\sigma)$"}, {"num": "3.6", "url": "ch3-lois-continues-a-den/3-la-loi-normale-n-mu.html#exercice-3-6", "obj": ["A3"], "page": "37", "niveau": 2, "section": "La loi normale $N(\\mu ; \\sigma)$"}, {"num": "3.7", "url": "ch3-lois-continues-a-den/4-la-loi-normale-centree-reduite.html#exercice-3-7", "obj": ["A3"], "page": "39", "niveau": 1, "section": "La loi normale centrée réduite et sa table"}, {"num": "3.8", "url": "ch3-lois-continues-a-den/4-la-loi-normale-centree-reduite.html#exercice-3-8", "obj": ["A3"], "page": "39", "niveau": 1, "section": "La loi normale centrée réduite et sa table"}, {"num": "3.9", "url": "ch3-lois-continues-a-den/5-standardiser.html#exercice-3-9", "obj": ["A3"], "page": "40", "niveau": 2, "section": "Standardiser"}, {"num": "3.10", "url": "ch3-lois-continues-a-den/5-standardiser.html#exercice-3-10", "obj": ["A3"], "page": "40", "niveau": 2, "section": "Standardiser"}, {"num": "3.11", "url": "ch3-lois-continues-a-den/6-probleme-inverse.html#exercice-3-11", "obj": ["A4"], "page": "41", "niveau": 2, "section": "Problème inverse"}, {"num": "3.12", "url": "ch3-lois-continues-a-den/6-probleme-inverse.html#exercice-3-12", "obj": ["A4"], "page": "42", "niveau": 2, "section": "Problème inverse"}, {"num": "3.13", "url": "ch3-lois-continues-a-den/7-problemes.html#exercice-3-13", "obj": ["A4"], "page": "42", "niveau": 3, "section": "Problèmes"}, {"num": "3.14", "url": "ch3-lois-continues-a-den/7-problemes.html#exercice-3-14", "obj": ["T2"], "page": "42", "niveau": 3, "section": "Problèmes"}]</script>
+
+
+
+</main> <!-- /main -->
+<script>
+// Aides (indices / solution / piège) : repliées dans un menu « Coups de pouce ».
+//   - au départ : on ne voit que le bouton  ▶ COUPS DE POUCE  (les onglets sont cachés) ;
+//   - au clic : le bouton passe à  ▼ COUPS DE POUCE  et les onglets apparaissent,
+//     l'onglet « Indice 1 » étant affiché par défaut (comportement natif des tabs) ;
+//   - reclic sur le bouton : tout se referme.
+(function () {
+  function build(a) {
+    if (a.dataset.aidesWired) return;
+    a.dataset.aidesWired = '1';
+    var panel = a.querySelector('.panel-tabset');
+    if (!panel) return;
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'aides-toggle';
+    btn.setAttribute('aria-expanded', 'false');
+    btn.innerHTML = '<span class="aides-caret">▶</span> Coups de pouce';
+    a.insertBefore(btn, a.firstChild);
+    btn.addEventListener('click', function () {
+      var open = a.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      a.querySelector('.aides-caret').textContent = open ? '▼' : '▶';
+    });
+  }
+  function setup() { document.querySelectorAll('.aides').forEach(build); }
+  document.addEventListener('DOMContentLoaded', function () {
+    setup();
+    setTimeout(setup, 100);
+  });
+})();
+</script>
+<script>
+// Outils à côté du titre : Téléchargement · Thème clair/sombre (plus de lien GitHub : P0, 2026-10).
+(function () {
+
+  var SVG = {
+    maison: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.2 1 7.1l.9 1.1L3 7.3V14a1 1 0 0 0 1 1h3v-4h2v4h3a1 1 0 0 0 1-1V7.3l1.1.9.9-1.1L8 1.2z"/></svg>',
+    download: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1a.75.75 0 0 1 .75.75v6.44l1.97-1.97a.75.75 0 1 1 1.06 1.06l-3.25 3.25a.75.75 0 0 1-1.06 0L4.22 7.28a.75.75 0 0 1 1.06-1.06l1.97 1.97V1.75A.75.75 0 0 1 8 1zM2.75 12a.75.75 0 0 1 .75.75v.75a.5.5 0 0 0 .5.5h8a.5.5 0 0 0 .5-.5v-.75a.75.75 0 0 1 1.5 0v.75A2 2 0 0 1 12 15.5H4a2 2 0 0 1-2-2v-.75a.75.75 0 0 1 .75-.75z"/></svg>',
+    sun: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 4.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7zM8 0a.75.75 0 0 1 .75.75v1a.75.75 0 0 1-1.5 0v-1A.75.75 0 0 1 8 0zm0 13a.75.75 0 0 1 .75.75v1a.75.75 0 0 1-1.5 0v-1A.75.75 0 0 1 8 13zM16 8a.75.75 0 0 1-.75.75h-1a.75.75 0 0 1 0-1.5h1A.75.75 0 0 1 16 8zM3 8a.75.75 0 0 1-.75.75h-1a.75.75 0 0 1 0-1.5h1A.75.75 0 0 1 3 8zm10.66-5.66a.75.75 0 0 1 0 1.06l-.7.7a.75.75 0 1 1-1.06-1.06l.7-.7a.75.75 0 0 1 1.06 0zM4.1 11.9a.75.75 0 0 1 0 1.06l-.7.7a.75.75 0 0 1-1.06-1.06l.7-.7a.75.75 0 0 1 1.06 0zm9.56 1.76a.75.75 0 0 1-1.06 0l-.7-.7a.75.75 0 1 1 1.06-1.06l.7.7a.75.75 0 0 1 0 1.06zM4.1 4.1a.75.75 0 0 1-1.06 0l-.7-.7a.75.75 0 0 1 1.06-1.06l.7.7a.75.75 0 0 1 0 1.06z"/></svg>',
+    moon: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 .278a.77.77 0 0 1 .08.858 7.2 7.2 0 0 0-.878 3.46c0 4.021 3.278 7.277 7.318 7.277.527 0 1.04-.055 1.533-.16a.79.79 0 0 1 .81.316.73.73 0 0 1-.031.893A8.35 8.35 0 0 1 8.344 16C3.734 16 0 12.286 0 7.71 0 4.266 2.114 1.312 5.124.06A.75.75 0 0 1 6 .278z"/></svg>'
+  };
+
+  function makeTool(tag, cls, html, title) {
+    var el = document.createElement(tag);
+    el.className = 'imsv-tool ' + (cls || '');
+    el.setAttribute('title', title);
+    el.setAttribute('aria-label', title);
+    el.innerHTML = html;
+    return el;
+  }
+
+  function build() {
+    var host = document.querySelector('.sidebar-tools-main');
+    if (!host) {
+      var title = document.querySelector('#quarto-sidebar .sidebar-title');
+      if (!title) return;
+      host = document.createElement('div');
+      host.className = 'sidebar-tools-main';
+      title.appendChild(host);
+    }
+    if (host.dataset.imsvTools) return;
+    host.dataset.imsvTools = '1';
+
+    // 2) Téléchargement des PDF du cours : liste fournie par typweb
+    //    (window.TYPWEB.pdfs, réglée dans [pdf] de typweb.toml) ; à défaut,
+    //    un menu .dl-menu présent dans le corps de la page.
+    var liens = [];
+    var T = window.TYPWEB || {};
+    var off = window.SITE_OFFSET || '';
+    (T.pdfs || []).forEach(function (p) { liens.push({ href: off + p.fichier, texte: p.titre, detail: p.detail }); });
+    var bodyMenu = document.querySelector('.dl .dl-menu') || document.querySelector('.dl-menu');
+    if (bodyMenu) bodyMenu.querySelectorAll('a').forEach(function (a) {
+      liens.push({ href: a.getAttribute('href'), texte: a.textContent });
+    });
+    var dlWrap = null;
+    if (liens.length) {
+      dlWrap = makeTool('div', 'imsv-dl', SVG.download, 'Télécharger les PDF');
+      dlWrap.setAttribute('role', 'button');
+      dlWrap.setAttribute('tabindex', '0');
+      var menu = document.createElement('div');
+      menu.className = 'imsv-dl-menu';
+      menu.hidden = true;
+      var head = document.createElement('div');
+      head.className = 'imsv-dl-head';
+      head.textContent = 'Télécharger';
+      menu.appendChild(head);
+      liens.forEach(function (l) {
+        var link = document.createElement('a');
+        link.href = l.href;
+        link.setAttribute('download', '');
+        link.textContent = l.texte;
+        if (l.detail) {
+          var d = document.createElement('span');
+          d.className = 'imsv-dl-detail';
+          d.textContent = l.detail;
+          link.appendChild(d);
+        }
+        menu.appendChild(link);
+      });
+      var container = document.querySelector('.dl');
+      if (container) container.hidden = true;      // on masque le menu du corps (doublon)
+      dlWrap.appendChild(menu);
+      function basculer(e) { e.preventDefault(); e.stopPropagation(); menu.hidden = !menu.hidden; }
+      dlWrap.addEventListener('click', basculer);
+      dlWrap.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') basculer(e); if (e.key === 'Escape') menu.hidden = true; });
+      document.addEventListener('click', function () { menu.hidden = true; });
+      menu.addEventListener('click', function (e) { e.stopPropagation(); });
+    }
+
+    // 3) Thème clair / sombre
+    function isDark() { return document.documentElement.getAttribute('data-theme') === 'dark'; }
+    var themeBtn = makeTool('button', '', isDark() ? SVG.sun : SVG.moon,
+                            isDark() ? 'Passer en thème clair' : 'Passer en thème sombre');
+    themeBtn.type = 'button';
+    themeBtn.addEventListener('click', function () {
+      var dark = !isDark();
+      document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+      try { localStorage.setItem('imsv-theme', dark ? 'dark' : 'light'); } catch (e) {}
+      themeBtn.innerHTML = dark ? SVG.sun : SVG.moon;
+      themeBtn.setAttribute('title', dark ? 'Passer en thème clair' : 'Passer en thème sombre');
+    });
+
+    var portail = (window.TYPWEB || {}).portail;
+    if (portail) {
+      var home = makeTool('a', '', SVG.maison, 'Tous les cours de l’année');
+      home.setAttribute('href', portail);
+      host.appendChild(home);
+    }
+    if (dlWrap) host.appendChild(dlWrap);
+    host.appendChild(themeBtn);
+    // 4) Mode d'emploi du site (page générée par typweb)
+    if ((window.TYPWEB || {}).modeEmploi) {
+      var aide = makeTool('a', 'imsv-aide', '<b aria-hidden="true">?</b>', 'Mode d’emploi du site');
+      aide.setAttribute('href', off + 'mode-emploi.html');
+      host.appendChild(aide);
+    }
+  }
+
+  // « Aa » (styles à l'essai) et crayon d'annotation : sur grand écran, à côté
+  // du bouton de thème ; sur petit écran (menu latéral replié), en bas à gauche.
+  var grand = window.matchMedia('(min-width: 992px)');
+  function accrocher() {
+    if (document.documentElement.classList.contains('proj')) return;
+    var host = document.querySelector('.sidebar-tools-main');
+    var els = ['.st-menu', '.an-barre'].map(function (sel) { return document.querySelector(sel); })
+                                       .filter(Boolean);
+    if (grand.matches && host) {
+      var fin = Array.prototype.slice.call(host.children, -els.length);
+      if (fin.length !== els.length || fin.some(function (e, i) { return e !== els[i]; }))
+        els.forEach(function (el) { host.appendChild(el); });
+      els.forEach(function (el) { el.classList.add('dans-outils'); });
+    } else {
+      els.forEach(function (el) {
+        if (el.parentNode !== document.body) document.body.appendChild(el);
+        el.classList.remove('dans-outils');
+      });
+    }
+  }
+  window.typwebAccrocher = accrocher;             // appelé en quittant la projection
+  if (grand.addEventListener) grand.addEventListener('change', function () {
+    if (!document.documentElement.classList.contains('proj')) accrocher();
+  });
+  // panneau « Aa » (position fixe, pour ne pas être coupé par le menu latéral) : sous le bouton
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('.dans-outils .st-btn');
+    var p = b && b.parentNode.querySelector('.st-panneau');
+    if (p) p.style.top = (b.getBoundingClientRect().bottom + 6) + 'px';
+  }, true);
+
+  document.addEventListener('DOMContentLoaded', function () {
+    build();
+    accrocher();
+    [100, 400, 1200].forEach(function (t) { setTimeout(function () { build(); accrocher(); }, t); });
+  });
+})();
+</script>
+<!-- GÉNÉRÉ par typweb — ne pas éditer -->
+<script>
+/* Réglages du cours (typweb.toml) */
+window.TYPWEB = {"cle": "lois", "uaa": "6UAA2", "pdf": "lois.pdf", "pdfs": [{"titre": "Cours — version élève", "detail": "réponses à compléter", "fichier": "lois.pdf"}, {"titre": "Cours — avec le corrigé", "detail": "réponses écrites en gras", "fichier": "lois-corrige.pdf"}], "portail": "https://qlambotte.github.io/6e.html", "horsLigne": true, "stylesEssai": true, "modeEmploi": true, "minuteur": [3, 5, 10, 15, 20]};
+/* Charge les scripts du site (js/) avec le bon chemin relatif,
+   quelle que soit la profondeur de la page. */
+(function () {
+  var m = document.querySelector('meta[name="quarto:offset"]');
+  var off = m ? m.getAttribute("content") : null;
+  if (off === null) {                       // repli : chemin de site_libs
+    var l = document.querySelector('script[src*="site_libs/"], link[href*="site_libs/"]');
+    var u = l ? (l.getAttribute("src") || l.getAttribute("href")) : "";
+    off = u.indexOf("site_libs/") >= 0 ? u.slice(0, u.indexOf("site_libs/")) : "";
+  }
+  window.SITE_OFFSET = off;
+  /* Reprise après déménagement du site (ancienne adresse → nouvelle) : les annotations
+     (lim-annot:v1:<chemin>) et les relevés de dés (pb-releve:<chemin>:n) sont rangés
+     par chemin de page ; on recopie, une fois par appareil, les anciennes clés sous les
+     nouvelles (sans écraser ni effacer). Les autres données (suivi, autoévaluation,
+     couche prof) sont rangées par cours et n'ont pas besoin de reprise. */
+  (function (R) {
+    if (!R || location.pathname.indexOf(R.nouveau) !== 0) return;      // seulement depuis la nouvelle adresse
+    try {
+      var fait = "typweb.reprise:" + R.ancien;
+      if (localStorage.getItem(fait)) return;
+      var a = [], i, k;
+      for (i = 0; i < localStorage.length; i++) {
+        k = localStorage.key(i);
+        ["lim-annot:v1:", "pb-releve:"].forEach(function (p) {
+          if (k && k.indexOf(p + R.ancien) === 0) a.push([k, p + R.nouveau + k.slice((p + R.ancien).length)]);
+        });
+      }
+      a.forEach(function (x) { if (localStorage.getItem(x[1]) === null) localStorage.setItem(x[1], localStorage.getItem(x[0])); });
+      localStorage.setItem(fait, String(Date.now()));
+    } catch (e) {}
+  })(window.TYPWEB.reprise);
+  /* Ancien mode hors-ligne (avant le site unique) : son service worker (portée = ancienne adresse) et
+     ses caches « typweb-<10 chiffres hexa> » ne servent plus ; ménage une fois la page chargée. */
+  if (window.TYPWEB.reprise && "serviceWorker" in navigator) window.addEventListener("load", function () {
+    try {
+      navigator.serviceWorker.getRegistrations().then(function (rs) {
+        rs.forEach(function (r) { if (new URL(r.scope).pathname.indexOf(window.TYPWEB.reprise.ancien) === 0) r.unregister(); });
+      }).catch(function () {});
+      if (window.caches) caches.keys().then(function (ks) {
+        ks.forEach(function (k) { if (/^typweb-[0-9a-f]{10}$/.test(k)) caches.delete(k); });
+      }).catch(function () {});
+    } catch (e) {}
+  });
+  window.TYPWEB.index = off + "index.json";
+  /* Couche prof (doc/identifiants.md) : rien pour les élèves. Activée sur cet
+     appareil par #prof dans l'adresse (avec confirmation, mémorisé), désactivée
+     par #prof-off ; le #prof est aussitôt retiré de l'adresse (pas de lien à
+     recopier qui l'activerait chez un élève). Ce drapeau ne donne aucun droit. */
+  function coucheProf() {
+    try {
+      var h = location.hash;
+      if (h === "#prof" || h === "#prof-off") {
+        if (h === "#prof-off") localStorage.removeItem("typweb.prof");
+        else if (window.confirm("Activer la couche prof sur cet appareil ?")) localStorage.setItem("typweb.prof", "1");
+        history.replaceState(null, "", location.pathname + location.search);
+      }
+      if (localStorage.getItem("typweb.prof") === "1" && !window.TYPWEB.profCharge) {
+        window.TYPWEB.profCharge = true;
+        var p = document.createElement("script");
+        p.src = off + "js/prof.js"; p.async = true;
+        document.head.appendChild(p);
+      }
+    } catch (e) {}
+  }
+  coucheProf();
+  window.addEventListener("hashchange", coucheProf);
+  /* Liens profonds page.html#5UAA3.ex.003 : défiler jusqu'à l'élément [data-id]
+     (l'identifiant stable n'est pas un id HTML : rien n'est ajouté à la page). */
+  function versId() {
+    var id;
+    try { id = decodeURIComponent(location.hash.slice(1)); } catch (e) { return; }
+    if (!id || document.getElementById(id)) return;
+    var e = document.querySelector('[data-id="' + CSS.escape(id) + '"][data-type]');
+    if (e) e.scrollIntoView({ block: "start" });
+  }
+  window.addEventListener("load", versId);
+  window.addEventListener("hashchange", versId);
+  /* mode hors-ligne (sw.js) : pas en aperçu local, où il gênerait les mises à jour */
+  if ("serviceWorker" in navigator && window.TYPWEB.horsLigne) {
+    if (/^(localhost|127\.|\[::1\])/.test(location.hostname) || location.protocol === "file:") {
+      navigator.serviceWorker.getRegistrations().then(function (rs) { rs.forEach(function (r) { r.unregister(); }); });
+    } else {
+      window.addEventListener("load", function () { navigator.serviceWorker.register(off + "sw.js").catch(function () {}); });
+    }
+  }
+  ["js/autoeval.css", "js/proba.css", "js/interactif.css"].forEach(function (s) {
+    var c = document.createElement("link");
+    c.rel = "stylesheet"; c.href = off + s;
+    document.head.appendChild(c);
+  });
+  ["js/proba.js", "js/interactif.js", "js/reponses.js", "js/annot.js", "js/bulle-pdf.js", "js/autoeval.js", "js/suivi.js", "js/projection.js"].forEach(function (s) {
+    var e = document.createElement("script");
+    e.src = off + s; e.async = false;
+    document.body.appendChild(e);
+  });
+})();
+</script>
+<script>
+// Menu « Aa » : taille du texte (toujours) et styles du site à l'essai. Le choix est
+// mémorisé dans ce navigateur (localStorage « typweb-style »). À retirer quand
+// un style est retenu (typweb.toml : [site] styles-essai = false).
+(function () {
+  var STYLES = [
+    ["", "Actuel"],
+    ["epure", "1 · Épure"],
+    ["epure-types", "2 · Épure, couleurs de type"],
+    ["manuel", "3 · Manuel moderne"],
+    ["cahier", "4 · Cahier"],
+    ["ardoise", "7 · Ardoise"],
+    ["lecture", "8 · Lecture concentrée"],
+    ["fiches", "9 · Fiches numérotées"]
+  ];
+  function courant() { try { return localStorage.getItem("typweb-style") || ""; } catch (e) { return ""; } }
+  function appliquer(s) {
+    if (s) document.documentElement.setAttribute("data-style", s);
+    else document.documentElement.removeAttribute("data-style");
+    try { if (s) localStorage.setItem("typweb-style", s); else localStorage.removeItem("typweb-style"); } catch (e) {}
+    document.querySelectorAll(".st-panneau button").forEach(function (b) { b.classList.toggle("on", b.dataset.s === s); });
+    window.dispatchEvent(new Event("resize"));      // figures : se redessiner
+  }
+  var TAILLES = [0.85, 0.92, 1, 1.08, 1.16, 1.25, 1.35, 1.5];
+  function tailleCourante() { try { return parseFloat(localStorage.getItem("typweb-taille")) || 1; } catch (e) { return 1; } }
+  function poserTaille(t) {
+    document.documentElement.style.fontSize = t === 1 ? "" : (100 * t) + "%";
+    try { if (t === 1) localStorage.removeItem("typweb-taille"); else localStorage.setItem("typweb-taille", t); } catch (e) {}
+    var l = document.querySelector(".st-taille span"); if (l) l.textContent = Math.round(t * 100) + " %";
+    window.dispatchEvent(new Event("resize"));      // figures : se redessiner
+  }
+  function pas(d) {
+    var t = tailleCourante(), k = 0;
+    TAILLES.forEach(function (x, j) { if (Math.abs(x - t) < Math.abs(TAILLES[k] - t)) k = j; });
+    poserTaille(TAILLES[Math.max(0, Math.min(TAILLES.length - 1, k + d))]);
+  }
+  function build() {
+    if (document.querySelector(".st-menu")) return;
+    var essai = !window.TYPWEB || window.TYPWEB.stylesEssai !== false;
+    var m = document.createElement("div"); m.className = "st-menu";
+    var b = document.createElement("button"); b.className = "st-btn"; b.type = "button"; b.textContent = "Aa";
+    b.title = "Taille du texte" + (essai ? " et style du site" : ""); b.setAttribute("aria-label", b.title);
+    var p = document.createElement("div"); p.className = "st-panneau"; p.hidden = true;
+    p.innerHTML = "<p>Taille du texte</p>";
+    var tl = document.createElement("div"); tl.className = "st-taille";
+    var moins = document.createElement("button"); moins.type = "button"; moins.textContent = "A−"; moins.title = "Réduire le texte";
+    var val = document.createElement("span"); val.textContent = Math.round(tailleCourante() * 100) + " %";
+    val.title = "Revenir à 100 %"; val.style.cursor = "pointer";
+    var plus = document.createElement("button"); plus.type = "button"; plus.textContent = "A+"; plus.title = "Agrandir le texte";
+    moins.addEventListener("click", function () { pas(-1); });
+    plus.addEventListener("click", function () { pas(1); });
+    val.addEventListener("click", function () { poserTaille(1); });
+    tl.appendChild(moins); tl.appendChild(val); tl.appendChild(plus);
+    p.appendChild(tl);
+    if (essai) {
+      var sep = document.createElement("div"); sep.className = "st-sep"; p.appendChild(sep);
+      var t = document.createElement("p"); t.textContent = "Style du site (mode clair)"; p.appendChild(t);
+      STYLES.forEach(function (s) {
+        var x = document.createElement("button"); x.type = "button"; x.dataset.s = s[0]; x.textContent = s[1];
+        x.addEventListener("click", function () { appliquer(s[0]); });
+        p.appendChild(x);
+      });
+    }
+    b.addEventListener("click", function () { p.hidden = !p.hidden; });
+    document.addEventListener("click", function (e) { if (!m.contains(e.target)) p.hidden = true; });
+    m.appendChild(p); m.appendChild(b); document.body.appendChild(m);
+    if (essai) appliquer(courant());
+  }
+  if (document.readyState !== "loading") build(); else document.addEventListener("DOMContentLoaded", build);
+})();
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copié");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copié");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/qlambotte\.github\.io\/6e\/lois\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./essentiel.html" class="pagination-link" aria-label="L'essentiel">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-title">L’essentiel</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./nouveautes.html" class="pagination-link" aria-label="Quoi de neuf ?">
+        <span class="nav-page-text"><span class="chapter-title">Quoi de neuf ?</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>Lois de probabilité — cours &amp; exercices</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+<p>© Quentin Lambotte</p>
+</div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

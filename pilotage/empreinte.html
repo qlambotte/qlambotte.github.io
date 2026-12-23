@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Test de l'empreinte — Pilotage</title>
+<script src="js/theme.js"></script>
+<link rel="stylesheet" href="pilotage.css">
+<style>
+  .diag { max-width: 760px; margin: 20px auto; padding: 0 16px 40px; }
+  .diag .carte { background: var(--carte); border-radius: 22px; padding: 18px 20px; margin-top: 16px; box-shadow: 0 6px 20px var(--ombre); }
+  .diag h1 { font: 600 24px var(--serif); }
+  .diag h2 { font: 600 18px var(--serif); margin-bottom: 8px; }
+  .diag p { margin: 6px 0; }
+  .diag ol { margin: 6px 0; padding-left: 22px; }
+  .diag .ligne { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+  .diag button { font: inherit; padding: 10px 16px; border-radius: 14px; border: 0; background: var(--acc); color: var(--sur-acc); cursor: pointer; }
+  .diag button.second { background: var(--teinte); color: var(--teinte-texte); }
+  .diag button:disabled { opacity: .5; cursor: default; }
+  .diag ul.res { list-style: none; padding: 0; margin: 8px 0 0; }
+  .diag ul.res li { padding: 5px 0; border-top: 1px solid var(--ligne); }
+  .diag .ok { color: var(--olf); font-weight: 600; }
+  .diag .non { color: var(--cuf); font-weight: 600; }
+  .diag .verdict { font-size: 17px; font-weight: 600; padding: 12px 14px; border-radius: 14px; background: var(--q); }
+  .diag pre { white-space: pre-wrap; font-size: 12.5px; background: var(--q); padding: 10px; border-radius: 12px; }
+</style>
+</head>
+<body>
+<main class="diag">
+  <h1>Test de l'empreinte (passkey)</h1>
+  <p class="doux">Vérifie que ce navigateur peut protéger la clé des données des élèves par l'empreinte digitale
+    (passkey avec l'extension PRF). Aucune donnée d'élève ici, rien n'est envoyé : la passkey de test reste sur l'appareil.</p>
+
+  <section class="carte">
+    <h2>1. Ce que le navigateur annonce</h2>
+    <ul class="res" id="annonce"></ul>
+  </section>
+
+  <section class="carte">
+    <h2>2. Essai</h2>
+    <ol>
+      <li>« Créer la passkey de test » : le navigateur demande l'empreinte (ou le code de l'appareil) et propose de l'enregistrer.</li>
+      <li>« Déverrouiller deux fois » : deux demandes d'empreinte ; la page vérifie que le secret obtenu est le même les deux fois.</li>
+    </ol>
+    <div class="ligne">
+      <button type="button" id="creer">Créer la passkey de test</button>
+      <button type="button" id="tester">Déverrouiller deux fois</button>
+      <button type="button" class="second" id="oublier">Oublier la passkey de test</button>
+    </div>
+    <ul class="res" id="essai"></ul>
+  </section>
+
+  <section class="carte">
+    <h2>3. Résultat</h2>
+    <p class="verdict" id="verdict">Pas encore testé.</p>
+    <div class="ligne"><button type="button" class="second" id="copier">Copier le rapport</button></div>
+    <pre id="rapport"></pre>
+    <p class="doux">Colle ce rapport dans la conversation avec Claude. La passkey de test s'appelle « Test pilotage » :
+      tu peux la supprimer ensuite dans les réglages de l'appareil (Google › Gestionnaire de mots de passe) ou la garder.</p>
+  </section>
+</main>
+<script>
+(function () {
+  "use strict";
+  var CLE = "pilotage.empreinte.test";
+  var journal = [];
+  var etat = { prfCreation: null, prfLecture: null, stable: null };
+
+  function $(id) { return document.getElementById(id); }
+  function li(ul, ok, texte) {
+    var l = document.createElement("li"), s = document.createElement("span");
+    s.className = ok === true ? "ok" : ok === false ? "non" : "";
+    s.textContent = ok === true ? "✓ " : ok === false ? "✗ " : "· ";
+    l.appendChild(s); l.appendChild(document.createTextNode(texte)); ul.appendChild(l);
+    journal.push((ok === true ? "OK  " : ok === false ? "NON " : "    ") + texte);
+    majRapport();
+  }
+  function b64(buf) { var o = new Uint8Array(buf), s = ""; for (var i = 0; i < o.length; i++) s += String.fromCharCode(o[i]); return btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); }
+  function deB64(t) { t = t.replace(/-/g, "+").replace(/_/g, "/"); while (t.length % 4) t += "="; var s = atob(t), o = new Uint8Array(s.length); for (var i = 0; i < s.length; i++) o[i] = s.charCodeAt(i); return o; }
+  function hasard(n) { return crypto.getRandomValues(new Uint8Array(n)); }
+  async function empreinteCourte(buf) { var h = await crypto.subtle.digest("SHA-256", buf); return b64(h).slice(0, 10); }
+  function sel() { return new TextEncoder().encode("typweb.coffre.v1 test PRF"); }
+  function stock() { try { return JSON.parse(localStorage.getItem(CLE) || "null"); } catch (e) { return null; } }
+
+  function majRapport() {
+    var v = $("verdict");
+    if (etat.stable === true) v.textContent = "✓ L'empreinte fonctionne ici : la clé des données pourra être protégée par l'empreinte.";
+    else if (etat.prfCreation === false && etat.prfLecture === false) v.textContent = "✗ Passkey acceptée, mais sans PRF : sur cet appareil, il faudra la phrase secrète.";
+    else if (etat.prfLecture === false) v.textContent = "✗ PRF absent au déverrouillage : sur cet appareil, il faudra la phrase secrète.";
+    else if (etat.stable === false) v.textContent = "✗ Secret différent d'une fois à l'autre : inutilisable, phrase secrète sur cet appareil.";
+    $("rapport").textContent = ["Test de l'empreinte — " + new Date().toLocaleString("fr-BE"), "Page : " + location.origin + location.pathname,
+      "Navigateur : " + navigator.userAgent, "Verdict : " + v.textContent, ""].concat(journal).join("\n");
+  }
+
+  async function annonce() {
+    var ul = $("annonce");
+    li(ul, window.isSecureContext, "Page sécurisée (https) : " + (window.isSecureContext ? "oui" : "non"));
+    var pkc = window.PublicKeyCredential;
+    li(ul, !!pkc, "Passkeys (WebAuthn) : " + (pkc ? "disponibles" : "absentes"));
+    if (!pkc) return;
+    try {
+      var uv = await pkc.isUserVerifyingPlatformAuthenticatorAvailable();
+      li(ul, uv, "Empreinte ou verrou de l'appareil utilisable : " + (uv ? "oui" : "non"));
+    } catch (e) { li(ul, false, "Empreinte de l'appareil : erreur " + e.name); }
+    if (pkc.getClientCapabilities) {
+      try {
+        var c = await pkc.getClientCapabilities();
+        var prf = c["extension:prf"];
+        li(ul, prf === undefined ? null : !!prf, "Extension PRF annoncée : " + (prf === undefined ? "non précisé" : prf ? "oui" : "non"));
+        li(ul, null, "Capacités : " + Object.keys(c).filter(function (k) { return c[k]; }).join(", "));
+      } catch (e) { li(ul, null, "getClientCapabilities : erreur " + e.name); }
+    } else li(ul, null, "getClientCapabilities absent (navigateur plus ancien) : on essaie quand même.");
+    var s = stock();
+    if (s) li(ul, null, "Passkey de test déjà créée le " + new Date(s.cree).toLocaleString("fr-BE"));
+  }
+
+  $("creer").addEventListener("click", async function () {
+    var ul = $("essai"), bouton = this;
+    bouton.disabled = true;
+    try {
+      var cred = await navigator.credentials.create({ publicKey: {
+        rp: { name: "Pilotage (test)" },
+        user: { id: hasard(16), name: "test-pilotage", displayName: "Test pilotage" },
+        challenge: hasard(32),
+        pubKeyCredParams: [{ type: "public-key", alg: -7 }, { type: "public-key", alg: -257 }],
+        authenticatorSelection: { residentKey: "preferred", userVerification: "required" },
+        timeout: 120000,
+        extensions: { prf: { eval: { first: sel() } } }
+      } });
+      var ext = cred.getClientExtensionResults ? cred.getClientExtensionResults() : {};
+      var att = cred.authenticatorAttachment || "inconnu";
+      localStorage.setItem(CLE, JSON.stringify({ id: b64(cred.rawId), cree: Date.now() }));
+      li(ul, true, "Passkey créée (rattachement : " + att + ")");
+      var prf = ext.prf;
+      etat.prfCreation = !!(prf && prf.enabled);
+      li(ul, etat.prfCreation, "PRF activé à la création : " + (prf ? (prf.enabled ? "oui" : "non") : "pas de réponse"));
+      if (prf && prf.results && prf.results.first) li(ul, true, "Secret déjà reçu à la création (" + await empreinteCourte(prf.results.first) + ")");
+      else li(ul, null, "Pas de secret à la création (normal sur Android) : passe au déverrouillage.");
+    } catch (e) {
+      li(ul, false, "Création refusée : " + e.name + (e.message ? " — " + e.message : ""));
+    }
+    bouton.disabled = false;
+  });
+
+  async function lecture(id) {
+    var a = await navigator.credentials.get({ publicKey: {
+      challenge: hasard(32), timeout: 120000, userVerification: "required",
+      allowCredentials: [{ type: "public-key", id: id }],
+      extensions: { prf: { eval: { first: sel() } } }
+    } });
+    var ext = a.getClientExtensionResults ? a.getClientExtensionResults() : {};
+    return ext.prf && ext.prf.results && ext.prf.results.first ? ext.prf.results.first : null;
+  }
+
+  $("tester").addEventListener("click", async function () {
+    var ul = $("essai"), s = stock(), bouton = this;
+    if (!s) { li(ul, false, "Crée d'abord la passkey de test."); return; }
+    bouton.disabled = true;
+    try {
+      var r1 = await lecture(deB64(s.id));
+      etat.prfLecture = !!r1;
+      li(ul, !!r1, "1er déverrouillage : " + (r1 ? "secret reçu (" + await empreinteCourte(r1) + ")" : "accepté, mais sans secret PRF"));
+      if (r1) {
+        var r2 = await lecture(deB64(s.id));
+        var e1 = await empreinteCourte(r1), e2 = r2 ? await empreinteCourte(r2) : "";
+        etat.stable = !!r2 && e1 === e2;
+        li(ul, etat.stable, "2e déverrouillage : " + (r2 ? (etat.stable ? "même secret" : "secret différent") : "sans secret"));
+      }
+    } catch (e) {
+      li(ul, false, "Déverrouillage refusé : " + e.name + (e.message ? " — " + e.message : ""));
+    }
+    bouton.disabled = false;
+    majRapport();
+  });
+
+  $("oublier").addEventListener("click", function () {
+    localStorage.removeItem(CLE);
+    li($("essai"), null, "Passkey de test oubliée par la page (elle reste dans le gestionnaire de l'appareil).");
+  });
+  $("copier").addEventListener("click", function () {
+    var t = $("rapport").textContent;
+    (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () { $("copier").textContent = "Copié ✓"; },
+      function () { var r = document.createRange(); r.selectNodeContents($("rapport")); var s = getSelection(); s.removeAllRanges(); s.addRange(r); });
+  });
+
+  annonce();
+  majRapport();
+})();
+</script>
+</body>
+</html>

@@ -38,6 +38,12 @@
    "chemin": "6e/integrales/",
    "ancienne": "https://qlambotte.github.io/integrales-cours/"
   },
+  "6UAA2": {
+   "titre": "Lois de probabilité",
+   "annee": "6e",
+   "chemin": "6e/lois/",
+   "ancienne": null
+  },
   "6UAA1": {
    "titre": "Probabilités",
    "annee": "6e",

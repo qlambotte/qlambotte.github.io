@@ -1,0 +1,1948 @@
+{
+ "format": 1,
+ "cours": "Lois de probabilité",
+ "uaa": "6UAA2",
+ "annee": "6e",
+ "cle": "lois",
+ "empreinte": "13466ec7c79b",
+ "genere": "2026-12-23",
+ "elements": [
+  {
+   "id": "6UAA2.variables-aleatoires",
+   "type": "chapitre",
+   "titre": "Chapitre 1 — Variables aléatoires et lois finies",
+   "parent": null,
+   "etiquettes": [],
+   "ancre": "ch1-variables-aleatoires/index.html",
+   "num": "1",
+   "page": null
+  },
+  {
+   "id": "6UAA2.variable-aleatoire-loi-finie",
+   "type": "section",
+   "titre": "Variable aléatoire et loi finie",
+   "parent": "6UAA2.variables-aleatoires",
+   "etiquettes": [],
+   "ancre": "ch1-variables-aleatoires/1-variable-aleatoire-et-loi-finie.html",
+   "num": "1.1",
+   "page": null
+  },
+  {
+   "id": "6UAA2.billet-gratter",
+   "type": "activite",
+   "titre": "Activité 1.1 — un billet à gratter",
+   "parent": "6UAA2.variable-aleatoire-loi-finie",
+   "etiquettes": [],
+   "ancre": "ch1-variables-aleatoires/1-variable-aleatoire-et-loi-finie.html#6UAA2.billet-gratter",
+   "num": "1.1",
+   "page": 1
+  },
+  {
+   "id": "6UAA2.def-variable-aleatoire",
+   "type": "definition",
+   "titre": "Définition 1.1 — variable aléatoire",
+   "parent": "6UAA2.variable-aleatoire-loi-finie",
+   "etiquettes": [],
+   "ancre": "ch1-variables-aleatoires/1-variable-aleatoire-et-loi-finie.html#6UAA2.def-variable-aleatoire",
+   "num": "1.1",
+   "page": 2
+  },
+  {
+   "id": "6UAA2.rem.101",
+   "type": "remarque",
+   "titre": "Remarque 1.1",
+   "parent": "6UAA2.variable-aleatoire-loi-finie",
+   "etiquettes": [],
+   "ancre": "ch1-variables-aleatoires/1-variable-aleatoire-et-loi-finie.html#6UAA2.rem.101",
+   "num": "1.1",
+   "page": 2
+  },
+  {
+   "id": "6UAA2.def-loi-finie",
+   "type": "definition",
+   "titre": "Définition 1.2 — loi finie",
+   "parent": "6UAA2.variable-aleatoire-loi-finie",
+   "etiquettes": [],
+   "ancre": "ch1-variables-aleatoires/1-variable-aleatoire-et-loi-finie.html#6UAA2.def-loi-finie",
+   "num": "1.2",
+   "page": 2
+  },
+  {
+   "id": "6UAA2.rem.102",
+   "type": "remarque",
+   "titre": "Remarque 1.2",
+   "parent": "6UAA2.variable-aleatoire-loi-finie",
+   "etiquettes": [],
+   "ancre": "ch1-variables-aleatoires/1-variable-aleatoire-et-loi-finie.html#6UAA2.rem.102",
+   "num": "1.2",
+   "page": 3
+  },
+  {
+   "id": "6UAA2.exm.101",
+   "type": "exemple",
+   "titre": "Exemple 1.1 — la somme de deux dés",
+   "parent": "6UAA2.variable-aleatoire-loi-finie",
+   "etiquettes": [],
+   "ancre": "ch1-variables-aleatoires/1-variable-aleatoire-et-loi-finie.html#6UAA2.exm.101",
+   "num": "1.1",
+   "page": 3
+  },
+  {
+   "id": "6UAA2.def-loi-denombrable",
+   "type": "definition",
+   "titre": "Définition 1.3 — loi dénombrable",
+   "parent": "6UAA2.variable-aleatoire-loi-finie",
+   "etiquettes": [],
+   "ancre": "ch1-variables-aleatoires/1-variable-aleatoire-et-loi-finie.html#6UAA2.def-loi-denombrable",
+   "num": "1.3",
+   "page": 3
+  },
+  {
+   "id": "6UAA2.exm.102",
+   "type": "exemple",
+   "titre": "Exemple 1.2 — jusqu’au premier 6 : une loi dénombrable",
+   "parent": "6UAA2.variable-aleatoire-loi-finie",
+   "etiquettes": [],
+   "ancre": "ch1-variables-aleatoires/1-variable-aleatoire-et-loi-finie.html#6UAA2.exm.102",
+   "num": "1.2",
+   "page": 4
+  },
+  {
+   "id": "6UAA2.rem-et-apres",
+   "type": "remarque",
+   "titre": "Remarque 1.3 — et après ?",
+   "parent": "6UAA2.variable-aleatoire-loi-finie",
+   "etiquettes": [],
+   "ancre": "ch1-variables-aleatoires/1-variable-aleatoire-et-loi-finie.html#6UAA2.rem-et-apres",
+   "num": "1.3",
+   "page": 5
+  },
+  {
+   "id": "6UAA2.ex.101",
+   "type": "exercice",
+   "titre": "Exercice 1.1",
+   "parent": "6UAA2.variable-aleatoire-loi-finie",
+   "etiquettes": [
+    "maison"
+   ],
+   "ancre": "ch1-variables-aleatoires/1-variable-aleatoire-et-loi-finie.html#6UAA2.ex.101",
+   "num": "1.1",
+   "page": 5
+  },
+  {
+   "id": "6UAA2.ex.102",
+   "type": "exercice",
+   "titre": "Exercice 1.2",
+   "parent": "6UAA2.variable-aleatoire-loi-finie",
+   "etiquettes": [],
+   "ancre": "ch1-variables-aleatoires/1-variable-aleatoire-et-loi-finie.html#6UAA2.ex.102",
+   "num": "1.2",
+   "page": 5
+  },
+  {
+   "id": "6UAA2.ex.103",
+   "type": "exercice",
+   "titre": "Exercice 1.3",
+   "parent": "6UAA2.variable-aleatoire-loi-finie",
+   "etiquettes": [
+    "maison"
+   ],
+   "ancre": "ch1-variables-aleatoires/1-variable-aleatoire-et-loi-finie.html#6UAA2.ex.103",
+   "num": "1.3",
+   "page": 6
+  },
+  {
+   "id": "6UAA2.fonction-repartition",
+   "type": "section",
+   "titre": "Fonction de répartition",
+   "parent": "6UAA2.variables-aleatoires",
+   "etiquettes": [],
+   "ancre": "ch1-variables-aleatoires/2-fonction-de-repartition.html",
+   "num": "1.2",
+   "page": null
+  },
+  {
+   "id": "6UAA2.def-fonction-repartition",
+   "type": "definition",
+   "titre": "Définition 1.4 — fonction de répartition",
+   "parent": "6UAA2.fonction-repartition",
+   "etiquettes": [],
+   "ancre": "ch1-variables-aleatoires/2-fonction-de-repartition.html#6UAA2.def-fonction-repartition",
+   "num": "1.4",
+   "page": 6
+  },
+  {
+   "id": "6UAA2.rem.103",
+   "type": "remarque",
+   "titre": "Remarque 1.4",
+   "parent": "6UAA2.fonction-repartition",
+   "etiquettes": [],
+   "ancre": "ch1-variables-aleatoires/2-fonction-de-repartition.html#6UAA2.rem.103",
+   "num": "1.4",
+   "page": 6
+  },
+  {
+   "id": "6UAA2.exm.103",
+   "type": "exemple",
+   "titre": "Exemple 1.3 — le jeu du dé",
+   "parent": "6UAA2.fonction-repartition",
+   "etiquettes": [],
+   "ancre": "ch1-variables-aleatoires/2-fonction-de-repartition.html#6UAA2.exm.103",
+   "num": "1.3",
+   "page": 6
+  },
+  {
+   "id": "6UAA2.prop-intervalle",
+   "type": "propriete",
+   "titre": "Propriété 1.1 — probabilité d’un intervalle",
+   "parent": "6UAA2.fonction-repartition",
+   "etiquettes": [],
+   "ancre": "ch1-variables-aleatoires/2-fonction-de-repartition.html#6UAA2.prop-intervalle",
+   "num": "1.1",
+   "page": 7
+  },
+  {
+   "id": "6UAA2.rem.104",
+   "type": "remarque",
+   "titre": "Remarque 1.5",
+   "parent": "6UAA2.fonction-repartition",
+   "etiquettes": [],
+   "ancre": "ch1-variables-aleatoires/2-fonction-de-repartition.html#6UAA2.rem.104",
+   "num": "1.5",
+   "page": 7
+  },
+  {
+   "id": "6UAA2.ex.104",
+   "type": "exercice",
+   "titre": "Exercice 1.4",
+   "parent": "6UAA2.fonction-repartition",
+   "etiquettes": [],
+   "ancre": "ch1-variables-aleatoires/2-fonction-de-repartition.html#6UAA2.ex.104",
+   "num": "1.4",
+   "page": 7
+  },
+  {
+   "id": "6UAA2.ex.105",
+   "type": "exercice",
+   "titre": "Exercice 1.5",
+   "parent": "6UAA2.fonction-repartition",
+   "etiquettes": [],
+   "ancre": "ch1-variables-aleatoires/2-fonction-de-repartition.html#6UAA2.ex.105",
+   "num": "1.5",
+   "page": 8
+  },
+  {
+   "id": "6UAA2.ex.106",
+   "type": "exercice",
+   "titre": "Exercice 1.6",
+   "parent": "6UAA2.fonction-repartition",
+   "etiquettes": [
+    "maison"
+   ],
+   "ancre": "ch1-variables-aleatoires/2-fonction-de-repartition.html#6UAA2.ex.106",
+   "num": "1.6",
+   "page": 8
+  },
+  {
+   "id": "6UAA2.esperance",
+   "type": "section",
+   "titre": "Espérance mathématique",
+   "parent": "6UAA2.variables-aleatoires",
+   "etiquettes": [],
+   "ancre": "ch1-variables-aleatoires/3-esperance-mathematique.html",
+   "num": "1.3",
+   "page": null
+  },
+  {
+   "id": "6UAA2.def-esperance",
+   "type": "definition",
+   "titre": "Définition 1.5 — espérance",
+   "parent": "6UAA2.esperance",
+   "etiquettes": [],
+   "ancre": "ch1-variables-aleatoires/3-esperance-mathematique.html#6UAA2.def-esperance",
+   "num": "1.5",
+   "page": 9
+  },
+  {
+   "id": "6UAA2.rem.105",
+   "type": "remarque",
+   "titre": "Remarque 1.6",
+   "parent": "6UAA2.esperance",
+   "etiquettes": [],
+   "ancre": "ch1-variables-aleatoires/3-esperance-mathematique.html#6UAA2.rem.105",
+   "num": "1.6",
+   "page": 9
+  },
+  {
+   "id": "6UAA2.def-jeu-equitable",
+   "type": "definition",
+   "titre": "Définition 1.6 — jeu équitable",
+   "parent": "6UAA2.esperance",
+   "etiquettes": [],
+   "ancre": "ch1-variables-aleatoires/3-esperance-mathematique.html#6UAA2.def-jeu-equitable",
+   "num": "1.6",
+   "page": 10
+  },
+  {
+   "id": "6UAA2.exm.104",
+   "type": "exemple",
+   "titre": "Exemple 1.4 — deux loteries",
+   "parent": "6UAA2.esperance",
+   "etiquettes": [],
+   "ancre": "ch1-variables-aleatoires/3-esperance-mathematique.html#6UAA2.exm.104",
+   "num": "1.4",
+   "page": 10
+  },
+  {
+   "id": "6UAA2.ex.107",
+   "type": "exercice",
+   "titre": "Exercice 1.7",
+   "parent": "6UAA2.esperance",
+   "etiquettes": [],
+   "ancre": "ch1-variables-aleatoires/3-esperance-mathematique.html#6UAA2.ex.107",
+   "num": "1.7",
+   "page": 10
+  },
+  {
+   "id": "6UAA2.ex.108",
+   "type": "exercice",
+   "titre": "Exercice 1.8",
+   "parent": "6UAA2.esperance",
+   "etiquettes": [
+    "maison"
+   ],
+   "ancre": "ch1-variables-aleatoires/3-esperance-mathematique.html#6UAA2.ex.108",
+   "num": "1.8",
+   "page": 10
+  },
+  {
+   "id": "6UAA2.variance-ecart-type",
+   "type": "section",
+   "titre": "Variance et écart-type",
+   "parent": "6UAA2.variables-aleatoires",
+   "etiquettes": [],
+   "ancre": "ch1-variables-aleatoires/4-variance-et-ecart-type.html",
+   "num": "1.4",
+   "page": null
+  },
+  {
+   "id": "6UAA2.def-variance",
+   "type": "definition",
+   "titre": "Définition 1.7 — variance, écart-type",
+   "parent": "6UAA2.variance-ecart-type",
+   "etiquettes": [],
+   "ancre": "ch1-variables-aleatoires/4-variance-et-ecart-type.html#6UAA2.def-variance",
+   "num": "1.7",
+   "page": 11
+  },
+  {
+   "id": "6UAA2.rem.106",
+   "type": "remarque",
+   "titre": "Remarque 1.7",
+   "parent": "6UAA2.variance-ecart-type",
+   "etiquettes": [],
+   "ancre": "ch1-variables-aleatoires/4-variance-et-ecart-type.html#6UAA2.rem.106",
+   "num": "1.7",
+   "page": 11
+  },
+  {
+   "id": "6UAA2.prop-formule-variance",
+   "type": "propriete",
+   "titre": "Propriété 1.2 — formule de calcul",
+   "parent": "6UAA2.variance-ecart-type",
+   "etiquettes": [],
+   "ancre": "ch1-variables-aleatoires/4-variance-et-ecart-type.html#6UAA2.prop-formule-variance",
+   "num": "1.2",
+   "page": 11
+  },
+  {
+   "id": "6UAA2.rem.107",
+   "type": "remarque",
+   "titre": "Remarque 1.8",
+   "parent": "6UAA2.variance-ecart-type",
+   "etiquettes": [],
+   "ancre": "ch1-variables-aleatoires/4-variance-et-ecart-type.html#6UAA2.rem.107",
+   "num": "1.8",
+   "page": 11
+  },
+  {
+   "id": "6UAA2.exm.105",
+   "type": "exemple",
+   "titre": "Exemple 1.5 — deux tireurs à l’arc",
+   "parent": "6UAA2.variance-ecart-type",
+   "etiquettes": [],
+   "ancre": "ch1-variables-aleatoires/4-variance-et-ecart-type.html#6UAA2.exm.105",
+   "num": "1.5",
+   "page": 11
+  },
+  {
+   "id": "6UAA2.rem-que-dit-esperance",
+   "type": "remarque",
+   "titre": "Remarque 1.9 — que dit vraiment l’espérance ?",
+   "parent": "6UAA2.variance-ecart-type",
+   "etiquettes": [],
+   "ancre": "ch1-variables-aleatoires/4-variance-et-ecart-type.html#6UAA2.rem-que-dit-esperance",
+   "num": "1.9",
+   "page": 12
+  },
+  {
+   "id": "6UAA2.ex.109",
+   "type": "exercice",
+   "titre": "Exercice 1.9",
+   "parent": "6UAA2.variance-ecart-type",
+   "etiquettes": [],
+   "ancre": "ch1-variables-aleatoires/4-variance-et-ecart-type.html#6UAA2.ex.109",
+   "num": "1.9",
+   "page": 13
+  },
+  {
+   "id": "6UAA2.ex.110",
+   "type": "exercice",
+   "titre": "Exercice 1.10",
+   "parent": "6UAA2.variance-ecart-type",
+   "etiquettes": [
+    "maison"
+   ],
+   "ancre": "ch1-variables-aleatoires/4-variance-et-ecart-type.html#6UAA2.ex.110",
+   "num": "1.10",
+   "page": 13
+  },
+  {
+   "id": "6UAA2.loi-uniforme",
+   "type": "section",
+   "titre": "Loi uniforme : le dé",
+   "parent": "6UAA2.variables-aleatoires",
+   "etiquettes": [],
+   "ancre": "ch1-variables-aleatoires/5-loi-uniforme-le-de.html",
+   "num": "1.5",
+   "page": null
+  },
+  {
+   "id": "6UAA2.def-loi-uniforme",
+   "type": "definition",
+   "titre": "Définition 1.8 — loi uniforme",
+   "parent": "6UAA2.loi-uniforme",
+   "etiquettes": [],
+   "ancre": "ch1-variables-aleatoires/5-loi-uniforme-le-de.html#6UAA2.def-loi-uniforme",
+   "num": "1.8",
+   "page": 14
+  },
+  {
+   "id": "6UAA2.exm.106",
+   "type": "exemple",
+   "titre": "Exemple 1.6 — le dé",
+   "parent": "6UAA2.loi-uniforme",
+   "etiquettes": [],
+   "ancre": "ch1-variables-aleatoires/5-loi-uniforme-le-de.html#6UAA2.exm.106",
+   "num": "1.6",
+   "page": 14
+  },
+  {
+   "id": "6UAA2.rem.108",
+   "type": "remarque",
+   "titre": "Remarque 1.10",
+   "parent": "6UAA2.loi-uniforme",
+   "etiquettes": [],
+   "ancre": "ch1-variables-aleatoires/5-loi-uniforme-le-de.html#6UAA2.rem.108",
+   "num": "1.10",
+   "page": 14
+  },
+  {
+   "id": "6UAA2.ex.111",
+   "type": "exercice",
+   "titre": "Exercice 1.11",
+   "parent": "6UAA2.loi-uniforme",
+   "etiquettes": [],
+   "ancre": "ch1-variables-aleatoires/5-loi-uniforme-le-de.html#6UAA2.ex.111",
+   "num": "1.11",
+   "page": 14
+  },
+  {
+   "id": "6UAA2.ex.112",
+   "type": "exercice",
+   "titre": "Exercice 1.12",
+   "parent": "6UAA2.loi-uniforme",
+   "etiquettes": [
+    "maison"
+   ],
+   "ancre": "ch1-variables-aleatoires/5-loi-uniforme-le-de.html#6UAA2.ex.112",
+   "num": "1.12",
+   "page": 15
+  },
+  {
+   "id": "6UAA2.ex.113",
+   "type": "exercice",
+   "titre": "Exercice 1.13",
+   "parent": "6UAA2.loi-uniforme",
+   "etiquettes": [
+    "maison"
+   ],
+   "ancre": "ch1-variables-aleatoires/5-loi-uniforme-le-de.html#6UAA2.ex.113",
+   "num": "1.13",
+   "page": 15
+  },
+  {
+   "id": "6UAA2.loi-binomiale",
+   "type": "chapitre",
+   "titre": "Chapitre 2 — Loi binomiale",
+   "parent": null,
+   "etiquettes": [],
+   "ancre": "ch2-loi-binomiale/index.html",
+   "num": "2",
+   "page": null
+  },
+  {
+   "id": "6UAA2.epreuve-schema-bernoulli",
+   "type": "section",
+   "titre": "Épreuve et schéma de Bernoulli",
+   "parent": "6UAA2.loi-binomiale",
+   "etiquettes": [],
+   "ancre": "ch2-loi-binomiale/1-epreuve-et-schema-de-bernoulli.html",
+   "num": "2.1",
+   "page": null
+  },
+  {
+   "id": "6UAA2.ballon-globe",
+   "type": "activite",
+   "titre": "Activité 2.1 — le ballon-globe",
+   "parent": "6UAA2.epreuve-schema-bernoulli",
+   "etiquettes": [],
+   "ancre": "ch2-loi-binomiale/1-epreuve-et-schema-de-bernoulli.html#6UAA2.ballon-globe",
+   "num": "2.1",
+   "page": 16
+  },
+  {
+   "id": "6UAA2.epreuve-bernoulli",
+   "type": "definition",
+   "titre": "Définition 2.1 — épreuve de Bernoulli",
+   "parent": "6UAA2.epreuve-schema-bernoulli",
+   "etiquettes": [],
+   "ancre": "ch2-loi-binomiale/1-epreuve-et-schema-de-bernoulli.html#6UAA2.epreuve-bernoulli",
+   "num": "2.1",
+   "page": 18
+  },
+  {
+   "id": "6UAA2.rem.201",
+   "type": "remarque",
+   "titre": "Remarque 2.1",
+   "parent": "6UAA2.epreuve-schema-bernoulli",
+   "etiquettes": [],
+   "ancre": "ch2-loi-binomiale/1-epreuve-et-schema-de-bernoulli.html#6UAA2.rem.201",
+   "num": "2.1",
+   "page": 18
+  },
+  {
+   "id": "6UAA2.schema-bernoulli",
+   "type": "definition",
+   "titre": "Définition 2.2 — schéma de Bernoulli",
+   "parent": "6UAA2.epreuve-schema-bernoulli",
+   "etiquettes": [],
+   "ancre": "ch2-loi-binomiale/1-epreuve-et-schema-de-bernoulli.html#6UAA2.schema-bernoulli",
+   "num": "2.2",
+   "page": 18
+  },
+  {
+   "id": "6UAA2.rem.202",
+   "type": "remarque",
+   "titre": "Remarque 2.2",
+   "parent": "6UAA2.epreuve-schema-bernoulli",
+   "etiquettes": [],
+   "ancre": "ch2-loi-binomiale/1-epreuve-et-schema-de-bernoulli.html#6UAA2.rem.202",
+   "num": "2.2",
+   "page": 18
+  },
+  {
+   "id": "6UAA2.loi-binomiale-distribution",
+   "type": "section",
+   "titre": "La loi binomiale",
+   "parent": "6UAA2.loi-binomiale",
+   "etiquettes": [],
+   "ancre": "ch2-loi-binomiale/2-la-loi-binomiale.html",
+   "num": "2.2",
+   "page": null
+  },
+  {
+   "id": "6UAA2.trois-enfants",
+   "type": "activite",
+   "titre": "Activité 2.2 — trois enfants",
+   "parent": "6UAA2.loi-binomiale-distribution",
+   "etiquettes": [],
+   "ancre": "ch2-loi-binomiale/2-la-loi-binomiale.html#6UAA2.trois-enfants",
+   "num": "2.2",
+   "page": 19
+  },
+  {
+   "id": "6UAA2.loi-binomiale-def",
+   "type": "definition",
+   "titre": "Définition 2.3 — loi binomiale",
+   "parent": "6UAA2.loi-binomiale-distribution",
+   "etiquettes": [],
+   "ancre": "ch2-loi-binomiale/2-la-loi-binomiale.html#6UAA2.loi-binomiale-def",
+   "num": "2.3",
+   "page": 19
+  },
+  {
+   "id": "6UAA2.binomiale-formule",
+   "type": "propriete",
+   "titre": "Propriété 2.1 — probabilités d’une loi binomiale",
+   "parent": "6UAA2.loi-binomiale-distribution",
+   "etiquettes": [],
+   "ancre": "ch2-loi-binomiale/2-la-loi-binomiale.html#6UAA2.binomiale-formule",
+   "num": "2.1",
+   "page": 19
+  },
+  {
+   "id": "6UAA2.rem.203",
+   "type": "remarque",
+   "titre": "Remarque 2.3",
+   "parent": "6UAA2.loi-binomiale-distribution",
+   "etiquettes": [],
+   "ancre": "ch2-loi-binomiale/2-la-loi-binomiale.html#6UAA2.rem.203",
+   "num": "2.3",
+   "page": 19
+  },
+  {
+   "id": "6UAA2.planche-galton",
+   "type": "exemple",
+   "titre": "Exemple 2.1 — la planche de Galton",
+   "parent": "6UAA2.loi-binomiale-distribution",
+   "etiquettes": [],
+   "ancre": "ch2-loi-binomiale/2-la-loi-binomiale.html#6UAA2.planche-galton",
+   "num": "2.1",
+   "page": 20
+  },
+  {
+   "id": "6UAA2.ex.201",
+   "type": "exercice",
+   "titre": "Exercice 2.1",
+   "parent": "6UAA2.loi-binomiale-distribution",
+   "etiquettes": [],
+   "ancre": "ch2-loi-binomiale/2-la-loi-binomiale.html#6UAA2.ex.201",
+   "num": "2.1",
+   "page": 21
+  },
+  {
+   "id": "6UAA2.ex.202",
+   "type": "exercice",
+   "titre": "Exercice 2.2",
+   "parent": "6UAA2.loi-binomiale-distribution",
+   "etiquettes": [
+    "maison"
+   ],
+   "ancre": "ch2-loi-binomiale/2-la-loi-binomiale.html#6UAA2.ex.202",
+   "num": "2.2",
+   "page": 21
+  },
+  {
+   "id": "6UAA2.calculer-binomiale",
+   "type": "section",
+   "titre": "Calculer : « au moins un », table, fonction de répartition",
+   "parent": "6UAA2.loi-binomiale",
+   "etiquettes": [],
+   "ancre": "ch2-loi-binomiale/3-calculer-au-moins-un-table.html",
+   "num": "2.3",
+   "page": null
+  },
+  {
+   "id": "6UAA2.rem.204",
+   "type": "remarque",
+   "titre": "Remarque 2.4 — « au moins un »",
+   "parent": "6UAA2.calculer-binomiale",
+   "etiquettes": [],
+   "ancre": "ch2-loi-binomiale/3-calculer-au-moins-un-table.html#6UAA2.rem.204",
+   "num": "2.4",
+   "page": 21
+  },
+  {
+   "id": "6UAA2.compter-echecs",
+   "type": "propriete",
+   "titre": "Propriété 2.2 — compter les échecs",
+   "parent": "6UAA2.calculer-binomiale",
+   "etiquettes": [],
+   "ancre": "ch2-loi-binomiale/3-calculer-au-moins-un-table.html#6UAA2.compter-echecs",
+   "num": "2.2",
+   "page": 21
+  },
+  {
+   "id": "6UAA2.rem.205",
+   "type": "remarque",
+   "titre": "Remarque 2.5",
+   "parent": "6UAA2.calculer-binomiale",
+   "etiquettes": [],
+   "ancre": "ch2-loi-binomiale/3-calculer-au-moins-un-table.html#6UAA2.rem.205",
+   "num": "2.5",
+   "page": 22
+  },
+  {
+   "id": "6UAA2.exm.201",
+   "type": "exemple",
+   "titre": "Exemple 2.2 — le ballon",
+   "parent": "6UAA2.calculer-binomiale",
+   "etiquettes": [],
+   "ancre": "ch2-loi-binomiale/3-calculer-au-moins-un-table.html#6UAA2.exm.201",
+   "num": "2.2",
+   "page": 22
+  },
+  {
+   "id": "6UAA2.ex.203",
+   "type": "exercice",
+   "titre": "Exercice 2.3",
+   "parent": "6UAA2.calculer-binomiale",
+   "etiquettes": [],
+   "ancre": "ch2-loi-binomiale/3-calculer-au-moins-un-table.html#6UAA2.ex.203",
+   "num": "2.3",
+   "page": 22
+  },
+  {
+   "id": "6UAA2.ex.204",
+   "type": "exercice",
+   "titre": "Exercice 2.4",
+   "parent": "6UAA2.calculer-binomiale",
+   "etiquettes": [],
+   "ancre": "ch2-loi-binomiale/3-calculer-au-moins-un-table.html#6UAA2.ex.204",
+   "num": "2.4",
+   "page": 22
+  },
+  {
+   "id": "6UAA2.ex.205",
+   "type": "exercice",
+   "titre": "Exercice 2.5",
+   "parent": "6UAA2.calculer-binomiale",
+   "etiquettes": [
+    "maison"
+   ],
+   "ancre": "ch2-loi-binomiale/3-calculer-au-moins-un-table.html#6UAA2.ex.205",
+   "num": "2.5",
+   "page": 22
+  },
+  {
+   "id": "6UAA2.ex.206",
+   "type": "exercice",
+   "titre": "Exercice 2.6",
+   "parent": "6UAA2.calculer-binomiale",
+   "etiquettes": [
+    "maison"
+   ],
+   "ancre": "ch2-loi-binomiale/3-calculer-au-moins-un-table.html#6UAA2.ex.206",
+   "num": "2.6",
+   "page": 23
+  },
+  {
+   "id": "6UAA2.esperance-ecart-type-binomiale",
+   "type": "section",
+   "titre": "Espérance et écart-type d’une loi binomiale",
+   "parent": "6UAA2.loi-binomiale",
+   "etiquettes": [],
+   "ancre": "ch2-loi-binomiale/4-esperance-et-ecart-type-dune.html",
+   "num": "2.4",
+   "page": null
+  },
+  {
+   "id": "6UAA2.esperance-binomiale",
+   "type": "propriete",
+   "titre": "Propriété 2.3 — espérance",
+   "parent": "6UAA2.esperance-ecart-type-binomiale",
+   "etiquettes": [],
+   "ancre": "ch2-loi-binomiale/4-esperance-et-ecart-type-dune.html#6UAA2.esperance-binomiale",
+   "num": "2.3",
+   "page": 23
+  },
+  {
+   "id": "6UAA2.ecart-type-binomiale",
+   "type": "propriete",
+   "titre": "Propriété 2.4 — écart-type",
+   "parent": "6UAA2.esperance-ecart-type-binomiale",
+   "etiquettes": [],
+   "ancre": "ch2-loi-binomiale/4-esperance-et-ecart-type-dune.html#6UAA2.ecart-type-binomiale",
+   "num": "2.4",
+   "page": 23
+  },
+  {
+   "id": "6UAA2.rem.206",
+   "type": "remarque",
+   "titre": "Remarque 2.6",
+   "parent": "6UAA2.esperance-ecart-type-binomiale",
+   "etiquettes": [],
+   "ancre": "ch2-loi-binomiale/4-esperance-et-ecart-type-dune.html#6UAA2.rem.206",
+   "num": "2.6",
+   "page": 23
+  },
+  {
+   "id": "6UAA2.exm.202",
+   "type": "exemple",
+   "titre": "Exemple 2.3 — le ballon",
+   "parent": "6UAA2.esperance-ecart-type-binomiale",
+   "etiquettes": [],
+   "ancre": "ch2-loi-binomiale/4-esperance-et-ecart-type-dune.html#6UAA2.exm.202",
+   "num": "2.3",
+   "page": 23
+  },
+  {
+   "id": "6UAA2.rem.207",
+   "type": "remarque",
+   "titre": "Remarque 2.7 — l’écart-type chiffre le « grand nombre »",
+   "parent": "6UAA2.esperance-ecart-type-binomiale",
+   "etiquettes": [],
+   "ancre": "ch2-loi-binomiale/4-esperance-et-ecart-type-dune.html#6UAA2.rem.207",
+   "num": "2.7",
+   "page": 23
+  },
+  {
+   "id": "6UAA2.ex.207",
+   "type": "exercice",
+   "titre": "Exercice 2.7",
+   "parent": "6UAA2.esperance-ecart-type-binomiale",
+   "etiquettes": [],
+   "ancre": "ch2-loi-binomiale/4-esperance-et-ecart-type-dune.html#6UAA2.ex.207",
+   "num": "2.7",
+   "page": 24
+  },
+  {
+   "id": "6UAA2.reconnaitre-binomiale",
+   "type": "section",
+   "titre": "Reconnaître une loi binomiale ; problèmes",
+   "parent": "6UAA2.loi-binomiale",
+   "etiquettes": [],
+   "ancre": "ch2-loi-binomiale/5-reconnaitre-une-loi-binomiale-problemes.html",
+   "num": "2.5",
+   "page": null
+  },
+  {
+   "id": "6UAA2.rem.208",
+   "type": "remarque",
+   "titre": "Remarque 2.8 — binomiale ou pas ?",
+   "parent": "6UAA2.reconnaitre-binomiale",
+   "etiquettes": [],
+   "ancre": "ch2-loi-binomiale/5-reconnaitre-une-loi-binomiale-problemes.html#6UAA2.rem.208",
+   "num": "2.8",
+   "page": 24
+  },
+  {
+   "id": "6UAA2.ex.208",
+   "type": "exercice",
+   "titre": "Exercice 2.8",
+   "parent": "6UAA2.reconnaitre-binomiale",
+   "etiquettes": [],
+   "ancre": "ch2-loi-binomiale/5-reconnaitre-une-loi-binomiale-problemes.html#6UAA2.ex.208",
+   "num": "2.8",
+   "page": 25
+  },
+  {
+   "id": "6UAA2.ex.209",
+   "type": "exercice",
+   "titre": "Exercice 2.9",
+   "parent": "6UAA2.reconnaitre-binomiale",
+   "etiquettes": [],
+   "ancre": "ch2-loi-binomiale/5-reconnaitre-une-loi-binomiale-problemes.html#6UAA2.ex.209",
+   "num": "2.9",
+   "page": 25
+  },
+  {
+   "id": "6UAA2.ex.210",
+   "type": "exercice",
+   "titre": "Exercice 2.10",
+   "parent": "6UAA2.reconnaitre-binomiale",
+   "etiquettes": [
+    "maison"
+   ],
+   "ancre": "ch2-loi-binomiale/5-reconnaitre-une-loi-binomiale-problemes.html#6UAA2.ex.210",
+   "num": "2.10",
+   "page": 26
+  },
+  {
+   "id": "6UAA2.ex.211",
+   "type": "exercice",
+   "titre": "Exercice 2.11",
+   "parent": "6UAA2.reconnaitre-binomiale",
+   "etiquettes": [
+    "maison"
+   ],
+   "ancre": "ch2-loi-binomiale/5-reconnaitre-une-loi-binomiale-problemes.html#6UAA2.ex.211",
+   "num": "2.11",
+   "page": 26
+  },
+  {
+   "id": "6UAA2.binomiale-probleme-inverse",
+   "type": "section",
+   "titre": "Pour aller plus loin — dépassement : ni vu en classe, ni évalué",
+   "parent": "6UAA2.loi-binomiale",
+   "etiquettes": [],
+   "ancre": "ch2-loi-binomiale/6-pour-aller-plus-loin-depassement.html",
+   "num": "2.6",
+   "page": null
+  },
+  {
+   "id": "6UAA2.exm.203",
+   "type": "exemple",
+   "titre": "Exemple 2.4 — le seuil d’un QCM",
+   "parent": "6UAA2.binomiale-probleme-inverse",
+   "etiquettes": [],
+   "ancre": "ch2-loi-binomiale/6-pour-aller-plus-loin-depassement.html#6UAA2.exm.203",
+   "num": "2.4",
+   "page": 26
+  },
+  {
+   "id": "6UAA2.ex.212",
+   "type": "exercice",
+   "titre": "Exercice 2.12",
+   "parent": "6UAA2.binomiale-probleme-inverse",
+   "etiquettes": [],
+   "ancre": "ch2-loi-binomiale/6-pour-aller-plus-loin-depassement.html#6UAA2.ex.212",
+   "num": "2.12",
+   "page": 27
+  },
+  {
+   "id": "6UAA2.lois-densite-normale",
+   "type": "chapitre",
+   "titre": "Chapitre 3 — Lois continues à densité ; loi normale",
+   "parent": null,
+   "etiquettes": [],
+   "ancre": "ch3-lois-continues-a-den/index.html",
+   "num": "3",
+   "page": null
+  },
+  {
+   "id": "6UAA2.batons-courbe",
+   "type": "section",
+   "titre": "Des bâtonnets à la courbe",
+   "parent": "6UAA2.lois-densite-normale",
+   "etiquettes": [],
+   "ancre": "ch3-lois-continues-a-den/1-des-batonnets-a-la-courbe.html",
+   "num": "3.1",
+   "page": null
+  },
+  {
+   "id": "6UAA2.act-batons-courbe",
+   "type": "activite",
+   "titre": "Activité 3.1 — des bâtonnets à la courbe",
+   "parent": "6UAA2.batons-courbe",
+   "etiquettes": [],
+   "ancre": "ch3-lois-continues-a-den/1-des-batonnets-a-la-courbe.html#6UAA2.act-batons-courbe",
+   "num": "3.1",
+   "page": 28
+  },
+  {
+   "id": "6UAA2.rem.301",
+   "type": "remarque",
+   "titre": "Remarque 3.1 — le fil du cours",
+   "parent": "6UAA2.batons-courbe",
+   "etiquettes": [],
+   "ancre": "ch3-lois-continues-a-den/1-des-batonnets-a-la-courbe.html#6UAA2.rem.301",
+   "num": "3.1",
+   "page": 30
+  },
+  {
+   "id": "6UAA2.repartition-densite",
+   "type": "section",
+   "titre": "Fonction de répartition, puis loi à densité",
+   "parent": "6UAA2.lois-densite-normale",
+   "etiquettes": [],
+   "ancre": "ch3-lois-continues-a-den/2-fonction-de-repartition-puis-loi.html",
+   "num": "3.2",
+   "page": null
+  },
+  {
+   "id": "6UAA2.rem.302",
+   "type": "remarque",
+   "titre": "Remarque 3.2 — la fonction de répartition d’une mesure",
+   "parent": "6UAA2.repartition-densite",
+   "etiquettes": [],
+   "ancre": "ch3-lois-continues-a-den/2-fonction-de-repartition-puis-loi.html#6UAA2.rem.302",
+   "num": "3.2",
+   "page": 30
+  },
+  {
+   "id": "6UAA2.loi-continue-densite",
+   "type": "definition",
+   "titre": "Définition 3.1 — loi continue à densité",
+   "parent": "6UAA2.repartition-densite",
+   "etiquettes": [],
+   "ancre": "ch3-lois-continues-a-den/2-fonction-de-repartition-puis-loi.html#6UAA2.loi-continue-densite",
+   "num": "3.1",
+   "page": 31
+  },
+  {
+   "id": "6UAA2.rem.303",
+   "type": "remarque",
+   "titre": "Remarque 3.3 — densité et dérivée",
+   "parent": "6UAA2.repartition-densite",
+   "etiquettes": [],
+   "ancre": "ch3-lois-continues-a-den/2-fonction-de-repartition-puis-loi.html#6UAA2.rem.303",
+   "num": "3.3",
+   "page": 31
+  },
+  {
+   "id": "6UAA2.rem.304",
+   "type": "remarque",
+   "titre": "Remarque 3.4 — « sans saut » ne suffit pas",
+   "parent": "6UAA2.repartition-densite",
+   "etiquettes": [],
+   "ancre": "ch3-lois-continues-a-den/2-fonction-de-repartition-puis-loi.html#6UAA2.rem.304",
+   "num": "3.4",
+   "page": 31
+  },
+  {
+   "id": "6UAA2.valeur-isolee",
+   "type": "propriete",
+   "titre": "Propriété 3.1 — une valeur isolée",
+   "parent": "6UAA2.repartition-densite",
+   "etiquettes": [],
+   "ancre": "ch3-lois-continues-a-den/2-fonction-de-repartition-puis-loi.html#6UAA2.valeur-isolee",
+   "num": "3.1",
+   "page": 31
+  },
+  {
+   "id": "6UAA2.rem.307",
+   "type": "remarque",
+   "titre": "Remarque 3.5",
+   "parent": "6UAA2.repartition-densite",
+   "etiquettes": [],
+   "ancre": "ch3-lois-continues-a-den/2-fonction-de-repartition-puis-loi.html#6UAA2.rem.307",
+   "num": "3.5",
+   "page": 31
+  },
+  {
+   "id": "6UAA2.probabilite-intervalle-densite",
+   "type": "propriete",
+   "titre": "Propriété 3.2 — probabilité d’un intervalle",
+   "parent": "6UAA2.repartition-densite",
+   "etiquettes": [],
+   "ancre": "ch3-lois-continues-a-den/2-fonction-de-repartition-puis-loi.html#6UAA2.probabilite-intervalle-densite",
+   "num": "3.2",
+   "page": 32
+  },
+  {
+   "id": "6UAA2.rem.306",
+   "type": "remarque",
+   "titre": "Remarque 3.6",
+   "parent": "6UAA2.repartition-densite",
+   "etiquettes": [],
+   "ancre": "ch3-lois-continues-a-den/2-fonction-de-repartition-puis-loi.html#6UAA2.rem.306",
+   "num": "3.6",
+   "page": 32
+  },
+  {
+   "id": "6UAA2.rem.308",
+   "type": "remarque",
+   "titre": "Remarque 3.7 — quatre lois, quatre allures de F",
+   "parent": "6UAA2.repartition-densite",
+   "etiquettes": [],
+   "ancre": "ch3-lois-continues-a-den/2-fonction-de-repartition-puis-loi.html#6UAA2.rem.308",
+   "num": "3.7",
+   "page": 32
+  },
+  {
+   "id": "6UAA2.esperance-densite",
+   "type": "remarque",
+   "titre": "Remarque 3.8 — l’espérance d’une loi à densité : une intégrale est une moyenne",
+   "parent": "6UAA2.repartition-densite",
+   "etiquettes": [],
+   "ancre": "ch3-lois-continues-a-den/2-fonction-de-repartition-puis-loi.html#6UAA2.esperance-densite",
+   "num": "3.8",
+   "page": 33
+  },
+  {
+   "id": "6UAA2.ex.301",
+   "type": "exercice",
+   "titre": "Exercice 3.1",
+   "parent": "6UAA2.repartition-densite",
+   "etiquettes": [],
+   "ancre": "ch3-lois-continues-a-den/2-fonction-de-repartition-puis-loi.html#6UAA2.ex.301",
+   "num": "3.1",
+   "page": 34
+  },
+  {
+   "id": "6UAA2.ex.302",
+   "type": "exercice",
+   "titre": "Exercice 3.2",
+   "parent": "6UAA2.repartition-densite",
+   "etiquettes": [],
+   "ancre": "ch3-lois-continues-a-den/2-fonction-de-repartition-puis-loi.html#6UAA2.ex.302",
+   "num": "3.2",
+   "page": 34
+  },
+  {
+   "id": "6UAA2.ex.303",
+   "type": "exercice",
+   "titre": "Exercice 3.3",
+   "parent": "6UAA2.repartition-densite",
+   "etiquettes": [
+    "maison"
+   ],
+   "ancre": "ch3-lois-continues-a-den/2-fonction-de-repartition-puis-loi.html#6UAA2.ex.303",
+   "num": "3.3",
+   "page": 35
+  },
+  {
+   "id": "6UAA2.loi-normale",
+   "type": "section",
+   "titre": "La loi normale N(μ ; σ)",
+   "parent": "6UAA2.lois-densite-normale",
+   "etiquettes": [],
+   "ancre": "ch3-lois-continues-a-den/3-la-loi-normale-n-mu.html",
+   "num": "3.3",
+   "page": null
+  },
+  {
+   "id": "6UAA2.loi-normale-def",
+   "type": "definition",
+   "titre": "Définition 3.2 — loi normale",
+   "parent": "6UAA2.loi-normale",
+   "etiquettes": [],
+   "ancre": "ch3-lois-continues-a-den/3-la-loi-normale-n-mu.html#6UAA2.loi-normale-def",
+   "num": "3.2",
+   "page": 35
+  },
+  {
+   "id": "6UAA2.rem.309",
+   "type": "remarque",
+   "titre": "Remarque 3.9",
+   "parent": "6UAA2.loi-normale",
+   "etiquettes": [],
+   "ancre": "ch3-lois-continues-a-den/3-la-loi-normale-n-mu.html#6UAA2.rem.309",
+   "num": "3.9",
+   "page": 35
+  },
+  {
+   "id": "6UAA2.rem.310",
+   "type": "remarque",
+   "titre": "Remarque 3.10 — les courbes de Gauss",
+   "parent": "6UAA2.loi-normale",
+   "etiquettes": [],
+   "ancre": "ch3-lois-continues-a-den/3-la-loi-normale-n-mu.html#6UAA2.rem.310",
+   "num": "3.10",
+   "page": 35
+  },
+  {
+   "id": "6UAA2.regle-68-95-99-7",
+   "type": "propriete",
+   "titre": "Propriété 3.3 — règle 68-95-99,7",
+   "parent": "6UAA2.loi-normale",
+   "etiquettes": [],
+   "ancre": "ch3-lois-continues-a-den/3-la-loi-normale-n-mu.html#6UAA2.regle-68-95-99-7",
+   "num": "3.3",
+   "page": 36
+  },
+  {
+   "id": "6UAA2.rem.311",
+   "type": "remarque",
+   "titre": "Remarque 3.11",
+   "parent": "6UAA2.loi-normale",
+   "etiquettes": [],
+   "ancre": "ch3-lois-continues-a-den/3-la-loi-normale-n-mu.html#6UAA2.rem.311",
+   "num": "3.11",
+   "page": 36
+  },
+  {
+   "id": "6UAA2.rem.312",
+   "type": "remarque",
+   "titre": "Remarque 3.12 — que disent μ et σ ?",
+   "parent": "6UAA2.loi-normale",
+   "etiquettes": [],
+   "ancre": "ch3-lois-continues-a-den/3-la-loi-normale-n-mu.html#6UAA2.rem.312",
+   "num": "3.12",
+   "page": 36
+  },
+  {
+   "id": "6UAA2.ex.304",
+   "type": "exercice",
+   "titre": "Exercice 3.4",
+   "parent": "6UAA2.loi-normale",
+   "etiquettes": [],
+   "ancre": "ch3-lois-continues-a-den/3-la-loi-normale-n-mu.html#6UAA2.ex.304",
+   "num": "3.4",
+   "page": 37
+  },
+  {
+   "id": "6UAA2.ex.305",
+   "type": "exercice",
+   "titre": "Exercice 3.5",
+   "parent": "6UAA2.loi-normale",
+   "etiquettes": [],
+   "ancre": "ch3-lois-continues-a-den/3-la-loi-normale-n-mu.html#6UAA2.ex.305",
+   "num": "3.5",
+   "page": 37
+  },
+  {
+   "id": "6UAA2.ex.306",
+   "type": "exercice",
+   "titre": "Exercice 3.6",
+   "parent": "6UAA2.loi-normale",
+   "etiquettes": [
+    "maison"
+   ],
+   "ancre": "ch3-lois-continues-a-den/3-la-loi-normale-n-mu.html#6UAA2.ex.306",
+   "num": "3.6",
+   "page": 37
+  },
+  {
+   "id": "6UAA2.normale-centree-reduite",
+   "type": "section",
+   "titre": "La loi normale centrée réduite et sa table",
+   "parent": "6UAA2.lois-densite-normale",
+   "etiquettes": [],
+   "ancre": "ch3-lois-continues-a-den/4-la-loi-normale-centree-reduite.html",
+   "num": "3.4",
+   "page": null
+  },
+  {
+   "id": "6UAA2.loi-normale-centree-reduite",
+   "type": "definition",
+   "titre": "Définition 3.3 — loi normale centrée réduite",
+   "parent": "6UAA2.normale-centree-reduite",
+   "etiquettes": [],
+   "ancre": "ch3-lois-continues-a-den/4-la-loi-normale-centree-reduite.html#6UAA2.loi-normale-centree-reduite",
+   "num": "3.3",
+   "page": 38
+  },
+  {
+   "id": "6UAA2.rem.313",
+   "type": "remarque",
+   "titre": "Remarque 3.13",
+   "parent": "6UAA2.normale-centree-reduite",
+   "etiquettes": [],
+   "ancre": "ch3-lois-continues-a-den/4-la-loi-normale-centree-reduite.html#6UAA2.rem.313",
+   "num": "3.13",
+   "page": 38
+  },
+  {
+   "id": "6UAA2.symetrie-phi",
+   "type": "propriete",
+   "titre": "Propriété 3.4 — symétrie",
+   "parent": "6UAA2.normale-centree-reduite",
+   "etiquettes": [],
+   "ancre": "ch3-lois-continues-a-den/4-la-loi-normale-centree-reduite.html#6UAA2.symetrie-phi",
+   "num": "3.4",
+   "page": 38
+  },
+  {
+   "id": "6UAA2.rem.314",
+   "type": "remarque",
+   "titre": "Remarque 3.14",
+   "parent": "6UAA2.normale-centree-reduite",
+   "etiquettes": [],
+   "ancre": "ch3-lois-continues-a-den/4-la-loi-normale-centree-reduite.html#6UAA2.rem.314",
+   "num": "3.14",
+   "page": 38
+  },
+  {
+   "id": "6UAA2.exm.301",
+   "type": "exemple",
+   "titre": "Exemple 3.1 — quatre calculs types",
+   "parent": "6UAA2.normale-centree-reduite",
+   "etiquettes": [],
+   "ancre": "ch3-lois-continues-a-den/4-la-loi-normale-centree-reduite.html#6UAA2.exm.301",
+   "num": "3.1",
+   "page": 38
+  },
+  {
+   "id": "6UAA2.ex.307",
+   "type": "exercice",
+   "titre": "Exercice 3.7",
+   "parent": "6UAA2.normale-centree-reduite",
+   "etiquettes": [],
+   "ancre": "ch3-lois-continues-a-den/4-la-loi-normale-centree-reduite.html#6UAA2.ex.307",
+   "num": "3.7",
+   "page": 39
+  },
+  {
+   "id": "6UAA2.ex.308",
+   "type": "exercice",
+   "titre": "Exercice 3.8",
+   "parent": "6UAA2.normale-centree-reduite",
+   "etiquettes": [
+    "maison"
+   ],
+   "ancre": "ch3-lois-continues-a-den/4-la-loi-normale-centree-reduite.html#6UAA2.ex.308",
+   "num": "3.8",
+   "page": 39
+  },
+  {
+   "id": "6UAA2.standardiser",
+   "type": "section",
+   "titre": "Standardiser",
+   "parent": "6UAA2.lois-densite-normale",
+   "etiquettes": [],
+   "ancre": "ch3-lois-continues-a-den/5-standardiser.html",
+   "num": "3.5",
+   "page": null
+  },
+  {
+   "id": "6UAA2.standardisation",
+   "type": "propriete",
+   "titre": "Propriété 3.5 — standardisation",
+   "parent": "6UAA2.standardiser",
+   "etiquettes": [],
+   "ancre": "ch3-lois-continues-a-den/5-standardiser.html#6UAA2.standardisation",
+   "num": "3.5",
+   "page": 39
+  },
+  {
+   "id": "6UAA2.rem.315",
+   "type": "remarque",
+   "titre": "Remarque 3.15",
+   "parent": "6UAA2.standardiser",
+   "etiquettes": [],
+   "ancre": "ch3-lois-continues-a-den/5-standardiser.html#6UAA2.rem.315",
+   "num": "3.15",
+   "page": 39
+  },
+  {
+   "id": "6UAA2.exm.302",
+   "type": "exemple",
+   "titre": "Exemple 3.2 — cotes d’examen",
+   "parent": "6UAA2.standardiser",
+   "etiquettes": [],
+   "ancre": "ch3-lois-continues-a-den/5-standardiser.html#6UAA2.exm.302",
+   "num": "3.2",
+   "page": 40
+  },
+  {
+   "id": "6UAA2.ex.309",
+   "type": "exercice",
+   "titre": "Exercice 3.9",
+   "parent": "6UAA2.standardiser",
+   "etiquettes": [],
+   "ancre": "ch3-lois-continues-a-den/5-standardiser.html#6UAA2.ex.309",
+   "num": "3.9",
+   "page": 40
+  },
+  {
+   "id": "6UAA2.ex.310",
+   "type": "exercice",
+   "titre": "Exercice 3.10",
+   "parent": "6UAA2.standardiser",
+   "etiquettes": [
+    "maison"
+   ],
+   "ancre": "ch3-lois-continues-a-den/5-standardiser.html#6UAA2.ex.310",
+   "num": "3.10",
+   "page": 40
+  },
+  {
+   "id": "6UAA2.probleme-inverse",
+   "type": "section",
+   "titre": "Problème inverse",
+   "parent": "6UAA2.lois-densite-normale",
+   "etiquettes": [],
+   "ancre": "ch3-lois-continues-a-den/6-probleme-inverse.html",
+   "num": "3.6",
+   "page": null
+  },
+  {
+   "id": "6UAA2.exm.303",
+   "type": "exemple",
+   "titre": "Exemple 3.3 — le seuil des 10 % les plus élevés",
+   "parent": "6UAA2.probleme-inverse",
+   "etiquettes": [],
+   "ancre": "ch3-lois-continues-a-den/6-probleme-inverse.html#6UAA2.exm.303",
+   "num": "3.3",
+   "page": 41
+  },
+  {
+   "id": "6UAA2.ex.311",
+   "type": "exercice",
+   "titre": "Exercice 3.11",
+   "parent": "6UAA2.probleme-inverse",
+   "etiquettes": [],
+   "ancre": "ch3-lois-continues-a-den/6-probleme-inverse.html#6UAA2.ex.311",
+   "num": "3.11",
+   "page": 41
+  },
+  {
+   "id": "6UAA2.ex.312",
+   "type": "exercice",
+   "titre": "Exercice 3.12",
+   "parent": "6UAA2.probleme-inverse",
+   "etiquettes": [
+    "maison"
+   ],
+   "ancre": "ch3-lois-continues-a-den/6-probleme-inverse.html#6UAA2.ex.312",
+   "num": "3.12",
+   "page": 42
+  },
+  {
+   "id": "6UAA2.problemes-normale",
+   "type": "section",
+   "titre": "Problèmes",
+   "parent": "6UAA2.lois-densite-normale",
+   "etiquettes": [],
+   "ancre": "ch3-lois-continues-a-den/7-problemes.html",
+   "num": "3.7",
+   "page": null
+  },
+  {
+   "id": "6UAA2.ex.313",
+   "type": "exercice",
+   "titre": "Exercice 3.13",
+   "parent": "6UAA2.problemes-normale",
+   "etiquettes": [],
+   "ancre": "ch3-lois-continues-a-den/7-problemes.html#6UAA2.ex.313",
+   "num": "3.13",
+   "page": 42
+  },
+  {
+   "id": "6UAA2.ex.314",
+   "type": "exercice",
+   "titre": "Exercice 3.14",
+   "parent": "6UAA2.problemes-normale",
+   "etiquettes": [
+    "maison"
+   ],
+   "ancre": "ch3-lois-continues-a-den/7-problemes.html#6UAA2.ex.314",
+   "num": "3.14",
+   "page": 42
+  },
+  {
+   "id": "6UAA2.q.c1-loi-conditions",
+   "type": "qcm",
+   "titre": "Lequel de ces tableaux (valeurs 0, 1, 2 ; probabilités dans l’ordre) est une loi de probabilité ?",
+   "parent": "6UAA2.variable-aleatoire-loi-finie",
+   "etiquettes": [],
+   "ancre": "autoeval.html",
+   "num": null,
+   "page": null
+  },
+  {
+   "id": "6UAA2.q.c1-deux-pieces",
+   "type": "qcm",
+   "titre": "On lance deux pièces équilibrées ; X est le nombre de « pile ». Que vaut P(X = 1) ?",
+   "parent": "6UAA2.variable-aleatoire-loi-finie",
+   "etiquettes": [],
+   "ancre": "autoeval.html",
+   "num": null,
+   "page": null
+  },
+  {
+   "id": "6UAA2.q.c1-type-loi",
+   "type": "qcm",
+   "titre": "Laquelle de ces variables aléatoires a une loi dénombrable (infinie, mais dont on peut numéroter les…",
+   "parent": "6UAA2.variable-aleatoire-loi-finie",
+   "etiquettes": [],
+   "ancre": "autoeval.html",
+   "num": null,
+   "page": null
+  },
+  {
+   "id": "6UAA2.q.c1-f-lecture",
+   "type": "qcm",
+   "titre": "X vaut 1, 2 ou 4 avec les probabilités 0,2, 0,5 et 0,3. Que vaut F(3), où F est la fonction de répar…",
+   "parent": "6UAA2.fonction-repartition",
+   "etiquettes": [],
+   "ancre": "autoeval.html",
+   "num": null,
+   "page": null
+  },
+  {
+   "id": "6UAA2.q.c1-f-intervalle",
+   "type": "qcm",
+   "titre": "La fonction de répartition de X vérifie F(2) = 0,3 et F(5) = 0,8. Que vaut P(2 < X ≤ 5) ?",
+   "parent": "6UAA2.fonction-repartition",
+   "etiquettes": [],
+   "ancre": "autoeval.html",
+   "num": null,
+   "page": null
+  },
+  {
+   "id": "6UAA2.q.c1-f-strict",
+   "type": "qcm",
+   "titre": "On lance un dé équilibré ; X est le nombre obtenu. Que vaut P(X < 4) ?",
+   "parent": "6UAA2.fonction-repartition",
+   "etiquettes": [],
+   "ancre": "autoeval.html",
+   "num": null,
+   "page": null
+  },
+  {
+   "id": "6UAA2.q.c1-dico-escalier",
+   "type": "qcm",
+   "titre": "En statistique, on dessine le diagramme en escalier des fréquences cumulées. Quel objet lui correspo…",
+   "parent": "6UAA2.fonction-repartition",
+   "etiquettes": [],
+   "ancre": "autoeval.html",
+   "num": null,
+   "page": null
+  },
+  {
+   "id": "6UAA2.q.c1-e-calcul",
+   "type": "qcm",
+   "titre": "X vaut -1, 0 ou 3 avec les probabilités 0,5, 0,3 et 0,2. Que vaut E(X) ?",
+   "parent": "6UAA2.esperance",
+   "etiquettes": [],
+   "ancre": "autoeval.html",
+   "num": null,
+   "page": null
+  },
+  {
+   "id": "6UAA2.q.c1-e-interpreter",
+   "type": "qcm",
+   "titre": "Au jeu du dé de l’activité 1.1, le gain net X a pour espérance E(X) = -0,5 €. Que signifie ce nombre…",
+   "parent": "6UAA2.esperance",
+   "etiquettes": [],
+   "ancre": "autoeval.html",
+   "num": null,
+   "page": null
+  },
+  {
+   "id": "6UAA2.q.c1-mise-equitable",
+   "type": "qcm",
+   "titre": "On tire une carte d’un jeu de 52 cartes (4 as). On mise m € (jamais rendus) et on reçoit 10 € si la …",
+   "parent": "6UAA2.esperance",
+   "etiquettes": [],
+   "ancre": "autoeval.html",
+   "num": null,
+   "page": null
+  },
+  {
+   "id": "6UAA2.q.c1-dico-moyenne",
+   "type": "qcm",
+   "titre": "À quelle notion de statistique correspond l’espérance E(X) = ∑ x_i p_i ?",
+   "parent": "6UAA2.esperance",
+   "etiquettes": [],
+   "ancre": "autoeval.html",
+   "num": null,
+   "page": null
+  },
+  {
+   "id": "6UAA2.q.c1-sigma-calcul",
+   "type": "qcm",
+   "titre": "X vaut 0 ou 4, chacune avec la probabilité 1/2. Que vaut σ(X) ?",
+   "parent": "6UAA2.variance-ecart-type",
+   "etiquettes": [],
+   "ancre": "autoeval.html",
+   "num": null,
+   "page": null
+  },
+  {
+   "id": "6UAA2.q.c1-sigma-interpreter",
+   "type": "qcm",
+   "titre": "Deux jeux A et B ont le même gain net espéré ; sigma_A = 1 € et sigma_B = 20 €. Quelle affirmation e…",
+   "parent": "6UAA2.variance-ecart-type",
+   "etiquettes": [],
+   "ancre": "autoeval.html",
+   "num": null,
+   "page": null
+  },
+  {
+   "id": "6UAA2.q.c1-grand-nombre",
+   "type": "ouverte",
+   "titre": "Pour un dé, E(X) = 3,5 et σ(X) ≈ 1,71. Entre quelles valeurs se trouve, dans la grande majorité des …",
+   "parent": "6UAA2.variance-ecart-type",
+   "etiquettes": [],
+   "ancre": "autoeval.html",
+   "num": null,
+   "page": null
+  },
+  {
+   "id": "6UAA2.q.c1-uniforme-de4",
+   "type": "qcm",
+   "titre": "Un dé équilibré à 4 faces porte les nombres 1, 2, 3, 4 ; X est le nombre obtenu. Que valent E(X) et …",
+   "parent": "6UAA2.loi-uniforme",
+   "etiquettes": [],
+   "ancre": "autoeval.html",
+   "num": null,
+   "page": null
+  },
+  {
+   "id": "6UAA2.q.c1-uniforme-reconnaitre",
+   "type": "qcm",
+   "titre": "Laquelle de ces variables aléatoires suit une loi uniforme ?",
+   "parent": "6UAA2.loi-uniforme",
+   "etiquettes": [],
+   "ancre": "autoeval.html",
+   "num": null,
+   "page": null
+  },
+  {
+   "id": "6UAA2.q.c2-schema-sans-remise",
+   "type": "qcm",
+   "titre": "Une urne contient 3 boules rouges et 2 bleues. On tire 3 boules sans remise et on note à chaque tira…",
+   "parent": "6UAA2.epreuve-schema-bernoulli",
+   "etiquettes": [],
+   "ancre": "autoeval.html",
+   "num": null,
+   "page": null
+  },
+  {
+   "id": "6UAA2.q.c2-bernoulli-de",
+   "type": "qcm",
+   "titre": "On lance un dé équilibré et on appelle « succès » l’événement « obtenir 5 ou 6 ». Quelle est la prob…",
+   "parent": "6UAA2.epreuve-schema-bernoulli",
+   "etiquettes": [],
+   "ancre": "autoeval.html",
+   "num": null,
+   "page": null
+  },
+  {
+   "id": "6UAA2.q.c2-formule-exposants",
+   "type": "qcm",
+   "titre": "X suit la loi B(6 ; 0,3). Quelle expression donne P(X = 2) ?",
+   "parent": "6UAA2.loi-binomiale-distribution",
+   "etiquettes": [],
+   "ancre": "autoeval.html",
+   "num": null,
+   "page": null
+  },
+  {
+   "id": "6UAA2.q.c2-galton-chemins",
+   "type": "qcm",
+   "titre": "Sur une planche de Galton à 4 rangées de clous (p = 1/2), combien de chemins mènent à la case k = 2,…",
+   "parent": "6UAA2.loi-binomiale-distribution",
+   "etiquettes": [],
+   "ancre": "autoeval.html",
+   "num": null,
+   "page": null
+  },
+  {
+   "id": "6UAA2.q.c2-trois-enfants",
+   "type": "ouverte",
+   "titre": "Dans un pays, la probabilité qu’un nouveau-né soit une fille vaut 0,49. On suppose les naissances in…",
+   "parent": "6UAA2.loi-binomiale-distribution",
+   "etiquettes": [],
+   "ancre": "autoeval.html",
+   "num": null,
+   "page": null
+  },
+  {
+   "id": "6UAA2.q.c2-au-moins-un",
+   "type": "qcm",
+   "titre": "X suit la loi B(5 ; 0,1). Que vaut P(X ≥ 1) ?",
+   "parent": "6UAA2.calculer-binomiale",
+   "etiquettes": [],
+   "ancre": "autoeval.html",
+   "num": null,
+   "page": null
+  },
+  {
+   "id": "6UAA2.q.c2-table-au-moins",
+   "type": "qcm",
+   "titre": "X suit B(10 ; 0,3) et la table A2 donne P(X ≤ 3) ≈ 0,6496 et P(X ≤ 4) ≈ 0,8497. Que vaut P(X ≥ 4) ?",
+   "parent": "6UAA2.calculer-binomiale",
+   "etiquettes": [],
+   "ancre": "autoeval.html",
+   "num": null,
+   "page": null
+  },
+  {
+   "id": "6UAA2.q.c2-echecs",
+   "type": "qcm",
+   "titre": "X suit B(8 ; 0,75). Pour lire P(X = 6) dans la table, on utilise :",
+   "parent": "6UAA2.calculer-binomiale",
+   "etiquettes": [],
+   "ancre": "autoeval.html",
+   "num": null,
+   "page": null
+  },
+  {
+   "id": "6UAA2.q.c2-esperance",
+   "type": "qcm",
+   "titre": "Un tireur atteint la cible avec la probabilité 0,8 ; il tire 15 fois, ses tirs étant indépendants. C…",
+   "parent": "6UAA2.esperance-ecart-type-binomiale",
+   "etiquettes": [],
+   "ancre": "autoeval.html",
+   "num": null,
+   "page": null
+  },
+  {
+   "id": "6UAA2.q.c2-ecart-type",
+   "type": "qcm",
+   "titre": "X suit B(100 ; 0,2). Que vaut σ(X) ?",
+   "parent": "6UAA2.esperance-ecart-type-binomiale",
+   "etiquettes": [],
+   "ancre": "autoeval.html",
+   "num": null,
+   "page": null
+  },
+  {
+   "id": "6UAA2.q.c2-grand-nombre",
+   "type": "qcm",
+   "titre": "On estime une proportion p par la fréquence X / n observée sur n essais indépendants. Combien d’essa…",
+   "parent": "6UAA2.esperance-ecart-type-binomiale",
+   "etiquettes": [],
+   "ancre": "autoeval.html",
+   "num": null,
+   "page": null
+  },
+  {
+   "id": "6UAA2.q.c2-reconnaitre",
+   "type": "qcm",
+   "titre": "Dans laquelle de ces situations X suit-elle une loi binomiale ?",
+   "parent": "6UAA2.reconnaitre-binomiale",
+   "etiquettes": [],
+   "ancre": "autoeval.html",
+   "num": null,
+   "page": null
+  },
+  {
+   "id": "6UAA2.q.c2-parametres",
+   "type": "ouverte",
+   "titre": "Une usine produit des ampoules dont 5 % sont défectueuses. On prélève au hasard 10 ampoules dans un …",
+   "parent": "6UAA2.reconnaitre-binomiale",
+   "etiquettes": [],
+   "ancre": "autoeval.html",
+   "num": null,
+   "page": null
+  },
+  {
+   "id": "6UAA2.q.c2-me-reconnaitre",
+   "type": "qcm",
+   "titre": "Un élève répond au hasard aux 8 questions d’un QCM ; chaque question propose 5 réponses, dont une se…",
+   "parent": "6UAA2.reconnaitre-binomiale",
+   "etiquettes": [],
+   "ancre": "autoeval.html",
+   "num": null,
+   "page": null
+  },
+  {
+   "id": "6UAA2.q.c2-me-non-binomiale",
+   "type": "qcm",
+   "titre": "Un comité de 4 personnes est tiré au sort parmi 6 filles et 5 garçons ; X = nombre de filles du comi…",
+   "parent": "6UAA2.reconnaitre-binomiale",
+   "etiquettes": [],
+   "ancre": "autoeval.html",
+   "num": null,
+   "page": null
+  },
+  {
+   "id": "6UAA2.q.c2-me-formule",
+   "type": "qcm",
+   "titre": "X suit B(5 ; 0,4). Que vaut P(X = 2), arrondi à 10⁻⁴ ?",
+   "parent": "6UAA2.loi-binomiale-distribution",
+   "etiquettes": [],
+   "ancre": "autoeval.html",
+   "num": null,
+   "page": null
+  },
+  {
+   "id": "6UAA2.q.c2-me-table",
+   "type": "qcm",
+   "titre": "X suit B(12 ; 0,25). La table A2 donne P(X ≤ 2) ≈ 0,3907. Que vaut P(X ≥ 3) ?",
+   "parent": "6UAA2.calculer-binomiale",
+   "etiquettes": [],
+   "ancre": "autoeval.html",
+   "num": null,
+   "page": null
+  },
+  {
+   "id": "6UAA2.q.c2-me-echecs",
+   "type": "qcm",
+   "titre": "X suit B(10 ; 0,9). Avec quelle loi et quelle valeur lit-on P(X ≥ 9) dans la table A2 ?",
+   "parent": "6UAA2.calculer-binomiale",
+   "etiquettes": [],
+   "ancre": "autoeval.html",
+   "num": null,
+   "page": null
+  },
+  {
+   "id": "6UAA2.q.c2-me-esperance",
+   "type": "qcm",
+   "titre": "Une machine produit 4 % de pièces défectueuses. Dans un lot de 50 pièces (choix indépendants), quel …",
+   "parent": "6UAA2.esperance-ecart-type-binomiale",
+   "etiquettes": [],
+   "ancre": "autoeval.html",
+   "num": null,
+   "page": null
+  },
+  {
+   "id": "6UAA2.q.c3-hauteur-rectangle",
+   "type": "qcm",
+   "titre": "Dans un histogramme des probabilités, un rectangle a pour largeur h = 0,5 et représente une probabil…",
+   "parent": "6UAA2.batons-courbe",
+   "etiquettes": [],
+   "ancre": "autoeval.html",
+   "num": null,
+   "page": null
+  },
+  {
+   "id": "6UAA2.q.c3-valeur-exacte-mesure",
+   "type": "qcm",
+   "titre": "Un tour de poitrine noté « 40 pouces » dans le tableau de Quetelet signifie :",
+   "parent": "6UAA2.batons-courbe",
+   "etiquettes": [],
+   "ancre": "autoeval.html",
+   "num": null,
+   "page": null
+  },
+  {
+   "id": "6UAA2.q.c3-aire-totale",
+   "type": "qcm",
+   "titre": "Laquelle de ces fonctions peut être une densité ? (Chacune vaut 0 en dehors de l’intervalle indiqué.…",
+   "parent": "6UAA2.repartition-densite",
+   "etiquettes": [],
+   "ancre": "autoeval.html",
+   "num": null,
+   "page": null
+  },
+  {
+   "id": "6UAA2.q.c3-valeur-isolee",
+   "type": "qcm",
+   "titre": "Le temps d’attente X d’un bus a pour densité f(x) = 1/10 sur [0 ; 10] (0 ailleurs). Que vaut P(X = 5…",
+   "parent": "6UAA2.repartition-densite",
+   "etiquettes": [],
+   "ancre": "autoeval.html",
+   "num": null,
+   "page": null
+  },
+  {
+   "id": "6UAA2.q.c3-intervalle-f",
+   "type": "qcm",
+   "titre": "La fonction de répartition de X vaut F(x) = fracx²4 sur [0 ; 2] (0 avant, 1 après). Que vaut P(1 ≤ X…",
+   "parent": "6UAA2.repartition-densite",
+   "etiquettes": [],
+   "ancre": "autoeval.html",
+   "num": null,
+   "page": null
+  },
+  {
+   "id": "6UAA2.q.c3-feu-mixte",
+   "type": "ouverte",
+   "titre": "Un feu reste vert 40 s puis rouge 60 s ; on arrive au hasard ; X est le temps d’attente (en secondes…",
+   "parent": "6UAA2.repartition-densite",
+   "etiquettes": [],
+   "ancre": "autoeval.html",
+   "num": null,
+   "page": null
+  },
+  {
+   "id": "6UAA2.q.c3-68",
+   "type": "qcm",
+   "titre": "X suit la loi N(50 ; 10). Que vaut environ P(40 ≤ X ≤ 60) ?",
+   "parent": "6UAA2.loi-normale",
+   "etiquettes": [],
+   "ancre": "autoeval.html",
+   "num": null,
+   "page": null
+  },
+  {
+   "id": "6UAA2.q.c3-sigma-courbe",
+   "type": "qcm",
+   "titre": "Deux courbes de Gauss ont le même sommet en x = 5 ; la courbe A est plus haute et plus étroite que l…",
+   "parent": "6UAA2.loi-normale",
+   "etiquettes": [],
+   "ancre": "autoeval.html",
+   "num": null,
+   "page": null
+  },
+  {
+   "id": "6UAA2.q.c3-tchebychev",
+   "type": "qcm",
+   "titre": "Pour une série statistique quelconque, que peut-on garantir sur la proportion des données dans [over…",
+   "parent": "6UAA2.loi-normale",
+   "etiquettes": [],
+   "ancre": "autoeval.html",
+   "num": null,
+   "page": null
+  },
+  {
+   "id": "6UAA2.q.c3-symetrie",
+   "type": "qcm",
+   "titre": "Z suit la loi N(0 ; 1). Que vaut Φ(-1,2) ?",
+   "parent": "6UAA2.normale-centree-reduite",
+   "etiquettes": [],
+   "ancre": "autoeval.html",
+   "num": null,
+   "page": null
+  },
+  {
+   "id": "6UAA2.q.c3-entre-moins-un-un",
+   "type": "qcm",
+   "titre": "Z suit la loi N(0 ; 1). Que vaut P(-1 ≤ Z ≤ 1) avec la table ?",
+   "parent": "6UAA2.normale-centree-reduite",
+   "etiquettes": [],
+   "ancre": "autoeval.html",
+   "num": null,
+   "page": null
+  },
+  {
+   "id": "6UAA2.q.c3-standardiser-temperature",
+   "type": "ouverte",
+   "titre": "Situation fictive : la température à midi en juin (en °C) suit la loi N(20 ; 3). Calcule la probabil…",
+   "parent": "6UAA2.standardiser",
+   "etiquettes": [],
+   "ancre": "autoeval.html",
+   "num": null,
+   "page": null
+  },
+  {
+   "id": "6UAA2.q.c3-inverse-quartile",
+   "type": "qcm",
+   "titre": "Z suit la loi N(0 ; 1). Pour quelle valeur de z a-t-on Φ(z) ≈ 0,75 (le 3e quartile) ?",
+   "parent": "6UAA2.probleme-inverse",
+   "etiquettes": [],
+   "ancre": "autoeval.html",
+   "num": null,
+   "page": null
+  },
+  {
+   "id": "6UAA2.q.c3-inverse-moyenne",
+   "type": "ouverte",
+   "titre": "Situation fictive. Une machine remplit des bouteilles dont le volume (en mL) suit la loi N(μ ; 5). O…",
+   "parent": "6UAA2.problemes-normale",
+   "etiquettes": [],
+   "ancre": "autoeval.html",
+   "num": null,
+   "page": null
+  },
+  {
+   "id": "6UAA2.q.c3-me-aire",
+   "type": "qcm",
+   "titre": "X suit la loi N(60 ; 10). Sur le graphique de la densité, quelle aire représente P(X > 70) ?",
+   "parent": "6UAA2.normale-centree-reduite",
+   "etiquettes": [],
+   "ancre": "autoeval.html",
+   "num": null,
+   "page": null
+  },
+  {
+   "id": "6UAA2.q.c3-me-table",
+   "type": "qcm",
+   "titre": "Z suit la loi N(0 ; 1). Que vaut P(Z > 1,25) ?",
+   "parent": "6UAA2.normale-centree-reduite",
+   "etiquettes": [],
+   "ancre": "autoeval.html",
+   "num": null,
+   "page": null
+  },
+  {
+   "id": "6UAA2.q.c3-me-negatif",
+   "type": "qcm",
+   "titre": "Z suit la loi N(0 ; 1). Que vaut P(Z ≤ -0,5) ?",
+   "parent": "6UAA2.normale-centree-reduite",
+   "etiquettes": [],
+   "ancre": "autoeval.html",
+   "num": null,
+   "page": null
+  },
+  {
+   "id": "6UAA2.q.c3-me-standardiser",
+   "type": "qcm",
+   "titre": "X suit la loi N(20 ; 4). Que vaut P(X ≤ 26) ?",
+   "parent": "6UAA2.standardiser",
+   "etiquettes": [],
+   "ancre": "autoeval.html",
+   "num": null,
+   "page": null
+  },
+  {
+   "id": "6UAA2.q.c3-me-inverse",
+   "type": "qcm",
+   "titre": "Le QI suit la loi N(100 ; 15). À partir de quel score fait-on partie des 20 % les plus élevés ?",
+   "parent": "6UAA2.probleme-inverse",
+   "etiquettes": [],
+   "ancre": "autoeval.html",
+   "num": null,
+   "page": null
+  },
+  {
+   "id": "6UAA2.q.c3-me-inverse-bas",
+   "type": "qcm",
+   "titre": "X suit la loi N(50 ; 8). Sous quelle valeur se trouvent les 10 % les plus faibles ?",
+   "parent": "6UAA2.probleme-inverse",
+   "etiquettes": [],
+   "ancre": "autoeval.html",
+   "num": null,
+   "page": null
+  }
+ ],
+ "retires": []
+}

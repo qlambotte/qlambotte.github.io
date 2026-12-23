@@ -1,0 +1,2926 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr" xml:lang="fr"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>S’autoévaluer – Intégrales</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./nouveautes.html" rel="next">
+<link href="./essentiel.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-7c587969f93bd86c31ccf3a68e45a0b5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-dd89e5c6f58c943b558cfc9f912a15af.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Pas de résultats",
+    "search-matching-documents-text": "documents trouvés",
+    "search-copy-link-title": "Copier le lien vers la recherche",
+    "search-hide-matches-text": "Cacher les correspondances additionnelles",
+    "search-more-match-text": "correspondance de plus dans ce document",
+    "search-more-matches-text": "correspondances de plus dans ce document",
+    "search-clear-button-title": "Effacer",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Annuler",
+    "search-submit-button-title": "Envoyer",
+    "search-label": "Recherche"
+  }
+}</script>
+<script>
+// Applique le thème mémorisé AVANT le rendu (évite le clignotement clair→sombre).
+(function () {
+  try {
+    var t = localStorage.getItem('imsv-theme');
+    if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t);
+    var st = localStorage.getItem('typweb-style');
+    if (st) document.documentElement.setAttribute('data-style', st);   // styles à l'essai (menu « Aa »)
+    var tx = parseFloat(localStorage.getItem('typweb-taille'));          // taille du texte (menu « Aa »)
+    if (tx && tx !== 1) document.documentElement.style.fontSize = (100 * tx) + '%';
+  } catch (e) {}
+})();
+</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-sidebar docked quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Basculer la barre latérale" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./autoeval.html"><span class="chapter-title">S’autoévaluer</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Basculer la barre latérale" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Recherche" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Intégrales</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Recherche"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Intégrales — cours &amp; exercices</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./objectifs.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Objectifs</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./ch1-lintegrale-une-accum/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapitre 1 — L’intégrale, une accumulation</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false" aria-label="Basculer la section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch1-lintegrale-une-accum/1-accumuler-a-debit-constant-par.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Accumuler à débit constant par paliers</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch1-lintegrale-une-accum/2-debit-variable-approximations-par-defaut.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Débit variable : approximations par défaut et par excès</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch1-lintegrale-une-accum/3-lintegrale-definie.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">L’intégrale définie</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch1-lintegrale-une-accum/4-enchainer-des-integrales.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Enchaîner des intégrales</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch1-lintegrale-une-accum/5-references.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Références</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./ch2-fonction-aire-et-pri/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapitre 2 — Fonction aire et primitive</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false" aria-label="Basculer la section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch2-fonction-aire-et-pri/1-la-fonction-aire.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">La fonction aire</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch2-fonction-aire-et-pri/2-la-pente-de-la-fonction.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">La pente de la fonction aire</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch2-fonction-aire-et-pri/3-primitives.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Primitives</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch2-fonction-aire-et-pri/4-calculer-une-integrale-avec-une.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Calculer une intégrale avec une primitive</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./ch3-calculer-des-primiti/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapitre 3 — Calculer des primitives</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false" aria-label="Basculer la section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch3-calculer-des-primiti/1-primitives-immediates.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Primitives immédiates</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch3-calculer-des-primiti/2-fonctions-composees.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Fonctions composées</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch3-calculer-des-primiti/3-integration-par-parties.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Intégration par parties</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch3-calculer-des-primiti/4-choisir-une-methode.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Choisir une méthode</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch3-calculer-des-primiti/5-calculer-des-integrales.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Calculer des intégrales</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./ch4-aires-et-volumes/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapitre 4 — Aires et volumes</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false" aria-label="Basculer la section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch4-aires-et-volumes/1-aire-dune-surface-plane.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Aire d’une surface plane</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch4-aires-et-volumes/2-aire-entre-deux-courbes.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Aire entre deux courbes</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch4-aires-et-volumes/3-volume-dun-solide-de-revolution.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Volume d’un solide de révolution</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch4-aires-et-volumes/4-problemes.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Problèmes</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./sources.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Sources</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./essentiel.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">L’essentiel</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./autoeval.html" class="sidebar-item-text sidebar-link active"><span class="chapter-title">S’autoévaluer</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./nouveautes.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Quoi de neuf ?</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./mode-emploi.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Mode d’emploi</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
+        
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-title">S’autoévaluer</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<!-- GÉNÉRÉ par outils/typ2site.py (autoeval.py) : NE PAS ÉDITER. -->
+<div id="ae-app" data-cle="integrales">
+<div class="ae-attente">
+<p>Chargement…</p>
+</div>
+</div>
+<div id="ae-banque" class="ae-cache">
+<div class="ae-sec" data-ae-id="sec-debit" data-chap="1" data-url="ch1-lintegrale-une-accum/1-accumuler-a-debit-constant-par.html" data-n="0">
+<p>Accumuler à débit constant par paliers</p>
+</div>
+<div class="ae-sec" data-ae-id="sec-encadrer" data-chap="1" data-url="ch1-lintegrale-une-accum/2-debit-variable-approximations-par-defaut.html" data-n="0">
+<p>Débit variable : approximations par défaut et par excès</p>
+</div>
+<div class="ae-sec" data-ae-id="sec-integrale" data-chap="1" data-url="ch1-lintegrale-une-accum/3-lintegrale-definie.html" data-n="0">
+<p>L’intégrale définie</p>
+</div>
+<div class="ae-sec" data-ae-id="sec-proprietes" data-chap="1" data-url="ch1-lintegrale-une-accum/4-enchainer-des-integrales.html" data-n="0">
+<p>Enchaîner des intégrales</p>
+</div>
+<div class="ae-sec" data-ae-id="sec-references" data-chap="1" data-url="ch1-lintegrale-une-accum/5-references.html" data-n="0">
+<p>Références</p>
+</div>
+<div class="ae-sec" data-ae-id="sec-fonction-aire" data-chap="2" data-url="ch2-fonction-aire-et-pri/1-la-fonction-aire.html" data-n="4">
+<p>La fonction aire</p>
+</div>
+<div class="ae-sec" data-ae-id="sec-pente" data-chap="2" data-url="ch2-fonction-aire-et-pri/2-la-pente-de-la-fonction.html" data-n="3">
+<p>La pente de la fonction aire</p>
+</div>
+<div class="ae-sec" data-ae-id="sec-primitives" data-chap="2" data-url="ch2-fonction-aire-et-pri/3-primitives.html" data-n="6">
+<p>Primitives</p>
+</div>
+<div class="ae-sec" data-ae-id="sec-calcul" data-chap="2" data-url="ch2-fonction-aire-et-pri/4-calculer-une-integrale-avec-une.html" data-n="5">
+<p>Calculer une intégrale avec une primitive</p>
+</div>
+<div class="ae-sec" data-ae-id="sec-immediates" data-chap="3" data-url="ch3-calculer-des-primiti/1-primitives-immediates.html" data-n="5">
+<p>Primitives immédiates</p>
+</div>
+<div class="ae-sec" data-ae-id="sec-composees" data-chap="3" data-url="ch3-calculer-des-primiti/2-fonctions-composees.html" data-n="6">
+<p>Fonctions composées</p>
+</div>
+<div class="ae-sec" data-ae-id="sec-parties" data-chap="3" data-url="ch3-calculer-des-primiti/3-integration-par-parties.html" data-n="4">
+<p>Intégration par parties</p>
+</div>
+<div class="ae-sec" data-ae-id="sec-choisir" data-chap="3" data-url="ch3-calculer-des-primiti/4-choisir-une-methode.html" data-n="3">
+<p>Choisir une méthode</p>
+</div>
+<div class="ae-sec" data-ae-id="sec-calculer-integrales" data-chap="3" data-url="ch3-calculer-des-primiti/5-calculer-des-integrales.html" data-n="3">
+<p>Calculer des intégrales</p>
+</div>
+<div class="ae-sec" data-ae-id="sec-aire" data-chap="4" data-url="ch4-aires-et-volumes/1-aire-dune-surface-plane.html" data-n="4">
+<p>Aire d’une surface plane</p>
+</div>
+<div class="ae-sec" data-ae-id="sec-entre-courbes" data-chap="4" data-url="ch4-aires-et-volumes/2-aire-entre-deux-courbes.html" data-n="4">
+<p>Aire entre deux courbes</p>
+</div>
+<div class="ae-sec" data-ae-id="sec-volumes" data-chap="4" data-url="ch4-aires-et-volumes/3-volume-dun-solide-de-revolution.html" data-n="4">
+<p>Volume d’un solide de révolution</p>
+</div>
+<div class="ae-sec" data-ae-id="sec-problemes" data-chap="4" data-url="ch4-aires-et-volumes/4-problemes.html" data-n="2">
+<p>Problèmes</p>
+</div>
+<div class="ae-obj" data-code="A6" data-cat="Appliquer">
+<p>…</p>
+</div>
+<div class="ae-obj" data-code="C1" data-cat="Connaître">
+<p>Définir en langage courant la primitive d’une fonction.</p>
+</div>
+<div class="ae-obj" data-code="C2" data-cat="Connaître">
+<p>Citer une primitive immédiate (ou l’ensemble des primitives) d’une fonction donnée (y.c. les fonctions trigonométriques simples, exponentielles et logarithmiques).</p>
+</div>
+<div class="ae-obj" data-code="C3" data-cat="Connaître">
+<p>Relier des intégrales définies à des aires délimitées par une ou plusieurs fonctions.</p>
+</div>
+<div class="ae-obj" data-code="C4" data-cat="Connaître">
+<p>Écrire les intégrales définies qui permettent de calculer l’aire d’une zone sélectionnée sur un graphique.</p>
+</div>
+<div class="ae-obj" data-code="C5" data-cat="Connaître">
+<p>Énoncer la procédure à suivre pour calculer une intégrale définie.</p>
+</div>
+<div class="ae-obj" data-code="C6" data-cat="Connaître">
+<p>Illustrer graphiquement et justifier la formule du calcul d’un volume d’un solide de révolution. <sup>†</sup></p>
+</div>
+<div class="ae-obj" data-code="C7" data-cat="Connaître">
+<p>Interpréter une intégrale définie comme l’accumulation d’une grandeur à partir de son débit, avec ses unités. <sup>‡</sup></p>
+</div>
+<div class="ae-obj" data-code="A1" data-cat="Appliquer">
+<p>Déterminer les primitives (intégrale indéfinie) d’une fonction donnée en utilisant soit : la méthode de décomposition en sommes de fonctions ; les formules des fonctions composées (ou la substitution) ; la méthode d’intégration par parties.</p>
+</div>
+<div class="ae-obj" data-code="A2" data-cat="Appliquer">
+<p>Vérifier qu’une fonction donnée est une primitive d’une autre fonction.</p>
+</div>
+<div class="ae-obj" data-code="A3" data-cat="Appliquer">
+<p>Calculer la valeur d’une intégrale définie.</p>
+</div>
+<div class="ae-obj" data-code="A4" data-cat="Appliquer">
+<p>Calculer l’aire d’une surface délimitée par une courbe si nécessaire, après avoir représenté la fonction et identifier l’unité d’aire.</p>
+</div>
+<div class="ae-obj" data-code="A5" data-cat="Appliquer">
+<p>Calculer le volume d’un solide de révolution.</p>
+</div>
+<div class="ae-obj" data-code="A6" data-cat="Appliquer">
+<p>Approximer une aire par une somme d’aires élémentaires à l’aide d’un outil informatique. <sup>†</sup></p>
+</div>
+<div class="ae-obj" data-code="T1" data-cat="Transférer">
+<p>Résoudre un problème nécessitant le calcul intégral (calculs d’aires ou de volumes).</p>
+</div>
+<div class="ae-qa" data-ae-id="qa-ch2-fonction-aire" data-spec="{&quot;questions&quot;: [&quot;fa-valeur-sous-axe&quot;, &quot;fa-borne-a-droite&quot;, &quot;fa-lire-variation&quot;, &quot;fa-changer-borne&quot;, &quot;pente-croissance-graphique&quot;, &quot;pente-derivee-fonction-aire&quot;, &quot;pente-debit-cumul&quot;, &quot;prim-definition&quot;, &quot;prim-langage-courant&quot;, &quot;prim-verifier-composee&quot;, &quot;prim-verifier-produit&quot;, &quot;prim-condition-initiale&quot;, &quot;prim-deux-primitives&quot;, &quot;calc-polynome&quot;, &quot;calc-procedure-definie&quot;, &quot;calc-procedure-etapes&quot;, &quot;calc-interpreter-signe&quot;, &quot;calc-bassin-debit&quot;], &quot;tirage&quot;: null}">
+<div class="ae-qa-titre">
+<p>Chapitre 2 : Fonction aire et primitive</p>
+</div>
+<div class="ae-qa-desc">
+<p>Toutes les questions du chapitre 2 : fonction aire, pente de la fonction aire, primitives, calcul d’une intégrale.</p>
+</div>
+</div>
+<div class="ae-qa" data-ae-id="qa-ch3-primitives" data-spec="{&quot;questions&quot;: [&quot;imm-inverse-carre&quot;, &quot;imm-ensemble-trigo-ln&quot;, &quot;imm-inverse-racine&quot;, &quot;imm-decomposer-quotient&quot;, &quot;imm-deux-intervalles&quot;, &quot;comp-reconnaitre-structure&quot;, &quot;comp-exp-affine&quot;, &quot;comp-sinus-affine&quot;, &quot;comp-u-prime-sur-u&quot;, &quot;comp-puissance-k&quot;, &quot;comp-erreur-diviser&quot;, &quot;parties-choisir-ln&quot;, &quot;parties-affine-exp&quot;, &quot;parties-puissance-ln&quot;, &quot;parties-verifier-exp-moins&quot;, &quot;choisir-decomposer&quot;, &quot;choisir-composee-sin&quot;, &quot;choisir-cinq-fonctions&quot;, &quot;int-composee-exp&quot;, &quot;int-parties-trigo&quot;, &quot;int-ruisseau-crue&quot;], &quot;tirage&quot;: null}">
+<div class="ae-qa-titre">
+<p>Chapitre 3 : Calculer des primitives</p>
+</div>
+<div class="ae-qa-desc">
+<p>Toutes les questions du chapitre 3 : primitives immédiates, composées, parties, choisir une méthode, calculer des intégrales.</p>
+</div>
+</div>
+<div class="ae-qa" data-ae-id="qa-ch4-aires-volumes" data-spec="{&quot;questions&quot;: [&quot;aire-integrale-ou-aire&quot;, &quot;aire-decouper-zeros&quot;, &quot;aire-unite-cm2&quot;, &quot;aire-encadrer-rectangles&quot;, &quot;courbes-ecrire-integrale&quot;, &quot;courbes-calculer-droite-parabole&quot;, &quot;courbes-se-croisent&quot;, &quot;courbes-sous-axe&quot;, &quot;vol-sens-section&quot;, &quot;vol-cylindres-tronc&quot;, &quot;vol-inverse&quot;, &quot;vol-exponentielle&quot;, &quot;pb-tonneau&quot;, &quot;pb-reservoir-deux-debits&quot;], &quot;tirage&quot;: null}">
+<div class="ae-qa-titre">
+<p>Chapitre 4 : Aires et volumes</p>
+</div>
+<div class="ae-qa-desc">
+<p>Toutes les questions du chapitre 4 : aire d’une surface, aire entre deux courbes, volumes de révolution, problèmes.</p>
+</div>
+</div>
+<div class="ae-q" data-ae-id="fa-valeur-sous-axe" data-type="qcm" data-section="sec-fonction-aire" data-obj="C3" data-niveau="1" data-id="6UAA3.q.fa-valeur-sous-axe" data-tags="" data-ordre="melange">
+<div class="ae-enonce">
+<p>Soit <span class="math inline">\(f(x) = x - 2\)</span>, dont le graphique est donné. Que vaut <span class="math inline">\(A_{0} (1) = \int_{0}^{1} f(t) \,\mathrm{d} t\)</span> ?</p>
+<div class="ia" data-ia="graphique" data-cfg="{&quot;xmin&quot;: -0.6, &quot;xmax&quot;: 3.6, &quot;ymin&quot;: -2.6, &quot;ymax&quot;: 1.8, &quot;courbes&quot;: [{&quot;f&quot;: {&quot;js&quot;: &quot;(x - 2.0)&quot;}, &quot;style&quot;: &quot;plein&quot;}], &quot;zones&quot;: [{&quot;f&quot;: {&quot;js&quot;: &quot;(x - 2.0)&quot;}, &quot;g&quot;: null, &quot;a&quot;: 0.0, &quot;b&quot;: 1.0, &quot;style&quot;: &quot;neg&quot;}], &quot;rectangles&quot;: [], &quot;segments&quot;: [], &quot;points&quot;: [], &quot;textes&quot;: [[3.3, 1.5, &quot;f&quot;]], &quot;grille&quot;: true, &quot;xlabel&quot;: &quot;x&quot;, &quot;ylabel&quot;: &quot;y&quot;}"></div>
+</div>
+<div class="ae-prop ae-bonne">
+<div class="ae-r">
+<p><span class="math inline">\(-\frac{3}{2}\)</span></p>
+</div>
+<div class="ae-fb">
+<p>Oui : sur <span class="math inline">\([0 ; 1]\)</span>, la zone est un trapèze sous l’axe, de bases <span class="math inline">\(2\)</span> et <span class="math inline">\(1\)</span> et de hauteur <span class="math inline">\(1\)</span> : aire <span class="math inline">\(\frac{3}{2}\)</span>, comptée négativement (<a href="./ch2-fonction-aire-et-pri/1-la-fonction-aire.html#definition-2-1">définition 2.1</a>).</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p><span class="math inline">\(\frac{3}{2}\)</span></p>
+</div>
+<div class="ae-fb">
+<p>C’est l’aire du trapèze, mais il est sous l’axe : l’aire signée est négative. <span class="math inline">\(A_{0} (1) = -\frac{3}{2}\)</span>.</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p><span class="math inline">\(-1\)</span></p>
+</div>
+<div class="ae-fb">
+<p><span class="math inline">\(-1\)</span>, c’est <span class="math inline">\(f(1)\)</span>, la valeur de la fonction en <span class="math inline">\(1\)</span>. <span class="math inline">\(A_{0} (1)\)</span> est une aire signée, celle de la zone entre le graphique et l’axe sur <span class="math inline">\([0 ; 1]\)</span>.</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p><span class="math inline">\(-2\)</span></p>
+</div>
+<div class="ae-fb">
+<p><span class="math inline">\(-2\)</span>, c’est <span class="math inline">\(f(0)\)</span> : tu as pris un rectangle de hauteur <span class="math inline">\(f(0)\)</span>. La zone est un trapèze de bases <span class="math inline">\(2\)</span> et <span class="math inline">\(1\)</span> : son aire est <span class="math inline">\(\frac{2 + 1}{2} = \frac{3}{2}\)</span>.</p>
+</div>
+</div>
+</div>
+<div class="ae-q" data-ae-id="fa-borne-a-droite" data-type="qcm" data-section="sec-fonction-aire" data-obj="C3" data-niveau="2" data-id="6UAA3.q.fa-borne-a-droite" data-tags="" data-ordre="melange">
+<div class="ae-enonce">
+<p>Soit <span class="math inline">\(f(x) = -3\)</span> (fonction constante) et <span class="math inline">\(a = 1\)</span>. Que vaut <span class="math inline">\(A_{1} (-1)\)</span> ?</p>
+</div>
+<div class="ae-prop ae-bonne">
+<div class="ae-r">
+<p><span class="math inline">\(6\)</span></p>
+</div>
+<div class="ae-fb">
+<p>Oui : <span class="math inline">\(-1 &lt; 1\)</span>, les bornes sont inversées. Sur <span class="math inline">\([-1 ; 1]\)</span>, le rectangle est sous l’axe : aire signée <span class="math inline">\(-3 \cdot 2 = -6\)</span>. <span class="math inline">\(A_{1} (-1)\)</span> en est l’opposé : <span class="math inline">\(6\)</span> (<a href="./ch2-fonction-aire-et-pri/1-la-fonction-aire.html#remarque-2-1">remarque 2.1</a>).</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p><span class="math inline">\(-6\)</span></p>
+</div>
+<div class="ae-fb">
+<p><span class="math inline">\(-6\)</span> est l’aire signée sur <span class="math inline">\([-1 ; 1]\)</span>. Mais <span class="math inline">\(x = -1\)</span> est à gauche de <span class="math inline">\(a = 1\)</span> : <span class="math inline">\(A_{1} (-1)\)</span> est l’<em>opposé</em> de cette aire signée. Deux signes moins : le résultat est positif.</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p><span class="math inline">\(-3\)</span></p>
+</div>
+<div class="ae-fb">
+<p><span class="math inline">\(-3\)</span>, c’est <span class="math inline">\(f(-1)\)</span> : la valeur de la fonction, pas une aire. Le rectangle a pour base <span class="math inline">\(1 - (-1) = 2\)</span>.</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p><span class="math inline">\(3\)</span></p>
+</div>
+<div class="ae-fb">
+<p>Tu as pris une base de longueur <span class="math inline">\(1\)</span>. Le rectangle va de <span class="math inline">\(-1\)</span> à <span class="math inline">\(1\)</span> : sa base vaut <span class="math inline">\(2\)</span>.</p>
+</div>
+</div>
+</div>
+<div class="ae-q" data-ae-id="fa-lire-variation" data-type="qcm" data-section="sec-fonction-aire" data-obj="C7" data-niveau="1" data-id="6UAA3.q.fa-lire-variation" data-tags="" data-ordre="melange">
+<div class="ae-enonce">
+<p>Une cuve est remplie ou vidée par une pompe. Son débit est <span class="math inline">\(f(t)\)</span>, en L/min (<span class="math inline">\(t\)</span> en minutes, positif quand l’eau entre). Avec <span class="math inline">\(a = 0\)</span>, on trouve <span class="math inline">\(A_{0} (10) = -30\)</span>. Que signifie ce nombre ?</p>
+</div>
+<div class="ae-prop ae-bonne">
+<div class="ae-r">
+<p>Entre la minute <span class="math inline">\(0\)</span> et la minute <span class="math inline">\(10\)</span>, la quantité d’eau dans la cuve a diminué de <span class="math inline">\(30\)</span> L.</p>
+</div>
+<div class="ae-fb">
+<p>Oui : pour un débit <span class="math inline">\(f\)</span>, <span class="math inline">\(A_{0} (10)\)</span> est la variation de la quantité entre l’instant <span class="math inline">\(0\)</span> et l’instant <span class="math inline">\(10\)</span>, en L/min <span class="math inline">\(\times\)</span> min <span class="math inline">\(=\)</span> L (<a href="./ch2-fonction-aire-et-pri/1-la-fonction-aire.html#remarque-2-1">remarque 2.1</a>).</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p>À la minute <span class="math inline">\(10\)</span>, la cuve contient <span class="math inline">\(-30\)</span> L.</p>
+</div>
+<div class="ae-fb">
+<p>Une quantité d’eau ne peut pas être négative. <span class="math inline">\(A_{0} (10)\)</span> est une <em>variation</em> : la quantité à l’instant <span class="math inline">\(10\)</span> moins la quantité à l’instant <span class="math inline">\(0\)</span>.</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p>À la minute <span class="math inline">\(10\)</span>, le débit vaut <span class="math inline">\(-30\)</span> L/min.</p>
+</div>
+<div class="ae-fb">
+<p>Le débit à la minute <span class="math inline">\(10\)</span>, c’est <span class="math inline">\(f(10)\)</span>. <span class="math inline">\(A_{0} (10)\)</span> accumule le débit sur <span class="math inline">\([0 ; 10]\)</span> : c’est une quantité d’eau, en L.</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p>La cuve a perdu <span class="math inline">\(30\)</span> L par minute pendant <span class="math inline">\(10\)</span> minutes.</p>
+</div>
+<div class="ae-fb">
+<p>Cela ferait une perte de <span class="math inline">\(300\)</span> L. <span class="math inline">\(-30\)</span> est le résultat de toute l’accumulation sur les <span class="math inline">\(10\)</span> minutes, pas un débit.</p>
+</div>
+</div>
+</div>
+<div class="ae-q" data-ae-id="fa-changer-borne" data-type="ouverte" data-section="sec-fonction-aire" data-obj="C3" data-niveau="2" data-id="6UAA3.q.fa-changer-borne" data-tags="" data-forme="courte">
+<div class="ae-enonce">
+<p>Soit <span class="math inline">\(f(x) = x + 2\)</span>, dont le graphique est donné.</p>
+<div class="ia" data-ia="graphique" data-cfg="{&quot;xmin&quot;: -2.6, &quot;xmax&quot;: 2.6, &quot;ymin&quot;: -0.6, &quot;ymax&quot;: 4.6, &quot;courbes&quot;: [{&quot;f&quot;: {&quot;js&quot;: &quot;(x + 2.0)&quot;}, &quot;style&quot;: &quot;plein&quot;}], &quot;zones&quot;: [], &quot;rectangles&quot;: [], &quot;segments&quot;: [], &quot;points&quot;: [], &quot;textes&quot;: [[2.3, 4.3, &quot;f&quot;]], &quot;grille&quot;: true, &quot;xlabel&quot;: &quot;x&quot;, &quot;ylabel&quot;: &quot;y&quot;}"></div>
+<ol type="a">
+<li><p>Calcule <span class="math inline">\(A_{-2} (2)\)</span> et <span class="math inline">\(A_{0} (2)\)</span> à l’aide de triangles ou de trapèzes.</p></li>
+<li><p>Quelle constante faut-il ajouter à <span class="math inline">\(A_{0} (x)\)</span> pour obtenir <span class="math inline">\(A_{-2} (x)\)</span>, pour tout <span class="math inline">\(x\)</span> ? Justifie.</p></li>
+</ol>
+</div>
+<div class="ae-rep">
+<ol type="a">
+<li><p><span class="math inline">\(A_{-2} (2)\)</span> : triangle de base <span class="math inline">\(4\)</span> et de hauteur <span class="math inline">\(f(2) = 4\)</span>, aire <span class="math inline">\(8\)</span>. <span class="math inline">\(A_{0} (2)\)</span> : trapèze de bases <span class="math inline">\(f(0) = 2\)</span> et <span class="math inline">\(f(2) = 4\)</span>, de hauteur <span class="math inline">\(2\)</span> : <span class="math inline">\(\frac{2 + 4}{2} \cdot 2 = 6\)</span>.</p></li>
+<li><p>Par la propriété 2.1, <span class="math inline">\(A_{-2} (x) = \int_{-2}^{0} f(t) \,\mathrm{d} t + A_{0} (x)\)</span>. La constante est <span class="math inline">\(\int_{-2}^{0} (t + 2) \,\mathrm{d} t\)</span>, l’aire du triangle de base <span class="math inline">\(2\)</span> et de hauteur <span class="math inline">\(2\)</span> : elle vaut <span class="math inline">\(2\)</span>. On vérifie en <span class="math inline">\(x = 2\)</span> : <span class="math inline">\(8 = 2 + 6\)</span>.</p></li>
+</ol>
+</div>
+<div class="ae-crit">
+<p>J’ai trouvé <span class="math inline">\(A_{-2} (2) = 8\)</span> et <span class="math inline">\(A_{0} (2) = 6\)</span>.</p>
+</div>
+<div class="ae-crit">
+<p>J’ai trouvé la constante <span class="math inline">\(2\)</span>, et elle ne dépend pas de <span class="math inline">\(x\)</span>.</p>
+</div>
+<div class="ae-crit">
+<p>J’ai justifié par la relation de Chasles (propriété 2.1) : <span class="math inline">\(\int_{-2}^{0} f(t) \,\mathrm{d} t\)</span>.</p>
+</div>
+</div>
+<div class="ae-q" data-ae-id="pente-croissance-graphique" data-type="qcm" data-section="sec-pente" data-obj="C3" data-niveau="2" data-id="6UAA3.q.pente-croissance-graphique" data-tags="" data-ordre="melange">
+<div class="ae-enonce">
+<p>Le graphique d’une fonction <span class="math inline">\(f\)</span> est donné ; ses zéros sont <span class="math inline">\(-2\)</span>, <span class="math inline">\(1\)</span> et <span class="math inline">\(3\)</span>. Sur quels intervalles la fonction aire <span class="math inline">\(A_{0}\)</span> est-elle croissante ?</p>
+<div class="ia" data-ia="graphique" data-cfg="{&quot;xmin&quot;: -2.8, &quot;xmax&quot;: 3.8, &quot;ymin&quot;: -3.0, &quot;ymax&quot;: 4.6, &quot;courbes&quot;: [{&quot;f&quot;: {&quot;js&quot;: &quot;(((0.5 * (x + 2.0)) * (x - 1.0)) * (x - 3.0))&quot;}, &quot;style&quot;: &quot;plein&quot;}], &quot;zones&quot;: [], &quot;rectangles&quot;: [], &quot;segments&quot;: [], &quot;points&quot;: [[-2.0, 0.0], [1.0, 0.0], [3.0, 0.0]], &quot;textes&quot;: [[3.55, 4.2, &quot;f&quot;]], &quot;grille&quot;: true, &quot;xlabel&quot;: &quot;x&quot;, &quot;ylabel&quot;: &quot;y&quot;}"></div>
+</div>
+<div class="ae-prop ae-bonne">
+<div class="ae-r">
+<p>Sur <span class="math inline">\([-2 ; 1]\)</span> et sur <span class="math inline">\([3 ; +\infty[\)</span>.</p>
+</div>
+<div class="ae-fb">
+<p>Oui : <span class="math inline">\(A_{0} ' (x) = f(x)\)</span> (<a href="./ch2-fonction-aire-et-pri/2-la-pente-de-la-fonction.html#propriete-2-2">théorème fondamental</a>). <span class="math inline">\(A_{0}\)</span> est croissante là où <span class="math inline">\(f(x) \geq 0\)</span>, c’est-à-dire où le graphique de <span class="math inline">\(f\)</span> est au-dessus de l’axe : sur <span class="math inline">\([-2 ; 1]\)</span> et sur <span class="math inline">\([3 ; +\infty[\)</span>.</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p>Sur <span class="math inline">\(]-\infty ; -2]\)</span> et sur <span class="math inline">\([1 ; 3]\)</span>.</p>
+</div>
+<div class="ae-fb">
+<p>Ce sont les intervalles où <span class="math inline">\(f(x) \leq 0\)</span> : là, chaque bande ajoutée vers la droite a une aire signée négative, donc <span class="math inline">\(A_{0}\)</span> <em>décroît</em>.</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p>Sur <span class="math inline">\([0 ; +\infty[\)</span> seulement, car <span class="math inline">\(A_{0}\)</span> commence en <span class="math inline">\(0\)</span>.</p>
+</div>
+<div class="ae-fb">
+<p><span class="math inline">\(A_{0}\)</span> est définie aussi à gauche de <span class="math inline">\(0\)</span> (<a href="./ch2-fonction-aire-et-pri/1-la-fonction-aire.html#remarque-2-1">remarque 2.1</a>). Sa croissance dépend du signe de <span class="math inline">\(f\)</span>, pas de la position de <span class="math inline">\(a\)</span>.</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p>Partout : une aire augmente toujours quand on avance.</p>
+</div>
+<div class="ae-fb">
+<p><span class="math inline">\(A_{0}\)</span> est une aire <em>signée</em> : là où le graphique est sous l’axe, on ajoute des aires négatives et <span class="math inline">\(A_{0}\)</span> diminue.</p>
+</div>
+</div>
+</div>
+<div class="ae-q" data-ae-id="pente-derivee-fonction-aire" data-type="qcm" data-section="sec-pente" data-obj="C3" data-niveau="1" data-id="6UAA3.q.pente-derivee-fonction-aire" data-tags="" data-ordre="melange">
+<div class="ae-enonce">
+<p>Soit <span class="math inline">\(A(x) = \int_{0}^{x} \sqrt{t^{2} + 9} \,\mathrm{d} t\)</span>. On ne connaît pas de primitive de <span class="math inline">\(\sqrt{t^{2} + 9}\)</span>. Que vaut <span class="math inline">\(A'(4)\)</span> ?</p>
+</div>
+<div class="ae-prop ae-bonne">
+<div class="ae-r">
+<p><span class="math inline">\(5\)</span></p>
+</div>
+<div class="ae-fb">
+<p>Oui : par le théorème fondamental (<a href="./ch2-fonction-aire-et-pri/2-la-pente-de-la-fonction.html#propriete-2-2">propriété 2.2</a>), <span class="math inline">\(A'(x) = \sqrt{x^{2} + 9}\)</span>, donc <span class="math inline">\(A'(4) = \sqrt{25} = 5\)</span>. Il n’est pas nécessaire de calculer <span class="math inline">\(A\)</span>.</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p><span class="math inline">\(\frac{4}{5}\)</span></p>
+</div>
+<div class="ae-fb">
+<p><span class="math inline">\(\frac{4}{5}\)</span>, c’est la dérivée de <span class="math inline">\(\sqrt{t^{2} + 9}\)</span> en <span class="math inline">\(4\)</span> : tu as dérivé <span class="math inline">\(f\)</span>. La dérivée de la fonction aire est <span class="math inline">\(f\)</span> elle-même.</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p><span class="math inline">\(3\)</span></p>
+</div>
+<div class="ae-fb">
+<p><span class="math inline">\(3\)</span>, c’est <span class="math inline">\(f(0)\)</span> : tu as utilisé la borne <span class="math inline">\(a = 0\)</span>. <span class="math inline">\(A'(x) = f(x)\)</span> se calcule en <span class="math inline">\(x = 4\)</span>.</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p><span class="math inline">\(20\)</span></p>
+</div>
+<div class="ae-fb">
+<p><span class="math inline">\(20 = 4 \cdot f(4)\)</span> : c’est l’aire d’un rectangle de base <span class="math inline">\([0 ; 4]\)</span>, une approximation de <span class="math inline">\(A(4)\)</span>. On demande la pente de <span class="math inline">\(A\)</span> en <span class="math inline">\(4\)</span>.</p>
+</div>
+</div>
+</div>
+<div class="ae-q" data-ae-id="pente-debit-cumul" data-type="qcm" data-section="sec-pente" data-obj="C7" data-niveau="2" data-id="6UAA3.q.pente-debit-cumul" data-tags="" data-ordre="melange">
+<div class="ae-enonce">
+<p><span class="math inline">\(V(t)\)</span> est le volume d’eau (en L) entré dans une citerne depuis <span class="math inline">\(8\)</span> h (<span class="math inline">\(t\)</span> en minutes). À <span class="math inline">\(t = 30\)</span>, la tangente au graphique de <span class="math inline">\(V\)</span> a une pente de <span class="math inline">\(12\)</span>. Que peut-on dire ?</p>
+</div>
+<div class="ae-prop ae-bonne">
+<div class="ae-r">
+<p>À <span class="math inline">\(t = 30\)</span>, le débit d’eau qui entre vaut <span class="math inline">\(12\)</span> L/min.</p>
+</div>
+<div class="ae-fb">
+<p>Oui : la pente de la quantité accumulée est le débit à cet instant (<a href="./ch2-fonction-aire-et-pri/2-la-pente-de-la-fonction.html#propriete-2-2">théorème fondamental</a>). Unité : L par min.</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p>À <span class="math inline">\(t = 30\)</span>, la citerne contient <span class="math inline">\(12\)</span> L.</p>
+</div>
+<div class="ae-fb">
+<p>Le volume à <span class="math inline">\(t = 30\)</span>, c’est <span class="math inline">\(V(30)\)</span>, la hauteur du point. La pente de la tangente est une vitesse de variation : le débit.</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p>Entre <span class="math inline">\(8\)</span> h et <span class="math inline">\(8\)</span> h <span class="math inline">\(30\)</span>, <span class="math inline">\(12\)</span> L sont entrés.</p>
+</div>
+<div class="ae-fb">
+<p>Ce serait <span class="math inline">\(V(30) - V(0)\)</span>. La pente en un point dit à quelle vitesse le volume augmente à cet instant.</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p>On ne peut rien dire sans l’expression du débit.</p>
+</div>
+<div class="ae-fb">
+<p>Le théorème fondamental relie directement les deux : la pente de <span class="math inline">\(V\)</span> en <span class="math inline">\(t\)</span> est le débit en <span class="math inline">\(t\)</span>.</p>
+</div>
+</div>
+</div>
+<div class="ae-q" data-ae-id="prim-definition" data-type="qcm" data-section="sec-primitives" data-obj="C1" data-niveau="1" data-id="6UAA3.q.prim-definition" data-tags="" data-ordre="melange">
+<div class="ae-enonce">
+<p>Soit <span class="math inline">\(f\)</span> une fonction définie sur un intervalle <span class="math inline">\(I\)</span>. Que signifie « <span class="math inline">\(F\)</span> est une primitive de <span class="math inline">\(f\)</span> sur <span class="math inline">\(I\)</span> » ?</p>
+</div>
+<div class="ae-prop ae-bonne">
+<div class="ae-r">
+<p><span class="math inline">\(F'(x) = f(x)\)</span> pour tout <span class="math inline">\(x\)</span> de <span class="math inline">\(I\)</span>.</p>
+</div>
+<div class="ae-fb">
+<p>Oui : une primitive de <span class="math inline">\(f\)</span> est une fonction dont la dérivée est <span class="math inline">\(f\)</span> (<a href="./ch2-fonction-aire-et-pri/3-primitives.html#definition-2-2">définition 2.2</a>).</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p><span class="math inline">\(f'(x) = F(x)\)</span> pour tout <span class="math inline">\(x\)</span> de <span class="math inline">\(I\)</span>.</p>
+</div>
+<div class="ae-fb">
+<p>C’est l’inverse : c’est <span class="math inline">\(F\)</span> qu’on dérive pour retrouver <span class="math inline">\(f\)</span>. Exemple : <span class="math inline">\(x^{2}\)</span> est une primitive de <span class="math inline">\(2x\)</span> car <span class="math inline">\((x^{2})' = 2x\)</span>.</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p><span class="math inline">\(F'(x) = f(x)\)</span> pour au moins un <span class="math inline">\(x\)</span> de <span class="math inline">\(I\)</span>.</p>
+</div>
+<div class="ae-fb">
+<p>L’égalité doit être vraie pour <em>tout</em> <span class="math inline">\(x\)</span> de <span class="math inline">\(I\)</span> : deux fonctions qui ont la même valeur en un point n’ont rien de particulier.</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p><span class="math inline">\(F(x) = f(x) + c\)</span>, avec <span class="math inline">\(c \in \mathbb{R}\)</span>.</p>
+</div>
+<div class="ae-fb">
+<p><span class="math inline">\(F\)</span> et <span class="math inline">\(f\)</span> ne diffèrent pas d’une constante. Ce sont deux <em>primitives</em> de <span class="math inline">\(f\)</span> qui diffèrent d’une constante (<a href="./ch2-fonction-aire-et-pri/3-primitives.html#propriete-2-3">propriété 2.3</a>).</p>
+</div>
+</div>
+</div>
+<div class="ae-q" data-ae-id="prim-langage-courant" data-type="ouverte" data-section="sec-primitives" data-obj="C1" data-niveau="1" data-id="6UAA3.q.prim-langage-courant" data-tags="" data-forme="courte">
+<div class="ae-enonce">
+<p>Dis en une phrase, en langage courant, ce qu’est une primitive de <span class="math inline">\(g(x) = \cos x\)</span>. Donne ensuite deux primitives différentes de <span class="math inline">\(g\)</span> sur <span class="math inline">\(\mathbb{R}\)</span>.</p>
+</div>
+<div class="ae-rep">
+<p>Une primitive de <span class="math inline">\(\cos x\)</span> est une fonction dont la dérivée est <span class="math inline">\(\cos x\)</span>. Par exemple <span class="math inline">\(\sin x\)</span> et <span class="math inline">\(\sin x + 2\)</span> : <span class="math inline">\((\sin x)' = (\sin x + 2)' = \cos x\)</span>.</p>
+</div>
+<div class="ae-crit">
+<p>J’ai écrit que la <em>dérivée</em> de la primitive est <span class="math inline">\(\cos x\)</span> (et non l’inverse).</p>
+</div>
+<div class="ae-crit">
+<p>J’ai donné deux fonctions <span class="math inline">\(\sin x + c\)</span> avec deux constantes <span class="math inline">\(c\)</span> différentes.</p>
+</div>
+<div class="ae-crit">
+<p>J’ai vérifié en dérivant.</p>
+</div>
+</div>
+<div class="ae-q" data-ae-id="prim-verifier-composee" data-type="qcm" data-section="sec-primitives" data-obj="A2" data-niveau="1" data-id="6UAA3.q.prim-verifier-composee" data-tags="" data-ordre="melange">
+<div class="ae-enonce">
+<p>Laquelle de ces fonctions est une primitive de <span class="math inline">\(f(x) = 2x \cos(x^{2})\)</span> sur <span class="math inline">\(\mathbb{R}\)</span> ?</p>
+</div>
+<div class="ae-prop ae-bonne">
+<div class="ae-r">
+<p><span class="math inline">\(\sin(x^{2})\)</span></p>
+</div>
+<div class="ae-fb">
+<p>Oui : <span class="math inline">\((\sin(x^{2}))' = \cos(x^{2}) \cdot 2x = f(x)\)</span> (dérivée d’une composée). On vérifie toujours une primitive en la dérivant.</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p><span class="math inline">\(-\sin(x^{2})\)</span></p>
+</div>
+<div class="ae-fb">
+<p><span class="math inline">\((-\sin(x^{2}))' = -2x \cos(x^{2})\)</span> : le signe est faux. La dérivée de <span class="math inline">\(\sin\)</span> est <span class="math inline">\(\cos\)</span>, sans signe moins.</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p><span class="math inline">\(x^{2} \sin(x^{2})\)</span></p>
+</div>
+<div class="ae-fb">
+<p>Dérive-la : <span class="math inline">\((x^{2} \sin(x^{2}))' = 2x \sin(x^{2}) + x^{2} \cos(x^{2}) \cdot 2x\)</span>, ce n’est pas <span class="math inline">\(f(x)\)</span>. Le facteur <span class="math inline">\(2x\)</span> est déjà la dérivée de <span class="math inline">\(x^{2}\)</span> : il ne faut pas le primitiver à part.</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p><span class="math inline">\(2 \sin(x^{2})\)</span></p>
+</div>
+<div class="ae-fb">
+<p><span class="math inline">\((2 \sin(x^{2}))' = 4x \cos(x^{2})\)</span> : deux fois trop. La dérivée de <span class="math inline">\(x^{2}\)</span> fournit déjà le facteur <span class="math inline">\(2x\)</span>.</p>
+</div>
+</div>
+</div>
+<div class="ae-q" data-ae-id="prim-verifier-produit" data-type="ouverte" data-section="sec-primitives" data-obj="A2" data-niveau="2" data-id="6UAA3.q.prim-verifier-produit" data-tags="" data-forme="courte">
+<div class="ae-enonce">
+<p>Vérifie que <span class="math inline">\(F(x) = x^{2} e^{-x}\)</span> est une primitive de <span class="math inline">\(f(x) = (2x - x^{2}) e^{-x}\)</span> sur <span class="math inline">\(\mathbb{R}\)</span>.</p>
+</div>
+<div class="ae-rep">
+<p>Dérivée d’un produit, avec <span class="math inline">\((e^{-x})' = -e^{-x}\)</span> (composée) :</p>
+<p><span class="math display">\[
+F'(x) = 2x \cdot e^{-x} + x^{2} \cdot (-e^{-x}) = (2x - x^{2}) e^{-x} = f(x).
+\]</span></p>
+<p>Donc <span class="math inline">\(F\)</span> est une primitive de <span class="math inline">\(f\)</span> sur <span class="math inline">\(\mathbb{R}\)</span>.</p>
+</div>
+<div class="ae-crit">
+<p>J’ai dérivé <span class="math inline">\(F\)</span> (et non primitivé <span class="math inline">\(f\)</span>).</p>
+</div>
+<div class="ae-crit">
+<p>J’ai utilisé la règle du produit <span class="math inline">\((F G)' = F' G + F G'\)</span>.</p>
+</div>
+<div class="ae-crit">
+<p>J’ai trouvé <span class="math inline">\((e^{-x})' = -e^{-x}\)</span>.</p>
+</div>
+<div class="ae-crit">
+<p>J’ai conclu que <span class="math inline">\(F'(x) = f(x)\)</span> pour tout <span class="math inline">\(x\)</span> de <span class="math inline">\(\mathbb{R}\)</span>.</p>
+</div>
+</div>
+<div class="ae-q" data-ae-id="prim-condition-initiale" data-type="ouverte" data-section="sec-primitives" data-obj="C1" data-niveau="2" data-id="6UAA3.q.prim-condition-initiale" data-tags="" data-forme="courte">
+<div class="ae-enonce">
+<p>Détermine la primitive <span class="math inline">\(F\)</span> de <span class="math inline">\(f(x) = 6x^{2} - 2\)</span> sur <span class="math inline">\(\mathbb{R}\)</span> telle que <span class="math inline">\(F(2) = 3\)</span>.</p>
+</div>
+<div class="ae-rep">
+<p>Les primitives de <span class="math inline">\(f\)</span> sont <span class="math inline">\(F(x) = 2x^{3} - 2x + c\)</span>, <span class="math inline">\(c \in \mathbb{R}\)</span> (propriété 2.3). <span class="math inline">\(F(2) = 16 - 4 + c = 12 + c = 3\)</span> donne <span class="math inline">\(c = -9\)</span>. Donc <span class="math inline">\(F(x) = 2x^{3} - 2x - 9\)</span>.</p>
+</div>
+<div class="ae-crit">
+<p>J’ai écrit toutes les primitives, avec la constante <span class="math inline">\(c\)</span>.</p>
+</div>
+<div class="ae-crit">
+<p>J’ai remplacé <span class="math inline">\(x\)</span> par <span class="math inline">\(2\)</span> et résolu <span class="math inline">\(12 + c = 3\)</span>.</p>
+</div>
+<div class="ae-crit">
+<p>J’ai trouvé <span class="math inline">\(F(x) = 2x^{3} - 2x - 9\)</span>.</p>
+</div>
+</div>
+<div class="ae-q" data-ae-id="prim-deux-primitives" data-type="qcm" data-section="sec-primitives" data-obj="C1" data-niveau="2" data-id="6UAA3.q.prim-deux-primitives" data-tags="" data-ordre="melange">
+<div class="ae-enonce">
+<p><span class="math inline">\(F\)</span> et <span class="math inline">\(G\)</span> sont deux primitives d’une même fonction <span class="math inline">\(f\)</span> sur <span class="math inline">\(\mathbb{R}\)</span>, avec <span class="math inline">\(F(0) = 1\)</span> et <span class="math inline">\(G(0) = 4\)</span>. Que vaut <span class="math inline">\(G(5) - F(5)\)</span> ?</p>
+</div>
+<div class="ae-prop ae-bonne">
+<div class="ae-r">
+<p><span class="math inline">\(3\)</span></p>
+</div>
+<div class="ae-fb">
+<p>Oui : deux primitives sur un intervalle diffèrent d’une constante (<a href="./ch2-fonction-aire-et-pri/3-primitives.html#propriete-2-3">propriété 2.3</a>). <span class="math inline">\(G(x) - F(x) = c\)</span> pour tout <span class="math inline">\(x\)</span>, et en <span class="math inline">\(0\)</span> : <span class="math inline">\(c = 4 - 1 = 3\)</span>.</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p>On ne peut pas savoir sans connaître <span class="math inline">\(f\)</span>.</p>
+</div>
+<div class="ae-fb">
+<p>Pas besoin de <span class="math inline">\(f\)</span> : sur un intervalle, <span class="math inline">\(G - F\)</span> est constante (<a href="./ch2-fonction-aire-et-pri/3-primitives.html#remarque-2-2">remarque 2.2</a>). Ses graphiques se déduisent l’un de l’autre par une translation verticale.</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p><span class="math inline">\(0\)</span>, car elles ont la même dérivée.</p>
+</div>
+<div class="ae-fb">
+<p>Avoir la même dérivée ne veut pas dire être égales : <span class="math inline">\(x^{2}\)</span> et <span class="math inline">\(x^{2} + 3\)</span> ont la même dérivée. C’est <span class="math inline">\((G - F)'\)</span> qui est nulle, donc <span class="math inline">\(G - F\)</span> est constante.</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p><span class="math inline">\(-3\)</span></p>
+</div>
+<div class="ae-fb">
+<p>Attention à l’ordre : <span class="math inline">\(G(0) - F(0) = 4 - 1 = 3\)</span>, et cette différence est la même en <span class="math inline">\(5\)</span>.</p>
+</div>
+</div>
+</div>
+<div class="ae-q" data-ae-id="calc-polynome" data-type="qcm" data-section="sec-calcul" data-obj="A3" data-niveau="1" data-id="6UAA3.q.calc-polynome" data-tags="" data-ordre="melange">
+<div class="ae-enonce">
+<p>Que vaut <span class="math inline">\(\int_{1}^{2} (3x^{2} + 2x) \,\mathrm{d} x\)</span> ?</p>
+</div>
+<div class="ae-prop ae-bonne">
+<div class="ae-r">
+<p><span class="math inline">\(10\)</span></p>
+</div>
+<div class="ae-fb">
+<p>Oui : <span class="math inline">\(F(x) = x^{3} + x^{2}\)</span> est une primitive ; <span class="math inline">\(F(2) - F(1) = 12 - 2 = 10\)</span> (<a href="./ch2-fonction-aire-et-pri/4-calculer-une-integrale-avec-une.html#propriete-2-4">propriété 2.4</a>).</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p><span class="math inline">\(12\)</span></p>
+</div>
+<div class="ae-fb">
+<p><span class="math inline">\(12\)</span>, c’est <span class="math inline">\(F(2)\)</span> seulement : il faut retirer <span class="math inline">\(F(1) = 1 + 1 = 2\)</span>.</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p><span class="math inline">\(-10\)</span></p>
+</div>
+<div class="ae-fb">
+<p>Tu as calculé <span class="math inline">\(F(1) - F(2)\)</span>. La formule est <span class="math inline">\(F(b) - F(a)\)</span> : borne du haut moins borne du bas.</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p><span class="math inline">\(11\)</span></p>
+</div>
+<div class="ae-fb">
+<p><span class="math inline">\(11 = f(2) - f(1) = 16 - 5\)</span> : tu as utilisé <span class="math inline">\(f\)</span> au lieu d’une primitive. Il faut d’abord trouver <span class="math inline">\(F\)</span> telle que <span class="math inline">\(F' = f\)</span>.</p>
+</div>
+</div>
+</div>
+<div class="ae-q" data-ae-id="calc-procedure-definie" data-type="qcm" data-section="sec-calcul" data-obj="C5" data-niveau="2" data-id="6UAA3.q.calc-procedure-definie" data-tags="" data-ordre="melange">
+<div class="ae-enonce">
+<p>Un élève écrit : « <span class="math inline">\(\int_{0}^{3} \frac{1}{(x - 2)^{2}} \,\mathrm{d} x = [-\frac{1}{x - 2}]_{0}^{3} = -1 - \frac{1}{2} = -\frac{3}{2}\)</span> ». Qu’en penses-tu ?</p>
+</div>
+<div class="ae-prop ae-bonne">
+<div class="ae-r">
+<p>C’est faux : <span class="math inline">\(\frac{1}{(x - 2)^{2}}\)</span> n’est pas définie en <span class="math inline">\(2\)</span>, qui est dans <span class="math inline">\([0 ; 3]\)</span> ; la procédure ne s’applique pas.</p>
+</div>
+<div class="ae-fb">
+<p>Oui : la première étape de la procédure est de vérifier que la fonction est définie sur <em>tout</em> l’intervalle <span class="math inline">\([a ; b]\)</span> (procédure qui suit la <a href="./ch2-fonction-aire-et-pri/4-calculer-une-integrale-avec-une.html#propriete-2-4">propriété 2.4</a>). Le résultat est d’ailleurs absurde : la fonction est positive, son intégrale de <span class="math inline">\(0\)</span> à <span class="math inline">\(3\)</span> ne peut pas être négative.</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p>C’est correct.</p>
+</div>
+<div class="ae-fb">
+<p>Les calculs sont justes, mais la formule <span class="math inline">\(F(b) - F(a)\)</span> ne vaut que sur un intervalle où la fonction est définie. Ici, <span class="math inline">\(2 \in [0 ; 3]\)</span>.</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p>C’est faux : une primitive de <span class="math inline">\(\frac{1}{(x - 2)^{2}}\)</span> est <span class="math inline">\(-\frac{2}{(x - 2)^{3}}\)</span>.</p>
+</div>
+<div class="ae-fb">
+<p><span class="math inline">\(-\frac{2}{(x - 2)^{3}}\)</span> est la <em>dérivée</em> de <span class="math inline">\(\frac{1}{(x - 2)^{2}}\)</span>. La primitive de l’élève est juste : <span class="math inline">\((-\frac{1}{x - 2})' = \frac{1}{(x - 2)^{2}}\)</span>.</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p>C’est faux : <span class="math inline">\(F(0) = -\frac{1}{0 - 2} = \frac{1}{2}\)</span>, il fallait écrire <span class="math inline">\(-1 + \frac{1}{2}\)</span>.</p>
+</div>
+<div class="ae-fb">
+<p><span class="math inline">\(F(3) - F(0) = -1 - \frac{1}{2}\)</span> : le calcul est juste. Le problème est que <span class="math inline">\(\frac{1}{(x - 2)^{2}}\)</span> n’est pas définie en <span class="math inline">\(2\)</span>.</p>
+</div>
+</div>
+</div>
+<div class="ae-q" data-ae-id="calc-procedure-etapes" data-type="ouverte" data-section="sec-calcul" data-obj="C5 A3" data-niveau="2" data-id="6UAA3.q.calc-procedure-etapes" data-tags="" data-forme="longue">
+<div class="ae-enonce">
+<p>Calcule <span class="math inline">\(\int_{0}^{\pi} (\cos x + 2x) \,\mathrm{d} x\)</span> en suivant la procédure en trois étapes. Écris ce que tu fais à chaque étape.</p>
+</div>
+<div class="ae-rep">
+<ol type="1">
+<li>La fonction <span class="math inline">\(\cos x + 2x\)</span> est définie sur tout <span class="math inline">\([0 ; \pi]\)</span> (elle est définie sur <span class="math inline">\(\mathbb{R}\)</span>).</li>
+<li>Une primitive est <span class="math inline">\(F(x) = \sin x + x^{2}\)</span>. Vérification : <span class="math inline">\(F'(x) = \cos x + 2x\)</span>.</li>
+<li><span class="math inline">\(F(\pi) = 0 + \pi^{2}\)</span> et <span class="math inline">\(F(0) = 0\)</span> : <span class="math inline">\(\int_{0}^{\pi} (\cos x + 2x) \,\mathrm{d} x = \pi^{2} \approx 9{,}87\)</span>.</li>
+</ol>
+</div>
+<div class="ae-crit">
+<p>J’ai vérifié que la fonction est définie sur tout <span class="math inline">\([0 ; \pi]\)</span>.</p>
+</div>
+<div class="ae-crit">
+<p>J’ai trouvé une primitive <span class="math inline">\(\sin x + x^{2}\)</span> (et vérifié en dérivant).</p>
+</div>
+<div class="ae-crit">
+<p>J’ai calculé <span class="math inline">\(F(\pi) - F(0) = \pi^{2}\)</span>.</p>
+</div>
+</div>
+<div class="ae-q" data-ae-id="calc-interpreter-signe" data-type="ouverte" data-section="sec-calcul" data-obj="A3 C3" data-niveau="2" data-id="6UAA3.q.calc-interpreter-signe" data-tags="" data-forme="courte">
+<div class="ae-enonce">
+<p>Soit <span class="math inline">\(f(x) = x^{2} - 3x\)</span>, dont le graphique est donné. Calcule <span class="math inline">\(\int_{0}^{4} f(x) \,\mathrm{d} x\)</span>, puis explique le signe du résultat à l’aide du graphique.</p>
+<div class="ia" data-ia="graphique" data-cfg="{&quot;xmin&quot;: -0.6, &quot;xmax&quot;: 4.6, &quot;ymin&quot;: -2.8, &quot;ymax&quot;: 4.6, &quot;courbes&quot;: [{&quot;f&quot;: {&quot;js&quot;: &quot;((x * x) - (3.0 * x))&quot;}, &quot;style&quot;: &quot;plein&quot;}], &quot;zones&quot;: [{&quot;f&quot;: {&quot;js&quot;: &quot;((x * x) - (3.0 * x))&quot;}, &quot;g&quot;: null, &quot;a&quot;: 0.0, &quot;b&quot;: 3.0, &quot;style&quot;: &quot;neg&quot;}, {&quot;f&quot;: {&quot;js&quot;: &quot;((x * x) - (3.0 * x))&quot;}, &quot;g&quot;: null, &quot;a&quot;: 3.0, &quot;b&quot;: 4.0, &quot;style&quot;: &quot;&quot;}], &quot;rectangles&quot;: [], &quot;segments&quot;: [], &quot;points&quot;: [], &quot;textes&quot;: [[4.3, 4.2, &quot;f&quot;]], &quot;grille&quot;: true, &quot;xlabel&quot;: &quot;x&quot;, &quot;ylabel&quot;: &quot;y&quot;}"></div>
+</div>
+<div class="ae-rep">
+<p>Primitive : <span class="math inline">\(F(x) = \frac{x^{3}}{3} - \frac{3x^{2}}{2}\)</span>. <span class="math inline">\(\int_{0}^{4} f(x) \,\mathrm{d} x = (\frac{64}{3} - 24) - 0 = -\frac{8}{3} \approx -2{,}67\)</span>. Le résultat est négatif : sur <span class="math inline">\([0 ; 3]\)</span>, la partie sous l’axe a une plus grande aire que la partie au-dessus de l’axe, sur <span class="math inline">\([3 ; 4]\)</span>.</p>
+</div>
+<div class="ae-crit">
+<p>J’ai trouvé une primitive correcte et <span class="math inline">\(-\frac{8}{3}\)</span>.</p>
+</div>
+<div class="ae-crit">
+<p>J’ai expliqué le signe par les deux parties, sous l’axe sur <span class="math inline">\([0 ; 3]\)</span> et au-dessus sur <span class="math inline">\([3 ; 4]\)</span>.</p>
+</div>
+</div>
+<div class="ae-q" data-ae-id="calc-bassin-debit" data-type="ouverte" data-section="sec-calcul" data-obj="T1 C7" data-niveau="3" data-id="6UAA3.q.calc-bassin-debit" data-tags="" data-forme="longue">
+<div class="ae-enonce">
+<p>À <span class="math inline">\(8\)</span> h, un bassin contient <span class="math inline">\(500\)</span> L. On modélise le débit d’eau (en L/h, positif quand l’eau entre, négatif quand elle sort), <span class="math inline">\(t\)</span> heures après <span class="math inline">\(8\)</span> h, par</p>
+<p><span class="math display">\[
+d(t) = 10 (t - 2)(t - 6), \quad 0 \leq t \leq 6.
+\]</span></p>
+<div class="ia" data-ia="graphique" data-cfg="{&quot;xmin&quot;: -0.4, &quot;xmax&quot;: 6.6, &quot;ymin&quot;: -50.0, &quot;ymax&quot;: 130.0, &quot;courbes&quot;: [{&quot;f&quot;: {&quot;js&quot;: &quot;((10.0 * (x - 2.0)) * (x - 6.0))&quot;}, &quot;style&quot;: &quot;plein&quot;}], &quot;zones&quot;: [], &quot;rectangles&quot;: [], &quot;segments&quot;: [], &quot;points&quot;: [], &quot;textes&quot;: [[0.6, 115.0, &quot;d&quot;]], &quot;grille&quot;: true, &quot;xlabel&quot;: &quot;t (h)&quot;, &quot;ylabel&quot;: &quot;L/h&quot;}"></div>
+<ol type="a">
+<li><p>Combien d’eau le bassin contient-il à <span class="math inline">\(14\)</span> h ?</p></li>
+<li><p>À quelle heure le bassin contient-il le plus d’eau ? Combien ?</p></li>
+</ol>
+</div>
+<div class="ae-rep">
+<p><span class="math inline">\(d(t) = 10 (t^{2} - 8t + 12)\)</span> a pour primitive <span class="math inline">\(D(t) = 10 (\frac{t^{3}}{3} - 4t^{2} + 12t)\)</span>.</p>
+<ol type="a">
+<li><p><span class="math inline">\(\int_{0}^{6} d(t) \,\mathrm{d} t = D(6) - D(0) = 10 (72 - 144 + 72) = 0\)</span> L : la quantité n’a pas varié, le bassin contient <span class="math inline">\(500\)</span> L à <span class="math inline">\(14\)</span> h.</p></li>
+<li><p>La quantité augmente tant que <span class="math inline">\(d(t) &gt; 0\)</span>, donc jusqu’à <span class="math inline">\(t = 2\)</span>, puis diminue. Le maximum est à <span class="math inline">\(10\)</span> h : <span class="math inline">\(500 + \int_{0}^{2} d(t) \,\mathrm{d} t = 500 + 10 (\frac{8}{3} - 16 + 24) = 500 + \frac{320}{3} \approx 606{,}7\)</span> L.</p></li>
+</ol>
+</div>
+<div class="ae-crit">
+<p>J’ai calculé la variation de la quantité comme l’intégrale du débit, en L/h <span class="math inline">\(\times\)</span> h <span class="math inline">\(=\)</span> L.</p>
+</div>
+<div class="ae-crit">
+<p>J’ai ajouté la quantité de départ (<span class="math inline">\(500\)</span> L) à la variation.</p>
+</div>
+<div class="ae-crit">
+<p>J’ai trouvé le maximum là où le débit change de signe (<span class="math inline">\(t = 2\)</span>, soit <span class="math inline">\(10\)</span> h).</p>
+</div>
+<div class="ae-crit">
+<p>J’ai trouvé environ <span class="math inline">\(606{,}7\)</span> L.</p>
+</div>
+</div>
+<div class="ae-q" data-ae-id="imm-inverse-carre" data-type="qcm" data-section="sec-immediates" data-obj="C2" data-niveau="1" data-id="6UAA3.q.imm-inverse-carre" data-tags="" data-ordre="melange">
+<div class="ae-enonce">
+<p>Quelle est une primitive de <span class="math inline">\(\frac{1}{x^{2}}\)</span> sur <span class="math inline">\(]0 ; +\infty[\)</span> ?</p>
+</div>
+<div class="ae-prop ae-bonne">
+<div class="ae-r">
+<p><span class="math inline">\(-\frac{1}{x}\)</span></p>
+</div>
+<div class="ae-fb">
+<p>Oui : <span class="math inline">\(\frac{1}{x^{2}} = x^{-2}\)</span> a pour primitive <span class="math inline">\(\frac{x^{-1}}{-1} = -\frac{1}{x}\)</span> (<a href="./ch3-calculer-des-primiti/1-primitives-immediates.html#remarque-3-1">remarque 3.1</a>). Vérification : <span class="math inline">\((-\frac{1}{x})' = \frac{1}{x^{2}}\)</span>.</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p><span class="math inline">\(\frac{1}{x}\)</span></p>
+</div>
+<div class="ae-fb">
+<p><span class="math inline">\((\frac{1}{x})' = -\frac{1}{x^{2}}\)</span> : le signe est faux. La formule <span class="math inline">\(\frac{x^{n+1}}{n+1}\)</span> avec <span class="math inline">\(n = -2\)</span> divise par <span class="math inline">\(-1\)</span>.</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p><span class="math inline">\(-\frac{2}{x^{3}}\)</span></p>
+</div>
+<div class="ae-fb">
+<p>C’est la <em>dérivée</em> de <span class="math inline">\(\frac{1}{x^{2}}\)</span>. Une primitive se lit « à l’envers » : on cherche <span class="math inline">\(F\)</span> telle que <span class="math inline">\(F' = \frac{1}{x^{2}}\)</span>.</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p><span class="math inline">\(\ln(x^{2})\)</span></p>
+</div>
+<div class="ae-fb">
+<p><span class="math inline">\((\ln(x^{2}))' = \frac{2x}{x^{2}} = \frac{2}{x}\)</span>. Le logarithme est la primitive de <span class="math inline">\(\frac{1}{x}\)</span>, pas de <span class="math inline">\(\frac{1}{x^{2}}\)</span>.</p>
+</div>
+</div>
+</div>
+<div class="ae-q" data-ae-id="imm-ensemble-trigo-ln" data-type="qcm" data-section="sec-immediates" data-obj="C2" data-niveau="1" data-id="6UAA3.q.imm-ensemble-trigo-ln" data-tags="" data-ordre="melange">
+<div class="ae-enonce">
+<p>Quel est l’ensemble des primitives de <span class="math inline">\(\cos x - \frac{1}{x}\)</span> sur <span class="math inline">\(]0 ; +\infty[\)</span> ?</p>
+</div>
+<div class="ae-prop ae-bonne">
+<div class="ae-r">
+<p><span class="math inline">\(\sin x - \ln x + c\)</span>, <span class="math inline">\(c \in \mathbb{R}\)</span></p>
+</div>
+<div class="ae-fb">
+<p>Oui : on décompose en somme et on lit la table (<a href="./ch3-calculer-des-primiti/1-primitives-immediates.html#propriete-3-1">propriété 3.1</a>). Sur <span class="math inline">\(]0 ; +\infty[\)</span>, <span class="math inline">\(\ln|x| = \ln x\)</span>.</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p><span class="math inline">\(-\sin x - \ln x + c\)</span>, <span class="math inline">\(c \in \mathbb{R}\)</span></p>
+</div>
+<div class="ae-fb">
+<p>Le signe moins va avec la primitive de <span class="math inline">\(\sin\)</span> : <span class="math inline">\(\int \sin x \,\mathrm{d} x = -\cos x + c\)</span>, mais <span class="math inline">\(\int \cos x \,\mathrm{d} x = \sin x + c\)</span>.</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p><span class="math inline">\(\sin x + \frac{1}{x^{2}} + c\)</span>, <span class="math inline">\(c \in \mathbb{R}\)</span></p>
+</div>
+<div class="ae-fb">
+<p><span class="math inline">\(\frac{1}{x^{2}}\)</span> vient de la dérivée de <span class="math inline">\(-\frac{1}{x}\)</span> : tu as dérivé au lieu de primitiver. Une primitive de <span class="math inline">\(\frac{1}{x}\)</span> est <span class="math inline">\(\ln|x|\)</span>.</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p><span class="math inline">\(\sin x - \ln x\)</span></p>
+</div>
+<div class="ae-fb">
+<p>C’est <em>une</em> primitive. L’ensemble des primitives sur un intervalle contient aussi toutes les autres : il faut ajouter <span class="math inline">\(+ c\)</span>, <span class="math inline">\(c \in \mathbb{R}\)</span>.</p>
+</div>
+</div>
+</div>
+<div class="ae-q" data-ae-id="imm-inverse-racine" data-type="qcm" data-section="sec-immediates" data-obj="C2" data-niveau="2" data-id="6UAA3.q.imm-inverse-racine" data-tags="" data-ordre="melange">
+<div class="ae-enonce">
+<p>Quelle est une primitive de <span class="math inline">\(\frac{1}{\sqrt{x}}\)</span> sur <span class="math inline">\(]0 ; +\infty[\)</span> ?</p>
+</div>
+<div class="ae-prop ae-bonne">
+<div class="ae-r">
+<p><span class="math inline">\(2 \sqrt{x}\)</span></p>
+</div>
+<div class="ae-fb">
+<p>Oui : <span class="math inline">\(\frac{1}{\sqrt{x}} = x^{-\frac{1}{2}}\)</span>, de primitive <span class="math inline">\(\frac{x^{\frac{1}{2}}}{\frac{1}{2}} = 2 \sqrt{x}\)</span>. Vérification : <span class="math inline">\((2 \sqrt{x})' = \frac{2}{2 \sqrt{x}} = \frac{1}{\sqrt{x}}\)</span>.</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p><span class="math inline">\(-\frac{1}{2 x \sqrt{x}}\)</span></p>
+</div>
+<div class="ae-fb">
+<p>C’est la <em>dérivée</em> de <span class="math inline">\(\frac{1}{\sqrt{x}}\)</span>. On cherche une fonction dont la dérivée est <span class="math inline">\(\frac{1}{\sqrt{x}}\)</span>.</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p><span class="math inline">\(\frac{2}{3} x \sqrt{x}\)</span></p>
+</div>
+<div class="ae-fb">
+<p>C’est une primitive de <span class="math inline">\(\sqrt{x}\)</span>, pas de <span class="math inline">\(\frac{1}{\sqrt{x}}\)</span> (<a href="./ch3-calculer-des-primiti/1-primitives-immediates.html#propriete-3-1">propriété 3.1</a>).</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p><span class="math inline">\(\frac{\sqrt{x}}{2}\)</span></p>
+</div>
+<div class="ae-fb">
+<p><span class="math inline">\((\frac{\sqrt{x}}{2})' = \frac{1}{4 \sqrt{x}}\)</span> : quatre fois trop petit. Avec <span class="math inline">\(n = -\frac{1}{2}\)</span>, on divise par <span class="math inline">\(n + 1 = \frac{1}{2}\)</span>, ce qui revient à multiplier par <span class="math inline">\(2\)</span>.</p>
+</div>
+</div>
+</div>
+<div class="ae-q" data-ae-id="imm-decomposer-quotient" data-type="ouverte" data-section="sec-immediates" data-obj="A1" data-niveau="1" data-id="6UAA3.q.imm-decomposer-quotient" data-tags="" data-forme="courte">
+<div class="ae-enonce">
+<p>Détermine les primitives de <span class="math inline">\(\frac{x^{3} - 2x + 5}{x}\)</span> sur <span class="math inline">\(]0 ; +\infty[\)</span>.</p>
+</div>
+<div class="ae-rep">
+<p>On divise chaque terme par <span class="math inline">\(x\)</span> : <span class="math inline">\(\frac{x^{3} - 2x + 5}{x} = x^{2} - 2 + \frac{5}{x}\)</span>. Les primitives sont <span class="math inline">\(\frac{x^{3}}{3} - 2x + 5 \ln x + c\)</span>, <span class="math inline">\(c \in \mathbb{R}\)</span>.</p>
+</div>
+<div class="ae-crit">
+<p>J’ai d’abord écrit la fonction comme une somme : <span class="math inline">\(x^{2} - 2 + \frac{5}{x}\)</span>.</p>
+</div>
+<div class="ae-crit">
+<p>J’ai primitivé chaque terme : <span class="math inline">\(\frac{x^{3}}{3}\)</span>, <span class="math inline">\(-2x\)</span>, <span class="math inline">\(5 \ln x\)</span>.</p>
+</div>
+<div class="ae-crit">
+<p>J’ai ajouté <span class="math inline">\(+ c\)</span>.</p>
+</div>
+</div>
+<div class="ae-q" data-ae-id="imm-deux-intervalles" data-type="qcm" data-section="sec-immediates" data-obj="C2" data-niveau="3" data-id="6UAA3.q.imm-deux-intervalles" data-tags="" data-ordre="melange">
+<div class="ae-enonce">
+<p>On définit <span class="math inline">\(F(x) = \ln|x| + 1\)</span> si <span class="math inline">\(x &gt; 0\)</span> et <span class="math inline">\(F(x) = \ln|x|\)</span> si <span class="math inline">\(x &lt; 0\)</span>. <span class="math inline">\(F\)</span> est-elle une primitive de <span class="math inline">\(\frac{1}{x}\)</span> sur <span class="math inline">\(\mathbb{R}_{0}\)</span> ?</p>
+</div>
+<div class="ae-prop ae-bonne">
+<div class="ae-r">
+<p>Oui : <span class="math inline">\(F'(x) = \frac{1}{x}\)</span> pour tout <span class="math inline">\(x\)</span> de <span class="math inline">\(\mathbb{R}_{0}\)</span> ; la constante peut changer d’un intervalle à l’autre.</p>
+</div>
+<div class="ae-fb">
+<p>Oui : sur <span class="math inline">\(]0 ; +\infty[\)</span> comme sur <span class="math inline">\(]-\infty ; 0[\)</span>, <span class="math inline">\(F'(x) = \frac{1}{x}\)</span>. <span class="math inline">\(\mathbb{R}_{0}\)</span> n’est pas un intervalle : la propriété 2.3 ne s’y applique pas (<a href="./ch3-calculer-des-primiti/1-primitives-immediates.html#remarque-3-2">remarque 3.2</a>).</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p>Non : toutes les primitives de <span class="math inline">\(\frac{1}{x}\)</span> sont de la forme <span class="math inline">\(\ln|x| + c\)</span>, avec un seul <span class="math inline">\(c\)</span>.</p>
+</div>
+<div class="ae-fb">
+<p>C’est vrai sur un <em>intervalle</em>. <span class="math inline">\(\mathbb{R}_{0}\)</span> en réunit deux : on peut choisir une constante sur chacun (activité 3.2).</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p>Non : <span class="math inline">\(\ln|x|\)</span> n’a pas pour dérivée <span class="math inline">\(\frac{1}{x}\)</span> quand <span class="math inline">\(x &lt; 0\)</span>.</p>
+</div>
+<div class="ae-fb">
+<p>Si : pour <span class="math inline">\(x &lt; 0\)</span>, <span class="math inline">\((\ln(-x))' = \frac{1}{-x} \cdot (-1) = \frac{1}{x}\)</span> (activité 3.1 d).</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p>Seulement sur <span class="math inline">\(]0 ; +\infty[\)</span>, car le logarithme n’existe pas pour <span class="math inline">\(x &lt; 0\)</span>.</p>
+</div>
+<div class="ae-fb">
+<p><span class="math inline">\(\ln x\)</span> n’existe pas pour <span class="math inline">\(x &lt; 0\)</span>, mais <span class="math inline">\(\ln|x| = \ln(-x)\)</span> existe, et sa dérivée est <span class="math inline">\(\frac{1}{x}\)</span>.</p>
+</div>
+</div>
+</div>
+<div class="ae-q" data-ae-id="comp-reconnaitre-structure" data-type="qcm" data-section="sec-composees" data-obj="A1" data-niveau="1" data-id="6UAA3.q.comp-reconnaitre-structure" data-tags="" data-ordre="melange">
+<div class="ae-enonce">
+<p>Laquelle de ces fonctions a la structure <span class="math inline">\(k \cdot u'(x) \cdot g(u(x))\)</span>, avec <span class="math inline">\(k\)</span> constante et <span class="math inline">\(g\)</span> dans la table des primitives immédiates ?</p>
+</div>
+<div class="ae-prop ae-bonne">
+<div class="ae-r">
+<p><span class="math inline">\(x^{2} \sin(x^{3})\)</span></p>
+</div>
+<div class="ae-fb">
+<p>Oui : <span class="math inline">\(u(x) = x^{3}\)</span>, <span class="math inline">\(u'(x) = 3x^{2}\)</span>, donc <span class="math inline">\(x^{2} = \frac{1}{3} u'(x)\)</span> : <span class="math inline">\(k = \frac{1}{3}\)</span> et <span class="math inline">\(g = \sin\)</span> (<a href="./ch3-calculer-des-primiti/2-fonctions-composees.html#remarque-3-3">remarque 3.3</a>).</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p><span class="math inline">\(\sin(x^{3})\)</span></p>
+</div>
+<div class="ae-fb">
+<p>Avec <span class="math inline">\(u(x) = x^{3}\)</span>, il faudrait un facteur <span class="math inline">\(u'(x) = 3x^{2}\)</span>, à une constante près. Il manque.</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p><span class="math inline">\(x \sin(x^{3})\)</span></p>
+</div>
+<div class="ae-fb">
+<p><span class="math inline">\(x\)</span> n’est pas <span class="math inline">\(3x^{2}\)</span> multiplié par une constante : le rapport <span class="math inline">\(\frac{x}{3x^{2}}\)</span> dépend de <span class="math inline">\(x\)</span>.</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p><span class="math inline">\(x^{3} \sin x\)</span></p>
+</div>
+<div class="ae-fb">
+<p>Ici, <span class="math inline">\(\sin\)</span> s’applique à <span class="math inline">\(x\)</span> : <span class="math inline">\(u(x) = x\)</span>, <span class="math inline">\(u'(x) = 1\)</span>, et <span class="math inline">\(x^{3}\)</span> n’est pas une constante. C’est un produit : intégration par parties.</p>
+</div>
+</div>
+</div>
+<div class="ae-q" data-ae-id="comp-exp-affine" data-type="qcm" data-section="sec-composees" data-obj="A1" data-niveau="1" data-id="6UAA3.q.comp-exp-affine" data-tags="" data-ordre="melange">
+<div class="ae-enonce">
+<p>Quelle est une primitive de <span class="math inline">\(e^{4x - 1}\)</span> ?</p>
+</div>
+<div class="ae-prop ae-bonne">
+<div class="ae-r">
+<p><span class="math inline">\(\frac{e^{4x - 1}}{4}\)</span></p>
+</div>
+<div class="ae-fb">
+<p>Oui : une primitive de <span class="math inline">\(f(a x + b)\)</span> est <span class="math inline">\(\frac{F(a x + b)}{a}\)</span> (<a href="./ch3-calculer-des-primiti/2-fonctions-composees.html#propriete-3-2">propriété 3.2</a>). Vérification : <span class="math inline">\((\frac{e^{4x - 1}}{4})' = \frac{4 e^{4x - 1}}{4}\)</span>.</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p><span class="math inline">\(4 e^{4x - 1}\)</span></p>
+</div>
+<div class="ae-fb">
+<p>C’est la <em>dérivée</em> de <span class="math inline">\(e^{4x - 1}\)</span>. Pour primitiver, on divise par <span class="math inline">\(a = 4\)</span>.</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p><span class="math inline">\(e^{4x - 1}\)</span></p>
+</div>
+<div class="ae-fb">
+<p>Dérive-la : <span class="math inline">\((e^{4x - 1})' = 4 e^{4x - 1}\)</span>, quatre fois trop. Il faut diviser par <span class="math inline">\(4\)</span>.</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p><span class="math inline">\(\frac{e^{4x - 1}}{4x - 1}\)</span></p>
+</div>
+<div class="ae-fb">
+<p>On ne divise pas par l’exposant : ce n’est pas une puissance <span class="math inline">\(x^{n}\)</span>. On divise par la dérivée de <span class="math inline">\(4x - 1\)</span>, qui vaut <span class="math inline">\(4\)</span>.</p>
+</div>
+</div>
+</div>
+<div class="ae-q" data-ae-id="comp-sinus-affine" data-type="qcm" data-section="sec-composees" data-obj="A1" data-niveau="1" data-id="6UAA3.q.comp-sinus-affine" data-tags="" data-ordre="melange">
+<div class="ae-enonce">
+<p>Quelle est une primitive de <span class="math inline">\(\sin(\frac{x}{2})\)</span> ?</p>
+</div>
+<div class="ae-prop ae-bonne">
+<div class="ae-r">
+<p><span class="math inline">\(-2 \cos(\frac{x}{2})\)</span></p>
+</div>
+<div class="ae-fb">
+<p>Oui : <span class="math inline">\(a = \frac{1}{2}\)</span> ; une primitive de <span class="math inline">\(\sin(a x)\)</span> est <span class="math inline">\(-\frac{\cos(a x)}{a} = -2 \cos(\frac{x}{2})\)</span>. Vérification : <span class="math inline">\((-2 \cos(\frac{x}{2}))' = 2 \sin(\frac{x}{2}) \cdot \frac{1}{2} = \sin(\frac{x}{2})\)</span>.</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p><span class="math inline">\(-\frac{1}{2} \cos(\frac{x}{2})\)</span></p>
+</div>
+<div class="ae-fb">
+<p>Tu as multiplié par <span class="math inline">\(a = \frac{1}{2}\)</span> au lieu de diviser. Dérive : <span class="math inline">\((-\frac{1}{2} \cos(\frac{x}{2}))' = \frac{1}{4} \sin(\frac{x}{2})\)</span>.</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p><span class="math inline">\(2 \cos(\frac{x}{2})\)</span></p>
+</div>
+<div class="ae-fb">
+<p>Le signe : <span class="math inline">\(\int \sin x \,\mathrm{d} x = -\cos x + c\)</span>, car <span class="math inline">\((\cos x)' = -\sin x\)</span>.</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p><span class="math inline">\(\frac{1}{2} \cos(\frac{x}{2})\)</span></p>
+</div>
+<div class="ae-fb">
+<p>C’est la dérivée de <span class="math inline">\(\sin(\frac{x}{2})\)</span>. On cherche une fonction <em>dont la dérivée</em> est <span class="math inline">\(\sin(\frac{x}{2})\)</span>.</p>
+</div>
+</div>
+</div>
+<div class="ae-q" data-ae-id="comp-u-prime-sur-u" data-type="ouverte" data-section="sec-composees" data-obj="A1" data-niveau="2" data-id="6UAA3.q.comp-u-prime-sur-u" data-tags="" data-forme="courte">
+<div class="ae-enonce">
+<p>Détermine une primitive de <span class="math inline">\(\frac{x + 1}{x^{2} + 2x + 3}\)</span> sur <span class="math inline">\(\mathbb{R}\)</span> (<span class="math inline">\(x^{2} + 2x + 3\)</span> ne s’annule jamais). Repère d’abord <span class="math inline">\(u\)</span> et <span class="math inline">\(u'\)</span>.</p>
+</div>
+<div class="ae-rep">
+<p><span class="math inline">\(u(x) = x^{2} + 2x + 3\)</span>, <span class="math inline">\(u'(x) = 2x + 2 = 2(x + 1)\)</span>. Donc <span class="math inline">\(\frac{x + 1}{x^{2} + 2x + 3} = \frac{1}{2} \cdot \frac{u'(x)}{u(x)}\)</span> : <span class="math inline">\(k = \frac{1}{2}\)</span>, et une primitive est <span class="math inline">\(\frac{1}{2} \ln(x^{2} + 2x + 3)\)</span> (pas de valeur absolue : <span class="math inline">\(x^{2} + 2x + 3 &gt; 0\)</span>).</p>
+</div>
+<div class="ae-crit">
+<p>J’ai repéré <span class="math inline">\(u(x) = x^{2} + 2x + 3\)</span> et <span class="math inline">\(u'(x) = 2x + 2\)</span>.</p>
+</div>
+<div class="ae-crit">
+<p>J’ai trouvé la constante <span class="math inline">\(k = \frac{1}{2}\)</span>.</p>
+</div>
+<div class="ae-crit">
+<p>J’ai trouvé <span class="math inline">\(\frac{1}{2} \ln(x^{2} + 2x + 3)\)</span>, vérifié en dérivant.</p>
+</div>
+</div>
+<div class="ae-q" data-ae-id="comp-puissance-k" data-type="ouverte" data-section="sec-composees" data-obj="A1" data-niveau="2" data-id="6UAA3.q.comp-puissance-k" data-tags="" data-forme="courte">
+<div class="ae-enonce">
+<p>Détermine une primitive de <span class="math inline">\((x - 1)(x^{2} - 2x)^{3}\)</span>. Repère d’abord <span class="math inline">\(u\)</span>, <span class="math inline">\(u'\)</span> et <span class="math inline">\(k\)</span>.</p>
+</div>
+<div class="ae-rep">
+<p><span class="math inline">\(u(x) = x^{2} - 2x\)</span>, <span class="math inline">\(u'(x) = 2x - 2 = 2(x - 1)\)</span>, donc <span class="math inline">\(x - 1 = \frac{1}{2} u'(x)\)</span> : <span class="math inline">\(k = \frac{1}{2}\)</span> et <span class="math inline">\(g(u) = u^{3}\)</span>. Une primitive est <span class="math inline">\(\frac{1}{2} \cdot \frac{(x^{2} - 2x)^{4}}{4} = \frac{(x^{2} - 2x)^{4}}{8}\)</span>. Vérification : <span class="math inline">\((\frac{(x^{2} - 2x)^{4}}{8})' = \frac{4 (x^{2} - 2x)^{3} (2x - 2)}{8} = (x - 1)(x^{2} - 2x)^{3}\)</span>.</p>
+</div>
+<div class="ae-crit">
+<p>J’ai repéré <span class="math inline">\(u(x) = x^{2} - 2x\)</span> et <span class="math inline">\(u'(x) = 2x - 2\)</span>.</p>
+</div>
+<div class="ae-crit">
+<p>J’ai trouvé <span class="math inline">\(k = \frac{1}{2}\)</span> (et non <span class="math inline">\(2\)</span>).</p>
+</div>
+<div class="ae-crit">
+<p>J’ai trouvé <span class="math inline">\(\frac{(x^{2} - 2x)^{4}}{8}\)</span>, vérifié en dérivant.</p>
+</div>
+</div>
+<div class="ae-q" data-ae-id="comp-erreur-diviser" data-type="qcm" data-section="sec-composees" data-obj="A2 A1" data-niveau="2" data-id="6UAA3.q.comp-erreur-diviser" data-tags="" data-ordre="melange">
+<div class="ae-enonce">
+<p>Un élève écrit : « <span class="math inline">\(\int e^{x^{2}} \,\mathrm{d} x = \frac{e^{x^{2}}}{2x} + c\)</span> ». Qu’en penses-tu ?</p>
+</div>
+<div class="ae-prop ae-bonne">
+<div class="ae-r">
+<p>C’est faux : la dérivée de <span class="math inline">\(\frac{e^{x^{2}}}{2x}\)</span> n’est pas <span class="math inline">\(e^{x^{2}}\)</span>. Aucune méthode du cours ne s’applique.</p>
+</div>
+<div class="ae-fb">
+<p>Oui : <span class="math inline">\(e^{x^{2}}\)</span> n’a pas la structure <span class="math inline">\(k \cdot u' \cdot g(u)\)</span>, car le facteur <span class="math inline">\(2x\)</span> manque (exercice 3.3 h). On ne « divise pas par <span class="math inline">\(u'\)</span> » quand <span class="math inline">\(u'\)</span> n’est pas une constante : on vérifie en dérivant (règle du quotient), et on ne retrouve pas <span class="math inline">\(e^{x^{2}}\)</span>. Il faut un logiciel ou une table.</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p>C’est correct : on divise par la dérivée de <span class="math inline">\(x^{2}\)</span>, comme pour <span class="math inline">\(e^{4x - 1}\)</span>.</p>
+</div>
+<div class="ae-fb">
+<p>Diviser par <span class="math inline">\(a\)</span> ne marche que pour <span class="math inline">\(f(a x + b)\)</span>, quand la dérivée de l’intérieur est une <em>constante</em>. Ici, <span class="math inline">\(u'(x) = 2x\)</span> dépend de <span class="math inline">\(x\)</span>.</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p>C’est faux : la bonne réponse est <span class="math inline">\(\frac{e^{x^{2}}}{2} + c\)</span>.</p>
+</div>
+<div class="ae-fb">
+<p><span class="math inline">\((\frac{e^{x^{2}}}{2})' = x e^{x^{2}}\)</span> : c’est une primitive de <span class="math inline">\(x e^{x^{2}}\)</span>, pas de <span class="math inline">\(e^{x^{2}}\)</span>.</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p>C’est faux : la bonne réponse est <span class="math inline">\(2x e^{x^{2}} + c\)</span>.</p>
+</div>
+<div class="ae-fb">
+<p><span class="math inline">\(2x e^{x^{2}}\)</span> est la <em>dérivée</em> de <span class="math inline">\(e^{x^{2}}\)</span>, pas une primitive.</p>
+</div>
+</div>
+</div>
+<div class="ae-q" data-ae-id="parties-choisir-ln" data-type="qcm" data-section="sec-parties" data-obj="A1" data-niveau="1" data-id="6UAA3.q.parties-choisir-ln" data-tags="" data-ordre="melange">
+<div class="ae-enonce">
+<p>Pour calculer <span class="math inline">\(\int (x + 2) \ln x \,\mathrm{d} x\)</span> sur <span class="math inline">\(]0 ; +\infty[\)</span>, quelle méthode et quel choix ?</p>
+</div>
+<div class="ae-prop ae-bonne">
+<div class="ae-r">
+<p>Par parties, avec <span class="math inline">\(f(x) = \ln x\)</span> et <span class="math inline">\(g'(x) = x + 2\)</span>.</p>
+</div>
+<div class="ae-fb">
+<p>Oui : le produit contient <span class="math inline">\(\ln x\)</span>, on le dérive (<span class="math inline">\(f' = \frac{1}{x}\)</span>) et on primitive l’autre facteur : <span class="math inline">\(g(x) = \frac{x^{2}}{2} + 2x\)</span>. La nouvelle intégrale, <span class="math inline">\(\int (\frac{x}{2} + 2) \,\mathrm{d} x\)</span>, est simple (cadre « Choisir <span class="math inline">\(f\)</span> et <span class="math inline">\(g'\)</span> »).</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p>Par parties, avec <span class="math inline">\(f(x) = x + 2\)</span> et <span class="math inline">\(g'(x) = \ln x\)</span>.</p>
+</div>
+<div class="ae-fb">
+<p>Il faudrait primitiver <span class="math inline">\(\ln x\)</span> : on obtient <span class="math inline">\(x \ln x - x\)</span>, et la nouvelle intégrale est plus compliquée que la première. Quand il y a <span class="math inline">\(\ln x\)</span>, c’est <span class="math inline">\(f\)</span>.</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p>Composée, avec <span class="math inline">\(u(x) = \ln x\)</span>.</p>
+</div>
+<div class="ae-fb">
+<p>Il faudrait un facteur <span class="math inline">\(u'(x) = \frac{1}{x}\)</span>, à une constante près. <span class="math inline">\(x + 2\)</span> n’en est pas un.</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p>On décompose : <span class="math inline">\(\int (x + 2) \,\mathrm{d} x \cdot \int \ln x \,\mathrm{d} x\)</span>.</p>
+</div>
+<div class="ae-fb">
+<p>La primitive d’un produit n’est pas le produit des primitives : dérive le résultat pour t’en convaincre (règle du produit).</p>
+</div>
+</div>
+</div>
+<div class="ae-q" data-ae-id="parties-affine-exp" data-type="ouverte" data-section="sec-parties" data-obj="A1" data-niveau="2" data-id="6UAA3.q.parties-affine-exp" data-tags="" data-forme="longue">
+<div class="ae-enonce">
+<p>Détermine <span class="math inline">\(\int (3 - x) e^{x} \,\mathrm{d} x\)</span> par parties. Indique ton choix de <span class="math inline">\(f\)</span> et <span class="math inline">\(g'\)</span>.</p>
+</div>
+<div class="ae-rep">
+<p><span class="math inline">\(f(x) = 3 - x\)</span>, <span class="math inline">\(g'(x) = e^{x}\)</span> : <span class="math inline">\(f'(x) = -1\)</span>, <span class="math inline">\(g(x) = e^{x}\)</span>.</p>
+<p><span class="math display">\[
+\int (3 - x) e^{x} \,\mathrm{d} x = (3 - x) e^{x} - \int (-1) e^{x} \,\mathrm{d} x = (3 - x) e^{x} + e^{x} + c = (4 - x) e^{x} + c.
+\]</span></p>
+<p>Vérification : <span class="math inline">\(((4 - x) e^{x})' = -e^{x} + (4 - x) e^{x} = (3 - x) e^{x}\)</span>.</p>
+</div>
+<div class="ae-crit">
+<p>J’ai choisi <span class="math inline">\(f(x) = 3 - x\)</span> (le facteur qu’on dérive) et <span class="math inline">\(g'(x) = e^{x}\)</span>.</p>
+</div>
+<div class="ae-crit">
+<p>J’ai écrit la formule <span class="math inline">\(f g - \int f' g\)</span> avec <span class="math inline">\(f'(x) = -1\)</span> (attention au signe).</p>
+</div>
+<div class="ae-crit">
+<p>J’ai trouvé <span class="math inline">\((4 - x) e^{x} + c\)</span>.</p>
+</div>
+<div class="ae-crit">
+<p>J’ai vérifié en dérivant.</p>
+</div>
+</div>
+<div class="ae-q" data-ae-id="parties-puissance-ln" data-type="ouverte" data-section="sec-parties" data-obj="A1" data-niveau="2" data-id="6UAA3.q.parties-puissance-ln" data-tags="" data-forme="courte">
+<div class="ae-enonce">
+<p>Détermine <span class="math inline">\(\int x^{3} \ln x \,\mathrm{d} x\)</span> sur <span class="math inline">\(]0 ; +\infty[\)</span>.</p>
+</div>
+<div class="ae-rep">
+<p>Le produit contient <span class="math inline">\(\ln x\)</span> : <span class="math inline">\(f(x) = \ln x\)</span>, <span class="math inline">\(g'(x) = x^{3}\)</span>, donc <span class="math inline">\(f'(x) = \frac{1}{x}\)</span>, <span class="math inline">\(g(x) = \frac{x^{4}}{4}\)</span>.</p>
+<p><span class="math display">\[
+\int x^{3} \ln x \,\mathrm{d} x = \frac{x^{4}}{4} \ln x - \int \frac{x^{4}}{4} \cdot \frac{1}{x} \,\mathrm{d} x = \frac{x^{4}}{4} \ln x - \int \frac{x^{3}}{4} \,\mathrm{d} x = \frac{x^{4}}{4} \ln x - \frac{x^{4}}{16} + c.
+\]</span></p>
+</div>
+<div class="ae-crit">
+<p>J’ai choisi <span class="math inline">\(f = \ln x\)</span> et <span class="math inline">\(g' = x^{3}\)</span>.</p>
+</div>
+<div class="ae-crit">
+<p>J’ai simplifié <span class="math inline">\(\frac{x^{4}}{4} \cdot \frac{1}{x} = \frac{x^{3}}{4}\)</span>.</p>
+</div>
+<div class="ae-crit">
+<p>J’ai trouvé <span class="math inline">\(\frac{x^{4}}{4} \ln x - \frac{x^{4}}{16} + c\)</span>.</p>
+</div>
+</div>
+<div class="ae-q" data-ae-id="parties-verifier-exp-moins" data-type="qcm" data-section="sec-parties" data-obj="A2" data-niveau="2" data-id="6UAA3.q.parties-verifier-exp-moins" data-tags="" data-ordre="melange">
+<div class="ae-enonce">
+<p>Laquelle de ces fonctions est une primitive de <span class="math inline">\(x e^{-x}\)</span> sur <span class="math inline">\(\mathbb{R}\)</span> ?</p>
+</div>
+<div class="ae-prop ae-bonne">
+<div class="ae-r">
+<p><span class="math inline">\(-(x + 1) e^{-x}\)</span></p>
+</div>
+<div class="ae-fb">
+<p>Oui : <span class="math inline">\((-(x + 1) e^{-x})' = -e^{-x} + (x + 1) e^{-x} = x e^{-x}\)</span>. Vérifier une primitive, c’est la dériver.</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p><span class="math inline">\((x - 1) e^{-x}\)</span></p>
+</div>
+<div class="ae-fb">
+<p>C’est le modèle de <span class="math inline">\(\int x e^{x} \,\mathrm{d} x = (x - 1) e^{x}\)</span>, recopié. Avec <span class="math inline">\(e^{-x}\)</span>, la dérivée change : <span class="math inline">\(((x - 1) e^{-x})' = (2 - x) e^{-x}\)</span>.</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p><span class="math inline">\(-x e^{-x}\)</span></p>
+</div>
+<div class="ae-fb">
+<p><span class="math inline">\((-x e^{-x})' = -e^{-x} + x e^{-x} = (x - 1) e^{-x}\)</span> : il reste un terme <span class="math inline">\(-e^{-x}\)</span> de trop. Il manque la seconde étape des parties.</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p><span class="math inline">\(-\frac{x^{2}}{2} e^{-x}\)</span></p>
+</div>
+<div class="ae-fb">
+<p>C’est le produit des primitives de <span class="math inline">\(x\)</span> et de <span class="math inline">\(e^{-x}\)</span>. La primitive d’un produit n’est pas le produit des primitives.</p>
+</div>
+</div>
+</div>
+<div class="ae-q" data-ae-id="choisir-decomposer" data-type="qcm" data-section="sec-choisir" data-obj="A1" data-niveau="1" data-id="6UAA3.q.choisir-decomposer" data-tags="" data-ordre="melange">
+<div class="ae-enonce">
+<p>Quelle méthode faut-il utiliser pour trouver une primitive de <span class="math inline">\(\frac{x^{2} + 1}{x^{2}}\)</span> sur <span class="math inline">\(]0 ; +\infty[\)</span> ?</p>
+</div>
+<div class="ae-prop ae-bonne">
+<div class="ae-r">
+<p>Décomposer en sommes : <span class="math inline">\(1 + \frac{1}{x^{2}}\)</span>.</p>
+</div>
+<div class="ae-fb">
+<p>Oui : question 1 de la démarche (§3.4). Après division, <span class="math inline">\(1 + \frac{1}{x^{2}}\)</span> a pour primitive <span class="math inline">\(x - \frac{1}{x}\)</span>.</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p>Composée, avec <span class="math inline">\(u(x) = x^{2} + 1\)</span>.</p>
+</div>
+<div class="ae-fb">
+<p>Il faudrait un facteur <span class="math inline">\(u'(x) = 2x\)</span>. Surtout, la question 1 vient d’abord : on peut simplifier en divisant par <span class="math inline">\(x^{2}\)</span>.</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p>Par parties, avec <span class="math inline">\(f(x) = x^{2} + 1\)</span> et <span class="math inline">\(g'(x) = \frac{1}{x^{2}}\)</span>.</p>
+</div>
+<div class="ae-fb">
+<p>Possible, mais inutile : la démarche pose d’abord la question « puis-je décomposer ? », et la réponse est oui.</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p>Aucune méthode du cours : il faut un logiciel.</p>
+</div>
+<div class="ae-fb">
+<p>Divise chaque terme par <span class="math inline">\(x^{2}\)</span> : <span class="math inline">\(\frac{x^{2}}{x^{2}} + \frac{1}{x^{2}} = 1 + \frac{1}{x^{2}}\)</span>, deux fonctions de la table.</p>
+</div>
+</div>
+</div>
+<div class="ae-q" data-ae-id="choisir-composee-sin" data-type="qcm" data-section="sec-choisir" data-obj="A1" data-niveau="2" data-id="6UAA3.q.choisir-composee-sin" data-tags="" data-ordre="melange">
+<div class="ae-enonce">
+<p>Quelle méthode faut-il utiliser pour trouver une primitive de <span class="math inline">\(x \sin(x^{2})\)</span> ?</p>
+</div>
+<div class="ae-prop ae-bonne">
+<div class="ae-r">
+<p>Composée, avec <span class="math inline">\(u(x) = x^{2}\)</span> et <span class="math inline">\(k = \frac{1}{2}\)</span>.</p>
+</div>
+<div class="ae-fb">
+<p>Oui : <span class="math inline">\(u'(x) = 2x\)</span>, et <span class="math inline">\(x = \frac{1}{2} u'(x)\)</span>. Une primitive est <span class="math inline">\(-\frac{1}{2} \cos(x^{2})\)</span> (question 2 de la démarche).</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p>Par parties, avec <span class="math inline">\(f(x) = x\)</span> et <span class="math inline">\(g'(x) = \sin(x^{2})\)</span>.</p>
+</div>
+<div class="ae-fb">
+<p>Il faudrait une primitive de <span class="math inline">\(\sin(x^{2})\)</span>, qu’on ne connaît pas. La question 2 (composée) vient avant la question 3 (parties).</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p>Décomposer : <span class="math inline">\(x \cdot \sin(x^{2})\)</span> donne <span class="math inline">\(\frac{x^{2}}{2} \cdot (-\cos(x^{2}))\)</span>.</p>
+</div>
+<div class="ae-fb">
+<p>Un produit ne se primitive pas facteur par facteur. Ce n’est pas une décomposition en sommes.</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p>Aucune méthode du cours.</p>
+</div>
+<div class="ae-fb">
+<p>Repère la fonction « à l’intérieur » : <span class="math inline">\(x^{2}\)</span>. Sa dérivée <span class="math inline">\(2x\)</span> est présente, à la constante <span class="math inline">\(\frac{1}{2}\)</span> près.</p>
+</div>
+</div>
+</div>
+<div class="ae-q" data-ae-id="choisir-cinq-fonctions" data-type="ouverte" data-section="sec-choisir" data-obj="A1" data-niveau="2" data-id="6UAA3.q.choisir-cinq-fonctions" data-tags="" data-forme="courte">
+<div class="ae-enonce">
+<p>Sans calculer, indique la méthode pour trouver une primitive de chaque fonction. Pour une composée, précise <span class="math inline">\(u\)</span> ; pour les parties, précise <span class="math inline">\(f\)</span> et <span class="math inline">\(g'\)</span>.</p>
+<ol type="a">
+<li><span class="math inline">\((3x - 1)^{6}\)</span> b) <span class="math inline">\(x^{2} \cos x\)</span> c) <span class="math inline">\(\frac{x^{2} - 1}{x}\)</span> sur <span class="math inline">\(]0 ; +\infty[\)</span> d) <span class="math inline">\(\frac{e^{x}}{e^{x} + 1}\)</span> e) <span class="math inline">\(e^{-x^{2}}\)</span></li>
+</ol>
+</div>
+<div class="ae-rep">
+<ol type="a">
+<li>Composée <span class="math inline">\(f(a x + b)\)</span>, <span class="math inline">\(u(x) = 3x - 1\)</span> (<span class="math inline">\(a = 3\)</span>). b) Parties : <span class="math inline">\(f = x^{2}\)</span>, <span class="math inline">\(g' = \cos x\)</span> (pas de <span class="math inline">\(\ln x\)</span>, un <span class="math inline">\(\cos x\)</span> : c’est <span class="math inline">\(g'\)</span>). c) Décomposer : <span class="math inline">\(x - \frac{1}{x}\)</span>. d) Composée <span class="math inline">\(\frac{u'}{u}\)</span>, avec <span class="math inline">\(u(x) = e^{x} + 1\)</span>, <span class="math inline">\(u'(x) = e^{x}\)</span>. e) Aucune méthode du cours (le facteur <span class="math inline">\(-2x\)</span> manque) : logiciel ou table.</li>
+</ol>
+</div>
+<div class="ae-crit">
+<p>J’ai reconnu les deux composées (a et d) avec le bon <span class="math inline">\(u\)</span>.</p>
+</div>
+<div class="ae-crit">
+<p>J’ai choisi <span class="math inline">\(f = x^{2}\)</span> et <span class="math inline">\(g' = \cos x\)</span> en b.</p>
+</div>
+<div class="ae-crit">
+<p>J’ai vu qu’on décompose en c.</p>
+</div>
+<div class="ae-crit">
+<p>J’ai vu qu’aucune méthode du cours ne s’applique en e.</p>
+</div>
+</div>
+<div class="ae-q" data-ae-id="int-composee-exp" data-type="qcm" data-section="sec-calculer-integrales" data-obj="A3" data-niveau="2" data-id="6UAA3.q.int-composee-exp" data-tags="" data-ordre="melange">
+<div class="ae-enonce">
+<p>Que vaut <span class="math inline">\(\int_{0}^{\pi/2} \cos x \cdot e^{\sin x} \,\mathrm{d} x\)</span> ?</p>
+</div>
+<div class="ae-prop ae-bonne">
+<div class="ae-r">
+<p><span class="math inline">\(e - 1 \approx 1{,}718\)</span></p>
+</div>
+<div class="ae-fb">
+<p>Oui : <span class="math inline">\(u = \sin x\)</span>, <span class="math inline">\(u' = \cos x\)</span>, une primitive est <span class="math inline">\(e^{\sin x}\)</span>. <span class="math inline">\([e^{\sin x}]_{0}^{\pi/2} = e^{1} - e^{0} = e - 1\)</span>.</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p><span class="math inline">\(e\)</span></p>
+</div>
+<div class="ae-fb">
+<p>Tu as pris <span class="math inline">\(e^{\sin 0} = 0\)</span>. Or <span class="math inline">\(e^{0} = 1\)</span> : <span class="math inline">\(F(0) = 1\)</span> et le résultat est <span class="math inline">\(e - 1\)</span>.</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p><span class="math inline">\(1 - e\)</span></p>
+</div>
+<div class="ae-fb">
+<p>Tu as calculé <span class="math inline">\(F(0) - F(\frac{\pi}{2})\)</span>. La formule est <span class="math inline">\(F(b) - F(a)\)</span>.</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p><span class="math inline">\(e^{\pi/2} - 1\)</span></p>
+</div>
+<div class="ae-fb">
+<p>Tu as remplacé <span class="math inline">\(x\)</span> dans <span class="math inline">\(e^{x}\)</span> au lieu de <span class="math inline">\(e^{\sin x}\)</span> : la primitive est <span class="math inline">\(e^{\sin x}\)</span>, et <span class="math inline">\(\sin(\frac{\pi}{2}) = 1\)</span>.</p>
+</div>
+</div>
+</div>
+<div class="ae-q" data-ae-id="int-parties-trigo" data-type="ouverte" data-section="sec-calculer-integrales" data-obj="A3 A1" data-niveau="3" data-id="6UAA3.q.int-parties-trigo" data-tags="" data-forme="longue">
+<div class="ae-enonce">
+<p>Calcule <span class="math inline">\(\int_{0}^{\pi} (x + 1) \cos x \,\mathrm{d} x\)</span>.</p>
+</div>
+<div class="ae-rep">
+<ul>
+<li><em>Définie sur <span class="math inline">\([0 ; \pi]\)</span> ?</em> Oui.</li>
+<li><em>Primitive.</em> Questions 1 et 2 : non. Question 3 : produit qui contient <span class="math inline">\(\cos x\)</span> : <span class="math inline">\(f(x) = x + 1\)</span>, <span class="math inline">\(g'(x) = \cos x\)</span>, donc <span class="math inline">\(f'(x) = 1\)</span>, <span class="math inline">\(g(x) = \sin x\)</span>. <span class="math inline">\(\int (x + 1) \cos x \,\mathrm{d} x = (x + 1) \sin x - \int \sin x \,\mathrm{d} x = (x + 1) \sin x + \cos x + c\)</span>.</li>
+<li><em>Calcul.</em> <span class="math inline">\([(x + 1) \sin x + \cos x]_{0}^{\pi} = (0 + (-1)) - (0 + 1) = -2\)</span>.</li>
+</ul>
+</div>
+<div class="ae-crit">
+<p>J’ai choisi <span class="math inline">\(f = x + 1\)</span> et <span class="math inline">\(g' = \cos x\)</span>.</p>
+</div>
+<div class="ae-crit">
+<p>J’ai trouvé la primitive <span class="math inline">\((x + 1) \sin x + \cos x\)</span>.</p>
+</div>
+<div class="ae-crit">
+<p>J’ai utilisé <span class="math inline">\(\sin \pi = 0\)</span>, <span class="math inline">\(\cos \pi = -1\)</span>, <span class="math inline">\(\cos 0 = 1\)</span>.</p>
+</div>
+<div class="ae-crit">
+<p>J’ai trouvé <span class="math inline">\(-2\)</span>.</p>
+</div>
+</div>
+<div class="ae-q" data-ae-id="int-ruisseau-crue" data-type="ouverte" data-section="sec-calculer-integrales" data-obj="T1 A3" data-niveau="3" data-id="6UAA3.q.int-ruisseau-crue" data-tags="" data-forme="longue">
+<div class="ae-enonce">
+<p>Après une averse, on modélise le débit supplémentaire d’un ruisseau (en m³/h, au-dessus de son débit habituel), <span class="math inline">\(t\)</span> heures après l’averse, par <span class="math inline">\(d(t) = 120 t e^{-t/2}\)</span>. Le graphique de <span class="math inline">\(d\)</span> est donné.</p>
+<div class="ia" data-ia="graphique" data-cfg="{&quot;xmin&quot;: -0.4, &quot;xmax&quot;: 8.6, &quot;ymin&quot;: -10.0, &quot;ymax&quot;: 100.0, &quot;courbes&quot;: [{&quot;f&quot;: {&quot;js&quot;: &quot;((120.0 * x) * Math.exp(((-x) / 2.0)))&quot;}, &quot;style&quot;: &quot;plein&quot;}], &quot;zones&quot;: [], &quot;rectangles&quot;: [], &quot;segments&quot;: [], &quot;points&quot;: [[2.0, 88.29106588114617]], &quot;textes&quot;: [[7.6, 35.0, &quot;d&quot;]], &quot;grille&quot;: true, &quot;xlabel&quot;: &quot;t (h)&quot;, &quot;ylabel&quot;: &quot;m³/h&quot;}"></div>
+<ol type="a">
+<li><p>Lis sur le graphique le moment où le débit supplémentaire est maximal, puis calcule ce maximum.</p></li>
+<li><p>Calcule le volume d’eau supplémentaire écoulé pendant les <span class="math inline">\(6\)</span> premières heures.</p></li>
+</ol>
+</div>
+<div class="ae-rep">
+<ol type="a">
+<li><p>Le maximum est atteint en <span class="math inline">\(t = 2\)</span> h : <span class="math inline">\(d(2) = 240 e^{-1} \approx 88{,}3\)</span> m³/h.</p></li>
+<li><p>Par parties, <span class="math inline">\(f(t) = t\)</span>, <span class="math inline">\(g'(t) = e^{-t/2}\)</span> : <span class="math inline">\(f' = 1\)</span>, <span class="math inline">\(g(t) = -2 e^{-t/2}\)</span>.</p></li>
+</ol>
+<p><span class="math display">\[
+\int t e^{-t/2} \,\mathrm{d} t = -2t e^{-t/2} + 2 \int e^{-t/2} \,\mathrm{d} t = -(2t + 4) e^{-t/2} + c.
+\]</span></p>
+<p><span class="math display">\[
+\int_{0}^{6} d(t) \,\mathrm{d} t = 120 [-(2t + 4) e^{-t/2}]_{0}^{6} = 120 (4 - 16 e^{-3}) \approx 384{,}4 \text{m}^{3}.
+\]</span></p>
+</div>
+<div class="ae-crit">
+<p>J’ai trouvé le maximum en <span class="math inline">\(t = 2\)</span> h, environ <span class="math inline">\(88{,}3\)</span> m³/h.</p>
+</div>
+<div class="ae-crit">
+<p>J’ai écrit le volume comme l’intégrale du débit sur <span class="math inline">\([0 ; 6]\)</span> (m³/h <span class="math inline">\(\times\)</span> h <span class="math inline">\(=\)</span> m³).</p>
+</div>
+<div class="ae-crit">
+<p>J’ai trouvé la primitive par parties : <span class="math inline">\(-(2t + 4) e^{-t/2}\)</span>.</p>
+</div>
+<div class="ae-crit">
+<p>J’ai trouvé environ <span class="math inline">\(384{,}4\)</span> m³.</p>
+</div>
+</div>
+<div class="ae-q" data-ae-id="aire-integrale-ou-aire" data-type="qcm" data-section="sec-aire" data-obj="C3" data-niveau="1" data-id="6UAA3.q.aire-integrale-ou-aire" data-tags="" data-ordre="melange">
+<div class="ae-enonce">
+<p>Sur le graphique, la partie au-dessus de l’axe a une aire de <span class="math inline">\(5\)</span> u.a., la partie sous l’axe une aire de <span class="math inline">\(2\)</span> u.a. Que vaut <span class="math inline">\(\int_{a}^{b} f(x) \,\mathrm{d} x\)</span> ?</p>
+<div class="ia" data-ia="graphique" data-cfg="{&quot;xmin&quot;: -0.4, &quot;xmax&quot;: 4.5, &quot;ymin&quot;: -4.4, &quot;ymax&quot;: 2.6, &quot;courbes&quot;: [{&quot;f&quot;: {&quot;js&quot;: &quot;(x * (3.0 - x))&quot;}, &quot;style&quot;: &quot;plein&quot;}], &quot;zones&quot;: [{&quot;f&quot;: {&quot;js&quot;: &quot;(x * (3.0 - x))&quot;}, &quot;g&quot;: null, &quot;a&quot;: 0.0, &quot;b&quot;: 3.0, &quot;style&quot;: &quot;&quot;}, {&quot;f&quot;: {&quot;js&quot;: &quot;(x * (3.0 - x))&quot;}, &quot;g&quot;: null, &quot;a&quot;: 3.0, &quot;b&quot;: 4.0, &quot;style&quot;: &quot;neg&quot;}], &quot;rectangles&quot;: [], &quot;segments&quot;: [[4.0, -4.4, 4.0, 0.6, &quot;tirets&quot;]], &quot;points&quot;: [], &quot;textes&quot;: [[1.5, 0.9, &quot;5&quot;], [3.62, -0.8, &quot;2&quot;], [-0.12, -0.3, &quot;a&quot;], [4.15, 0.3, &quot;b&quot;]], &quot;grille&quot;: false, &quot;xlabel&quot;: &quot;x&quot;, &quot;ylabel&quot;: &quot;y&quot;}"></div>
+</div>
+<div class="ae-prop ae-bonne">
+<div class="ae-r">
+<p><span class="math inline">\(3\)</span></p>
+</div>
+<div class="ae-fb">
+<p>Oui : l’intégrale est une aire signée, la partie sous l’axe compte négativement : <span class="math inline">\(5 - 2 = 3\)</span>.</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p><span class="math inline">\(7\)</span></p>
+</div>
+<div class="ae-fb">
+<p><span class="math inline">\(7\)</span> est l’<em>aire</em> totale de la surface (<a href="./ch4-aires-et-volumes/1-aire-dune-surface-plane.html#propriete-4-1">propriété 4.1</a>). L’intégrale compte négativement la partie sous l’axe.</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p><span class="math inline">\(-3\)</span></p>
+</div>
+<div class="ae-fb">
+<p>La partie la plus grande est au-dessus de l’axe : le résultat est positif.</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p><span class="math inline">\(5\)</span></p>
+</div>
+<div class="ae-fb">
+<p>La partie sous l’axe compte aussi, négativement : <span class="math inline">\(5 - 2\)</span>.</p>
+</div>
+</div>
+</div>
+<div class="ae-q" data-ae-id="aire-decouper-zeros" data-type="ouverte" data-section="sec-aire" data-obj="A4" data-niveau="2" data-id="6UAA3.q.aire-decouper-zeros" data-tags="" data-forme="longue">
+<div class="ae-enonce">
+<p>Soit <span class="math inline">\(f(x) = x^{2} - x - 2\)</span> sur <span class="math inline">\([0 ; 3]\)</span>, dont le graphique est donné. Calcule l’aire de la surface comprise entre le graphique de <span class="math inline">\(f\)</span>, l’axe des abscisses et les droites <span class="math inline">\(x = 0\)</span> et <span class="math inline">\(x = 3\)</span>. Compare-la avec <span class="math inline">\(\int_{0}^{3} f(x) \,\mathrm{d} x\)</span>.</p>
+<div class="ia" data-ia="zone" data-cfg="{&quot;f&quot;: {&quot;js&quot;: &quot;(((x * x) - x) - 2.0)&quot;}, &quot;a&quot;: 0.0, &quot;b&quot;: 3.0, &quot;xmin&quot;: -0.6, &quot;xmax&quot;: 3.6, &quot;ymin&quot;: -3.0, &quot;ymax&quot;: 4.6}"></div>
+</div>
+<div class="ae-rep">
+<p>Zéros : <span class="math inline">\((x + 1)(x - 2) = 0\)</span> ; dans <span class="math inline">\(]0 ; 3[\)</span>, seul <span class="math inline">\(2\)</span>. Primitive : <span class="math inline">\(F(x) = \frac{x^{3}}{3} - \frac{x^{2}}{2} - 2x\)</span>, avec <span class="math inline">\(F(0) = 0\)</span>, <span class="math inline">\(F(2) = -\frac{10}{3}\)</span>, <span class="math inline">\(F(3) = -\frac{3}{2}\)</span>.</p>
+<p><span class="math inline">\(\int_{0}^{2} f(x) \,\mathrm{d} x = -\frac{10}{3}\)</span> ; <span class="math inline">\(\int_{2}^{3} f(x) \,\mathrm{d} x = -\frac{3}{2} + \frac{10}{3} = \frac{11}{6}\)</span>.</p>
+<p>Aire <span class="math inline">\(= |-\frac{10}{3}| + |\frac{11}{6}| = \frac{31}{6} \approx 5{,}17\)</span> u.a. L’intégrale vaut <span class="math inline">\(-\frac{10}{3} + \frac{11}{6} = -\frac{3}{2}\)</span> : ce n’est pas l’aire.</p>
+</div>
+<div class="ae-crit">
+<p>J’ai trouvé le zéro <span class="math inline">\(2\)</span> dans <span class="math inline">\(]0 ; 3[\)</span> (et écarté <span class="math inline">\(-1\)</span>).</p>
+</div>
+<div class="ae-crit">
+<p>J’ai calculé deux intégrales, de <span class="math inline">\(0\)</span> à <span class="math inline">\(2\)</span> et de <span class="math inline">\(2\)</span> à <span class="math inline">\(3\)</span>.</p>
+</div>
+<div class="ae-crit">
+<p>J’ai additionné leurs valeurs absolues : <span class="math inline">\(\frac{31}{6}\)</span> u.a.</p>
+</div>
+<div class="ae-crit">
+<p>J’ai noté que <span class="math inline">\(\int_{0}^{3} f(x) \,\mathrm{d} x = -\frac{3}{2}\)</span> n’est pas l’aire.</p>
+</div>
+</div>
+<div class="ae-q" data-ae-id="aire-unite-cm2" data-type="qcm" data-section="sec-aire" data-obj="A4" data-niveau="1" data-id="6UAA3.q.aire-unite-cm2" data-tags="" data-ordre="melange">
+<div class="ae-enonce">
+<p>Dans un repère, une unité vaut <span class="math inline">\(2\)</span> cm sur l’axe des abscisses et <span class="math inline">\(5\)</span> mm sur l’axe des ordonnées. Une surface a une aire de <span class="math inline">\(6\)</span> u.a. Quelle est son aire en cm² ?</p>
+</div>
+<div class="ae-prop ae-bonne">
+<div class="ae-r">
+<p><span class="math inline">\(6\)</span> cm²</p>
+</div>
+<div class="ae-fb">
+<p>Oui : <span class="math inline">\(1\)</span> u.a. est l’aire d’un rectangle de <span class="math inline">\(2\)</span> cm sur <span class="math inline">\(0{,}5\)</span> cm, soit <span class="math inline">\(1\)</span> cm² (<a href="./ch4-aires-et-volumes/1-aire-dune-surface-plane.html#remarque-4-2">remarque 4.2</a>). <span class="math inline">\(6\)</span> u.a. <span class="math inline">\(= 6\)</span> cm².</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p><span class="math inline">\(12\)</span> cm²</p>
+</div>
+<div class="ae-fb">
+<p>Tu n’as converti que l’axe des abscisses. <span class="math inline">\(1\)</span> u.a. <span class="math inline">\(= 2 \text{cm} \times 0{,}5 \text{cm} = 1\)</span> cm².</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p><span class="math inline">\(60\)</span> cm²</p>
+</div>
+<div class="ae-fb">
+<p><span class="math inline">\(5\)</span> mm <span class="math inline">\(= 0{,}5\)</span> cm, et non <span class="math inline">\(5\)</span> cm.</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p><span class="math inline">\(3\)</span> cm²</p>
+</div>
+<div class="ae-fb">
+<p>Tu as divisé par <span class="math inline">\(2\)</span> au lieu de multiplier par l’aire de l’unité : <span class="math inline">\(6 \times 2 \times 0{,}5 = 6\)</span>.</p>
+</div>
+</div>
+</div>
+<div class="ae-q" data-ae-id="aire-encadrer-rectangles" data-type="qcm" data-section="sec-aire" data-obj="A6 A3" data-niveau="2" data-id="6UAA3.q.aire-encadrer-rectangles" data-tags="" data-ordre="melange">
+<div class="ae-enonce">
+<p>Sur le site, on approche l’aire sous le graphique de <span class="math inline">\(f(x) = e^{x/2}\)</span> sur <span class="math inline">\([0 ; 2]\)</span> par <span class="math inline">\(10\)</span> rectangles. On lit <span class="math inline">\(D_{10} \approx 3{,}27\)</span> (somme par défaut) et <span class="math inline">\(E_{10} \approx 3{,}61\)</span> (somme par excès). Que vaut l’intégrale exacte <span class="math inline">\(\int_{0}^{2} e^{x/2} \,\mathrm{d} x\)</span> ?</p>
+<div class="ia" data-ia="riemann" data-cfg="{&quot;f&quot;: {&quot;js&quot;: &quot;Math.exp((x / 2.0))&quot;}, &quot;xmin&quot;: -0.2, &quot;xmax&quot;: 2.2, &quot;ymin&quot;: 0, &quot;ymax&quot;: 3.0160597718714834, &quot;xlabel&quot;: &quot;x&quot;, &quot;ylabel&quot;: &quot;y&quot;, &quot;a&quot;: 0.0, &quot;b&quot;: 2.0, &quot;n&quot;: 10, &quot;methode&quot;: &quot;gauche&quot;}"></div>
+</div>
+<div class="ae-prop ae-bonne">
+<div class="ae-r">
+<p><span class="math inline">\(2(e - 1) \approx 3{,}44\)</span>, bien compris entre <span class="math inline">\(D_{10}\)</span> et <span class="math inline">\(E_{10}\)</span>.</p>
+</div>
+<div class="ae-fb">
+<p>Oui : une primitive est <span class="math inline">\(2 e^{x/2}\)</span> ; <span class="math inline">\([2 e^{x/2}]_{0}^{2} = 2e - 2\)</span>. L’encadrement <span class="math inline">\(D_{10} \leq I \leq E_{10}\)</span> permet de contrôler le calcul.</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p><span class="math inline">\(2e \approx 5{,}44\)</span></p>
+</div>
+<div class="ae-fb">
+<p>Tu as oublié <span class="math inline">\(F(0) = 2 e^{0} = 2\)</span>. D’ailleurs, <span class="math inline">\(5{,}44\)</span> n’est pas entre <span class="math inline">\(D_{10}\)</span> et <span class="math inline">\(E_{10}\)</span> : l’encadrement signale l’erreur.</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p><span class="math inline">\(e - 1 \approx 1{,}72\)</span></p>
+</div>
+<div class="ae-fb">
+<p>Une primitive de <span class="math inline">\(e^{x/2}\)</span> est <span class="math inline">\(2 e^{x/2}\)</span> : on divise par <span class="math inline">\(a = \frac{1}{2}\)</span>, donc on multiplie par <span class="math inline">\(2\)</span>. <span class="math inline">\(1{,}72\)</span> est sous <span class="math inline">\(D_{10}\)</span> : impossible.</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p>Exactement <span class="math inline">\(\frac{D_{10} + E_{10}}{2}\)</span>.</p>
+</div>
+<div class="ae-fb">
+<p>La moyenne est une approximation, pas la valeur exacte. La valeur exacte se calcule avec une primitive : <span class="math inline">\(2(e - 1)\)</span>.</p>
+</div>
+</div>
+</div>
+<div class="ae-q" data-ae-id="courbes-ecrire-integrale" data-type="qcm" data-section="sec-entre-courbes" data-obj="C4" data-niveau="1" data-id="6UAA3.q.courbes-ecrire-integrale" data-tags="" data-ordre="melange">
+<div class="ae-enonce">
+<p>Le graphique montre <span class="math inline">\(f(x) = 2x + 3\)</span>, <span class="math inline">\(g(x) = x^{2}\)</span> et la zone hachurée comprise entre eux ; ils se coupent en <span class="math inline">\(x = -1\)</span> et <span class="math inline">\(x = 3\)</span>. Quelle écriture donne l’aire de la zone ?</p>
+<div class="ia" data-ia="zone" data-cfg="{&quot;f&quot;: {&quot;js&quot;: &quot;((2.0 * x) + 3.0)&quot;}, &quot;g&quot;: {&quot;js&quot;: &quot;(x * x)&quot;}, &quot;a&quot;: -1.0, &quot;b&quot;: 3.0, &quot;xmin&quot;: -1.8, &quot;xmax&quot;: 3.8, &quot;ymin&quot;: -1.0, &quot;ymax&quot;: 10.0, &quot;etiquettes&quot;: [&quot;f&quot;, &quot;g&quot;]}"></div>
+</div>
+<div class="ae-prop ae-bonne">
+<div class="ae-r">
+<p><span class="math inline">\(\int_{-1}^{3} (2x + 3 - x^{2}) \,\mathrm{d} x\)</span></p>
+</div>
+<div class="ae-fb">
+<p>Oui : sur <span class="math inline">\([-1 ; 3]\)</span>, <span class="math inline">\(f(x) \geq g(x)\)</span> (en <span class="math inline">\(0\)</span> : <span class="math inline">\(3 \geq 0\)</span>) ; l’aire est l’intégrale de « celle du dessus moins celle du dessous » (<a href="./ch4-aires-et-volumes/2-aire-entre-deux-courbes.html#propriete-4-2">propriété 4.2</a>).</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p><span class="math inline">\(\int_{-1}^{3} (x^{2} - 2x - 3) \,\mathrm{d} x\)</span></p>
+</div>
+<div class="ae-fb">
+<p>C’est <span class="math inline">\(g - f\)</span> : le résultat serait négatif. On soustrait la fonction du dessous à celle du dessus.</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p><span class="math inline">\(\int_{-1}^{3} (2x + 3) \,\mathrm{d} x + \int_{-1}^{3} x^{2} \,\mathrm{d} x\)</span></p>
+</div>
+<div class="ae-fb">
+<p>Additionner les deux intégrales compte deux fois la surface sous <span class="math inline">\(g\)</span>. La surface sous <span class="math inline">\(f\)</span> contient la zone <em>et</em> la surface sous <span class="math inline">\(g\)</span> : on retire la seconde.</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p><span class="math inline">\(\left\vert \int_{-1}^{3} (2x + 3) \,\mathrm{d} x\right\vert{} + \left\vert \int_{-1}^{3} x^{2} \,\mathrm{d} x\right\vert{}\)</span></p>
+</div>
+<div class="ae-fb">
+<p>Ce sont les aires entre chaque graphique et l’axe des abscisses, additionnées. La zone hachurée est <em>entre</em> les deux graphiques : on prend la différence.</p>
+</div>
+</div>
+</div>
+<div class="ae-q" data-ae-id="courbes-calculer-droite-parabole" data-type="ouverte" data-section="sec-entre-courbes" data-obj="A4" data-niveau="2" data-id="6UAA3.q.courbes-calculer-droite-parabole" data-tags="" data-forme="longue">
+<div class="ae-enonce">
+<p>Soit <span class="math inline">\(f(x) = 2x + 3\)</span> et <span class="math inline">\(g(x) = x^{2}\)</span>, dont les graphiques sont donnés. Calcule l’aire de la zone comprise entre les deux graphiques. Justifie les bornes et l’ordre de la soustraction.</p>
+<div class="ia" data-ia="zone" data-cfg="{&quot;f&quot;: {&quot;js&quot;: &quot;((2.0 * x) + 3.0)&quot;}, &quot;g&quot;: {&quot;js&quot;: &quot;(x * x)&quot;}, &quot;a&quot;: -1.0, &quot;b&quot;: 3.0, &quot;xmin&quot;: -1.8, &quot;xmax&quot;: 3.8, &quot;ymin&quot;: -1.0, &quot;ymax&quot;: 10.0, &quot;etiquettes&quot;: [&quot;f&quot;, &quot;g&quot;]}"></div>
+</div>
+<div class="ae-rep">
+<p>Intersections : <span class="math inline">\(x^{2} = 2x + 3\)</span> donne <span class="math inline">\(x^{2} - 2x - 3 = (x + 1)(x - 3) = 0\)</span>, donc <span class="math inline">\(x = -1\)</span> ou <span class="math inline">\(x = 3\)</span>. En <span class="math inline">\(0\)</span> : <span class="math inline">\(f(0) = 3 &gt; g(0) = 0\)</span>, donc <span class="math inline">\(f \geq g\)</span> sur <span class="math inline">\([-1 ; 3]\)</span>.</p>
+<p><span class="math display">\[
+\int_{-1}^{3} (2x + 3 - x^{2}) \,\mathrm{d} x = [x^{2} + 3x - \frac{x^{3}}{3}]_{-1}^{3} = (9 + 9 - 9) - (1 - 3 + \frac{1}{3}) = 9 + \frac{5}{3} = \frac{32}{3} \approx 10{,}67 \text{u.a.}
+\]</span></p>
+</div>
+<div class="ae-crit">
+<p>J’ai calculé les abscisses des points d’intersection, <span class="math inline">\(-1\)</span> et <span class="math inline">\(3\)</span>.</p>
+</div>
+<div class="ae-crit">
+<p>J’ai justifié que <span class="math inline">\(f \geq g\)</span> sur <span class="math inline">\([-1 ; 3]\)</span> (valeur test).</p>
+</div>
+<div class="ae-crit">
+<p>J’ai trouvé <span class="math inline">\(\frac{32}{3}\)</span> u.a.</p>
+</div>
+</div>
+<div class="ae-q" data-ae-id="courbes-se-croisent" data-type="ouverte" data-section="sec-entre-courbes" data-obj="C4" data-niveau="2" data-id="6UAA3.q.courbes-se-croisent" data-tags="" data-forme="courte">
+<div class="ae-enonce">
+<p>Le graphique montre <span class="math inline">\(f(x) = x^{3}\)</span>, <span class="math inline">\(g(x) = 4x\)</span> et la zone comprise entre eux sur <span class="math inline">\([0 ; 3]\)</span> ; les graphiques se coupent en <span class="math inline">\(x = 0\)</span> et <span class="math inline">\(x = 2\)</span>. Écris les intégrales qui donnent l’aire de la zone, puis calcule-la.</p>
+<div class="ia" data-ia="zone" data-cfg="{&quot;f&quot;: {&quot;js&quot;: &quot;((x * x) * x)&quot;}, &quot;g&quot;: {&quot;js&quot;: &quot;(4.0 * x)&quot;}, &quot;a&quot;: 0.0, &quot;b&quot;: 3.0, &quot;xmin&quot;: -0.4, &quot;xmax&quot;: 3.5, &quot;ymin&quot;: -2.0, &quot;ymax&quot;: 28.0, &quot;etiquettes&quot;: [&quot;f&quot;, &quot;g&quot;]}"></div>
+</div>
+<div class="ae-rep">
+<p>Le zéro de <span class="math inline">\(f - g\)</span> dans <span class="math inline">\(]0 ; 3[\)</span> est <span class="math inline">\(2\)</span>. Aire <span class="math inline">\(= \left\vert \int_{0}^{2} (x^{3} - 4x) \,\mathrm{d} x\right\vert{} + \left\vert \int_{2}^{3} (x^{3} - 4x) \,\mathrm{d} x\right\vert{}\)</span>. Avec <span class="math inline">\([\frac{x^{4}}{4} - 2x^{2}]\)</span> : <span class="math inline">\(\int_{0}^{2} (x^{3} - 4x) \,\mathrm{d} x = 4 - 8 = -4\)</span> et <span class="math inline">\(\int_{2}^{3} (x^{3} - 4x) \,\mathrm{d} x = (\frac{81}{4} - 18) - (-4) = \frac{25}{4}\)</span>. Aire <span class="math inline">\(= 4 + \frac{25}{4} = \frac{41}{4} = 10{,}25\)</span> u.a.</p>
+</div>
+<div class="ae-crit">
+<p>J’ai découpé en <span class="math inline">\(2\)</span>, là où les graphiques se croisent.</p>
+</div>
+<div class="ae-crit">
+<p>J’ai écrit la somme des valeurs absolues de deux intégrales de <span class="math inline">\(f - g\)</span>.</p>
+</div>
+<div class="ae-crit">
+<p>J’ai trouvé <span class="math inline">\(\frac{41}{4}\)</span> u.a.</p>
+</div>
+</div>
+<div class="ae-q" data-ae-id="courbes-sous-axe" data-type="qcm" data-section="sec-entre-courbes" data-obj="C3" data-niveau="2" data-id="6UAA3.q.courbes-sous-axe" data-tags="" data-ordre="melange">
+<div class="ae-enonce">
+<p>Le graphique montre <span class="math inline">\(f(x) = -1\)</span>, <span class="math inline">\(g(x) = x^{2} - 5\)</span> et la zone comprise entre eux sur <span class="math inline">\([-2 ; 2]\)</span>. La zone est entièrement sous l’axe des abscisses. Quelle intégrale donne son aire ?</p>
+<div class="ia" data-ia="zone" data-cfg="{&quot;f&quot;: {&quot;js&quot;: &quot;(-1.0)&quot;}, &quot;g&quot;: {&quot;js&quot;: &quot;((x * x) - 5.0)&quot;}, &quot;a&quot;: -2.0, &quot;b&quot;: 2.0, &quot;xmin&quot;: -2.8, &quot;xmax&quot;: 2.8, &quot;ymin&quot;: -5.6, &quot;ymax&quot;: 1.0, &quot;etiquettes&quot;: [&quot;f&quot;, &quot;g&quot;]}"></div>
+</div>
+<div class="ae-prop ae-bonne">
+<div class="ae-r">
+<p><span class="math inline">\(\int_{-2}^{2} (-1 - (x^{2} - 5)) \,\mathrm{d} x\)</span></p>
+</div>
+<div class="ae-fb">
+<p>Oui : <span class="math inline">\(f \geq g\)</span> sur <span class="math inline">\([-2 ; 2]\)</span>, et la formule de la <a href="./ch4-aires-et-volumes/2-aire-entre-deux-courbes.html#propriete-4-2">propriété 4.2</a> vaut quelle que soit la position des graphiques par rapport à l’axe (activité 4.2 c : on peut tout translater vers le haut sans changer l’aire).</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p><span class="math inline">\(\int_{-2}^{2} (x^{2} - 5 - (-1)) \,\mathrm{d} x\)</span></p>
+</div>
+<div class="ae-fb">
+<p>Cette intégrale est négative : c’est <span class="math inline">\(g - f\)</span>. Même sous l’axe, on soustrait la fonction du dessous à celle du dessus.</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p><span class="math inline">\(\int_{-2}^{2} (x^{2} - 5) \,\mathrm{d} x\)</span></p>
+</div>
+<div class="ae-fb">
+<p>C’est l’intégrale de <span class="math inline">\(g\)</span> seule : elle mesure (négativement) la surface entre le graphique de <span class="math inline">\(g\)</span> et l’axe, qui contient aussi la bande entre l’axe et <span class="math inline">\(f\)</span>. La zone hachurée est <em>entre</em> <span class="math inline">\(f\)</span> et <span class="math inline">\(g\)</span> : on intègre <span class="math inline">\(f - g\)</span>.</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p>Aucune : sous l’axe, une intégrale ne donne pas une aire.</p>
+</div>
+<div class="ae-fb">
+<p>Pour <em>une</em> fonction, oui, l’intégrale est négative sous l’axe. Mais la différence <span class="math inline">\(f(x) - g(x)\)</span> est positive : son intégrale est l’aire de la zone.</p>
+</div>
+</div>
+</div>
+<div class="ae-q" data-ae-id="vol-sens-section" data-type="qcm" data-section="sec-volumes" data-obj="C6" data-niveau="1" data-id="6UAA3.q.vol-sens-section" data-tags="" data-ordre="melange">
+<div class="ae-enonce">
+<p>Dans la formule <span class="math inline">\(V = \pi \int_{a}^{b} f(x)^{2} \,\mathrm{d} x\)</span>, que représente le nombre <span class="math inline">\(\pi f(x)^{2}\)</span> ?</p>
+</div>
+<div class="ae-prop ae-bonne">
+<div class="ae-r">
+<p>L’aire du disque obtenu en coupant le solide perpendiculairement à l’axe des abscisses, à l’abscisse <span class="math inline">\(x\)</span>.</p>
+</div>
+<div class="ae-fb">
+<p>Oui : en <span class="math inline">\(x\)</span>, le solide a une section en forme de disque, de rayon <span class="math inline">\(f(x)\)</span>. Multipliée par l’épaisseur <span class="math inline">\(\Delta x\)</span>, elle donne le volume d’un cylindre mince (<a href="./ch4-aires-et-volumes/3-volume-dun-solide-de-revolution.html#remarque-4-4">remarque 4.4</a>).</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p>Le volume du solide entre <span class="math inline">\(a\)</span> et <span class="math inline">\(x\)</span>.</p>
+</div>
+<div class="ae-fb">
+<p>Le volume entre <span class="math inline">\(a\)</span> et <span class="math inline">\(x\)</span> serait <span class="math inline">\(\pi \int_{a}^{x} f(t)^{2} \,\mathrm{d} t\)</span>, une accumulation. <span class="math inline">\(\pi f(x)^{2}\)</span> est l’aire d’une seule section.</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p>Le périmètre du disque de rayon <span class="math inline">\(f(x)\)</span>.</p>
+</div>
+<div class="ae-fb">
+<p>Le périmètre est <span class="math inline">\(2 \pi f(x)\)</span>. <span class="math inline">\(\pi f(x)^{2}\)</span> est une aire : celle du disque.</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p>L’aire sous le graphique de <span class="math inline">\(f\)</span> entre <span class="math inline">\(a\)</span> et <span class="math inline">\(x\)</span>.</p>
+</div>
+<div class="ae-fb">
+<p>Cette aire serait <span class="math inline">\(\int_{a}^{x} f(t) \,\mathrm{d} t\)</span> (sans <span class="math inline">\(\pi\)</span>, sans carré). Le volume découpe le solide en disques, pas la surface en rectangles.</p>
+</div>
+</div>
+</div>
+<div class="ae-q" data-ae-id="vol-cylindres-tronc" data-type="ouverte" data-section="sec-volumes" data-obj="C6" data-niveau="2" data-id="6UAA3.q.vol-cylindres-tronc" data-tags="" data-forme="longue">
+<div class="ae-enonce">
+<p>Le segment <span class="math inline">\(f(x) = 1 + \frac{x}{2}\)</span>, pour <span class="math inline">\(0 \leq x \leq 2\)</span>, tourne autour de l’axe des abscisses : il engendre un tronc de cône. On découpe <span class="math inline">\([0 ; 2]\)</span> en <span class="math inline">\(2\)</span> morceaux de longueur <span class="math inline">\(1\)</span>.</p>
+<div class="ia" data-ia="cylindres" data-cfg="{&quot;f&quot;: {&quot;js&quot;: &quot;(1.0 + (x / 2.0))&quot;}, &quot;a&quot;: 0.0, &quot;b&quot;: 2.0, &quot;n&quot;: 2, &quot;methode&quot;: &quot;defaut&quot;, &quot;xmin&quot;: -0.16, &quot;xmax&quot;: 2.3}"></div>
+<ol type="a">
+<li><p>Calcule la somme <span class="math inline">\(D_{2}\)</span> des volumes des cylindres dont le rayon est la plus petite valeur de <span class="math inline">\(f\)</span> sur chaque morceau, puis la somme <span class="math inline">\(E_{2}\)</span> avec la plus grande valeur.</p></li>
+<li><p>Calcule le volume <span class="math inline">\(V\)</span> du tronc de cône et vérifie qu’il est compris entre <span class="math inline">\(D_{2}\)</span> et <span class="math inline">\(E_{2}\)</span>.</p></li>
+</ol>
+</div>
+<div class="ae-rep">
+<ol type="a">
+<li><p>Rayons par défaut : <span class="math inline">\(f(0) = 1\)</span> et <span class="math inline">\(f(1) = 1{,}5\)</span> : <span class="math inline">\(D_{2} = \pi \cdot 1^{2} \cdot 1 + \pi \cdot 1{,}5^{2} \cdot 1 = 3{,}25 \pi \approx 10{,}21\)</span>. Rayons par excès : <span class="math inline">\(1{,}5\)</span> et <span class="math inline">\(f(2) = 2\)</span> : <span class="math inline">\(E_{2} = \pi (2{,}25 + 4) = 6{,}25 \pi \approx 19{,}63\)</span>.</p></li>
+<li><p><span class="math inline">\(V = \pi \int_{0}^{2} (1 + \frac{x}{2})^{2} \,\mathrm{d} x = \pi \int_{0}^{2} (1 + x + \frac{x^{2}}{4}) \,\mathrm{d} x = \pi [x + \frac{x^{2}}{2} + \frac{x^{3}}{12}]_{0}^{2} = \pi (2 + 2 + \frac{2}{3}) = \frac{14 \pi}{3} \approx 14{,}66\)</span>, bien compris entre <span class="math inline">\(D_{2}\)</span> et <span class="math inline">\(E_{2}\)</span>.</p></li>
+</ol>
+</div>
+<div class="ae-crit">
+<p>J’ai utilisé le volume d’un cylindre <span class="math inline">\(\pi r^{2} h\)</span>, avec le rayon au carré.</p>
+</div>
+<div class="ae-crit">
+<p>J’ai trouvé <span class="math inline">\(D_{2} = 3{,}25 \pi\)</span> et <span class="math inline">\(E_{2} = 6{,}25 \pi\)</span>.</p>
+</div>
+<div class="ae-crit">
+<p>J’ai développé <span class="math inline">\((1 + \frac{x}{2})^{2}\)</span> (ou utilisé une composée) et trouvé <span class="math inline">\(V = \frac{14 \pi}{3}\)</span>.</p>
+</div>
+<div class="ae-crit">
+<p>J’ai vérifié <span class="math inline">\(D_{2} \leq V \leq E_{2}\)</span>.</p>
+</div>
+</div>
+<div class="ae-q" data-ae-id="vol-inverse" data-type="qcm" data-section="sec-volumes" data-obj="A5" data-niveau="1" data-id="6UAA3.q.vol-inverse" data-tags="" data-ordre="melange">
+<div class="ae-enonce">
+<p>La surface sous le graphique de <span class="math inline">\(f(x) = \frac{1}{x}\)</span>, sur <span class="math inline">\([1 ; 4]\)</span>, tourne autour de l’axe des abscisses. Quel est le volume du solide engendré ?</p>
+</div>
+<div class="ae-prop ae-bonne">
+<div class="ae-r">
+<p><span class="math inline">\(\frac{3 \pi}{4}\)</span></p>
+</div>
+<div class="ae-fb">
+<p>Oui : <span class="math inline">\(V = \pi \int_{1}^{4} \frac{1}{x^{2}} \,\mathrm{d} x = \pi [-\frac{1}{x}]_{1}^{4} = \pi (-\frac{1}{4} + 1) = \frac{3 \pi}{4}\)</span> (<a href="./ch4-aires-et-volumes/3-volume-dun-solide-de-revolution.html#propriete-4-3">propriété 4.3</a>).</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p><span class="math inline">\(\pi \ln 4\)</span></p>
+</div>
+<div class="ae-fb">
+<p>C’est <span class="math inline">\(\pi \int_{1}^{4} \frac{1}{x} \,\mathrm{d} x\)</span> : le rayon <span class="math inline">\(f(x)\)</span> n’est pas au carré. Le volume d’un cylindre est <span class="math inline">\(\pi r^{2} h\)</span>.</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p><span class="math inline">\(\frac{3}{4}\)</span></p>
+</div>
+<div class="ae-fb">
+<p>Le facteur <span class="math inline">\(\pi\)</span> manque : chaque tranche est un disque d’aire <span class="math inline">\(\pi f(x)^{2}\)</span>.</p>
+</div>
+</div>
+<div class="ae-prop">
+<div class="ae-r">
+<p><span class="math inline">\(-\frac{3 \pi}{4}\)</span></p>
+</div>
+<div class="ae-fb">
+<p>Un volume ne peut pas être négatif : tu as calculé <span class="math inline">\(F(1) - F(4)\)</span>. La formule est <span class="math inline">\(F(b) - F(a)\)</span>, avec <span class="math inline">\(F(x) = -\frac{1}{x}\)</span>.</p>
+</div>
+</div>
+</div>
+<div class="ae-q" data-ae-id="vol-exponentielle" data-type="ouverte" data-section="sec-volumes" data-obj="A5" data-niveau="2" data-id="6UAA3.q.vol-exponentielle" data-tags="" data-forme="courte">
+<div class="ae-enonce">
+<p>Calcule le volume du solide engendré par la rotation autour de l’axe des abscisses de la surface sous le graphique de <span class="math inline">\(f(x) = e^{-x}\)</span>, sur <span class="math inline">\([0 ; 2]\)</span>.</p>
+</div>
+<div class="ae-rep">
+<p><span class="math inline">\(V = \pi \int_{0}^{2} (e^{-x})^{2} \,\mathrm{d} x = \pi \int_{0}^{2} e^{-2x} \,\mathrm{d} x = \pi [-\frac{e^{-2x}}{2}]_{0}^{2} = \pi (-\frac{e^{-4}}{2} + \frac{1}{2}) = \frac{\pi}{2} (1 - e^{-4}) \approx 1{,}54\)</span>.</p>
+</div>
+<div class="ae-crit">
+<p>J’ai écrit <span class="math inline">\((e^{-x})^{2} = e^{-2x}\)</span>.</p>
+</div>
+<div class="ae-crit">
+<p>J’ai trouvé la primitive <span class="math inline">\(-\frac{e^{-2x}}{2}\)</span>.</p>
+</div>
+<div class="ae-crit">
+<p>J’ai trouvé <span class="math inline">\(\frac{\pi}{2} (1 - e^{-4}) \approx 1{,}54\)</span>.</p>
+</div>
+</div>
+<div class="ae-q" data-ae-id="pb-tonneau" data-type="ouverte" data-section="sec-problemes" data-obj="T1 A5" data-niveau="3" data-id="6UAA3.q.pb-tonneau" data-tags="" data-forme="longue">
+<div class="ae-enonce">
+<p>On modélise un tonneau par le solide engendré par la rotation autour de l’axe des abscisses du graphique de</p>
+<p><span class="math display">\[
+f(x) = 3 - \frac{x^{2}}{12}, \quad -3 \leq x \leq 3,
+\]</span></p>
+<p>les longueurs étant en dm.</p>
+<div class="ia" data-ia="graphique" data-cfg="{&quot;xmin&quot;: -3.8, &quot;xmax&quot;: 3.8, &quot;ymin&quot;: -3.4, &quot;ymax&quot;: 3.4, &quot;courbes&quot;: [{&quot;f&quot;: {&quot;js&quot;: &quot;((Math.abs(x) <= 3.0) ? (3.0 - ((x * x) / 12.0)) : NaN)&quot;}, &quot;style&quot;: &quot;plein&quot;}, {&quot;f&quot;: {&quot;js&quot;: &quot;((Math.abs(x) <= 3.0) ? (-(3.0 - ((x * x) / 12.0))) : NaN)&quot;}, &quot;style&quot;: &quot;tirets&quot;}], &quot;zones&quot;: [], &quot;rectangles&quot;: [], &quot;segments&quot;: [[-3.0, -2.25, -3.0, 2.25, &quot;plein&quot;], [3.0, -2.25, 3.0, 2.25, &quot;plein&quot;]], &quot;points&quot;: [], &quot;textes&quot;: [[0.0, 3.25, &quot;f&quot;]], &quot;grille&quot;: true, &quot;xlabel&quot;: &quot;x&quot;, &quot;ylabel&quot;: &quot;y&quot;}"></div>
+<ol type="a">
+<li><p>Calcule le volume du tonneau, en litres (<span class="math inline">\(1\)</span> dm³ <span class="math inline">\(= 1\)</span> L).</p></li>
+<li><p>Quel pourcentage du volume du cylindre de rayon <span class="math inline">\(3\)</span> dm et de hauteur <span class="math inline">\(6\)</span> dm le tonneau occupe-t-il ?</p></li>
+</ol>
+</div>
+<div class="ae-rep">
+<ol type="a">
+<li><span class="math inline">\(f(x)^{2} = 9 - \frac{x^{2}}{2} + \frac{x^{4}}{144}\)</span>.</li>
+</ol>
+<p><span class="math display">\[
+V = \pi \int_{-3}^{3} (9 - \frac{x^{2}}{2} + \frac{x^{4}}{144}) \,\mathrm{d} x = \pi [9x - \frac{x^{3}}{6} + \frac{x^{5}}{720}]_{-3}^{3} = 2 \pi (27 - 4{,}5 + 0{,}3375) = \frac{1827 \pi}{40} \approx 143{,}5 \text{L}.
+\]</span></p>
+<ol start="2" type="a">
+<li>Cylindre : <span class="math inline">\(\pi \cdot 3^{2} \cdot 6 = 54 \pi \approx 169{,}6\)</span> L. Rapport : <span class="math inline">\(143{,}5 : 169{,}6 \approx 0{,}846\)</span>, soit environ <span class="math inline">\(85\)</span> %.</li>
+</ol>
+</div>
+<div class="ae-crit">
+<p>J’ai écrit <span class="math inline">\(V = \pi \int_{-3}^{3} f(x)^{2} \,\mathrm{d} x\)</span> et développé le carré.</p>
+</div>
+<div class="ae-crit">
+<p>J’ai trouvé environ <span class="math inline">\(143{,}5\)</span> L.</p>
+</div>
+<div class="ae-crit">
+<p>J’ai calculé le volume du cylindre (<span class="math inline">\(54 \pi\)</span>) et un pourcentage d’environ <span class="math inline">\(85\)</span> %.</p>
+</div>
+</div>
+<div class="ae-q" data-ae-id="pb-reservoir-deux-debits" data-type="ouverte" data-section="sec-problemes" data-obj="T1 C7" data-niveau="3" data-id="6UAA3.q.pb-reservoir-deux-debits" data-tags="" data-forme="longue">
+<div class="ae-enonce">
+<p>Un réservoir reçoit de l’eau au débit <span class="math inline">\(e(t) = 4 + t\)</span> et en perd au débit <span class="math inline">\(s(t) = \frac{t^{2}}{2} + 2\)</span> (en m³/h, <span class="math inline">\(t\)</span> en heures, <span class="math inline">\(0 \leq t \leq 4\)</span>). Les deux graphiques sont donnés ; ils se coupent en <span class="math inline">\(t = 1 + \sqrt{5} \approx 3{,}24\)</span>.</p>
+<div class="ia" data-ia="zone" data-cfg="{&quot;f&quot;: {&quot;js&quot;: &quot;(4.0 + x)&quot;}, &quot;g&quot;: {&quot;js&quot;: &quot;(((x * x) / 2.0) + 2.0)&quot;}, &quot;a&quot;: 0.0, &quot;b&quot;: 4.0, &quot;xmin&quot;: -0.4, &quot;xmax&quot;: 4.6, &quot;ymin&quot;: -0.6, &quot;ymax&quot;: 10.5, &quot;etiquettes&quot;: [&quot;e&quot;, &quot;s&quot;]}"></div>
+<ol type="a">
+<li><p>Pendant quelle période le volume d’eau du réservoir augmente-t-il ?</p></li>
+<li><p>De combien le volume d’eau a-t-il varié entre <span class="math inline">\(t = 0\)</span> et <span class="math inline">\(t = 4\)</span> ?</p></li>
+<li><p>Ce nombre est-il l’aire de la zone hachurée ? Explique.</p></li>
+</ol>
+</div>
+<div class="ae-rep">
+<ol type="a">
+<li><p>Le volume augmente quand <span class="math inline">\(e(t) &gt; s(t)\)</span> : pour <span class="math inline">\(0 \leq t &lt; 1 + \sqrt{5}\)</span>, soit pendant environ <span class="math inline">\(3\)</span> h <span class="math inline">\(14\)</span> min.</p></li>
+<li><p>Le débit net est <span class="math inline">\(e(t) - s(t) = 2 + t - \frac{t^{2}}{2}\)</span>. La variation est</p></li>
+</ol>
+<p><span class="math display">\[
+\int_{0}^{4} (2 + t - \frac{t^{2}}{2}) \,\mathrm{d} t = [2t + \frac{t^{2}}{2} - \frac{t^{3}}{6}]_{0}^{4} = 8 + 8 - \frac{32}{3} = \frac{16}{3} \approx 5{,}33 \text{m}^{3}.
+\]</span></p>
+<ol start="3" type="a">
+<li>Non : après <span class="math inline">\(1 + \sqrt{5}\)</span>, <span class="math inline">\(e - s &lt; 0\)</span> et cette partie est comptée négativement. L’aire de la zone est plus grande (environ <span class="math inline">\(6{,}79\)</span> u.a.) : il faudrait additionner les valeurs absolues des intégrales sur <span class="math inline">\([0 ; 1 + \sqrt{5}]\)</span> et sur <span class="math inline">\([1 + \sqrt{5} ; 4]\)</span>.</li>
+</ol>
+</div>
+<div class="ae-crit">
+<p>J’ai relié la croissance du volume au signe de <span class="math inline">\(e(t) - s(t)\)</span>.</p>
+</div>
+<div class="ae-crit">
+<p>J’ai calculé la variation comme l’intégrale du débit net : <span class="math inline">\(\frac{16}{3}\)</span> m³.</p>
+</div>
+<div class="ae-crit">
+<p>J’ai expliqué que la variation est une intégrale signée, pas l’aire entre les courbes.</p>
+</div>
+</div>
+</div>
+<script type="application/json" id="ae-exos">[{"num": "1.1", "url": "ch1-lintegrale-une-accum/1-accumuler-a-debit-constant-par.html#exercice-1-1", "obj": ["C7"], "page": "5", "niveau": 1, "section": "Accumuler à débit constant par paliers"}, {"num": "1.2", "url": "ch1-lintegrale-une-accum/1-accumuler-a-debit-constant-par.html#exercice-1-2", "obj": ["C7"], "page": "6", "niveau": 2, "section": "Accumuler à débit constant par paliers"}, {"num": "1.3", "url": "ch1-lintegrale-une-accum/1-accumuler-a-debit-constant-par.html#exercice-1-3", "obj": ["C7"], "page": "7", "niveau": 2, "section": "Accumuler à débit constant par paliers"}, {"num": "1.4", "url": "ch1-lintegrale-une-accum/2-debit-variable-approximations-par-defaut.html#exercice-1-4", "obj": ["C3"], "page": "10", "niveau": 1, "section": "Débit variable : approximations par défaut et par excès"}, {"num": "1.5", "url": "ch1-lintegrale-une-accum/2-debit-variable-approximations-par-defaut.html#exercice-1-5", "obj": ["A6"], "page": "10", "niveau": 2, "section": "Débit variable : approximations par défaut et par excès"}, {"num": "1.6", "url": "ch1-lintegrale-une-accum/2-debit-variable-approximations-par-defaut.html#exercice-1-6", "obj": ["C3"], "page": "11", "niveau": 2, "section": "Débit variable : approximations par défaut et par excès"}, {"num": "1.7", "url": "ch1-lintegrale-une-accum/2-debit-variable-approximations-par-defaut.html#exercice-1-7", "obj": ["A6"], "page": "11", "niveau": 2, "section": "Débit variable : approximations par défaut et par excès"}, {"num": "1.8", "url": "ch1-lintegrale-une-accum/3-lintegrale-definie.html#exercice-1-8", "obj": ["A3"], "page": "14", "niveau": 1, "section": "L’intégrale définie"}, {"num": "1.9", "url": "ch1-lintegrale-une-accum/3-lintegrale-definie.html#exercice-1-9", "obj": ["C3"], "page": "14", "niveau": 2, "section": "L’intégrale définie"}, {"num": "1.10", "url": "ch1-lintegrale-une-accum/3-lintegrale-definie.html#exercice-1-10", "obj": ["C3"], "page": "15", "niveau": 2, "section": "L’intégrale définie"}, {"num": "1.11", "url": "ch1-lintegrale-une-accum/3-lintegrale-definie.html#exercice-1-11", "obj": ["T1"], "page": "15", "niveau": 3, "section": "L’intégrale définie"}, {"num": "1.12", "url": "ch1-lintegrale-une-accum/4-enchainer-des-integrales.html#exercice-1-12", "obj": ["A3"], "page": "19", "niveau": 1, "section": "Enchaîner des intégrales"}, {"num": "1.13", "url": "ch1-lintegrale-une-accum/4-enchainer-des-integrales.html#exercice-1-13", "obj": ["C3"], "page": "19", "niveau": 2, "section": "Enchaîner des intégrales"}, {"num": "1.14", "url": "ch1-lintegrale-une-accum/4-enchainer-des-integrales.html#exercice-1-14", "obj": ["T1"], "page": "19", "niveau": 2, "section": "Enchaîner des intégrales"}, {"num": "2.1", "url": "ch2-fonction-aire-et-pri/1-la-fonction-aire.html#exercice-2-1", "obj": ["C3"], "page": "24", "niveau": 1, "section": "La fonction aire"}, {"num": "2.2", "url": "ch2-fonction-aire-et-pri/1-la-fonction-aire.html#exercice-2-2", "obj": ["C3"], "page": "24", "niveau": 2, "section": "La fonction aire"}, {"num": "2.3", "url": "ch2-fonction-aire-et-pri/2-la-pente-de-la-fonction.html#exercice-2-3", "obj": ["A2"], "page": "27", "niveau": 1, "section": "La pente de la fonction aire"}, {"num": "2.4", "url": "ch2-fonction-aire-et-pri/2-la-pente-de-la-fonction.html#exercice-2-4", "obj": ["C3"], "page": "27", "niveau": 2, "section": "La pente de la fonction aire"}, {"num": "2.5", "url": "ch2-fonction-aire-et-pri/2-la-pente-de-la-fonction.html#exercice-2-5", "obj": ["T1"], "page": "27", "niveau": 2, "section": "La pente de la fonction aire"}, {"num": "2.6", "url": "ch2-fonction-aire-et-pri/3-primitives.html#exercice-2-6", "obj": ["A2"], "page": "29", "niveau": 1, "section": "Primitives"}, {"num": "2.7", "url": "ch2-fonction-aire-et-pri/3-primitives.html#exercice-2-7", "obj": ["C1"], "page": "29", "niveau": 2, "section": "Primitives"}, {"num": "2.8", "url": "ch2-fonction-aire-et-pri/4-calculer-une-integrale-avec-une.html#exercice-2-8", "obj": ["A3"], "page": "30", "niveau": 1, "section": "Calculer une intégrale avec une primitive"}, {"num": "2.9", "url": "ch2-fonction-aire-et-pri/4-calculer-une-integrale-avec-une.html#exercice-2-9", "obj": ["A3"], "page": "30", "niveau": 2, "section": "Calculer une intégrale avec une primitive"}, {"num": "2.10", "url": "ch2-fonction-aire-et-pri/4-calculer-une-integrale-avec-une.html#exercice-2-10", "obj": ["C5"], "page": "30", "niveau": 2, "section": "Calculer une intégrale avec une primitive"}, {"num": "2.11", "url": "ch2-fonction-aire-et-pri/4-calculer-une-integrale-avec-une.html#exercice-2-11", "obj": ["T1"], "page": "31", "niveau": 3, "section": "Calculer une intégrale avec une primitive"}, {"num": "3.1", "url": "ch3-calculer-des-primiti/1-primitives-immediates.html#exercice-3-1", "obj": ["C2"], "page": "34", "niveau": 1, "section": "Primitives immédiates"}, {"num": "3.2", "url": "ch3-calculer-des-primiti/1-primitives-immediates.html#exercice-3-2", "obj": ["A1"], "page": "34", "niveau": 1, "section": "Primitives immédiates"}, {"num": "3.3", "url": "ch3-calculer-des-primiti/2-fonctions-composees.html#exercice-3-3", "obj": ["A1"], "page": "36", "niveau": 1, "section": "Fonctions composées"}, {"num": "3.4", "url": "ch3-calculer-des-primiti/2-fonctions-composees.html#exercice-3-4", "obj": ["A1"], "page": "36", "niveau": 1, "section": "Fonctions composées"}, {"num": "3.5", "url": "ch3-calculer-des-primiti/2-fonctions-composees.html#exercice-3-5", "obj": ["A1"], "page": "36", "niveau": 2, "section": "Fonctions composées"}, {"num": "3.6", "url": "ch3-calculer-des-primiti/2-fonctions-composees.html#exercice-3-6", "obj": ["A1"], "page": "37", "niveau": 2, "section": "Fonctions composées"}, {"num": "3.7", "url": "ch3-calculer-des-primiti/3-integration-par-parties.html#exercice-3-7", "obj": ["A1"], "page": "38", "niveau": 1, "section": "Intégration par parties"}, {"num": "3.8", "url": "ch3-calculer-des-primiti/3-integration-par-parties.html#exercice-3-8", "obj": ["A1"], "page": "38", "niveau": 2, "section": "Intégration par parties"}, {"num": "3.9", "url": "ch3-calculer-des-primiti/3-integration-par-parties.html#exercice-3-9", "obj": ["A2"], "page": "38", "niveau": 1, "section": "Intégration par parties"}, {"num": "3.10", "url": "ch3-calculer-des-primiti/4-choisir-une-methode.html#exercice-3-10", "obj": ["A1"], "page": "39", "niveau": 1, "section": "Choisir une méthode"}, {"num": "3.11", "url": "ch3-calculer-des-primiti/4-choisir-une-methode.html#exercice-3-11", "obj": ["A1"], "page": "40", "niveau": 2, "section": "Choisir une méthode"}, {"num": "3.12", "url": "ch3-calculer-des-primiti/5-calculer-des-integrales.html#exercice-3-12", "obj": ["A3"], "page": "41", "niveau": 2, "section": "Calculer des intégrales"}, {"num": "3.13", "url": "ch3-calculer-des-primiti/5-calculer-des-integrales.html#exercice-3-13", "obj": ["A3"], "page": "41", "niveau": 2, "section": "Calculer des intégrales"}, {"num": "3.14", "url": "ch3-calculer-des-primiti/5-calculer-des-integrales.html#exercice-3-14", "obj": ["T1"], "page": "41", "niveau": 3, "section": "Calculer des intégrales"}, {"num": "3.15", "url": "ch3-calculer-des-primiti/5-calculer-des-integrales.html#exercice-3-15", "obj": ["A1"], "page": "42", "niveau": 3, "section": "Calculer des intégrales"}, {"num": "3.16", "url": "ch3-calculer-des-primiti/5-calculer-des-integrales.html#exercice-3-16", "obj": ["C2"], "page": "42", "niveau": 1, "section": "Calculer des intégrales"}, {"num": "4.1", "url": "ch4-aires-et-volumes/1-aire-dune-surface-plane.html#exercice-4-1", "obj": ["A4"], "page": "45", "niveau": 1, "section": "Aire d’une surface plane"}, {"num": "4.2", "url": "ch4-aires-et-volumes/1-aire-dune-surface-plane.html#exercice-4-2", "obj": ["A4"], "page": "45", "niveau": 2, "section": "Aire d’une surface plane"}, {"num": "4.3", "url": "ch4-aires-et-volumes/2-aire-entre-deux-courbes.html#exercice-4-3", "obj": ["C4"], "page": "47", "niveau": 2, "section": "Aire entre deux courbes"}, {"num": "4.4", "url": "ch4-aires-et-volumes/2-aire-entre-deux-courbes.html#exercice-4-4", "obj": ["C4"], "page": "47", "niveau": 2, "section": "Aire entre deux courbes"}, {"num": "4.5", "url": "ch4-aires-et-volumes/2-aire-entre-deux-courbes.html#exercice-4-5", "obj": ["C4"], "page": "48", "niveau": 2, "section": "Aire entre deux courbes"}, {"num": "4.6", "url": "ch4-aires-et-volumes/2-aire-entre-deux-courbes.html#exercice-4-6", "obj": ["T1"], "page": "49", "niveau": 3, "section": "Aire entre deux courbes"}, {"num": "4.7", "url": "ch4-aires-et-volumes/3-volume-dun-solide-de-revolution.html#exercice-4-7", "obj": ["A5"], "page": "51", "niveau": 1, "section": "Volume d’un solide de révolution"}, {"num": "4.8", "url": "ch4-aires-et-volumes/3-volume-dun-solide-de-revolution.html#exercice-4-8", "obj": ["A5"], "page": "52", "niveau": 2, "section": "Volume d’un solide de révolution"}, {"num": "4.9", "url": "ch4-aires-et-volumes/3-volume-dun-solide-de-revolution.html#exercice-4-9", "obj": ["C6"], "page": "52", "niveau": 2, "section": "Volume d’un solide de révolution"}, {"num": "4.10", "url": "ch4-aires-et-volumes/4-problemes.html#exercice-4-10", "obj": ["T1"], "page": "52", "niveau": 2, "section": "Problèmes"}, {"num": "4.11", "url": "ch4-aires-et-volumes/4-problemes.html#exercice-4-11", "obj": ["T1"], "page": "52", "niveau": 3, "section": "Problèmes"}, {"num": "4.12", "url": "ch4-aires-et-volumes/4-problemes.html#exercice-4-12", "obj": ["T1"], "page": "53", "niveau": 3, "section": "Problèmes"}, {"num": "4.13", "url": "ch4-aires-et-volumes/4-problemes.html#exercice-4-13", "obj": ["T1"], "page": "53", "niveau": 2, "section": "Problèmes"}, {"num": "4.14", "url": "ch4-aires-et-volumes/4-problemes.html#exercice-4-14", "obj": ["T1"], "page": "54", "niveau": 2, "section": "Problèmes"}, {"num": "4.15", "url": "ch4-aires-et-volumes/4-problemes.html#exercice-4-15", "obj": ["T1"], "page": "54", "niveau": 3, "section": "Problèmes"}]</script>
+
+
+
+</main> <!-- /main -->
+<script>
+// Aides (indices / solution / piège) : repliées dans un menu « Coups de pouce ».
+//   - au départ : on ne voit que le bouton  ▶ COUPS DE POUCE  (les onglets sont cachés) ;
+//   - au clic : le bouton passe à  ▼ COUPS DE POUCE  et les onglets apparaissent,
+//     l'onglet « Indice 1 » étant affiché par défaut (comportement natif des tabs) ;
+//   - reclic sur le bouton : tout se referme.
+(function () {
+  function build(a) {
+    if (a.dataset.aidesWired) return;
+    a.dataset.aidesWired = '1';
+    var panel = a.querySelector('.panel-tabset');
+    if (!panel) return;
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'aides-toggle';
+    btn.setAttribute('aria-expanded', 'false');
+    btn.innerHTML = '<span class="aides-caret">▶</span> Coups de pouce';
+    a.insertBefore(btn, a.firstChild);
+    btn.addEventListener('click', function () {
+      var open = a.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      a.querySelector('.aides-caret').textContent = open ? '▼' : '▶';
+    });
+  }
+  function setup() { document.querySelectorAll('.aides').forEach(build); }
+  document.addEventListener('DOMContentLoaded', function () {
+    setup();
+    setTimeout(setup, 100);
+  });
+})();
+</script>
+<script>
+// Outils à côté du titre : Téléchargement · Thème clair/sombre (plus de lien GitHub : P0, 2026-10).
+(function () {
+
+  var SVG = {
+    maison: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.2 1 7.1l.9 1.1L3 7.3V14a1 1 0 0 0 1 1h3v-4h2v4h3a1 1 0 0 0 1-1V7.3l1.1.9.9-1.1L8 1.2z"/></svg>',
+    download: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1a.75.75 0 0 1 .75.75v6.44l1.97-1.97a.75.75 0 1 1 1.06 1.06l-3.25 3.25a.75.75 0 0 1-1.06 0L4.22 7.28a.75.75 0 0 1 1.06-1.06l1.97 1.97V1.75A.75.75 0 0 1 8 1zM2.75 12a.75.75 0 0 1 .75.75v.75a.5.5 0 0 0 .5.5h8a.5.5 0 0 0 .5-.5v-.75a.75.75 0 0 1 1.5 0v.75A2 2 0 0 1 12 15.5H4a2 2 0 0 1-2-2v-.75a.75.75 0 0 1 .75-.75z"/></svg>',
+    sun: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 4.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7zM8 0a.75.75 0 0 1 .75.75v1a.75.75 0 0 1-1.5 0v-1A.75.75 0 0 1 8 0zm0 13a.75.75 0 0 1 .75.75v1a.75.75 0 0 1-1.5 0v-1A.75.75 0 0 1 8 13zM16 8a.75.75 0 0 1-.75.75h-1a.75.75 0 0 1 0-1.5h1A.75.75 0 0 1 16 8zM3 8a.75.75 0 0 1-.75.75h-1a.75.75 0 0 1 0-1.5h1A.75.75 0 0 1 3 8zm10.66-5.66a.75.75 0 0 1 0 1.06l-.7.7a.75.75 0 1 1-1.06-1.06l.7-.7a.75.75 0 0 1 1.06 0zM4.1 11.9a.75.75 0 0 1 0 1.06l-.7.7a.75.75 0 0 1-1.06-1.06l.7-.7a.75.75 0 0 1 1.06 0zm9.56 1.76a.75.75 0 0 1-1.06 0l-.7-.7a.75.75 0 1 1 1.06-1.06l.7.7a.75.75 0 0 1 0 1.06zM4.1 4.1a.75.75 0 0 1-1.06 0l-.7-.7a.75.75 0 0 1 1.06-1.06l.7.7a.75.75 0 0 1 0 1.06z"/></svg>',
+    moon: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 .278a.77.77 0 0 1 .08.858 7.2 7.2 0 0 0-.878 3.46c0 4.021 3.278 7.277 7.318 7.277.527 0 1.04-.055 1.533-.16a.79.79 0 0 1 .81.316.73.73 0 0 1-.031.893A8.35 8.35 0 0 1 8.344 16C3.734 16 0 12.286 0 7.71 0 4.266 2.114 1.312 5.124.06A.75.75 0 0 1 6 .278z"/></svg>'
+  };
+
+  function makeTool(tag, cls, html, title) {
+    var el = document.createElement(tag);
+    el.className = 'imsv-tool ' + (cls || '');
+    el.setAttribute('title', title);
+    el.setAttribute('aria-label', title);
+    el.innerHTML = html;
+    return el;
+  }
+
+  function build() {
+    var host = document.querySelector('.sidebar-tools-main');
+    if (!host) {
+      var title = document.querySelector('#quarto-sidebar .sidebar-title');
+      if (!title) return;
+      host = document.createElement('div');
+      host.className = 'sidebar-tools-main';
+      title.appendChild(host);
+    }
+    if (host.dataset.imsvTools) return;
+    host.dataset.imsvTools = '1';
+
+    // 2) Téléchargement des PDF du cours : liste fournie par typweb
+    //    (window.TYPWEB.pdfs, réglée dans [pdf] de typweb.toml) ; à défaut,
+    //    un menu .dl-menu présent dans le corps de la page.
+    var liens = [];
+    var T = window.TYPWEB || {};
+    var off = window.SITE_OFFSET || '';
+    (T.pdfs || []).forEach(function (p) { liens.push({ href: off + p.fichier, texte: p.titre, detail: p.detail }); });
+    var bodyMenu = document.querySelector('.dl .dl-menu') || document.querySelector('.dl-menu');
+    if (bodyMenu) bodyMenu.querySelectorAll('a').forEach(function (a) {
+      liens.push({ href: a.getAttribute('href'), texte: a.textContent });
+    });
+    var dlWrap = null;
+    if (liens.length) {
+      dlWrap = makeTool('div', 'imsv-dl', SVG.download, 'Télécharger les PDF');
+      dlWrap.setAttribute('role', 'button');
+      dlWrap.setAttribute('tabindex', '0');
+      var menu = document.createElement('div');
+      menu.className = 'imsv-dl-menu';
+      menu.hidden = true;
+      var head = document.createElement('div');
+      head.className = 'imsv-dl-head';
+      head.textContent = 'Télécharger';
+      menu.appendChild(head);
+      liens.forEach(function (l) {
+        var link = document.createElement('a');
+        link.href = l.href;
+        link.setAttribute('download', '');
+        link.textContent = l.texte;
+        if (l.detail) {
+          var d = document.createElement('span');
+          d.className = 'imsv-dl-detail';
+          d.textContent = l.detail;
+          link.appendChild(d);
+        }
+        menu.appendChild(link);
+      });
+      var container = document.querySelector('.dl');
+      if (container) container.hidden = true;      // on masque le menu du corps (doublon)
+      dlWrap.appendChild(menu);
+      function basculer(e) { e.preventDefault(); e.stopPropagation(); menu.hidden = !menu.hidden; }
+      dlWrap.addEventListener('click', basculer);
+      dlWrap.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') basculer(e); if (e.key === 'Escape') menu.hidden = true; });
+      document.addEventListener('click', function () { menu.hidden = true; });
+      menu.addEventListener('click', function (e) { e.stopPropagation(); });
+    }
+
+    // 3) Thème clair / sombre
+    function isDark() { return document.documentElement.getAttribute('data-theme') === 'dark'; }
+    var themeBtn = makeTool('button', '', isDark() ? SVG.sun : SVG.moon,
+                            isDark() ? 'Passer en thème clair' : 'Passer en thème sombre');
+    themeBtn.type = 'button';
+    themeBtn.addEventListener('click', function () {
+      var dark = !isDark();
+      document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+      try { localStorage.setItem('imsv-theme', dark ? 'dark' : 'light'); } catch (e) {}
+      themeBtn.innerHTML = dark ? SVG.sun : SVG.moon;
+      themeBtn.setAttribute('title', dark ? 'Passer en thème clair' : 'Passer en thème sombre');
+    });
+
+    var portail = (window.TYPWEB || {}).portail;
+    if (portail) {
+      var home = makeTool('a', '', SVG.maison, 'Tous les cours de l’année');
+      home.setAttribute('href', portail);
+      host.appendChild(home);
+    }
+    if (dlWrap) host.appendChild(dlWrap);
+    host.appendChild(themeBtn);
+    // 4) Mode d'emploi du site (page générée par typweb)
+    if ((window.TYPWEB || {}).modeEmploi) {
+      var aide = makeTool('a', 'imsv-aide', '<b aria-hidden="true">?</b>', 'Mode d’emploi du site');
+      aide.setAttribute('href', off + 'mode-emploi.html');
+      host.appendChild(aide);
+    }
+  }
+
+  // « Aa » (styles à l'essai) et crayon d'annotation : sur grand écran, à côté
+  // du bouton de thème ; sur petit écran (menu latéral replié), en bas à gauche.
+  var grand = window.matchMedia('(min-width: 992px)');
+  function accrocher() {
+    if (document.documentElement.classList.contains('proj')) return;
+    var host = document.querySelector('.sidebar-tools-main');
+    var els = ['.st-menu', '.an-barre'].map(function (sel) { return document.querySelector(sel); })
+                                       .filter(Boolean);
+    if (grand.matches && host) {
+      var fin = Array.prototype.slice.call(host.children, -els.length);
+      if (fin.length !== els.length || fin.some(function (e, i) { return e !== els[i]; }))
+        els.forEach(function (el) { host.appendChild(el); });
+      els.forEach(function (el) { el.classList.add('dans-outils'); });
+    } else {
+      els.forEach(function (el) {
+        if (el.parentNode !== document.body) document.body.appendChild(el);
+        el.classList.remove('dans-outils');
+      });
+    }
+  }
+  window.typwebAccrocher = accrocher;             // appelé en quittant la projection
+  if (grand.addEventListener) grand.addEventListener('change', function () {
+    if (!document.documentElement.classList.contains('proj')) accrocher();
+  });
+  // panneau « Aa » (position fixe, pour ne pas être coupé par le menu latéral) : sous le bouton
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('.dans-outils .st-btn');
+    var p = b && b.parentNode.querySelector('.st-panneau');
+    if (p) p.style.top = (b.getBoundingClientRect().bottom + 6) + 'px';
+  }, true);
+
+  document.addEventListener('DOMContentLoaded', function () {
+    build();
+    accrocher();
+    [100, 400, 1200].forEach(function (t) { setTimeout(function () { build(); accrocher(); }, t); });
+  });
+})();
+</script>
+<!-- GÉNÉRÉ par typweb — ne pas éditer -->
+<script>
+/* Réglages du cours (typweb.toml) */
+window.TYPWEB = {"cle": "integrales", "uaa": "6UAA3", "pdf": "integrales.pdf", "pdfs": [{"titre": "Cours — version élève", "detail": "réponses à compléter", "fichier": "integrales.pdf"}, {"titre": "Cours — avec le corrigé", "detail": "réponses écrites en gras", "fichier": "integrales-corrige.pdf"}], "portail": "https://qlambotte.github.io/6e.html", "horsLigne": true, "stylesEssai": true, "modeEmploi": true, "minuteur": [3, 5, 10, 15, 20], "reprise": {"ancien": "/integrales-cours/", "nouveau": "/6e/integrales/"}};
+/* Charge les scripts du site (js/) avec le bon chemin relatif,
+   quelle que soit la profondeur de la page. */
+(function () {
+  var m = document.querySelector('meta[name="quarto:offset"]');
+  var off = m ? m.getAttribute("content") : null;
+  if (off === null) {                       // repli : chemin de site_libs
+    var l = document.querySelector('script[src*="site_libs/"], link[href*="site_libs/"]');
+    var u = l ? (l.getAttribute("src") || l.getAttribute("href")) : "";
+    off = u.indexOf("site_libs/") >= 0 ? u.slice(0, u.indexOf("site_libs/")) : "";
+  }
+  window.SITE_OFFSET = off;
+  /* Reprise après déménagement du site (ancienne adresse → nouvelle) : les annotations
+     (lim-annot:v1:<chemin>) et les relevés de dés (pb-releve:<chemin>:n) sont rangés
+     par chemin de page ; on recopie, une fois par appareil, les anciennes clés sous les
+     nouvelles (sans écraser ni effacer). Les autres données (suivi, autoévaluation,
+     couche prof) sont rangées par cours et n'ont pas besoin de reprise. */
+  (function (R) {
+    if (!R || location.pathname.indexOf(R.nouveau) !== 0) return;      // seulement depuis la nouvelle adresse
+    try {
+      var fait = "typweb.reprise:" + R.ancien;
+      if (localStorage.getItem(fait)) return;
+      var a = [], i, k;
+      for (i = 0; i < localStorage.length; i++) {
+        k = localStorage.key(i);
+        ["lim-annot:v1:", "pb-releve:"].forEach(function (p) {
+          if (k && k.indexOf(p + R.ancien) === 0) a.push([k, p + R.nouveau + k.slice((p + R.ancien).length)]);
+        });
+      }
+      a.forEach(function (x) { if (localStorage.getItem(x[1]) === null) localStorage.setItem(x[1], localStorage.getItem(x[0])); });
+      localStorage.setItem(fait, String(Date.now()));
+    } catch (e) {}
+  })(window.TYPWEB.reprise);
+  /* Ancien mode hors-ligne (avant le site unique) : son service worker (portée = ancienne adresse) et
+     ses caches « typweb-<10 chiffres hexa> » ne servent plus ; ménage une fois la page chargée. */
+  if (window.TYPWEB.reprise && "serviceWorker" in navigator) window.addEventListener("load", function () {
+    try {
+      navigator.serviceWorker.getRegistrations().then(function (rs) {
+        rs.forEach(function (r) { if (new URL(r.scope).pathname.indexOf(window.TYPWEB.reprise.ancien) === 0) r.unregister(); });
+      }).catch(function () {});
+      if (window.caches) caches.keys().then(function (ks) {
+        ks.forEach(function (k) { if (/^typweb-[0-9a-f]{10}$/.test(k)) caches.delete(k); });
+      }).catch(function () {});
+    } catch (e) {}
+  });
+  window.TYPWEB.index = off + "index.json";
+  /* Couche prof (doc/identifiants.md) : rien pour les élèves. Activée sur cet
+     appareil par #prof dans l'adresse (avec confirmation, mémorisé), désactivée
+     par #prof-off ; le #prof est aussitôt retiré de l'adresse (pas de lien à
+     recopier qui l'activerait chez un élève). Ce drapeau ne donne aucun droit. */
+  function coucheProf() {
+    try {
+      var h = location.hash;
+      if (h === "#prof" || h === "#prof-off") {
+        if (h === "#prof-off") localStorage.removeItem("typweb.prof");
+        else if (window.confirm("Activer la couche prof sur cet appareil ?")) localStorage.setItem("typweb.prof", "1");
+        history.replaceState(null, "", location.pathname + location.search);
+      }
+      if (localStorage.getItem("typweb.prof") === "1" && !window.TYPWEB.profCharge) {
+        window.TYPWEB.profCharge = true;
+        var p = document.createElement("script");
+        p.src = off + "js/prof.js"; p.async = true;
+        document.head.appendChild(p);
+      }
+    } catch (e) {}
+  }
+  coucheProf();
+  window.addEventListener("hashchange", coucheProf);
+  /* Liens profonds page.html#5UAA3.ex.003 : défiler jusqu'à l'élément [data-id]
+     (l'identifiant stable n'est pas un id HTML : rien n'est ajouté à la page). */
+  function versId() {
+    var id;
+    try { id = decodeURIComponent(location.hash.slice(1)); } catch (e) { return; }
+    if (!id || document.getElementById(id)) return;
+    var e = document.querySelector('[data-id="' + CSS.escape(id) + '"][data-type]');
+    if (e) e.scrollIntoView({ block: "start" });
+  }
+  window.addEventListener("load", versId);
+  window.addEventListener("hashchange", versId);
+  /* mode hors-ligne (sw.js) : pas en aperçu local, où il gênerait les mises à jour */
+  if ("serviceWorker" in navigator && window.TYPWEB.horsLigne) {
+    if (/^(localhost|127\.|\[::1\])/.test(location.hostname) || location.protocol === "file:") {
+      navigator.serviceWorker.getRegistrations().then(function (rs) { rs.forEach(function (r) { r.unregister(); }); });
+    } else {
+      window.addEventListener("load", function () { navigator.serviceWorker.register(off + "sw.js").catch(function () {}); });
+    }
+  }
+  ["js/autoeval.css", "js/interactif.css"].forEach(function (s) {
+    var c = document.createElement("link");
+    c.rel = "stylesheet"; c.href = off + s;
+    document.head.appendChild(c);
+  });
+  ["js/interactif.js", "js/reponses.js", "js/annot.js", "js/bulle-pdf.js", "js/autoeval.js", "js/suivi.js", "js/projection.js"].forEach(function (s) {
+    var e = document.createElement("script");
+    e.src = off + s; e.async = false;
+    document.body.appendChild(e);
+  });
+})();
+</script>
+<script>
+// Menu « Aa » : taille du texte (toujours) et styles du site à l'essai. Le choix est
+// mémorisé dans ce navigateur (localStorage « typweb-style »). À retirer quand
+// un style est retenu (typweb.toml : [site] styles-essai = false).
+(function () {
+  var STYLES = [
+    ["", "Actuel"],
+    ["epure", "1 · Épure"],
+    ["epure-types", "2 · Épure, couleurs de type"],
+    ["manuel", "3 · Manuel moderne"],
+    ["cahier", "4 · Cahier"],
+    ["ardoise", "7 · Ardoise"],
+    ["lecture", "8 · Lecture concentrée"],
+    ["fiches", "9 · Fiches numérotées"]
+  ];
+  function courant() { try { return localStorage.getItem("typweb-style") || ""; } catch (e) { return ""; } }
+  function appliquer(s) {
+    if (s) document.documentElement.setAttribute("data-style", s);
+    else document.documentElement.removeAttribute("data-style");
+    try { if (s) localStorage.setItem("typweb-style", s); else localStorage.removeItem("typweb-style"); } catch (e) {}
+    document.querySelectorAll(".st-panneau button").forEach(function (b) { b.classList.toggle("on", b.dataset.s === s); });
+    window.dispatchEvent(new Event("resize"));      // figures : se redessiner
+  }
+  var TAILLES = [0.85, 0.92, 1, 1.08, 1.16, 1.25, 1.35, 1.5];
+  function tailleCourante() { try { return parseFloat(localStorage.getItem("typweb-taille")) || 1; } catch (e) { return 1; } }
+  function poserTaille(t) {
+    document.documentElement.style.fontSize = t === 1 ? "" : (100 * t) + "%";
+    try { if (t === 1) localStorage.removeItem("typweb-taille"); else localStorage.setItem("typweb-taille", t); } catch (e) {}
+    var l = document.querySelector(".st-taille span"); if (l) l.textContent = Math.round(t * 100) + " %";
+    window.dispatchEvent(new Event("resize"));      // figures : se redessiner
+  }
+  function pas(d) {
+    var t = tailleCourante(), k = 0;
+    TAILLES.forEach(function (x, j) { if (Math.abs(x - t) < Math.abs(TAILLES[k] - t)) k = j; });
+    poserTaille(TAILLES[Math.max(0, Math.min(TAILLES.length - 1, k + d))]);
+  }
+  function build() {
+    if (document.querySelector(".st-menu")) return;
+    var essai = !window.TYPWEB || window.TYPWEB.stylesEssai !== false;
+    var m = document.createElement("div"); m.className = "st-menu";
+    var b = document.createElement("button"); b.className = "st-btn"; b.type = "button"; b.textContent = "Aa";
+    b.title = "Taille du texte" + (essai ? " et style du site" : ""); b.setAttribute("aria-label", b.title);
+    var p = document.createElement("div"); p.className = "st-panneau"; p.hidden = true;
+    p.innerHTML = "<p>Taille du texte</p>";
+    var tl = document.createElement("div"); tl.className = "st-taille";
+    var moins = document.createElement("button"); moins.type = "button"; moins.textContent = "A−"; moins.title = "Réduire le texte";
+    var val = document.createElement("span"); val.textContent = Math.round(tailleCourante() * 100) + " %";
+    val.title = "Revenir à 100 %"; val.style.cursor = "pointer";
+    var plus = document.createElement("button"); plus.type = "button"; plus.textContent = "A+"; plus.title = "Agrandir le texte";
+    moins.addEventListener("click", function () { pas(-1); });
+    plus.addEventListener("click", function () { pas(1); });
+    val.addEventListener("click", function () { poserTaille(1); });
+    tl.appendChild(moins); tl.appendChild(val); tl.appendChild(plus);
+    p.appendChild(tl);
+    if (essai) {
+      var sep = document.createElement("div"); sep.className = "st-sep"; p.appendChild(sep);
+      var t = document.createElement("p"); t.textContent = "Style du site (mode clair)"; p.appendChild(t);
+      STYLES.forEach(function (s) {
+        var x = document.createElement("button"); x.type = "button"; x.dataset.s = s[0]; x.textContent = s[1];
+        x.addEventListener("click", function () { appliquer(s[0]); });
+        p.appendChild(x);
+      });
+    }
+    b.addEventListener("click", function () { p.hidden = !p.hidden; });
+    document.addEventListener("click", function (e) { if (!m.contains(e.target)) p.hidden = true; });
+    m.appendChild(p); m.appendChild(b); document.body.appendChild(m);
+    if (essai) appliquer(courant());
+  }
+  if (document.readyState !== "loading") build(); else document.addEventListener("DOMContentLoaded", build);
+})();
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copié");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copié");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/qlambotte\.github\.io\/6e\/integrales\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./essentiel.html" class="pagination-link" aria-label="L'essentiel">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-title">L’essentiel</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./nouveautes.html" class="pagination-link" aria-label="Quoi de neuf ?">
+        <span class="nav-page-text"><span class="chapter-title">Quoi de neuf ?</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>Intégrales — cours &amp; exercices</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+<p>© Quentin Lambotte</p>
+</div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

@@ -4,8 +4,8 @@
  "uaa": "6UAA3",
  "annee": "6e",
  "cle": "integrales",
- "empreinte": "22877ca75a6c",
- "genere": "2026-12-18",
+ "empreinte": "2d540b961dbb",
+ "genere": "2026-12-23",
  "elements": [
   {
    "id": "6UAA3.integrale-accumulation",
@@ -1464,6 +1464,536 @@
    "ancre": "ch4-aires-et-volumes/4-problemes.html#6UAA3.ex.050",
    "num": "4.15",
    "page": 54
+  },
+  {
+   "id": "6UAA3.q.fa-valeur-sous-axe",
+   "type": "qcm",
+   "titre": "Soit f(x) = x - 2, dont le graphique est donné. Que vaut A₀ (1) = int₀¹ f(t) d t ?",
+   "parent": "6UAA3.fonction-aire",
+   "etiquettes": [],
+   "ancre": "autoeval.html",
+   "num": null,
+   "page": null
+  },
+  {
+   "id": "6UAA3.q.fa-borne-a-droite",
+   "type": "qcm",
+   "titre": "Soit f(x) = -3 (fonction constante) et a = 1. Que vaut A₁ (-1) ?",
+   "parent": "6UAA3.fonction-aire",
+   "etiquettes": [],
+   "ancre": "autoeval.html",
+   "num": null,
+   "page": null
+  },
+  {
+   "id": "6UAA3.q.fa-lire-variation",
+   "type": "qcm",
+   "titre": "Une cuve est remplie ou vidée par une pompe. Son débit est f(t), en L/min (t en minutes, positif qua…",
+   "parent": "6UAA3.fonction-aire",
+   "etiquettes": [],
+   "ancre": "autoeval.html",
+   "num": null,
+   "page": null
+  },
+  {
+   "id": "6UAA3.q.fa-changer-borne",
+   "type": "ouverte",
+   "titre": "Soit f(x) = x + 2, dont le graphique est donné. a) Calcule A₋₂ (2) et A₀ (2) à l’aide de triangles o…",
+   "parent": "6UAA3.fonction-aire",
+   "etiquettes": [],
+   "ancre": "autoeval.html",
+   "num": null,
+   "page": null
+  },
+  {
+   "id": "6UAA3.q.pente-croissance-graphique",
+   "type": "qcm",
+   "titre": "Le graphique d’une fonction f est donné ; ses zéros sont -2, 1 et 3. Sur quels intervalles la foncti…",
+   "parent": "6UAA3.pente-fonction-aire",
+   "etiquettes": [],
+   "ancre": "autoeval.html",
+   "num": null,
+   "page": null
+  },
+  {
+   "id": "6UAA3.q.pente-derivee-fonction-aire",
+   "type": "qcm",
+   "titre": "Soit A(x) = int₀ˣ √t² + 9 d t. On ne connaît pas de primitive de √t² + 9. Que vaut A'(4) ?",
+   "parent": "6UAA3.pente-fonction-aire",
+   "etiquettes": [],
+   "ancre": "autoeval.html",
+   "num": null,
+   "page": null
+  },
+  {
+   "id": "6UAA3.q.pente-debit-cumul",
+   "type": "qcm",
+   "titre": "V(t) est le volume d’eau (en L) entré dans une citerne depuis 8 h (t en minutes). À t = 30, la tange…",
+   "parent": "6UAA3.pente-fonction-aire",
+   "etiquettes": [],
+   "ancre": "autoeval.html",
+   "num": null,
+   "page": null
+  },
+  {
+   "id": "6UAA3.q.prim-definition",
+   "type": "qcm",
+   "titre": "Soit f une fonction définie sur un intervalle I. Que signifie « F est une primitive de f sur I » ?",
+   "parent": "6UAA3.primitives",
+   "etiquettes": [],
+   "ancre": "autoeval.html",
+   "num": null,
+   "page": null
+  },
+  {
+   "id": "6UAA3.q.prim-langage-courant",
+   "type": "ouverte",
+   "titre": "Dis en une phrase, en langage courant, ce qu’est une primitive de g(x) = cos x. Donne ensuite deux p…",
+   "parent": "6UAA3.primitives",
+   "etiquettes": [],
+   "ancre": "autoeval.html",
+   "num": null,
+   "page": null
+  },
+  {
+   "id": "6UAA3.q.prim-verifier-composee",
+   "type": "qcm",
+   "titre": "Laquelle de ces fonctions est une primitive de f(x) = 2x cos(x²) sur ℝ ?",
+   "parent": "6UAA3.primitives",
+   "etiquettes": [],
+   "ancre": "autoeval.html",
+   "num": null,
+   "page": null
+  },
+  {
+   "id": "6UAA3.q.prim-verifier-produit",
+   "type": "ouverte",
+   "titre": "Vérifie que F(x) = x² e⁻ˣ est une primitive de f(x) = (2x - x²) e⁻ˣ sur ℝ.",
+   "parent": "6UAA3.primitives",
+   "etiquettes": [],
+   "ancre": "autoeval.html",
+   "num": null,
+   "page": null
+  },
+  {
+   "id": "6UAA3.q.prim-condition-initiale",
+   "type": "ouverte",
+   "titre": "Détermine la primitive F de f(x) = 6x² - 2 sur ℝ telle que F(2) = 3.",
+   "parent": "6UAA3.primitives",
+   "etiquettes": [],
+   "ancre": "autoeval.html",
+   "num": null,
+   "page": null
+  },
+  {
+   "id": "6UAA3.q.prim-deux-primitives",
+   "type": "qcm",
+   "titre": "F et G sont deux primitives d’une même fonction f sur ℝ, avec F(0) = 1 et G(0) = 4. Que vaut G(5) - …",
+   "parent": "6UAA3.primitives",
+   "etiquettes": [],
+   "ancre": "autoeval.html",
+   "num": null,
+   "page": null
+  },
+  {
+   "id": "6UAA3.q.calc-polynome",
+   "type": "qcm",
+   "titre": "Que vaut int₁² (3x² + 2x) d x ?",
+   "parent": "6UAA3.calculer-integrale-primitive",
+   "etiquettes": [],
+   "ancre": "autoeval.html",
+   "num": null,
+   "page": null
+  },
+  {
+   "id": "6UAA3.q.calc-procedure-definie",
+   "type": "qcm",
+   "titre": "Un élève écrit : « int₀³ frac1(x - 2)² d x = [-1/x - 2]₀³ = -1 - 1/2 = -3/2 ». Qu’en penses-tu ?",
+   "parent": "6UAA3.calculer-integrale-primitive",
+   "etiquettes": [],
+   "ancre": "autoeval.html",
+   "num": null,
+   "page": null
+  },
+  {
+   "id": "6UAA3.q.calc-procedure-etapes",
+   "type": "ouverte",
+   "titre": "Calcule int₀^π (cos x + 2x) d x en suivant la procédure en trois étapes. Écris ce que tu fais à chaq…",
+   "parent": "6UAA3.calculer-integrale-primitive",
+   "etiquettes": [],
+   "ancre": "autoeval.html",
+   "num": null,
+   "page": null
+  },
+  {
+   "id": "6UAA3.q.calc-interpreter-signe",
+   "type": "ouverte",
+   "titre": "Soit f(x) = x² - 3x, dont le graphique est donné. Calcule int₀⁴ f(x) d x, puis explique le signe du …",
+   "parent": "6UAA3.calculer-integrale-primitive",
+   "etiquettes": [],
+   "ancre": "autoeval.html",
+   "num": null,
+   "page": null
+  },
+  {
+   "id": "6UAA3.q.calc-bassin-debit",
+   "type": "ouverte",
+   "titre": "À 8 h, un bassin contient 500 L. On modélise le débit d’eau (en L/h, positif quand l’eau entre, néga…",
+   "parent": "6UAA3.calculer-integrale-primitive",
+   "etiquettes": [],
+   "ancre": "autoeval.html",
+   "num": null,
+   "page": null
+  },
+  {
+   "id": "6UAA3.q.imm-inverse-carre",
+   "type": "qcm",
+   "titre": "Quelle est une primitive de frac1x² sur ]0 ; +∞[ ?",
+   "parent": "6UAA3.primitives-immediates",
+   "etiquettes": [],
+   "ancre": "autoeval.html",
+   "num": null,
+   "page": null
+  },
+  {
+   "id": "6UAA3.q.imm-ensemble-trigo-ln",
+   "type": "qcm",
+   "titre": "Quel est l’ensemble des primitives de cos x - 1/x sur ]0 ; +∞[ ?",
+   "parent": "6UAA3.primitives-immediates",
+   "etiquettes": [],
+   "ancre": "autoeval.html",
+   "num": null,
+   "page": null
+  },
+  {
+   "id": "6UAA3.q.imm-inverse-racine",
+   "type": "qcm",
+   "titre": "Quelle est une primitive de frac1√x sur ]0 ; +∞[ ?",
+   "parent": "6UAA3.primitives-immediates",
+   "etiquettes": [],
+   "ancre": "autoeval.html",
+   "num": null,
+   "page": null
+  },
+  {
+   "id": "6UAA3.q.imm-decomposer-quotient",
+   "type": "ouverte",
+   "titre": "Détermine les primitives de fracx³ - 2x + 5x sur ]0 ; +∞[.",
+   "parent": "6UAA3.primitives-immediates",
+   "etiquettes": [],
+   "ancre": "autoeval.html",
+   "num": null,
+   "page": null
+  },
+  {
+   "id": "6UAA3.q.imm-deux-intervalles",
+   "type": "qcm",
+   "titre": "On définit F(x) = ln|x| + 1 si x > 0 et F(x) = ln|x| si x < 0. F est-elle une primitive de 1/x sur ℝ…",
+   "parent": "6UAA3.primitives-immediates",
+   "etiquettes": [],
+   "ancre": "autoeval.html",
+   "num": null,
+   "page": null
+  },
+  {
+   "id": "6UAA3.q.comp-reconnaitre-structure",
+   "type": "qcm",
+   "titre": "Laquelle de ces fonctions a la structure k · u'(x) · g(u(x)), avec k constante et g dans la table de…",
+   "parent": "6UAA3.fonctions-composees",
+   "etiquettes": [],
+   "ancre": "autoeval.html",
+   "num": null,
+   "page": null
+  },
+  {
+   "id": "6UAA3.q.comp-exp-affine",
+   "type": "qcm",
+   "titre": "Quelle est une primitive de e^(4x - 1) ?",
+   "parent": "6UAA3.fonctions-composees",
+   "etiquettes": [],
+   "ancre": "autoeval.html",
+   "num": null,
+   "page": null
+  },
+  {
+   "id": "6UAA3.q.comp-sinus-affine",
+   "type": "qcm",
+   "titre": "Quelle est une primitive de sin(x/2) ?",
+   "parent": "6UAA3.fonctions-composees",
+   "etiquettes": [],
+   "ancre": "autoeval.html",
+   "num": null,
+   "page": null
+  },
+  {
+   "id": "6UAA3.q.comp-u-prime-sur-u",
+   "type": "ouverte",
+   "titre": "Détermine une primitive de fracx + 1x² + 2x + 3 sur ℝ (x² + 2x + 3 ne s’annule jamais). Repère d’abo…",
+   "parent": "6UAA3.fonctions-composees",
+   "etiquettes": [],
+   "ancre": "autoeval.html",
+   "num": null,
+   "page": null
+  },
+  {
+   "id": "6UAA3.q.comp-puissance-k",
+   "type": "ouverte",
+   "titre": "Détermine une primitive de (x - 1)(x² - 2x)³. Repère d’abord u, u' et k.",
+   "parent": "6UAA3.fonctions-composees",
+   "etiquettes": [],
+   "ancre": "autoeval.html",
+   "num": null,
+   "page": null
+  },
+  {
+   "id": "6UAA3.q.comp-erreur-diviser",
+   "type": "qcm",
+   "titre": "Un élève écrit : « ∫ e^x² d x = frace^x²2x + c ». Qu’en penses-tu ?",
+   "parent": "6UAA3.fonctions-composees",
+   "etiquettes": [],
+   "ancre": "autoeval.html",
+   "num": null,
+   "page": null
+  },
+  {
+   "id": "6UAA3.q.parties-choisir-ln",
+   "type": "qcm",
+   "titre": "Pour calculer ∫ (x + 2) ln x d x sur ]0 ; +∞[, quelle méthode et quel choix ?",
+   "parent": "6UAA3.integration-parties",
+   "etiquettes": [],
+   "ancre": "autoeval.html",
+   "num": null,
+   "page": null
+  },
+  {
+   "id": "6UAA3.q.parties-affine-exp",
+   "type": "ouverte",
+   "titre": "Détermine ∫ (3 - x) eˣ d x par parties. Indique ton choix de f et g'.",
+   "parent": "6UAA3.integration-parties",
+   "etiquettes": [],
+   "ancre": "autoeval.html",
+   "num": null,
+   "page": null
+  },
+  {
+   "id": "6UAA3.q.parties-puissance-ln",
+   "type": "ouverte",
+   "titre": "Détermine ∫ x³ ln x d x sur ]0 ; +∞[.",
+   "parent": "6UAA3.integration-parties",
+   "etiquettes": [],
+   "ancre": "autoeval.html",
+   "num": null,
+   "page": null
+  },
+  {
+   "id": "6UAA3.q.parties-verifier-exp-moins",
+   "type": "qcm",
+   "titre": "Laquelle de ces fonctions est une primitive de x e⁻ˣ sur ℝ ?",
+   "parent": "6UAA3.integration-parties",
+   "etiquettes": [],
+   "ancre": "autoeval.html",
+   "num": null,
+   "page": null
+  },
+  {
+   "id": "6UAA3.q.choisir-decomposer",
+   "type": "qcm",
+   "titre": "Quelle méthode faut-il utiliser pour trouver une primitive de fracx² + 1x² sur ]0 ; +∞[ ?",
+   "parent": "6UAA3.choisir-methode",
+   "etiquettes": [],
+   "ancre": "autoeval.html",
+   "num": null,
+   "page": null
+  },
+  {
+   "id": "6UAA3.q.choisir-composee-sin",
+   "type": "qcm",
+   "titre": "Quelle méthode faut-il utiliser pour trouver une primitive de x sin(x²) ?",
+   "parent": "6UAA3.choisir-methode",
+   "etiquettes": [],
+   "ancre": "autoeval.html",
+   "num": null,
+   "page": null
+  },
+  {
+   "id": "6UAA3.q.choisir-cinq-fonctions",
+   "type": "ouverte",
+   "titre": "Sans calculer, indique la méthode pour trouver une primitive de chaque fonction. Pour une composée, …",
+   "parent": "6UAA3.choisir-methode",
+   "etiquettes": [],
+   "ancre": "autoeval.html",
+   "num": null,
+   "page": null
+  },
+  {
+   "id": "6UAA3.q.int-composee-exp",
+   "type": "qcm",
+   "titre": "Que vaut int₀^(π/2) cos x · e^(sin x) d x ?",
+   "parent": "6UAA3.calculer-integrales",
+   "etiquettes": [],
+   "ancre": "autoeval.html",
+   "num": null,
+   "page": null
+  },
+  {
+   "id": "6UAA3.q.int-parties-trigo",
+   "type": "ouverte",
+   "titre": "Calcule int₀^π (x + 1) cos x d x.",
+   "parent": "6UAA3.calculer-integrales",
+   "etiquettes": [],
+   "ancre": "autoeval.html",
+   "num": null,
+   "page": null
+  },
+  {
+   "id": "6UAA3.q.int-ruisseau-crue",
+   "type": "ouverte",
+   "titre": "Après une averse, on modélise le débit supplémentaire d’un ruisseau (en m³/h, au-dessus de son débit…",
+   "parent": "6UAA3.calculer-integrales",
+   "etiquettes": [],
+   "ancre": "autoeval.html",
+   "num": null,
+   "page": null
+  },
+  {
+   "id": "6UAA3.q.aire-integrale-ou-aire",
+   "type": "qcm",
+   "titre": "Sur le graphique, la partie au-dessus de l’axe a une aire de 5 u.a., la partie sous l’axe une aire d…",
+   "parent": "6UAA3.aire-surface-plane",
+   "etiquettes": [],
+   "ancre": "autoeval.html",
+   "num": null,
+   "page": null
+  },
+  {
+   "id": "6UAA3.q.aire-decouper-zeros",
+   "type": "ouverte",
+   "titre": "Soit f(x) = x² - x - 2 sur [0 ; 3], dont le graphique est donné. Calcule l’aire de la surface compri…",
+   "parent": "6UAA3.aire-surface-plane",
+   "etiquettes": [],
+   "ancre": "autoeval.html",
+   "num": null,
+   "page": null
+  },
+  {
+   "id": "6UAA3.q.aire-unite-cm2",
+   "type": "qcm",
+   "titre": "Dans un repère, une unité vaut 2 cm sur l’axe des abscisses et 5 mm sur l’axe des ordonnées. Une sur…",
+   "parent": "6UAA3.aire-surface-plane",
+   "etiquettes": [],
+   "ancre": "autoeval.html",
+   "num": null,
+   "page": null
+  },
+  {
+   "id": "6UAA3.q.aire-encadrer-rectangles",
+   "type": "qcm",
+   "titre": "Sur le site, on approche l’aire sous le graphique de f(x) = e^(x/2) sur [0 ; 2] par 10 rectangles. O…",
+   "parent": "6UAA3.aire-surface-plane",
+   "etiquettes": [],
+   "ancre": "autoeval.html",
+   "num": null,
+   "page": null
+  },
+  {
+   "id": "6UAA3.q.courbes-ecrire-integrale",
+   "type": "qcm",
+   "titre": "Le graphique montre f(x) = 2x + 3, g(x) = x² et la zone hachurée comprise entre eux ; ils se coupent…",
+   "parent": "6UAA3.aire-entre-courbes",
+   "etiquettes": [],
+   "ancre": "autoeval.html",
+   "num": null,
+   "page": null
+  },
+  {
+   "id": "6UAA3.q.courbes-calculer-droite-parabole",
+   "type": "ouverte",
+   "titre": "Soit f(x) = 2x + 3 et g(x) = x², dont les graphiques sont donnés. Calcule l’aire de la zone comprise…",
+   "parent": "6UAA3.aire-entre-courbes",
+   "etiquettes": [],
+   "ancre": "autoeval.html",
+   "num": null,
+   "page": null
+  },
+  {
+   "id": "6UAA3.q.courbes-se-croisent",
+   "type": "ouverte",
+   "titre": "Le graphique montre f(x) = x³, g(x) = 4x et la zone comprise entre eux sur [0 ; 3] ; les graphiques …",
+   "parent": "6UAA3.aire-entre-courbes",
+   "etiquettes": [],
+   "ancre": "autoeval.html",
+   "num": null,
+   "page": null
+  },
+  {
+   "id": "6UAA3.q.courbes-sous-axe",
+   "type": "qcm",
+   "titre": "Le graphique montre f(x) = -1, g(x) = x² - 5 et la zone comprise entre eux sur [-2 ; 2]. La zone est…",
+   "parent": "6UAA3.aire-entre-courbes",
+   "etiquettes": [],
+   "ancre": "autoeval.html",
+   "num": null,
+   "page": null
+  },
+  {
+   "id": "6UAA3.q.vol-sens-section",
+   "type": "qcm",
+   "titre": "Dans la formule V = π intₐᵇ f(x)² d x, que représente le nombre π f(x)² ?",
+   "parent": "6UAA3.volume-solide-revolution",
+   "etiquettes": [],
+   "ancre": "autoeval.html",
+   "num": null,
+   "page": null
+  },
+  {
+   "id": "6UAA3.q.vol-cylindres-tronc",
+   "type": "ouverte",
+   "titre": "Le segment f(x) = 1 + x/2, pour 0 ≤ x ≤ 2, tourne autour de l’axe des abscisses : il engendre un tro…",
+   "parent": "6UAA3.volume-solide-revolution",
+   "etiquettes": [],
+   "ancre": "autoeval.html",
+   "num": null,
+   "page": null
+  },
+  {
+   "id": "6UAA3.q.vol-inverse",
+   "type": "qcm",
+   "titre": "La surface sous le graphique de f(x) = 1/x, sur [1 ; 4], tourne autour de l’axe des abscisses. Quel …",
+   "parent": "6UAA3.volume-solide-revolution",
+   "etiquettes": [],
+   "ancre": "autoeval.html",
+   "num": null,
+   "page": null
+  },
+  {
+   "id": "6UAA3.q.vol-exponentielle",
+   "type": "ouverte",
+   "titre": "Calcule le volume du solide engendré par la rotation autour de l’axe des abscisses de la surface sou…",
+   "parent": "6UAA3.volume-solide-revolution",
+   "etiquettes": [],
+   "ancre": "autoeval.html",
+   "num": null,
+   "page": null
+  },
+  {
+   "id": "6UAA3.q.pb-tonneau",
+   "type": "ouverte",
+   "titre": "On modélise un tonneau par le solide engendré par la rotation autour de l’axe des abscisses du graph…",
+   "parent": "6UAA3.problemes",
+   "etiquettes": [],
+   "ancre": "autoeval.html",
+   "num": null,
+   "page": null
+  },
+  {
+   "id": "6UAA3.q.pb-reservoir-deux-debits",
+   "type": "ouverte",
+   "titre": "Un réservoir reçoit de l’eau au débit e(t) = 4 + t et en perd au débit s(t) = fract²2 + 2 (en m³/h, …",
+   "parent": "6UAA3.problemes",
+   "etiquettes": [],
+   "ancre": "autoeval.html",
+   "num": null,
+   "page": null
   }
  ],
  "retires": []
