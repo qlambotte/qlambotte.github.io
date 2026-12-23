@@ -1,15 +1,16 @@
 /* eleve.js — page élève, face prof (étape 3 du suivi des élèves) : logique pure, sans réseau, ni stockage, ni chiffrement.
-   Réunit, pour un élève (par son id) : les relevés de classe (js/suivi.js), les résultats d'interros (js/report.js) et la matière
+   Réunit, pour un élève (par son id) : les relevés de classe (js/suivi.js), les résultats d'interros (js/report.js), les tickets de
+   sortie de l'autonomie (js/ticket.js) et la matière
    cochée ✓ dans le journal (js/ev.js, js/journal.js). Deux champs s'ajoutent aux relevés, dans eleves/suivi/AAAA-MM.json :
    - « cab » dans la valeur d'une note disciplinaire : jour où elle a été recopiée dans Cabanga ;
    - « r » d'un élève absent : true = matière de ce cours rattrapée. */
 (function (racine, fabrique) {
   var n = typeof require === "function", P = n ? null : racine.Pilotage;
   var m = fabrique(n ? require("./outils.js") : P.outils, n ? require("./suivi.js") : racine.TypwebSuivi, n ? require("./report.js") : racine.TypwebReport,
-                   n ? require("./ev.js") : P.ev, n ? require("./journal.js") : P.journal);
+                   n ? require("./ev.js") : P.ev, n ? require("./journal.js") : P.journal, n ? require("./ticket.js") : racine.TypwebTicket);
   if (typeof module === "object" && module.exports) module.exports = m;
   else racine.TypwebEleve = m;
-})(typeof window !== "undefined" ? window : globalThis, function (O, V, R, Ev, J) {
+})(typeof window !== "undefined" ? window : globalThis, function (O, V, R, Ev, J, T) {
   "use strict";
 
   /* ---------- période ---------- */
@@ -92,6 +93,18 @@
     return Object.keys(par).sort().map(function (u) { return { uaa: u, objectifs: par[u] }; });
   }
 
+  /* ---------- autonomie : tickets de sortie (js/ticket.js) ---------- */
+  // tickets : du plus récent au plus ancien ({ jour, v }) → phrases du dernier état ; null s'il n'y en a pas.
+  // Autoévaluations de la section où l'élève est arrivé, dans l'ordre des cours : « 3/4 puis 2/4 ».
+  function autonomie(tickets) {
+    var d = tickets[0];
+    if (!d) return null;
+    var meme = tickets.filter(function (x) { return d.v.s && x.v.s && x.v.uaa === d.v.uaa && x.v.s.num === d.v.s.num; });
+    var ae = meme.map(function (x) { return x.v.ae; }).filter(function (a) { return typeof a === "number"; }).reverse().map(T.texteAe).join(" puis ");
+    return { jour: d.jour, uaa: d.v.uaa, ch: d.v.ch, section: T.texteSection(d.v.s), fini: T.texteFini(d.v.fini), ae: ae || (d.v.ae === "non" ? "pas faite" : "—"),
+             cours: meme.length, bloque: d.v.bt || (d.v.b ? null : ""), nonSignes: tickets.filter(function (x) { return !x.v.sig; }).length };
+  }
+
   /* ---------- Cabanga ---------- */
   // Texte copié ; à adapter ici quand un exemple réel de ligne sera connu (la date et l'heure ne sont pas copiées).
   function ligneCabanga(n) { return V.ligneNote(n); }
@@ -107,5 +120,5 @@
   }
 
   return { debutAnnee: debutAnnee, moisEntre: moisEntre, seances: seances, bilan: bilan, qcmClasse: qcmClasse, pourcent: pourcent, absences: absences,
-           matiere: matiere, uaasDuJour: uaasDuJour, interros: interros, remediation: remediation, ligneCabanga: ligneCabanga, recopier: recopier };
+           matiere: matiere, uaasDuJour: uaasDuJour, interros: interros, remediation: remediation, autonomie: autonomie, ligneCabanga: ligneCabanga, recopier: recopier };
 });

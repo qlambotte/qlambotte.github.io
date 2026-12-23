@@ -1,8 +1,8 @@
 /* sw.js — service worker de la page de pilotage : la page, sa configuration et les fichiers des cours
    déjà consultés (index.json, classe.json, prof.js…) restent utilisables sans réseau.
    Stratégie : réseau d'abord (délai 4 s s'il existe une copie), sinon la dernière copie. Même domaine uniquement. */
-var VERSION = "pilotage-v14";
-var COQUILLE = ["./", "index.html", "scan.html", "plan.html", "js/plan-logique.js", "js/plan.js", "eleves.html", "js/coffre.js", "js/eleves.js", "js/eleves-ui.js", "js/ouverture.js", "suivi.html", "js/suivi.js", "js/suivi-ui.js", "interros.html", "js/report.js", "js/vue-interro.js", "eleve.html", "js/eleve.js", "js/eleve-ui.js", "js/interros-ui.js", "js/pdfjs.min.js", "js/pdfjs.worker.min.js", "pilotage.css", "config.json", "sw.js",
+var VERSION = "pilotage-v15";
+var COQUILLE = ["./", "index.html", "scan.html", "plan.html", "js/plan-logique.js", "js/plan.js", "eleves.html", "js/coffre.js", "js/eleves.js", "js/eleves-ui.js", "js/ouverture.js", "suivi.html", "js/suivi.js", "js/suivi-ui.js", "interros.html", "js/report.js", "js/vue-interro.js", "tickets.html", "js/ticket.js", "js/tickets-ui.js", "eleve.html", "js/eleve.js", "js/eleve-ui.js", "js/interros-ui.js", "js/pdfjs.min.js", "js/pdfjs.worker.min.js", "pilotage.css", "config.json", "sw.js",
   "js/lecteur-aruco.js", "js/qr-code.js", "js/qr-votes.js",
   "js/outils.js", "js/config.js", "js/interros.js", "js/horaire.js", "js/jour.js", "js/ev.js", "js/indexcours.js", "js/tirage.js", "js/journal.js",
   "js/etat.js", "js/donnees.js", "js/sync.js", "js/synchro-ui.js", "js/theme.js", "js/cle-ui.js", "js/reglages.js", "js/app.js"];

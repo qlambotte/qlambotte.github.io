@@ -7,6 +7,7 @@
    - chaque ligne rend une valeur ET les raisons de douter : une valeur sans doute n'est jamais devinée ;
    - grouper(pages, …) : le scan d'une classe (feuille, copie, feuille, copie…) → un groupe par élève ;
    - total, competences, objectifs : calculs sur les valeurs ({ idLigne: valeur }).
+   Les tickets de sortie (js/ticket.js, marques 42 à 45, plusieurs par page) emploient la même lecture : reperer, lireCodes, lireCase, jugerLigne.
    Fonctionne dans le navigateur (window.TypwebReport) et sous Node (tests).
    ============================================================ */
 (function (racine, fabrique) {
@@ -80,16 +81,21 @@
   }
   function centile(v, p) { v.sort(function (a, b) { return a - b; }); return v[Math.min(v.length - 1, Math.floor(p * v.length))]; }
 
-  function lireCode(g, code, y0, seuil) {
-    var bits = [], faible = 0;
-    for (var i = 0; i < 68; i++) {
+  function lireCode(g, code, y0, seuil, decode) {
+    var bits = [], faible = 0, nb = code.bits || 68;
+    for (var i = 0; i < nb; i++) {
       var cx = code.x + (i % code.colonnes + 0.5) * code.pas, cy = y0 + (Math.floor(i / code.colonnes) + 0.5) * code.pas, s = 0, n = 0;
       for (var a = -2; a <= 2; a++) for (var b = -2; b <= 2; b++) { s += g(cx + a * code.pas * 0.13, cy + b * code.pas * 0.13); n++; }
       s /= n;
       if (Math.abs(s - seuil) < 12) faible++;
       bits.push(s < seuil ? 1 : 0);
     }
-    return faible > 6 ? null : decoder(bits);
+    return faible > 6 ? null : (decode || decoder)(bits);
+  }
+  // Code imprimé deux fois : un seul lisible suffit ; deux lectures différentes → null.
+  function lireCodes(g, code, seuil, decode) {
+    var c = code.y.map(function (y) { return lireCode(g, code, y, seuil, decode); });
+    return c[0] && c[1] && JSON.stringify(c[0]) !== JSON.stringify(c[1]) ? null : c[0] || c[1];
   }
 
   // Décalage local (mm) qui remet le contour imprimé de la case sur le trait : papier gondolé, scan un peu étiré.
@@ -140,7 +146,11 @@
   }
 
   function lireLigne(g, l, cote, noir) {
-    var cases = l.cases.map(function (c) { return lireCase(g, c, cote, noir); }), coches = [], doutes = [];
+    return jugerLigne(l.cases, l.cases.map(function (c) { return lireCase(g, c, cote, noir); }));
+  }
+  // Ligne à une seule croix : defs = [{ v }], cases = lectures de lireCase, dans le même ordre.
+  function jugerLigne(defs, cases) {
+    var coches = [], doutes = [];
     cases.forEach(function (c, i) { if (c.etat === "croix") coches.push(i); });
     var noircies = cases.filter(function (c) { return c.etat === "noircie"; }).length;
     if (cases.some(function (c) { return !c.trouvee; })) doutes.push("case mal repérée");
@@ -148,38 +158,46 @@
     if (!coches.length) doutes.push(noircies ? "case noircie, pas de croix" : "aucune croix");
     else if (noircies) doutes.push("case annulée");
     if (cases.some(function (c) { return c.trouvee && c.etat === "doute"; })) doutes.push("marque peu nette");
-    return { valeur: coches.length === 1 ? l.cases[coches[0]].v : null, doutes: doutes, cases: cases };
+    return { valeur: coches.length === 1 ? defs[coches[0]].v : null, doutes: doutes, cases: cases };
   }
 
-  // Une page du scan → { genre: "copie" } | { genre: "suspecte", raison } | { genre: "feuille", code, lignes, coins, sens }
-  function analyser(gris, L, H, modele, detecteur) {
-    var dets = detecteur.detecter(gris, L, H), par = {}, src = [], dst = [], noir = 0, vus = 0, taille = 0;
-    modele.marques.forEach(function (m) {
-      var d = dets.filter(function (x) { return x.id === m.id; }).sort(function (a, b) { return b.taille - a.taille; })[0];
+  // Marques vues (par : { id: détection }) → { raison } ou { g : lecteur en mm, T : mm → pixels, noir, seuil, ppmm, marques }
+  function reperer(gris, L, H, marques, par) {
+    var src = [], dst = [], noir = 0, blanc = 0, vus = 0, taille = 0, n = 0;
+    marques.forEach(function (m) {
+      var d = par[m.id];
       if (!d) return;
-      par[m.id] = d; vus++; taille += d.taille;
+      vus++; taille += d.taille;
       [[0, 0], [1, 0], [1, 1], [0, 1]].forEach(function (k, i) { src.push({ x: m.x + k[0] * m.cote, y: m.y + k[1] * m.cote }); dst.push(d.coins[i]); });
     });
-    // une copie n'a aucune de ces marques ; un dessin d'élève peut en imiter une petite, jamais deux
-    if (!vus || (vus === 1 && taille < 0.03 * Math.min(L, H))) return { genre: "copie" };
-    if (vus < 3) return { genre: "suspecte", raison: "feuille de report mal scannée ? " + vus + " marque(s) sur 4" };
-    var T = homographie(src, dst, L, H), ecart = 0;
+    if (vus < 3) return { raison: vus + " marque(s) sur 4" };
+    var T = homographie(src, dst, L, H), ecart = 0, ppmm = taille / vus / marques[0].cote;
     if (T) src.forEach(function (p, i) { var q = T(p.x, p.y); ecart = Math.max(ecart, Math.hypot(q.x - dst[i].x, q.y - dst[i].y)); });
-    var ppmm = taille / vus / modele.marques[0].cote;
-    if (!T || ecart > 2 * ppmm) return { genre: "suspecte", raison: "les marques de la feuille ne sont pas alignées" };
-    var g = lecteur(gris, L, H, T), n = 0, blanc = 0;
-    modele.marques.forEach(function (m) {
+    if (!T || ecart > 2 * ppmm) return { raison: "marques non alignées" };
+    var g = lecteur(gris, L, H, T);
+    marques.forEach(function (m) {
       if (!par[m.id]) return;
       var c = m.cote / 6;
       for (var k = 0; k < 6; k++) { noir += g(m.x + (k + 0.5) * c, m.y + 0.5 * c) + g(m.x + 0.5 * c, m.y + (k + 0.5) * c); blanc += g(m.x + (k + 0.5) * c, m.y + m.cote + 1.5) + g(m.x + m.cote + 1.5, m.y + (k + 0.5) * c); n += 2; }
     });
-    noir /= n; blanc /= n;
-    var codes = modele.code.y.map(function (y) { return lireCode(g, modele.code, y, (noir + blanc) / 2); }), code = codes[0] || codes[1];
-    if (codes[0] && codes[1] && JSON.stringify(codes[0]) !== JSON.stringify(codes[1])) code = null;
-    var lignes = {};
-    modele.lignes.forEach(function (l) { lignes[l.id] = lireLigne(g, l, modele.case, noir); });
+    return { g: g, T: T, noir: noir / n, seuil: (noir + blanc) / n / 2, ppmm: ppmm, marques: vus };
+  }
+
+  // Une page du scan → { genre: "copie" } | { genre: "suspecte", raison } | { genre: "feuille", code, lignes, coins, sens }
+  function analyser(gris, L, H, modele, detecteur) {
+    var dets = detecteur.detecter(gris, L, H), par = {}, vus = 0, taille = 0;
+    modele.marques.forEach(function (m) {
+      var d = dets.filter(function (x) { return x.id === m.id; }).sort(function (a, b) { return b.taille - a.taille; })[0];
+      if (d) { par[m.id] = d; vus++; taille += d.taille; }
+    });
+    // une copie n'a aucune de ces marques ; un dessin d'élève peut en imiter une petite, jamais deux
+    if (!vus || (vus === 1 && taille < 0.03 * Math.min(L, H))) return { genre: "copie" };
+    var r = reperer(gris, L, H, modele.marques, par), lignes = {};
+    if (r.raison) return { genre: "suspecte", raison: vus < 3 ? "feuille de report mal scannée ? " + r.raison : "les marques de la feuille ne sont pas alignées" };
+    var code = lireCodes(r.g, modele.code, r.seuil), T = r.T;
+    modele.lignes.forEach(function (l) { lignes[l.id] = lireLigne(r.g, l, modele.case, r.noir); });
     var haut = T(105, 0), bas = T(105, 297), angle = Math.atan2(haut.x - bas.x, bas.y - haut.y) * 180 / Math.PI;
-    return { genre: "feuille", code: code, lignes: lignes, versPixels: T, sens: ((Math.round(angle / 90) * 90) + 360) % 360, ppmm: ppmm, marques: vus };
+    return { genre: "feuille", code: code, lignes: lignes, versPixels: T, sens: ((Math.round(angle / 90) * 90) + 360) % 360, ppmm: r.ppmm, marques: r.marques };
   }
 
   /* ---------- du scan aux élèves ---------- */
@@ -291,6 +309,7 @@
   }
 
   return { FORMAT_MODELE: FORMAT_MODELE, SEUIL_ACQUIS: SEUIL_ACQUIS, hash16: hash16, hashNom: hashNom, hashClasse: hashClasse, crc16: crc16, decoder: decoder,
+           reperer: reperer, lireCodes: lireCodes, lireCase: lireCase, jugerLigne: jugerLigne,
            analyser: analyser, identifier: identifier, grouper: grouper, pageCopie: pageCopie, points: points, manque: manque, valide: valide,
            total: total, competences: competences, objectifs: objectifs, fr: fr, lirePaquet: lirePaquet };
 });

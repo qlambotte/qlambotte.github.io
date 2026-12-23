@@ -1,5 +1,5 @@
 /* vue-interro.js — montrer l'énoncé d'une question (découpé dans le PDF de l'interro) et la copie scannée d'un élève.
-   Commun à la page Interros et à la page élève. Classes CSS attendues dans la page : in-msg, in-ligne.
+   Commun à la page Interros et à la page élève ; la lecture d'un PDF scanné sert aussi à la page Tickets. Classes CSS attendues dans la page : in-msg, in-ligne.
    TypwebInterroVue.creer({ lire }) ; lire(chemin) → { objet } (fichier déchiffré, objet = null s'il n'existe pas). */
 (function () {
   "use strict";
@@ -32,6 +32,26 @@
     for (var i = 0; i < im.data.length; i += 4) if (im.data[i] < 160) bas = (i / 4 / L) | 0;    // blanc du bas retiré
     var r = el("canvas"); r.width = L; r.height = Math.min(H, bas + Math.round(3 * k)); r.getContext("2d").putImageData(im, 0, 0);
     return r;
+  }
+
+  /* ---------- pages scannées (Interros, Tickets) ---------- */
+  var FLOU = 0.5;
+  function gris(cv) { return window.LecteurAruco.versGris(cv.getContext("2d", { willReadFrequently: true }).getImageData(0, 0, cv.width, cv.height).data, cv.width, cv.height); }
+  function blanche(g, L, H) {                // page sans écriture (verso) : presque aucun point nettement plus sombre que le papier
+    var h = new Uint32Array(256), n = 0, i, x, y, a = Math.round(L * 0.04), b = Math.round(H * 0.04);
+    for (y = b; y < H - b; y += 2) for (x = a; x < L - a; x += 2) { h[g[y * L + x]]++; n++; }
+    for (var s = 0, p = 255; p > 0 && s < n * 0.4; p--) s += h[p];
+    for (var e = 0, k = 0; k < p - 45; k++) e += h[k];
+    return e < n * 0.0003;
+  }
+  function image(cv, largeur) {              // niveaux de gris, réduite, WebP (JPEG si le navigateur ne sait pas) → adresse data:
+    var k = Math.min(1, largeur / Math.min(cv.width, cv.height)), r = el("canvas"); r.width = Math.round(cv.width * k); r.height = Math.round(cv.height * k);
+    var x = r.getContext("2d", { alpha: false }); x.imageSmoothingQuality = "high"; x.drawImage(cv, 0, 0, r.width, r.height);
+    var d = x.getImageData(0, 0, r.width, r.height), o = d.data;
+    for (var i = 0; i < o.length; i += 4) o[i] = o[i + 1] = o[i + 2] = (o[i] * 77 + o[i + 1] * 150 + o[i + 2] * 29) >> 8;
+    x.putImageData(d, 0, 0);
+    var u = r.toDataURL("image/webp", FLOU);
+    return u.indexOf("data:image/webp") === 0 ? u : r.toDataURL("image/jpeg", FLOU);
   }
 
   function creer(o) {
@@ -88,5 +108,5 @@
     return { voirEnonce: voirEnonce, voirCopie: voirCopie, lireCopie: lireCopie,
              oublierEnonces: function () { enonces = {}; }, oublierCopie: function (id) { delete copies[id]; } };
   }
-  window.TypwebInterroVue = { creer: creer, ouvrirPdf: ouvrirPdf, rendrePage: rendrePage };
+  window.TypwebInterroVue = { creer: creer, ouvrirPdf: ouvrirPdf, rendrePage: rendrePage, gris: gris, blanche: blanche, image: image };
 })();

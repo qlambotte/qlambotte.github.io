@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="color-scheme" content="light dark">
+<title>Tickets de sortie · Pilotage</title>
+<script src="js/theme.js"></script>
+<link rel="stylesheet" href="pilotage.css">
+<style>
+  /* Tickets de sortie : lus et chiffrés sur l'appareil ; rien n'est envoyé avant « Enregistrer ». Mêmes classes que interros.html. */
+  .in-band { grid-template-columns: auto minmax(0, 1fr) auto; gap: 18px; }
+  .in-band h1 { font: 600 22px var(--serif); }
+  .in-pastille { display: inline-block; padding: 3px 10px; border-radius: 999px; font: 600 13px var(--sans); background: var(--band-voile); color: var(--sur-band); }
+  .in-page { max-width: 1180px; margin: 0 auto; padding: 18px 22px 40px; display: grid; gap: 18px; }
+  .in-page > .carte { padding: 18px 20px; }
+  .in-page h2 { font: 600 19px var(--serif); margin-bottom: 6px; }
+  .in-page h3 { font: 600 15px var(--sans); margin: 14px 0 6px; }
+  .in-page p { margin: 6px 0; }
+  .in-page select, .in-page input[type=password] { font: 15px var(--sans); padding: 8px 10px; border-radius: 12px; border: 1.5px solid var(--ligne); background: var(--carte); color: var(--texte); max-width: 100%; }
+  .in-ligne { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 8px 0; }
+  .in-msg { min-height: 1.3em; font-size: 14px; color: var(--doux); margin-top: 8px; }
+  .in-msg.err { color: var(--cuf); font-weight: 600; }
+  .in-msg.ok { color: var(--olf); font-weight: 600; }
+  .in-defile { overflow-x: auto; }
+  table.in-tab { width: 100%; border-collapse: collapse; font-size: 14px; margin-top: 8px; }
+  table.in-tab th, table.in-tab td { text-align: left; padding: 7px 8px; border-top: 1px solid var(--ligne); vertical-align: middle; }
+  table.in-tab th { color: var(--doux); font-weight: 600; font-size: 13px; }
+  table.in-tab td.n, table.in-tab th.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  table.in-tab tr.clic { cursor: pointer; }
+  table.in-tab tr.clic:hover, table.in-tab tr.vue { background: var(--q); }
+  table.in-tab canvas { display: block; width: 260px; max-width: 100%; background: #fff; border-radius: 6px; margin-bottom: 4px; }
+  .in-etat { display: inline-block; padding: 2px 9px; border-radius: 999px; font: 600 12.5px var(--sans); background: var(--olt); color: var(--olf); white-space: nowrap; }
+  .in-etat.non { background: var(--cut); color: var(--cuf); }
+  .in-etat.nul { background: var(--teinte); color: var(--teinte-texte); }
+  .in-doute { background: var(--q); border-radius: 18px; padding: 14px 16px; margin: 10px 0; }
+  .in-doute canvas { display: block; max-width: 100%; background: #fff; border-radius: 10px; margin: 8px 0; }
+  .in-choix { display: flex; flex-wrap: wrap; gap: 8px; }
+  .in-choix .btn { min-width: 46px; justify-content: center; }
+  .in-detail { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: 20px; align-items: start; }
+  .in-vue { background: var(--q); border-radius: 18px; padding: 12px; min-height: 160px; position: sticky; top: 12px; }
+  .in-vue img, .in-vue canvas { display: block; max-width: 100%; margin: 8px auto; background: #fff; border-radius: 8px; }
+  .in-obj { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0; }
+  .in-nom { background: none; border: 0; padding: 0; font: inherit; color: inherit; text-align: left; cursor: pointer; text-decoration: underline; text-decoration-color: var(--ligne); text-underline-offset: 3px; }
+  @media (max-width: 900px) { .in-detail { grid-template-columns: 1fr; } .in-vue { position: static; } .in-page { padding: 14px; } .in-band { margin: 10px 10px 0; } }
+  .in-page input[type=text], .in-page input[type=date] { font: 15px var(--sans); padding: 8px 10px; border-radius: 12px; border: 1.5px solid var(--ligne); background: var(--carte); color: var(--texte); max-width: 100%; }
+  .in-page select { max-width: 100%; }
+  .tk-form { display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr); min-width: 0; } .in-detail > * { min-width: 0; } .tk-form label { display: flex; gap: 10px; align-items: center; min-height: 36px; } .tk-form .haut { display: grid; gap: 4px; align-items: start; grid-template-columns: minmax(0, 1fr); }
+  .tk-form input[type=checkbox] { width: 22px; height: 22px; }
+  .in-choix .btn[aria-pressed=true] { background: var(--teinte); color: var(--teinte-texte); outline: 2px solid var(--teinte-texte); }
+</style>
+</head>
+<body>
+<header class="band in-band">
+  <a class="btn t" href="index.html">← Pilotage</a>
+  <div><p class="clair">Pilotage · chiffré dans le dépôt privé</p><h1>Tickets de sortie</h1></div>
+  <span class="in-pastille" id="etat-coffre" role="status">Verrouillé</span>
+</header>
+<main class="in-page" id="page"></main>
+<script>window.typwebSync = window.typwebSync || {};   /* pas de synchronisation automatique du journal sur cette page */</script>
+<script src="js/sync.js"></script>
+<script src="js/coffre.js"></script>
+<script src="js/eleves.js"></script>
+<script src="js/ouverture.js"></script>
+<script src="js/outils.js"></script>
+<script src="js/config.js"></script>
+<script src="js/donnees.js"></script>
+<script src="js/lecteur-aruco.js"></script>
+<script src="js/report.js"></script>
+<script src="js/ticket.js"></script>
+<script src="js/suivi.js"></script>
+<script src="js/vue-interro.js"></script>
+<script src="js/tickets-ui.js"></script>
+</body>
+</html>

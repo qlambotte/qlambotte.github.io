@@ -10,11 +10,11 @@
 (function () {
   "use strict";
   var K = window.TypwebCoffre, E = window.TypwebEleves, R = window.TypwebReport, IV = window.TypwebInterroVue;
-  var INDEX = "eleves/interros.json", DPI = 200, LARGEUR_COPIE = 1240, FLOU = 0.5;
+  var INDEX = "eleves/interros.json", DPI = 200, LARGEUR_COPIE = 1240;
   var S = null;
   try { S = window.TypwebSync.creer({}); } catch (e) { S = null; }
   var etat = { session: null, classes: null, index: null, interro: null, classe: null, scan: null, eleve: null };
-  var vues = IV.creer({ lire: lire }), ouvrirPdf = IV.ouvrirPdf, rendrePage = IV.rendrePage, detecteur = window.LecteurAruco.creer({});
+  var vues = IV.creer({ lire: lire }), ouvrirPdf = IV.ouvrirPdf, rendrePage = IV.rendrePage, gris = IV.gris, blanche = IV.blanche, image = IV.image, detecteur = window.LecteurAruco.creer({});
 
   /* ---------- petits outils ---------- */
   function $(id) { return document.getElementById(id); }
@@ -104,6 +104,7 @@
       });
       c.appendChild(t);
     }
+    var lt = el("a", "btn discret", "Tickets de sortie de l'autonomie →"); lt.id = "ouvrir-tickets"; lt.href = "tickets.html"; c.appendChild(lt);
     c.appendChild(el("h3", "", "Ajouter une interro"));
     c.appendChild(el("p", "doux", "Le fichier « ….paquet.json » produit avec les feuilles de report (commun/feuilles-report/generer.py) : structure, position des cases, énoncés A et B."));
     var f = fichier(".json,application/json", false, "fichier-paquet", function (fs) { ajouter(fs[0], m); });
@@ -247,23 +248,6 @@
     var r = el("canvas"), d = sens % 180 !== 0; r.width = d ? cv.height : cv.width; r.height = d ? cv.width : cv.height;
     var x = r.getContext("2d", { willReadFrequently: true, alpha: false }); x.translate(r.width / 2, r.height / 2); x.rotate(-sens * Math.PI / 180); x.drawImage(cv, -cv.width / 2, -cv.height / 2);
     return r;
-  }
-  function gris(cv) { return window.LecteurAruco.versGris(cv.getContext("2d", { willReadFrequently: true }).getImageData(0, 0, cv.width, cv.height).data, cv.width, cv.height); }
-  function blanche(g, L, H) {                // page sans écriture (verso) : presque aucun point nettement plus sombre que le papier
-    var h = new Uint32Array(256), n = 0, i, x, y, a = Math.round(L * 0.04), b = Math.round(H * 0.04);
-    for (y = b; y < H - b; y += 2) for (x = a; x < L - a; x += 2) { h[g[y * L + x]]++; n++; }
-    for (var s = 0, p = 255; p > 0 && s < n * 0.4; p--) s += h[p];
-    for (var e = 0, k = 0; k < p - 45; k++) e += h[k];
-    return e < n * 0.0003;
-  }
-  function image(cv, largeur) {              // niveaux de gris, réduite, WebP (JPEG si le navigateur ne sait pas) → adresse data:
-    var k = Math.min(1, largeur / Math.min(cv.width, cv.height)), r = el("canvas"); r.width = Math.round(cv.width * k); r.height = Math.round(cv.height * k);
-    var x = r.getContext("2d", { alpha: false }); x.imageSmoothingQuality = "high"; x.drawImage(cv, 0, 0, r.width, r.height);
-    var d = x.getImageData(0, 0, r.width, r.height), o = d.data;
-    for (var i = 0; i < o.length; i += 4) o[i] = o[i + 1] = o[i + 2] = (o[i] * 77 + o[i + 1] * 150 + o[i + 2] * 29) >> 8;
-    x.putImageData(d, 0, 0);
-    var u = r.toDataURL("image/webp", FLOU);
-    return u.indexOf("data:image/webp") === 0 ? u : r.toDataURL("image/jpeg", FLOU);
   }
   async function importer(fs) {
     vider($("page"));

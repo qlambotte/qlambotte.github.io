@@ -1,14 +1,14 @@
 /* eleve-ui.js — page élève, face prof (eleve.html), étape 3 du suivi des élèves. Logique pure : js/eleve.js.
    Adresse : #<classe> (tableau de la classe), #<classe>/<id élève> (synthèse), #<classe>/<id élève>/<id interro> (détail). Jamais de nom.
-   - Lit : eleves/classes.json, eleves/suivi/AAAA-MM.json (année scolaire), eleves/interros*.json, et le journal (✓) du dépôt et de l'appareil.
+   - Lit : eleves/classes.json, eleves/suivi/AAAA-MM.json (année scolaire), eleves/interros*.json, eleves/tickets/ (image à la demande), et le journal (✓) du dépôt et de l'appareil.
      Les saisies de la page Suivi encore en attente sur cet appareil sont ajoutées à l'affichage.
    - Écrit seulement, dans le fichier du mois : note « recopiée dans Cabanga » et cours « rattrapé ». Réseau obligatoire.
    - Le journal (aucun nom) est gardé sur l'appareil dans pilotage.eleve.journal ; les données d'élèves ne le sont pas. Texte par textContent. */
 (function () {
   "use strict";
-  var K = window.TypwebCoffre, E = window.TypwebEleves, V = window.TypwebSuivi, R = window.TypwebReport, L = window.TypwebEleve, Pi = window.Pilotage, O = Pi.outils;
+  var K = window.TypwebCoffre, E = window.TypwebEleves, V = window.TypwebSuivi, R = window.TypwebReport, L = window.TypwebEleve, T = window.TypwebTicket, Pi = window.Pilotage, O = Pi.outils;
   var CLE_JOURNAL = "pilotage.eleve.journal", CLE_CLASSE = "pilotage.suivi.classe", CLE_ATTENTE = "pilotage.suivi.attente", COURS = 8;
-  var etat = { session: null, classes: null, config: null, carte: null, mois: {}, attente: [], interros: null, ev: null, index: {}, depuis: "", copie: {}, erreurs: {} };
+  var etat = { session: null, classes: null, config: null, carte: null, mois: {}, attente: [], interros: null, tickets: null, images: {}, ouverts: {}, ev: null, index: {}, depuis: "", copie: {}, erreurs: {} };
 
   /* ---------- petits outils ---------- */
   function $(id) { return document.getElementById(id); }
@@ -88,6 +88,14 @@
       etat.interros = (await Promise.all(((i && i.interros) || []).map(async function (f) { return { fiche: f, objet: (await lireFichier("eleves/interros/" + f.id + ".json")).objet }; })))
         .filter(function (x) { return x.objet; });
     } catch (e) { etat.erreurs.interros = e.message; }
+  }
+  async function lireTickets() {
+    delete etat.erreurs.tickets;
+    try {
+      etat.tickets = await Promise.all(L.moisEntre(L.debutAnnee(aujourdhui()), aujourdhui()).map(async function (mo) {
+        var o = (await lireFichier(T.chemin(mo))).objet; return o && T.valider(o, mo);
+      }));
+    } catch (e) { etat.erreurs.tickets = e.message; }
   }
   // Objet affiché : le dépôt, plus les saisies en attente de cet appareil.
   function objets() {
@@ -178,6 +186,7 @@
     dire(""); $("choix").hidden = false; $("depuis").min = L.debutAnnee(aujourdhui()); $("depuis").max = aujourdhui();
     rendre();
     lireInterros().then(function () { rendre(true); });
+    lireTickets().then(function () { rendre(true); });
     lireJournal().then(function () { rendre(true); });
   }
 
@@ -297,7 +306,7 @@
     var s = ses(r.classe), b = L.bilan(s, r.id), e = fiche(r.classe, r.id), g = el("div", "pe-colonnes"), a = el("div", "pe-col"), d = el("div", "pe-col"), k = el("div", "pe-kpis");
     chiffres(b, L.qcmClasse(s, ids(r.classe))).forEach(function (x) { var c = el("div", "pe-kpi"); c.appendChild(el("span", "lab", x[0])); c.appendChild(el("span", "val " + x[3], x[1])); c.appendChild(el("span", "sub", x[2])); k.appendChild(c); });
     $("page").appendChild(k);
-    a.appendChild(carteNotes(r, b)); a.appendChild(carteCours(r, s)); d.appendChild(carteInterros(r)); d.appendChild(carteManque(r, s, e));
+    a.appendChild(carteNotes(r, b)); a.appendChild(carteCours(r, s)); d.appendChild(carteInterros(r)); d.appendChild(carteManque(r, s, e)); d.appendChild(carteAutonomie(r));
     g.appendChild(a); g.appendChild(d); $("page").appendChild(g);
   }
   function carteNotes(r, b) {
@@ -362,6 +371,37 @@
       b.setAttribute("aria-pressed", String(x.rattrape)); b.dataset.rattrape = x.jour; z.appendChild(b); c.appendChild(z);
     });
     return c;
+  }
+
+  /* ---------- autonomie : tickets de sortie ---------- */
+  function carteAutonomie(r) {
+    var l = etat.tickets ? T.deLEleve(etat.tickets, r.classe, r.id, du(), aujourdhui()) : [], b = L.autonomie(l), c = carte("Autonomie", l.length ? pluriel(l.length, "ticket") + " de sortie" : "", "autonomie");
+    if (etat.erreurs.tickets) c.appendChild(el("p", "pe-msg err", "Tickets non lus : " + etat.erreurs.tickets));
+    else if (!etat.tickets) c.appendChild(el("p", "doux", "Lecture…"));
+    else if (!b) c.appendChild(el("p", "doux", "Aucun ticket de sortie."));
+    if (b) {
+      var p = el("p", ""); p.id = "bilan-autonomie"; p.appendChild(el("b", "", (b.uaa ? titreUaa(b.uaa) + ", ch. " + b.ch : "Ch. " + b.ch) + " : arrivé(e) à " + b.section));
+      p.appendChild(document.createTextNode(" · fini : " + b.fini + " · autoévaluation : " + b.ae + (b.cours > 1 ? " · " + b.cours + " cours dans cette section" : "") + (b.bloque === "" ? "" : b.bloque ? " · bloque sur «\u00a0" + b.bloque + "\u00a0»" : " · dit où ça bloque : voir le ticket"))); c.appendChild(p);
+      if (b.nonSignes) c.appendChild(el("p", "pe-remed", pluriel(b.nonSignes, "ticket") + " sans signature"));
+    }
+    l.forEach(function (x) {
+      var z = el("div", "pe-manque"), t = el("div", "pe-texte"), v = x.v; z.appendChild(el("span", "pe-date", dateLongue(x.jour)));
+      t.appendChild(el("b", "", T.texteSection(v.s))); t.appendChild(el("span", "doux", "fini : " + T.texteFini(v.fini) + " · autoéval. " + T.texteAe(v.ae) + (v.sig ? "" : " · pas signé")));
+      if (v.bt) t.appendChild(el("span", "", "bloque sur «\u00a0" + v.bt + "\u00a0»")); z.appendChild(t);
+      var a = el("span", "pe-actions");
+      if (v.img) { var k = x.jour + r.id, bt = bouton(etat.ouverts[k] ? "Fermer" : "Voir", "btn t", function () { etat.ouverts[k] = !etat.ouverts[k]; rendre(true); }); bt.dataset.ticket = x.jour; bt.setAttribute("aria-expanded", String(!!etat.ouverts[k])); a.appendChild(bt); }
+      var co = lien("Corriger", "btn discret", "tickets.html" + vers(r.classe, x.jour, r.id)); co.dataset.corriger = x.jour; a.appendChild(co); z.appendChild(a); c.appendChild(z);
+      if (v.img && etat.ouverts[k]) { var vue = el("div", "pe-vue"); c.appendChild(vue); voirTicket(vue, v.img, r.id); }
+    });
+    return c;
+  }
+  async function voirTicket(vue, img, id) {
+    var m = el("p", "pe-msg", "Ticket…"); vue.appendChild(m);
+    try {
+      var o = await (etat.images[img] = etat.images[img] || lireFichier(T.cheminImages(img))), src = o.objet && o.objet.images[id];
+      if (!src) throw new Error("Image introuvable dans le dépôt.");
+      m.remove(); var i = el("img"); i.alt = "Ticket de sortie scanné"; i.src = src; vue.appendChild(i);
+    } catch (e) { delete etat.images[img]; m.textContent = e.message; m.className = "pe-msg err"; }
   }
 
   /* ---------- détail d'une interro ---------- */
