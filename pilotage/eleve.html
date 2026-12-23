@@ -20,6 +20,8 @@
   .pe-choix button { min-height: 44px; min-width: 44px; border: 0; border-radius: 99px; padding: 0 12px; background: var(--band-voile); color: var(--sur-band); font: 600 15px var(--sans); cursor: pointer; }
   .pe-choix button:disabled { opacity: .4; cursor: default; }
   .pe-choix label { display: flex; gap: 6px; align-items: center; margin-left: auto; color: var(--sur-band); }
+  .pe-pdf { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
+  #recaps input[type=checkbox] { width: 22px; height: 22px; accent-color: var(--acc); }
   .pe-page { max-width: 1280px; margin: 0 auto; padding: 16px 22px 40px; display: grid; gap: 16px; }
   .pe-page .carte { padding: 16px 18px; min-width: 0; }
   .pe-page .carte > * + * { margin-top: 10px; }
@@ -65,7 +67,7 @@
   .pe-vue > * + * { margin-top: 8px; } .pe-vue img, .pe-vue canvas { display: block; max-width: 100%; background: #fff; border-radius: 8px; }
   #fiche { display: none; }
   @media (max-width: 900px) {
-    .pe-band { margin: 10px 10px 0; grid-template-columns: auto minmax(0, 1fr); } #fiche-pdf { grid-column: 1 / -1; justify-content: center; }
+    .pe-band { margin: 10px 10px 0; grid-template-columns: auto minmax(0, 1fr); } .pe-pdf { grid-column: 1 / -1; justify-content: center; }
     .pe-page { padding: 12px 10px 40px; } .pe-colonnes { grid-template-columns: minmax(0, 1fr); } .pe-kpis { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
     .pe-choix label { margin-left: 0; order: 1; } #classe { order: 1; } #annee { order: 2; } #avant, #eleve, #apres { order: 3; } #eleve { flex: 1; }
     .pe-note { flex-wrap: wrap; } .pe-note .pe-date { width: 100%; } .pe-note .pe-texte { flex: 1 1 100%; } .pe-actions { margin-left: auto; }
@@ -86,7 +88,7 @@
 <header class="band pe-band">
   <a class="btn t" href="index.html" aria-label="Retour au pilotage">←</a>
   <div><h1 id="nom">Page élève</h1><p class="clair" id="sous">Face prof · ne pas projeter</p></div>
-  <button class="btn cu" id="fiche-pdf" type="button" hidden>Fiche conseil de classe (PDF)</button>
+  <div class="pe-pdf"><button class="btn cu" id="recap" type="button" hidden>Récap élève et parents (PDF)</button><button class="btn t" id="fiche-pdf" type="button" hidden>Fiche conseil de classe (PDF)</button></div>
   <div class="pe-choix" id="choix" hidden>
     <select id="classe" aria-label="Classe"></select>
     <button type="button" id="avant" aria-label="Élève précédent">‹</button>
@@ -115,6 +117,9 @@
 <script src="js/ticket.js"></script>
 <script src="js/vue-interro.js"></script>
 <script src="js/eleve.js"></script>
+<script src="js/police-recap.js"></script>
+<script src="js/recap.js"></script>
+<script src="js/recap-pdf.js"></script>
 <script src="js/eleve-ui.js"></script>
 </body>
 </html>

@@ -1,14 +1,14 @@
-/* eleve-ui.js — page élève, face prof (eleve.html), étape 3 du suivi des élèves. Logique pure : js/eleve.js.
-   Adresse : #<classe> (tableau de la classe), #<classe>/<id élève> (synthèse), #<classe>/<id élève>/<id interro> (détail). Jamais de nom.
+/* eleve-ui.js — page élève, face prof (eleve.html), étapes 3 et 6 (récaps PDF) du suivi des élèves. Logique pure : js/eleve.js, js/recap.js.
+   Adresse : #<classe> (tableau de la classe), #<classe>/recap (récaps pour les élèves et les parents), #<classe>/<id élève> (synthèse), #<classe>/<id élève>/<id interro> (détail). Jamais de nom.
    - Lit : eleves/classes.json, eleves/suivi/AAAA-MM.json (année scolaire), eleves/interros*.json, eleves/tickets/ (image à la demande), et le journal (✓) du dépôt et de l'appareil.
      Les saisies de la page Suivi encore en attente sur cet appareil sont ajoutées à l'affichage.
    - Écrit seulement, dans le fichier du mois : note « recopiée dans Cabanga » et cours « rattrapé ». Réseau obligatoire.
    - Le journal (aucun nom) est gardé sur l'appareil dans pilotage.eleve.journal ; les données d'élèves ne le sont pas. Texte par textContent. */
 (function () {
   "use strict";
-  var K = window.TypwebCoffre, E = window.TypwebEleves, V = window.TypwebSuivi, R = window.TypwebReport, L = window.TypwebEleve, T = window.TypwebTicket, Pi = window.Pilotage, O = Pi.outils;
+  var K = window.TypwebCoffre, E = window.TypwebEleves, V = window.TypwebSuivi, R = window.TypwebReport, L = window.TypwebEleve, T = window.TypwebTicket, RC = window.TypwebRecap, RP = window.TypwebRecapPdf, Pi = window.Pilotage, O = Pi.outils;
   var CLE_JOURNAL = "pilotage.eleve.journal", CLE_CLASSE = "pilotage.suivi.classe", CLE_ATTENTE = "pilotage.suivi.attente", COURS = 8;
-  var etat = { session: null, classes: null, config: null, carte: null, mois: {}, attente: [], interros: null, tickets: null, images: {}, ouverts: {}, ev: null, index: {}, depuis: "", copie: {}, erreurs: {} };
+  var etat = { session: null, classes: null, config: null, carte: null, mois: {}, attente: [], interros: null, tickets: null, images: {}, ouverts: {}, ev: null, index: {}, lectures: {}, exclus: {}, depuis: "", copie: {}, erreurs: {} };
 
   /* ---------- petits outils ---------- */
   function $(id) { return document.getElementById(id); }
@@ -152,7 +152,7 @@
     uaas.forEach(function (u) {
       if (etat.index[u] !== undefined) return;
       var c = cours(u); etat.index[u] = null;                      // null : demandé, pas (encore) là
-      if (c) Pi.donnees.chargerJson(c.index).then(function (r) { etat.index[u] = Pi.indexcours.creer(r.json); rendre(true); }, function () {});
+      if (c) etat.lectures[u] = Pi.donnees.chargerJson(c.index).then(function (r) { etat.index[u] = Pi.indexcours.creer(r.json); }, function () {}).then(function () { delete etat.lectures[u]; rendre(true); });
     });
   }
 
@@ -195,7 +195,7 @@
   function route() {
     var h = location.hash.slice(1).split("/").map(function (x) { try { return decodeURIComponent(x); } catch (e) { return ""; } }), cs = codes();
     var c = cs.indexOf(h[0]) >= 0 ? h[0] : cs.indexOf(lire(CLE_CLASSE)) >= 0 ? lire(CLE_CLASSE) : cs[0], e = h[0] === c ? fiche(c, h[1]) : null;
-    return { classe: c, id: e ? e.id : null, interro: e && h[2] ? h[2] : null };
+    return { classe: c, id: e ? e.id : null, interro: e && h[2] ? h[2] : null, recap: h[0] === c && h[1] === "recap" };
   }
   function vers(c, id, i) { return "#" + [c, id, i].filter(Boolean).map(encodeURIComponent).join("/"); }
   function fiche(c, id) { return etat.classes.classes[c].eleves.filter(function (e) { return e.id === id; })[0] || null; }
@@ -215,7 +215,7 @@
     if (enPlace && r.interro && cle === affiche) return;
     affiche = cle; garder(CLE_CLASSE, r.classe);
     commandes(r); vider($("page"));
-    if (!r.id) vueClasse(r.classe); else if (r.interro) vueInterro(r); else vueEleve(r);
+    if (r.recap) vueRecap(r.classe); else if (!r.id) vueClasse(r.classe); else if (r.interro) vueInterro(r); else vueEleve(r);
     if (!enPlace) window.scrollTo(0, 0);
   }
   function options(s, l, v) { vider(s); l.forEach(function (x) { var o = el("option", "", x[1]); o.value = x[0]; s.appendChild(o); }); s.value = v; }
@@ -228,7 +228,9 @@
     $("nom").textContent = e ? e.prenom + " " + e.nom : "Classe " + r.classe;
     $("sous").textContent = e ? r.classe + " · carte " + e.numero + (e.parti ? " · parti le " + dateAn(e.parti) : "") + " · " + periode() : pluriel(es.length, "élève") + " · " + periode();
     $("fiche-pdf").textContent = e ? "Fiche conseil de classe (PDF)" : "Fiches de la classe (PDF)";
-    $("fiche-pdf").disabled = !etat.interros; $("fiche-pdf").hidden = !!r.interro;
+    $("fiche-pdf").disabled = !etat.interros; $("fiche-pdf").hidden = !!r.interro || r.recap;
+    $("recap").hidden = !!r.interro || r.recap; $("recap").textContent = e ? "Récap élève et parents (PDF)" : "Récaps élèves et parents…"; $("recap").disabled = !!e && !recapPret(r.classe, [e]);
+    $("recap").onclick = function () { if (e) telechargerRecaps(r.classe, [e], false); else location.hash = vers(r.classe, "recap"); };
     $("fiche-pdf").onclick = function () { imprimer(r.classe, e ? [e] : es); };
   }
 
@@ -480,8 +482,68 @@
     window.print();
   }
 
+  /* ---------- récap pour l'élève et ses parents (étape 6) : un PDF par élève, jamais les notes disciplinaires (js/recap.js) ---------- */
+  function joursManques(c, es) { var s = ses(c), j = {}; es.forEach(function (e) { L.absences(s, e.id).forEach(function (a) { j[a.jour] = 1; }); }); return Object.keys(j); }
+  // Tout ce qu'il faut est-il lu ? (interros, journal, index des cours manqués). Une lecture en échec bloque : un récap incomplet ne doit pas partir.
+  function recapPret(c, es) {
+    if (!etat.interros || !etat.ev || etat.erreurs.interros || etat.erreurs.journal) return false;
+    var u = {}; joursManques(c, es).forEach(function (j) { L.uaasDuJour(etat.ev, c, j, fuseau()).forEach(function (x) { u[x] = 1; }); });
+    chargerIndex(Object.keys(u)); return !Object.keys(u).some(function (x) { return etat.lectures[x]; });
+  }
+  function recaps(c, es) {
+    var s = ses(c), jours = {};
+    function matiere(j) { return jours[j] || (jours[j] = L.matiere(etat.ev, c, j, fuseau(), etat.index)); }
+    return es.map(function (e) { return RC.contenu({ eleve: e, classe: c, seances: s, interros: etat.interros, du: du(), au: aujourdhui(), matiere: matiere, titre: titreUaa }); });
+  }
+  function telecharger(octets, type, nom) {
+    var a = el("a"); a.href = URL.createObjectURL(new Blob([octets], { type: type })); a.download = nom; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 60000);
+  }
+  // ensemble : un seul PDF à imprimer ; sinon un élève → un PDF, plusieurs → une archive .zip d'un PDF par élève.
+  function telechargerRecaps(c, es, ensemble) {
+    try {
+      var l = recaps(c, es), j = aujourdhui(), n = RC.noms(es, c, j), base = "recaps-maths_" + RC.simple(c) + "_" + j;
+      if (ensemble) telecharger(RP.creer(l), "application/pdf", base + "_a-imprimer.pdf");
+      else if (es.length === 1) telecharger(RP.creer(l), "application/pdf", n[0]);
+      else {
+        var h = new Date();
+        telecharger(RC.zip(l.map(function (x, i) { return { nom: n[i], octets: RP.creer([x]) }; }), { a: +j.slice(0, 4), m: +j.slice(5, 7), j: +j.slice(8), h: h.getHours(), mi: h.getMinutes() }), "application/zip", base + ".zip");
+      }
+      dire(es.length === 1 ? "PDF téléchargé : il contient le nom de l'élève, en clair." : pluriel(es.length, "récap") + " dans le fichier téléchargé, avec les noms en clair.");
+    } catch (x) { dire("PDF impossible : " + x.message, "err"); }
+  }
+  function vueRecap(c) {
+    var es = eleves(c), z = carte("Récaps pour les élèves et les parents", periode(), "recaps"), pret = recapPret(c, es), er = etat.erreurs, nav = el("div", "in-ligne");
+    nav.appendChild(lien("← " + c, "btn p", vers(c), "retour-classe")); $("page").appendChild(nav); $("page").appendChild(z);
+    z.appendChild(el("p", "", "Interros (compétences et objectifs), matière manquée, présence et préparations. Jamais les notes disciplinaires."));
+    if (!pret) {
+      if (er.interros || er.journal) { z.appendChild(el("p", "pe-msg err", (er.interros ? "Interros non lues : " + er.interros : "Journal lu en partie : " + er.journal) + " Les récaps seraient incomplets.")); z.appendChild(bouton("Relire", "btn t", function () { etat.interros = null; etat.ev = null; delete er.interros; delete er.journal; rendre(true); lireInterros().then(function () { rendre(true); }); lireJournal().then(function () { rendre(true); }); }, "relire")); }
+      else z.appendChild(el("p", "doux", "Lecture des interros et du journal…"));
+      return;
+    }
+    var l = recaps(c, es), t = el("table", "pe-tab"), h = el("tr"), d = el("div", "pe-defile"), b = el("div", "pe-ligne"), tous = el("input");
+    function choisis() { return es.filter(function (e) { return !etat.exclus[e.id]; }); }
+    function maj() {
+      var k = choisis().length; tous.checked = k === es.length; tous.indeterminate = k > 0 && k < es.length;
+      bz.textContent = "Un PDF par élève" + (k > 1 ? " (.zip)" : "") + " · " + k; bz.disabled = bi.disabled = !k;
+    }
+    var bz = bouton("", "btn cu", function () { telechargerRecaps(c, choisis(), false); }, "recap-zip"), bi = bouton("Tout en un PDF, à imprimer", "btn t", function () { telechargerRecaps(c, choisis(), true); }, "recap-imprimer");
+    b.appendChild(bz); b.appendChild(bi); z.appendChild(b);
+    tous.type = "checkbox"; tous.id = "recap-tous"; tous.setAttribute("aria-label", "Tous les élèves"); tous.addEventListener("change", function () { es.forEach(function (e) { etat.exclus[e.id] = !tous.checked; }); rendre(true); });
+    ["", "Élève", "Interros", "Cours manqués", "À vérifier avant d'envoyer", ""].forEach(function (x, i) { var th = el("th", i === 2 || i === 3 ? "n" : "", x); if (!i) th.appendChild(tous); h.appendChild(th); }); t.appendChild(h);
+    es.forEach(function (e, i) {
+      var tr = el("tr"), x = el("input"), td = el("td"), r = l[i], v = el("td");
+      x.type = "checkbox"; x.checked = !etat.exclus[e.id]; x.dataset.eleve = e.id; x.setAttribute("aria-label", complet(e)); x.addEventListener("change", function () { etat.exclus[e.id] = !x.checked; maj(); });
+      td.appendChild(x); tr.appendChild(td); td = el("td"); td.appendChild(lien(complet(e), "", vers(c, e.id))); tr.appendChild(td);
+      tr.appendChild(el("td", "n", String(r.interros.filter(function (y) { return y.total; }).length))); tr.appendChild(el("td", "n", String(r.manque.length))); tr.appendChild(el("td", r.avis.length ? "pe-remed" : "doux", r.avis.join(" ; ") || "—"));
+      v.appendChild(bouton("PDF", "btn t", function () { telechargerRecaps(c, [e], false); })); tr.appendChild(v); t.appendChild(tr);
+    });
+    d.appendChild(t); z.appendChild(d); maj();
+    z.appendChild(el("p", "doux", "Les fichiers portent le nom de l'élève. Dans Google Classroom, donne à chacun le sien seulement : jamais dans le flux de la classe."));
+  }
+
   /* ---------- commandes ---------- */
-  $("classe").addEventListener("change", function (e) { location.hash = vers(e.target.value); });
+  $("classe").addEventListener("change", function (e) { location.hash = vers(e.target.value, route().recap ? "recap" : null); });
   $("eleve").addEventListener("change", function (e) { location.hash = vers($("classe").value, e.target.value); });
   $("depuis").addEventListener("change", function (e) { etat.depuis = O.dateValide(e.target.value) && e.target.value > L.debutAnnee(aujourdhui()) ? e.target.value : ""; rendre(); });
   $("annee").addEventListener("click", function () { etat.depuis = ""; rendre(); });
