@@ -4,8 +4,8 @@
  "uaa": "5UAA3",
  "annee": "5e",
  "cle": "limites",
- "empreinte": "9aa864f43dcc",
- "genere": "2026-12-02",
+ "empreinte": "09d0f87d001d",
+ "genere": "2026-12-20",
  "elements": [
   {
    "id": "5UAA3.fonctions",
@@ -961,7 +961,7 @@
    "etiquettes": [],
    "ancre": "ch3-chercher-les-points/4-calcul-de-limites-en-une.html#5UAA3.esquisse-locale-valeur-interdite",
    "num": "3.6",
-   "page": 45
+   "page": 44
   },
   {
    "id": "5UAA3.graphique-toucher-asymptote-verticale",
@@ -1508,7 +1508,9 @@
    "type": "exercice",
    "titre": "Exercice 4.9",
    "parent": "5UAA3.exercices-3",
-   "etiquettes": [],
+   "etiquettes": [
+    "maison"
+   ],
    "ancre": "ch4-chercher-les-asympto/6-exercices.html#5UAA3.ex.039",
    "num": "4.9",
    "page": 66
@@ -1576,7 +1578,9 @@
    "type": "exercice",
    "titre": "Exercice 4.15",
    "parent": "5UAA3.exercices-3",
-   "etiquettes": [],
+   "etiquettes": [
+    "maison"
+   ],
    "ancre": "ch4-chercher-les-asympto/6-exercices.html#5UAA3.ex.051",
    "num": "4.15",
    "page": 67

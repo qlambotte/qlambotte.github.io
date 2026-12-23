@@ -1,8 +1,8 @@
 /* sw.js — service worker de la page de pilotage : la page, sa configuration et les fichiers des cours
    déjà consultés (index.json, classe.json, prof.js…) restent utilisables sans réseau.
    Stratégie : réseau d'abord (délai 4 s s'il existe une copie), sinon la dernière copie. Même domaine uniquement. */
-var VERSION = "pilotage-v8";
-var COQUILLE = ["./", "index.html", "scan.html", "pilotage.css", "config.json", "sw.js",
+var VERSION = "pilotage-v9";
+var COQUILLE = ["./", "index.html", "scan.html", "plan.html", "js/plan-logique.js", "js/plan.js", "pilotage.css", "config.json", "sw.js",
   "js/lecteur-aruco.js", "js/qr-code.js", "js/qr-votes.js",
   "js/outils.js", "js/config.js", "js/interros.js", "js/horaire.js", "js/jour.js", "js/ev.js", "js/indexcours.js", "js/tirage.js", "js/journal.js",
   "js/etat.js", "js/donnees.js", "js/sync.js", "js/synchro-ui.js", "js/theme.js", "js/cle-ui.js", "js/reglages.js", "js/app.js"];

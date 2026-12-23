@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="color-scheme" content="light dark">
+<title>Plan de classe</title>
+<script src="js/theme.js"></script>
+<link rel="stylesheet" href="pilotage.css">
+<style>
+  /* Plan de classe : mêmes couleurs que le pilotage (pilotage.css). Les noms restent sur cet appareil. */
+  .pl-band { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; }
+  .pl-band h1 { margin: 0; font: 400 26px var(--serif); color: var(--sur-band); flex: 1 1 auto; }
+  .pl-band label { color: var(--sur-band-doux); font-size: 13px; display: flex; align-items: center; gap: 8px; }
+  .pl-page { display: flex; flex-wrap: wrap; gap: 18px; padding: 18px 22px 40px; align-items: flex-start; }
+  .pl-cote { flex: 1 1 260px; max-width: 360px; display: flex; flex-direction: column; gap: 14px; }
+  .pl-salle { flex: 999 1 560px; min-width: 0; }
+  .pl-cote .carte, .pl-salle .carte { padding: 16px 18px; }
+  .pl-cote h2, .pl-salle h2 { margin: 0 0 10px; font: 700 15px var(--sans); }
+  .pl-puces { display: flex; flex-wrap: wrap; gap: 8px; min-height: 44px; }
+  .pl-puce { font: 600 14px var(--sans); min-height: 40px; padding: 0 14px; border-radius: 99px; border: 1.5px solid var(--ligne);
+    background: var(--carte); color: var(--texte); cursor: pointer; }
+  .pl-puce[aria-pressed="true"], .pl-place[aria-pressed="true"] { outline: 3px solid var(--cu); outline-offset: 1px; }
+  .pl-aide { font-size: 13px; color: var(--doux); margin: 8px 0 0; line-height: 1.45; }
+  .pl-grille { display: grid; gap: 10px 0; justify-content: safe center; overflow-x: auto; padding: 6px 2px; }
+  .pl-banc { display: flex; gap: 4px; padding: 4px; border-radius: 12px; background: var(--q); margin: 0 var(--pl-marge, 9px); }
+  .pl-place { width: var(--pl-l, 92px); min-height: 52px; border-radius: 9px; border: 1.5px dashed var(--ligne); background: var(--carte);
+    font: 600 13px/1.2 var(--sans); color: var(--texte); cursor: pointer; padding: 4px; overflow-wrap: anywhere; }
+  .pl-place.occ { border-style: solid; border-color: var(--acc); }
+  .pl-place.conf { background: var(--cut); border-color: var(--cu); color: var(--cuf); }
+  .pl-meuble { margin: 0 var(--pl-marge, 9px); border-radius: 10px; display: flex; align-items: center; justify-content: center; font: 600 12px var(--sans);
+    color: var(--teinte-texte); background: var(--teinte); min-height: 34px; }
+  .pl-meuble.tab { background: var(--acc); color: var(--sur-acc); }
+  .pl-outils { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+  .pl-sep { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; font-size: 14px; }
+  .pl-sep li { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .pl-sep button { min-height: 36px; min-width: 36px; border: 0; border-radius: 99px; background: var(--q); color: var(--texte); cursor: pointer; }
+  .pl-msg { font-size: 14px; color: var(--cuf); margin: 10px 0 0; min-height: 1.2em; }
+  textarea.pl-liste { width: 100%; min-height: 180px; box-sizing: border-box; font: 14px/1.5 var(--sans); border-radius: 12px;
+    border: 1.5px solid var(--ligne); background: var(--carte); color: var(--texte); padding: 10px; }
+  @media (max-width: 700px) { .pl-salle { order: -1; } .pl-place { font-size: 12px; min-height: 46px; } }
+  .pl-tourne .pl-grille { transform: rotate(180deg); }
+  .pl-tourne .pl-place, .pl-tourne .pl-meuble span { transform: rotate(180deg); }
+  @media print {
+    .pl-cote, .pl-outils, .pl-aide, .pl-msg, .pl-band label, .pl-band a { display: none !important; }
+    .pl-page { padding: 0; } .band { margin: 0 0 10px; }
+    .pl-place { border: 1px solid #000 !important; background: #fff !important; color: #000 !important; }
+  }
+</style>
+</head>
+<body>
+<header class="band pl-band">
+  <a class="btn t" href="index.html">← Pilotage</a>
+  <h1>Plan de classe</h1>
+  <label>Classe <select id="classe"></select></label>
+  <label>Local <select id="local"></select></label>
+  <label><input type="checkbox" id="vue-prof"> Tourner le plan (tableau en haut)</label>
+</header>
+
+<main class="pl-page">
+  <section class="pl-cote" aria-label="Élèves">
+    <div class="carte">
+      <h2>À placer <span id="nb-restants"></span></h2>
+      <div class="pl-puces" id="restants"></div>
+      <p class="pl-aide">Touche un nom puis une place. Touche une place occupée puis une autre pour échanger ; puis « À placer » pour l'enlever.</p>
+    </div>
+    <div class="carte">
+      <h2>À séparer</h2>
+      <ul class="pl-sep" id="separer"></ul>
+      <button class="btn t" id="ajout-sep" type="button" style="margin-top: 10px">+ Choisir deux élèves</button>
+      <p class="pl-aide">Le placement au hasard évite de les mettre sur le même banc, côte à côte, devant ou derrière.</p>
+    </div>
+    <details class="carte">
+      <summary><b>Liste des élèves</b> (une ligne par élève : Prénom Nom)</summary>
+      <textarea class="pl-liste" id="liste" spellcheck="false" aria-label="Liste des élèves"></textarea>
+      <button class="btn p" id="garder-liste" type="button" style="margin-top: 10px">Enregistrer la liste</button>
+      <p class="pl-aide">Les noms restent sur cet appareil : ils ne sont ni synchronisés ni envoyés.</p>
+    </details>
+  </section>
+
+  <section class="pl-salle" aria-label="Local">
+    <div class="carte">
+      <h2 id="titre-salle">Local</h2>
+      <div id="zone"><div class="pl-grille" id="grille"></div></div>
+      <p class="pl-msg" id="msg" role="status"></p>
+      <div class="pl-outils">
+        <button class="btn p" id="hasard" type="button">Placer au hasard</button>
+        <button class="btn t" id="hasard-tous" type="button">Tout replacer</button>
+        <button class="btn t" id="transposer" type="button">Reprendre le plan d'un autre local</button>
+        <button class="btn t" id="vider" type="button">Vider</button>
+        <button class="btn t" id="imprimer" type="button">Imprimer</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="js/plan-logique.js"></script>
+<script src="js/plan.js"></script>
+</body>
+</html>

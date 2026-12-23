@@ -100,3 +100,16 @@
 .ia-z1 { fill: rgba(31, 95, 191, .28); stroke: none; }
 .ia-z2 { fill: rgba(194, 65, 12, .26); stroke: none; }
 .ia-t1 { color: var(--ia-c1); font-weight: 600; } .ia-t2 { color: var(--ia-c2); font-weight: 600; }
+
+/* lois : planche de Galton, des bâtonnets à la densité, approximation binomiale → normale */
+.ia-clou { fill: var(--text); }
+.ia-pascal { fill: var(--ia-c1); font-family: inherit; font-variant-numeric: tabular-nums; }
+.ia-bille { fill: var(--ia-c2); stroke: var(--page-bg); stroke-width: .6; }
+.ia-theo { fill: none; stroke: var(--ia-c2); stroke-width: 1.6; stroke-dasharray: 5 3; }
+.ia-rect-sel { fill: rgba(194, 65, 12, .30); stroke: none; }
+:root[data-theme="dark"] .ia-rect-sel { fill: rgba(251, 146, 60, .32); }
+.ia-aire-c2 { fill: rgba(194, 65, 12, .16); stroke: none; }
+:root[data-theme="dark"] .ia-aire-c2 { fill: rgba(251, 146, 60, .20); }
+.ia-barre.ia-sel-c1 { fill: var(--ia-c1); opacity: .75; }
+.ia-ok-t { color: var(--ia-ok); font-weight: 600; }
+.ia-btn:disabled { opacity: .45; cursor: not-allowed; }

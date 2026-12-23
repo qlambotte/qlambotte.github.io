@@ -14,6 +14,9 @@
      riemann    #riemann        rectangles, trapèzes, somme ↔ intégrale
      binomiale  #loi-binomiale  diagramme en bâtons, P(X = k), P(X ≤ k)
      normale    #loi-normale    courbe, aire P(a ≤ X ≤ b)
+     galton     #galton         planche de Galton : billes animées, cases, B(n ; p), Pascal
+     densite    #batons-densite histogramme d'aires (h, P/h) → densité ; répartition
+     approx     #approx-normale B(n ; p) et N(np ; √(npq)) : P(a ≤ X ≤ b) exacte / approchée
    Aucune dépendance. Couleurs : variables CSS du thème (clair/sombre).
    Les fonctions arrivent sous forme d'expression JavaScript en x
    (traduite depuis x => … par typweb) ou d'un échantillon de points.
@@ -823,7 +826,7 @@
         el("rect", { x: R.X(i) - larg / 2, y: R.Y(P[i]), width: larg, height: R.Y(0) - R.Y(P[i]), "class": sel ? "ia-barre ia-sel" : "ia-barre" }, R.corps);
       }
       R.segment(n * p, 0, n * p, R.ymax, "ia-asym");
-      txt.innerHTML = "X ~ B(" + n + " ; " + fmt(p, 3) + ") · espérance E(X) = np = " + fmt(n * p, 3) + " · écart type = " + fmt(Math.sqrt(n * p * (1 - p)), 3) +
+      txt.innerHTML = "X ~ B(" + n + " ; " + fmt(p, 3) + ") · espérance E(X) = np = " + fmt(n * p, 3) + " · écart-type σ = √(npq) = " + fmt(Math.sqrt(n * p * (1 - p)), 3) +
         " · <b>P(X " + (cumul ? "≤" : "=") + " " + k + ") = " + fmt(tot, 4) + "</b>";
     }
     var txt = info(), cc = ctrl();
@@ -861,7 +864,7 @@
       el("path", { d: d, "class": "ia-aire" }, R.corps);
       R.courbe(dens, "ia-courbe");
       R.segment(mu, 0, mu, dens(mu), "ia-asym");
-      txt.innerHTML = "X ~ N(" + fmt(mu, 3) + " ; " + fmt(sg, 3) + "²) · <b>P(" + fmt(lo, 3) + " ≤ X ≤ " + fmt(hi, 3) + ") ≈ " + fmt(Phi(hi) - Phi(lo), 4) + "</b>";
+      txt.innerHTML = "X ~ N(" + fmt(mu, 3) + " ; " + fmt(sg, 3) + ") : μ = " + fmt(mu, 3) + ", σ = " + fmt(sg, 3) + " (écart-type) · <b>P(" + fmt(lo, 3) + " ≤ X ≤ " + fmt(hi, 3) + ") ≈ " + fmt(Phi(hi) - Phi(lo), 4) + "</b>";
     }
     var txt = info(), cc = ctrl(), pas = pasRond(X1 - X0, 6) / 100;
     cc.appendChild(curseur("μ =", c.mumin != null ? c.mumin : X0, c.mumax != null ? c.mumax : X1, pas, mu, function (v) { mu = v; dessiner(); }));
@@ -870,6 +873,304 @@
     cc.appendChild(curseur("b =", X0, X1, pas, b, function (v) { b = v; dessiner(); }));
     host.appendChild(cc); host.appendChild(txt);
     [].forEach.call(cc.children, function (x) { x.maj(); });
+  }
+
+  // ------------------------------------------------------------ lois : Galton, densité, approximation
+  function loiB(n, p) { var P = []; for (var j = 0; j <= n; j++) P.push(comb(n, j) * Math.pow(p, j) * Math.pow(1 - p, n - j)); return P; }
+  function gaussD(mu, s) { return function (x) { return Math.exp(-0.5 * Math.pow((x - mu) / s, 2)) / (s * Math.sqrt(2 * Math.PI)); }; }
+  function PhiZ(z) { return 0.5 * (1 + erf(z / Math.SQRT2)); }
+  function bascule(txt, on, f) {             // bouton à deux états
+    var b = bouton(txt, function () { on = !on; b.classList.toggle("on", on); f(on); });
+    if (on) b.classList.add("on");
+    return b;
+  }
+  function choix(bs, options, val, f) {      // boutons exclusifs [[valeur, texte], …]
+    options.forEach(function (o) {
+      var b = bouton(o[1], function () { [].forEach.call(b.parentNode.querySelectorAll(".ia-choix"), function (x) { x.classList.toggle("on", x === b); }); f(o[0]); });
+      b.classList.add("ia-choix");
+      if (o[0] === val) b.classList.add("on");
+      bs.appendChild(b);
+    });
+  }
+  function svgVide(parent, W, H) {
+    var s = el("svg", { viewBox: "0 0 " + W + " " + H, "class": "ia-svg", role: "img" });
+    parent.appendChild(s); return s;
+  }
+
+  // Planche de Galton : n rangées de clous ; à chaque clou, la bille va à droite
+  // avec la probabilité p. Case k = nombre de déviations à droite.
+  function galton(host, c) {
+    var nmax = c.nmax || 20, n = Math.min(c.n || 6, nmax), p = c.p != null ? c.p : 0.5;
+    var mode = c.mode || "effectifs", voirLoi = !!c.loi, voirGauss = !!c.gauss, voirPascal = c.pascal !== false;
+    var vitesse = c.vitesse || 3, PASCAL_MAX = 14;
+    var W = 560, HB = 170, zone = h("div", "ia-zone"), txt = info();
+    host.appendChild(zone);
+    var cases, total, billes, attente, dernier, rafId = null, t0 = null, G = null;
+    function geo() {
+      var dx = (W - 40) / (n + 2), dy = Math.min(dx * 0.9, 300 / (n + 1));
+      var g = { dx: dx, dy: dy, X: function (i, k) { return W / 2 + (k - i / 2) * dx; }, Y: function (i) { return 18 + dy * (i + 1); } };
+      g.yc = g.Y(n) - dy * 0.25; g.H = g.yc + HB + 26; g.r = Math.max(1.6, Math.min(4, dx * 0.12));
+      return g;
+    }
+    function reinit() {
+      cases = []; for (var k = 0; k <= n; k++) cases.push(0);
+      total = 0; billes = []; attente = 0; dernier = 0;
+      construire(); barres();
+    }
+    var svg, gBarres, gBilles;
+    function construire() {
+      G = geo(); zone.innerHTML = "";
+      svg = svgVide(zone, W, G.H);
+      var fond = el("g", {}, svg), x0 = G.X(0, 0);
+      el("line", { x1: x0 - G.dx * 0.8, y1: 4, x2: x0 - G.dx * 0.2, y2: G.Y(0) - G.dy * 0.45, "class": "ia-seg" }, fond);
+      el("line", { x1: x0 + G.dx * 0.8, y1: 4, x2: x0 + G.dx * 0.2, y2: G.Y(0) - G.dy * 0.45, "class": "ia-seg" }, fond);
+      var pas = voirPascal && n <= PASCAL_MAX, fs = Math.min(12, G.dx * 0.34);
+      for (var i = 0; i < n; i++) for (var k = 0; k <= i; k++) {
+        el("circle", { cx: G.X(i, k), cy: G.Y(i), r: G.r, "class": "ia-clou" }, fond);
+        if (pas) { var t = el("text", { x: G.X(i, k), y: G.Y(i) - G.r - 3, "class": "ia-pascal", "text-anchor": "middle", "font-size": fs }, fond); t.textContent = String(Math.round(comb(i, k))); }
+      }
+      for (var k2 = 0; k2 <= n + 1; k2++) { var xs = G.X(n, k2) - G.dx / 2; el("line", { x1: xs, y1: G.yc, x2: xs, y2: G.yc + HB, "class": "ia-seg" }, fond); }
+      el("line", { x1: G.X(n, 0) - G.dx / 2, y1: G.yc + HB, x2: G.X(n, n) + G.dx / 2, y2: G.yc + HB, "class": "ia-axe" }, fond);
+      for (var k3 = 0; k3 <= n; k3++) {
+        var tk = el("text", { x: G.X(n, k3), y: G.yc + HB + 15, "class": "ia-grad", "text-anchor": "middle" }, fond); tk.textContent = String(k3);
+        if (pas) { var tc = el("text", { x: G.X(n, k3), y: G.yc + fs + 2, "class": "ia-pascal", "text-anchor": "middle", "font-size": fs }, fond); tc.textContent = String(Math.round(comb(n, k3))); }
+      }
+      var tkl = el("text", { x: G.X(n, 0) - G.dx / 2 - 6, y: G.yc + HB + 15, "class": "ia-lab-axe", "text-anchor": "end" }, fond); tkl.textContent = "k";
+      gBarres = el("g", {}, svg); gBilles = el("g", {}, svg);
+      bPascal.disabled = n > PASCAL_MAX;
+      bPascal.title = n > PASCAL_MAX ? "Trop de rangées pour lire les nombres de chemins (n ≤ " + PASCAL_MAX + ")" : "";
+    }
+    function barres() {
+      while (gBarres.firstChild) gBarres.removeChild(gBarres.firstChild);
+      var P = loiB(n, p), freq = mode === "frequences";
+      var obs = cases.map(function (v) { return freq ? (total ? v / total : 0) : v; });
+      var theo = P.map(function (q) { return freq ? q : q * total; });
+      var top = Math.max.apply(null, obs.concat(voirLoi || voirGauss ? theo : [])), haut = HB - 22;
+      if (!freq) top = Math.max(top, 5);
+      if (!(top > 0)) top = 1;
+      var sy = haut / (top * 1.05), larg = G.dx * 0.62, base = G.yc + HB;
+      for (var k = 0; k <= n; k++) {
+        if (obs[k] > 0) el("rect", { x: G.X(n, k) - larg / 2, y: base - obs[k] * sy, width: larg, height: obs[k] * sy, "class": "ia-barre" }, gBarres);
+        if (voirLoi && theo[k] * sy > 0.3) el("rect", { x: G.X(n, k) - G.dx * 0.42, y: base - theo[k] * sy, width: G.dx * 0.84, height: theo[k] * sy, "class": "ia-theo" }, gBarres);
+      }
+      var s = Math.sqrt(n * p * (1 - p));
+      if (voirGauss && s > 0) {
+        var f = gaussD(n * p, s), d = "", k0 = -0.5, k1 = n + 0.5;
+        for (var i = 0; i <= 300; i++) {
+          var x = k0 + (k1 - k0) * i / 300, y = f(x) * (freq ? 1 : total);
+          d += (i ? "L" : "M") + (W / 2 + (x - n / 2) * G.dx).toFixed(1) + " " + Math.max(G.yc, base - y * sy).toFixed(1);
+        }
+        el("path", { d: d, "class": "ia-courbe2" }, gBarres);
+      }
+      var moy = 0; cases.forEach(function (v, k) { moy += k * v; });
+      txt.innerHTML = "B(" + n + " ; " + fmt(p, 2) + ") · <b>" + total + "</b> bille" + (total > 1 ? "s" : "") + " dans les cases" +
+        (total ? " · case moyenne observée = " + fmt(moy / total, 2) : "") + " · espérance np = " + fmt(n * p, 2) +
+        (voirLoi ? " · <span class='ia-t2'>▭ " + (freq ? "P(X = k)" : "effectifs attendus N·P(X = k)") + "</span>" : "") +
+        (voirGauss ? " · <span class='ia-t2'>courbe de N(np ; √(npq))</span>" : "");
+    }
+    var VIT = [[1.5, 2], [3, 5], [6, 12], [12, 30], [30, 120]];   // [rangées par s, billes par s]
+    function chemin() { var d = []; for (var i = 0; i < n; i++) d.push(Math.random() < p ? 1 : 0); return d; }
+    function lacher(m) { attente += m; if (!rafId) { t0 = null; rafId = requestAnimationFrame(boucle); } }
+    function position(b) {                   // b.t : temps en rangées depuis l'entonnoir
+      var t = b.t - 1, r = G.r * 1.4;
+      if (t < 0) return [G.X(0, 0), G.Y(0) + G.dy * t - r];   // dans l'entonnoir
+      if (t >= n) {                          // chute dans la case
+        var u = Math.min(1, t - n), kf = b.k[n];
+        return [G.X(n, kf), G.Y(n) - r + u * (G.yc + HB - G.Y(n) - r)];
+      }
+      var i = Math.floor(t), v = t - i, ka = b.k[i], kb = b.k[i + 1];
+      var xa = G.X(i, ka), xb = G.X(i + 1, kb);
+      var x = xa + (xb - xa) * Math.min(1, v * 1.4);
+      var y = G.Y(i) - r + (G.Y(i + 1) - G.Y(i)) * v * v - G.dy * 0.25 * Math.sin(Math.PI * Math.min(1, v * 1.4));
+      return [x, y];
+    }
+    function boucle(ts) {
+      if (t0 == null) t0 = ts;
+      var dt = Math.min(0.1, (ts - t0) / 1000); t0 = ts;
+      var v = VIT[vitesse - 1];
+      dernier += dt;
+      while (attente > 0 && dernier >= 1 / v[1] && billes.length < 400) {
+        dernier -= 1 / v[1]; attente--;
+        var d = chemin(), k = [0]; d.forEach(function (x) { k.push(k[k.length - 1] + x); });
+        billes.push({ t: 0, k: k, c: null });
+      }
+      if (attente <= 0) dernier = Math.min(dernier, 1 / v[1]);
+      var arrives = false;
+      billes = billes.filter(function (b) {
+        b.t += dt * v[0];
+        if (b.t >= n + 2) { cases[b.k[n]]++; total++; arrives = true; if (b.c) b.c.remove(); return false; }
+        var q = position(b);
+        if (!b.c) b.c = el("circle", { r: G.r * 1.4, "class": "ia-bille" }, gBilles);
+        b.c.setAttribute("cx", q[0].toFixed(1)); b.c.setAttribute("cy", q[1].toFixed(1));
+        return true;
+      });
+      if (arrives) barres();
+      if (billes.length || attente > 0) rafId = requestAnimationFrame(boucle); else rafId = null;
+    }
+    function direct(m) {                     // sans animation
+      for (var j = 0; j < m; j++) { var k = 0; for (var i = 0; i < n; i++) if (Math.random() < p) k++; cases[k]++; }
+      total += m; barres();
+    }
+    function arreter() { if (rafId) cancelAnimationFrame(rafId); rafId = null; }
+    var cc = ctrl(), bs = ctrl(), bs2 = ctrl();
+    var cn = curseur("n (rangées) =", 1, nmax, 1, n, function (v) { if (v !== n) { n = v; arreter(); reinit(); } }, function (v) { return String(v); });
+    var cp = curseur("p (à droite) =", 0, 1, 0.05, p, function (v) { if (v !== p) { p = v; arreter(); reinit(); } }, function (v) { return fmt(v, 2); });
+    var cv = curseur("vitesse", 1, 5, 1, vitesse, function (v) { vitesse = v; }, function (v) { return ["très lente", "lente", "moyenne", "rapide", "très rapide"][v - 1]; });
+    [cn, cp, cv].forEach(function (x) { cc.appendChild(x); });
+    [1, 10, 100].forEach(function (m) { bs.appendChild(bouton("lâcher " + m, function () { lacher(m); })); });
+    bs.appendChild(bouton("+ 1000 (sans animation)", function () { direct(1000); }));
+    bs.appendChild(bouton("remettre à zéro", function () { arreter(); reinit(); }));
+    choix(bs2, [["effectifs", "effectifs"], ["frequences", "fréquences"]], mode, function (v) { mode = v; barres(); });
+    bs2.appendChild(bascule("loi B(n ; p)", voirLoi, function (on) { voirLoi = on; barres(); }));
+    bs2.appendChild(bascule("courbe de Gauss", voirGauss, function (on) { voirGauss = on; barres(); }));
+    var bPascal = bascule("chemins Cᵢᵏ (Pascal)", voirPascal, function (on) { voirPascal = on; var sv = [cases, total]; arreter(); construire(); cases = sv[0]; total = sv[1]; billes = []; attente = 0; barres(); });
+    bs2.appendChild(bPascal);
+    host.appendChild(cc); host.appendChild(bs); host.appendChild(bs2); host.appendChild(txt);
+    [cn, cp, cv].forEach(function (x) { x.querySelector(".ia-val").textContent = x === cn ? String(n) : x === cp ? fmt(p, 2) : ["très lente", "lente", "moyenne", "rapide", "très rapide"][vitesse - 1]; });
+    reinit();
+  }
+
+  // Loi finie de X : [[valeur, probabilité], …] (B(n ; p) ou somme de n dés)
+  function loiFinie(loi, n, p) {
+    if (loi === "des") {
+      var d = [1];
+      for (var i = 0; i < n; i++) {
+        var e = []; for (var j = 0; j < d.length + 5; j++) e.push(0);
+        d.forEach(function (v, j2) { for (var f = 0; f < 6; f++) e[j2 + f] += v / 6; });
+        d = e;
+      }
+      return d.map(function (v, j) { return [n + j, v]; });
+    }
+    return loiB(n, p).map(function (q, k) { return [k, q]; });
+  }
+  // Des bâtonnets à la courbe : histogramme d'aires (largeur h, hauteur P/h) → densité
+  function densite(host, c) {
+    var loi = c.loi || "binomiale", n = c.n || 4, p = c.p != null ? c.p : 0.5, nmax = c.nmax || 100;
+    var ech = c.echelle || "x", voirCourbe = c.courbe !== false, vue = "densite";
+    var L, mu, s;
+    function calc() {
+      L = loiFinie(loi, n, p); mu = 0; s = 0;
+      L.forEach(function (v) { mu += v[0] * v[1]; });
+      L.forEach(function (v) { s += (v[0] - mu) * (v[0] - mu) * v[1]; });
+      s = Math.sqrt(s) || 1e-9;
+    }
+    calc();
+    var zu = c.a != null ? (c.a - mu) / s : -1, zv = c.b != null ? (c.b - mu) / s : 1;
+    var zone = h("div", "ia-zone"), txt = info(); host.appendChild(zone);
+    function X(z) { return ech === "z" ? z : mu + z * s; }          // z → unité affichée
+    function nom() { return loi === "des" ? "somme de " + n + " dé" + (n > 1 ? "s" : "") : "B(" + n + " ; " + fmt(p, 2) + ")"; }
+    function dessiner() {
+      zone.innerHTML = "";
+      var z = ech === "z", hh = z ? 1 / s : 1, x0 = X(-4), x1 = X(4);
+      function t(x) { return z ? (x - mu) / s : x; }
+      var f = z ? gaussD(0, 1) : gaussD(mu, s), U = X(Math.min(zu, zv)), V = X(Math.max(zu, zv));
+      if (vue === "densite") {
+        var ym = Math.max(f(z ? 0 : mu), Math.max.apply(null, L.map(function (v) { return v[1] / hh; }))) * 1.12;
+        var R = Repere(zone, { xmin: x0, xmax: x1, ymin: 0, ymax: ym, xlabel: z ? "z" : "x", ylabel: "P(X = k) / h", nx: 8 });
+        var aireR = 0;
+        L.forEach(function (v) {
+          var a = t(v[0]) - hh / 2, b = t(v[0]) + hh / 2, y = v[1] / hh;
+          if (b < x0 || a > x1) return;
+          var rec = Math.max(0, Math.min(b, V) - Math.max(a, U));
+          aireR += rec * y;
+          el("rect", { x: R.X(a), y: R.Y(y), width: R.X(b) - R.X(a), height: R.Y(0) - R.Y(y), "class": "ia-rect" }, R.corps);
+          if (rec > 0) el("rect", { x: R.X(Math.max(a, U)), y: R.Y(y), width: R.X(Math.min(b, V)) - R.X(Math.max(a, U)), height: R.Y(0) - R.Y(y), "class": "ia-rect-sel" }, R.corps);
+        });
+        if (voirCourbe) R.courbe(f, "ia-courbe2");
+        R.segment(U, 0, U, ym, "ia-borne"); R.segment(V, 0, V, ym, "ia-borne");
+        var aireC = PhiZ(Math.max(zu, zv)) - PhiZ(Math.min(zu, zv));
+        txt.innerHTML = nom() + " · μ = " + fmt(mu, 2) + ", σ = " + fmt(s, 3) + " · rectangles de largeur h = " + (z ? "1/σ = " + fmt(hh, 3) : "1") +
+          " et de hauteur P(X = k)/h (aire totale 1)<br>Sur [" + fmt(U, 2) + " ; " + fmt(V, 2) + "] : <span class='ia-t2'>aire des rectangles = <b>" + fmt(aireR, 4) + "</b></span>" +
+          (voirCourbe ? " · <span class='ia-t2'>aire sous la courbe ≈ <b>" + fmt(aireC, 4) + "</b></span> · écart = " + fmt(Math.abs(aireR - aireC), 4) : "");
+      } else {
+        var R2 = Repere(zone, { xmin: x0, xmax: x1, ymin: 0, ymax: 1.08, xlabel: z ? "z" : "x", ylabel: "F(x) = P(X ≤ x)", nx: 8 });
+        var cum = 0, prev = x0, d = "";
+        L.forEach(function (v) {
+          var xv = t(v[0]);
+          if (xv > x0) { d += "M" + R2.X(Math.max(prev, x0)).toFixed(1) + " " + R2.Y(cum).toFixed(1) + "L" + R2.X(Math.min(xv, x1)).toFixed(1) + " " + R2.Y(cum).toFixed(1); }
+          cum += v[1]; prev = xv;
+        });
+        if (prev < x1) d += "M" + R2.X(Math.max(prev, x0)).toFixed(1) + " " + R2.Y(cum).toFixed(1) + "L" + R2.X(x1).toFixed(1) + " " + R2.Y(cum).toFixed(1);
+        el("path", { d: d, "class": "ia-courbe" }, R2.corps);
+        if (voirCourbe) R2.courbe(function (x) { return PhiZ(z ? x : (x - mu) / s); }, "ia-courbe2");
+        R2.segment(V, 0, V, 1.08, "ia-borne");
+        var FV = 0; L.forEach(function (v) { if (t(v[0]) <= V + 1e-12) FV += v[1]; });
+        txt.innerHTML = nom() + " · fonction de répartition F(x) = P(X ≤ x) : un escalier (somme des P(X = k) pour k ≤ x)<br>en " + (z ? "z" : "x") + " = " + fmt(V, 2) +
+          " : <b>F = " + fmt(FV, 4) + "</b>" + (voirCourbe ? " · <span class='ia-t2'>courbe en S (aire sous la densité à gauche) ≈ <b>" + fmt(PhiZ(Math.max(zu, zv)), 4) + "</b></span>" : "");
+      }
+    }
+    var cc = ctrl(), bs = ctrl();
+    var cn = curseur("n =", 1, nmax, 1, n, function (v) { if (v !== n) { n = v; calc(); dessiner(); ca.maj0(); cb.maj0(); } }, function (v) { return String(v); });
+    function zcurseur(lab, val, f) {
+      var w = curseur(lab, -4, 4, 0.01, val, f, function (v) { return fmt(X(v), 2); });
+      w.maj0 = function () { w.querySelector(".ia-val").textContent = fmt(X(+w.input.value), 2); };
+      return w;
+    }
+    var ca = zcurseur("a =", zu, function (v) { zu = v; dessiner(); });
+    var cb = zcurseur("b =", zv, function (v) { zv = v; dessiner(); });
+    [cn, ca, cb].forEach(function (x) { cc.appendChild(x); });
+    choix(bs, [["x", "axes recadrés"], ["z", "centrée réduite (h = 1/σ)"]], ech, function (v) { ech = v; dessiner(); ca.maj0(); cb.maj0(); });
+    bs.appendChild(bascule("courbe limite", voirCourbe, function (on) { voirCourbe = on; dessiner(); }));
+    var bs2 = ctrl();
+    choix(bs2, [["densite", "histogramme et densité"], ["repartition", "fonction de répartition"]], vue, function (v) { vue = v; dessiner(); });
+    host.appendChild(cc); host.appendChild(bs); host.appendChild(bs2); host.appendChild(txt);
+    cn.querySelector(".ia-val").textContent = String(n); ca.maj0(); cb.maj0();
+    dessiner();
+  }
+
+  // Approximation de B(n ; p) par N(np ; √(npq))
+  function approx(host, c) {
+    var n = c.n || 40, p = c.p != null ? c.p : 0.4, nmax = c.nmax || 150, corr = false;
+    var s0 = Math.sqrt(n * p * (1 - p));
+    var a = c.a != null ? Math.round(c.a) : Math.round(n * p - s0), b = c.b != null ? Math.round(c.b) : Math.round(n * p + s0);
+    var zone = h("div", "ia-zone"), txt = info(); host.appendChild(zone);
+    function dessiner() {
+      zone.innerHTML = "";
+      var q = 1 - p, mu = n * p, s = Math.sqrt(n * p * q), P = loiB(n, p), f = gaussD(mu, s);
+      var lo = Math.min(a, b), hi = Math.max(a, b);
+      var x0 = Math.max(-0.7, Math.floor(mu - 4 * s) - 0.7), x1 = Math.min(n + 0.7, Math.ceil(mu + 4 * s) + 0.7);
+      var ym = Math.max(f(mu), Math.max.apply(null, P)) * 1.12;
+      var R = Repere(zone, { xmin: x0, xmax: x1, ymin: 0, ymax: ym, xlabel: "k", ylabel: "P(X = k)", nx: 10 });
+      var u = corr ? lo - 0.5 : lo, v = corr ? hi + 0.5 : hi, d = "M" + R.X(u) + " " + R.Y(0);
+      for (var i = 0; i <= 200; i++) { var x = u + (v - u) * i / 200; d += "L" + R.X(x).toFixed(1) + " " + R.Y(f(x)).toFixed(1); }
+      el("path", { d: d + "L" + R.X(v) + " " + R.Y(0) + "Z", "class": "ia-aire-c2" }, R.corps);
+      var larg = Math.max(1.5, (R.X(1) - R.X(0)) * 0.6), ex = 0;
+      for (var k = 0; k <= n; k++) {
+        var sel = k >= lo && k <= hi;
+        if (sel) ex += P[k];
+        if (k < x0 || k > x1) continue;
+        el("rect", { x: R.X(k) - larg / 2, y: R.Y(P[k]), width: larg, height: R.Y(0) - R.Y(P[k]), "class": sel ? "ia-barre ia-sel-c1" : "ia-barre" }, R.corps);
+      }
+      R.courbe(f, "ia-courbe2");
+      var ap = PhiZ((v - mu) / s) - PhiZ((u - mu) / s);
+      var ok = n > 30 && p > 0.3 && p < 0.7;
+      txt.innerHTML = "X ~ B(" + n + " ; " + fmt(p, 2) + ") · μ = np = " + fmt(mu, 2) + " · σ = √(npq) = " + fmt(s, 3) +
+        " · <span class='ia-t2'>courbe de N(" + fmt(mu, 2) + " ; " + fmt(s, 3) + ")</span><br>" +
+        "<span class='ia-t1'>exacte : P(" + lo + " ≤ X ≤ " + hi + ") = <b>" + fmt(ex, 4) + "</b></span> · " +
+        "<span class='ia-t2'>approchée : aire sous la courbe de " + fmt(u, 1) + " à " + fmt(v, 1) + " ≈ <b>" + fmt(ap, 4) + "</b></span> · écart = " + fmt(Math.abs(ex - ap), 4) +
+        (c.conditions !== false ? "<br>Conditions du cours (n > 30 et 0,3 < p < 0,7) : " + (ok ? "<span class='ia-ok-t'>remplies</span>" : "<span class='ia-t2'>non remplies</span>") : "");
+    }
+    var cc = ctrl(), ca, cb;
+    function bornes() {
+      ca.input.max = n; cb.input.max = n;
+      if (a > n) { a = n; } if (b > n) { b = n; }
+      ca.input.value = a; cb.input.value = b;
+      ca.querySelector(".ia-val").textContent = String(a); cb.querySelector(".ia-val").textContent = String(b);
+    }
+    var cn = curseur("n =", 1, nmax, 1, n, function (v) { if (v !== n) { var r = v / n; n = v; a = Math.round(a * r); b = Math.round(b * r); bornes(); dessiner(); } }, function (v) { return String(v); });
+    var cp = curseur("p =", 0.01, 0.99, 0.01, p, function (v) { p = v; dessiner(); }, function (v) { return fmt(v, 2); });
+    ca = curseur("a =", 0, n, 1, a, function (v) { a = v; dessiner(); }, function (v) { return String(v); });
+    cb = curseur("b =", 0, n, 1, b, function (v) { b = v; dessiner(); }, function (v) { return String(v); });
+    [cn, cp, ca, cb].forEach(function (x) { cc.appendChild(x); });
+    host.appendChild(cc);
+    if (c.correction) {
+      var bs = ctrl();
+      bs.appendChild(bascule("correction de continuité (de a − 0,5 à b + 0,5)", corr, function (on) { corr = on; dessiner(); }));
+      host.appendChild(bs);
+    }
+    host.appendChild(txt);
+    cn.querySelector(".ia-val").textContent = String(n); cp.querySelector(".ia-val").textContent = fmt(p, 2);
+    bornes(); dessiner();
   }
 
   // ------------------------------------------------------------ démarrage
@@ -1508,7 +1809,7 @@
     cn.maj();
   }
 
-  var WIDGETS = { graphique: graphique, cylindres: cylindres, zone: zone, aire: aire, curseurs: fcurseurs, graphe: graphe, suite: suite, droite: droite, rangs: rangs, tangente: tangente, trigo: trigo, log: replog, riemann: riemann, chasles: chasles, constante: constante, somme: sommeFonctions, binomiale: binomiale, normale: normale };
+  var WIDGETS = { graphique: graphique, cylindres: cylindres, zone: zone, aire: aire, curseurs: fcurseurs, graphe: graphe, suite: suite, droite: droite, rangs: rangs, tangente: tangente, trigo: trigo, log: replog, riemann: riemann, chasles: chasles, constante: constante, somme: sommeFonctions, binomiale: binomiale, normale: normale, galton: galton, densite: densite, approx: approx };
   function construire(host) {
     if (host.dataset.wired) return;
     host.dataset.wired = "1";
